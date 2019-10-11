@@ -14,7 +14,7 @@ Feel free to add links and headings below.
 ### Developer resources
 
 * [GOV.UK Notify team manuals](https://alphagov.github.io/notifications-manuals/) (probably out of date)
-* [GitHub repo for GOV.UK Notify team manuals](https://github.com/alphagov/notifications-manuals) (probably out of date)
+* [Notify team manuals files on this repo](https://github.com/alphagov/notifications-manuals) (probably out of date)
 * [Getting started from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
 
 ### Content and style
