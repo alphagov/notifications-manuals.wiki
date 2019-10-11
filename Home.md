@@ -1,11 +1,13 @@
 # GOV.UK Notify team manual
-Useful information for the GOV.UK Notify team.
+A list of useful documents and files for the GOV.UK Notify team.
 
-This manual will start as a collection of links to existing documents and files. It'll grow into something a bit more structured over time, as we work out:
+This manual will grow into something a bit more structured over time, as we work out:
 
 * what we have
 * what we're missing
 * what needs rewriting
+
+Feel free to add links and headings below.
 
 ## Links
 
