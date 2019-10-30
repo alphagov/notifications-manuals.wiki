@@ -17,7 +17,7 @@ Always use Change [name], unless:
 ### Exceptions
 If the action is not self-service (for example Sign-in method and Letter branding) using Change in the H1 seems a bit misleading.
 
-##Table of examples
+## Table of examples
 
 | Example | Link | Reason for exception | H1 | Reason for exception |
 |---|---|---|---|---|
