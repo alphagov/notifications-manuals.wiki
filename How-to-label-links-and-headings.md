@@ -40,7 +40,7 @@ If the action is not self-service (for example Sign-in method and Letter brandin
 | Team member | Change details |   | [team member name] | Adding `Change` is confusing – knowing whose profile you’re changing is the priority and we can’t account for name length |
 | Team member’s email address | Change |   | Change team member’s email address |   |
 | Team member’s phone number | Change |   | Change team member’s mobile number |   |
-| Folder | Manage | `Change` doesn't make sense, `Manage folders` feels like a common term, but we're going with `Manage` to give as much space for the H1 as possible | [folder name] | Adding `Change` isn't possible when the H1 is the folder structure, also, we can't account for the length of folder names, so it could get pretty complex |
+| Folder | Manage | `Change` doesn’t make sense, `Manage folders` feels like a common term, but we’re going with `Manage` to give as much space for the H1 as possible | [folder name] | Adding `Change` isn’t possible when the H1 is the folder structure, also, we can’t account for the length of folder names, so it could get pretty complex |
 | Postage | Change |   | Change postage |   |
 | Name | Change |   | Change your name |   |
 | Email address | Change |   | Change your email address |   |
