@@ -1,0 +1,33 @@
+# How to rotate AWS keys
+
+Follow the instructions for each environment (preview|staging|production)
+
+## For the paas IAM user
+Log on to AWS console, for IAM user paas create new security credentials
+Update the [credentials repo](https://github.com/alphagov/notifications-credentials) with the new AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
+- /credentials/preview/paas/environment_variables
+- /credentials/preview/paas/ftp-environment-variables
+
+## The apps using this key need to be re-deployed:
+- notify-api + notify-delivery apps
+- notify-admin
+- notify-ftp
+- notify-template-preview
+- notify-api-db-migration
+- notify-admin-prototype-2
+- notify-admin-prototype
+
+## Remove the old key
+Remove the old key from IAM. You should notice that the old key has not been used recently by looking at the `last used date` on the IAM console. It is recommended to leave both keys available until you are sure the old key is not being used.
+
+For document-download-paas user
+Log on to AWS UI, for IAM user document-download-paas create new credentials
+Create PR for credentials/production/document-download/paas-environment
+
+## The apps using this key need to be re-deployed:
+- document-download-api
+- document-download-frontend
+
+
+## Remove the old key
+Remove the old key from IAM. You should notice that the old key has not been used recently by looking at the `last used date` on the IAM console. It is recommended to leave both keys available until you are sure the old key is not being used.
