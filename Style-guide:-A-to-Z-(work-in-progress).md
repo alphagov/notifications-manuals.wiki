@@ -1,0 +1,132 @@
+This style guide covers style, spelling and grammar conventions for all content published on GOV.UK Notify, arranged alphabetically.
+
+If there’s a point of style that is not covered here, check the [GOV.UK style guide](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style).
+
+You can search the A to Z by:
+
+1. Pressing `Ctrl`+`f` on your keyboard if you’re using a PC or `⌘`+`f` if you’re using a Mac.
+2. Typing the word or search term that you’re looking for.
+
+## A
+### abbreviations and acronyms
+See the GOV.UK style guide for [abbreviations and acronyms](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#abbreviations-and-acronyms).
+
+### active voice 
+Use the active rather than passive voice. Try to communicate one idea per sentence. The average sentence length should be between 15 and 20 words. ‘You need to’ is usually more appropriate than ‘you must’.
+
+### address
+Use address, not postal address. It’s ok to abbreviate email address to address if it’s clear what you’re talking about.
+
+### Americanisms
+See the GOV.UK style guide for [Americanisms](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#americanisms).
+
+### authorisation
+Use the -is rather than -iz spelling, unless the word appears in JSON code, where the spelling is important. See the [REST API documentation](https://docs.notifications.service.gov.uk/api_doc_template.html#authorisation-header) for an example of this.
+
+## B
+
+## C
+### contractions
+Use contractions like you’re and we’ll. Avoid should’ve, could’ve, would’ve, they can be hard to read.
+Do not use contractions like can’t and don’t, especially when giving instructions. Use cannot, instead of can’t.
+
+See the GOV.UK style guide for [contractions](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#contractions).
+
+## D
+### dispatch or despatch
+Both are correct. We use dispatch for consistency.
+
+## E
+### eg, etc and ie
+Use ‘for example’ instead of eg. Do not use etc or ie.
+See the GOV.UK style guide for [eg, etc and ie](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#eg-etc-and-ie).
+
+### email
+Email is one word. Use a lower case e unless it’s the first word in a new sentence. Never write email messages or e-mails.
+
+### email addresses
+Write email addresses in full, in lower case and as active links. Do not include any other words in the link text.
+
+### emails, text messages and letters
+Emails, text messages and letters, always in that order.
+
+## F
+### fewer
+See [less or fewer](#less-or-fewer).
+
+## G
+### GOV.UK Notify
+Use GOV.UK Notify the first time you mention the product on a page. After that you can call it Notify.
+
+## H
+### headings and titles
+See the GOV.UK style guide for [titles](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#titles).
+
+### hyphenation
+See the GOV.UK style guide for [hyphenation](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#hyphenation).
+
+## I
+
+## J
+
+## K
+
+## L
+### <a name="less-or-fewer">less or fewer</a>
+Use less instead of fewer if it makes things easier to read and understand. For example, letters must be 10 pages or less.
+
+## M
+### messages
+Use messages if you’re not being specific about the channel.
+
+## N
+### numbers
+See the GOV.UK style guide for [numbers](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#numbers).
+
+## O
+
+## P
+### phone number
+Use phone number or international phone number.
+
+### plain English
+All content on Notify should be written in plain English.
+Sometimes it won’t be obvious which plain English term to use. If you’re not sure, speak to a content designer.
+See the GOV.UK style guide for [plain English](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#plain-english).
+
+## Q
+### quotes and speech marks
+Use smart (curly) quotes.
+See the GOV.UK style guide for [quotes and speech marks](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#quotes-speech-marks).
+
+## R
+### recipients
+Use recipients or users.
+
+### reply-to email address
+Use reply-to email address or reply-to address, not email reply-to address.
+
+## S
+### spreadsheet
+Users upload a spreadsheet, not a CSV or Excel file.
+
+## T
+### text messages
+Text messages, never texts or SMS.
+
+### times
+See the GOV.UK style guide for [times](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#times).
+
+## U
+### users
+Our users work for a service as part of a team. Their teams belong to organisations. Address them as ‘you’ where possible and call their colleagues team members. Do not say ‘users’ unless you’re talking about message recipients.
+
+## V
+
+## W
+### working days
+No need to explain what this means unless it’s not Monday to Friday. For example, if it includes Saturdays or bank holidays.
+
+## X
+## Y
+## Z
