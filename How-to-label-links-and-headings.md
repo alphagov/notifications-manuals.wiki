@@ -16,3 +16,9 @@ Always use Change [name], unless:
 
 ### Exceptions
 If the action is not self-service (for example Sign-in method and Letter branding) using Change in the H1 seems a bit misleading.
+
+| Example | Link | Reason for exception | H1 | Reason for exception |
+|---|---|---|---|---|
+| Service name | Change |   | Change service name |   |
+| Sign in method | Change |   | Sign in method | The action is not self service |
+| Send emails | Change |   | Send emails | Adding `Change` is confusing because the next word is also a verb |
