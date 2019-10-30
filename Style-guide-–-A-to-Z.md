@@ -72,7 +72,7 @@ See the GOV.UK style guide for [hyphenation](https://www.gov.uk/guidance/style-g
 ## K
 
 ## L
-### <a name="less-or-fewer">less or fewer</a>
+### less or fewer
 Use less instead of fewer if it makes things easier to read and understand. For example, letters must be 10 pages or less.
 
 ## M
