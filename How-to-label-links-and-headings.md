@@ -17,6 +17,8 @@ Always use Change [name], unless:
 ### Exceptions
 If the action is not self-service (for example Sign-in method and Letter branding) using Change in the H1 seems a bit misleading.
 
+##Table of examples
+
 | Example | Link | Reason for exception | H1 | Reason for exception |
 |---|---|---|---|---|
 | Service name | Change |   | Change service name |   |
@@ -32,6 +34,16 @@ If the action is not self-service (for example Sign-in method and Letter brandin
 | International text messages | Change |   | Send international text messages | Adding `Change` is confusing because the next word is also a verb |
 | Receive text messages | Change |   | Receive text messages | Adding `Change` is confusing because the next word is also a verb |
 | Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
-| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
-| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
-| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
+| Sender addresses | Manage | Next page lets you see, add and edit multiple things | Sender addresses | The inbound link is not 'Change' |
+| Change sender address | Change |   | Change sender address |   |
+| Letter branding | Change |   | Letter branding | The action is not self service |
+| Team member | Change details |   | [team member name] | Adding `Change` is confusing – knowing whose profile you’re changing is the priority and we can’t account for name length |
+| Team member’s email address | Change |   | Change team member’s email address |   |
+| Team member’s phone number | Change |   | Change team member’s mobile number |   |
+| Folder | Manage | `Change` doesn't make sense, `Manage folders` feels like a common term, but we're going with `Manage` to give as much space for the H1 as possible | [folder name] | Adding `Change` isn't possible when the H1 is the folder structure, also, we can't account for the length of folder names, so it could get pretty complex |
+| Postage | Change |   | Change postage |   |
+| Name | Change |   | Change your name |   |
+| Email address | Change |   | Change your email address |   |
+| Mobile number | Change |   | Change your mobile number |   |
+| Password | Change |   | Change your password |   |
+| Use platform admin view | Change |   | Use platform admin view | Adding `Change` is confusing because the next word is also a verb |
