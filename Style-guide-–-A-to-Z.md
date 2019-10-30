@@ -89,7 +89,7 @@ See the GOV.UK style guide for [numbers](https://www.gov.uk/guidance/style-guide
 ### phone number
 Use phone number or international phone number.
 
-### plain English
+### plain English
 
 All content on Notify should be written in plain English. Sometimes it won’t be obvious which plain English term to use. If you’re not sure, speak to a content designer.
 See the GOV.UK style guide for [plain English](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#plain-english).
@@ -110,7 +110,7 @@ Use reply-to email address or reply-to address, not email reply-to address.
 ### spreadsheet
 Users upload a spreadsheet, not a CSV or Excel file.
 
-## T
+## T
 ### text messages
 Text messages, never texts or SMS.
 
