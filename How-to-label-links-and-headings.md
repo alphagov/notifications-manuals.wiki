@@ -22,3 +22,16 @@ If the action is not self-service (for example Sign-in method and Letter brandin
 | Service name | Change |   | Change service name |   |
 | Sign in method | Change |   | Sign in method | The action is not self service |
 | Send emails | Change |   | Send emails | Adding `Change` is confusing because the next word is also a verb |
+| Reply-to email addresses | Manage | Next page lets you see, add and edit multiple things | Reply-to addresses | The inbound link is not 'Change' |
+| Change reply-to email address | Change |   | Change reply-to address |   |
+| Email branding | Change |   | Change email branding |   |
+| Send text messages | Change |   | Send text messages | Adding `Change` is confusing because the next word is also a verb |
+| Text message senders | Manage | Next page lets you see, add and edit multiple things | Text message senders | The inbound link is not 'Change' |
+| Change text message sender | Change |   | Change text message sender |   |
+| Start text messages with service name | Change |   | Start text messages with service name | Adding `Change` is confusing because the next word is also a verb |
+| International text messages | Change |   | Send international text messages | Adding `Change` is confusing because the next word is also a verb |
+| Receive text messages | Change |   | Receive text messages | Adding `Change` is confusing because the next word is also a verb |
+| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
+| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
+| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
+| Send letters | Change |   | Send letters | Adding `Change` is confusing because the next word is also a verb |
