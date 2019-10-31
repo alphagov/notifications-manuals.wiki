@@ -2,7 +2,7 @@ This page describes the rules for labelling links and headings on pages that let
 
 ## Link text
 Always use `Change`, unless:
-* `Change [name]` makes more sense
+* Change [name] makes more sense
 * using Change doesn’t make sense
 * another term is more common or widely understood
 
