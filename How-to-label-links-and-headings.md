@@ -1,13 +1,15 @@
+This page describes the rules for labelling links and headings on pages that let users change their service, message and account settings.
+
 ## Link text
 Always use Change, unless:
 * Change [name] makes more sense
 * using Change doesn’t make sense
 * another term is more common or widely understood
 
-Avoid using Edit if you can – we only want to use Edit for the edit template buttons.
+Only use Edit for edit template buttons.
 
 ### Exceptions
-If the next page lets you see, add and change multiple discrete things – then use Manage, unless it doesn’t make sense to do so. For example, the Reply-to email addresses page.
+Use Manage if the next page lets you see, add and change multiple discrete things (for example, the Reply-to email addresses page), unless it doesn’t make sense to do so.
 
 ## Headings
 Always use Change [name], unless:
