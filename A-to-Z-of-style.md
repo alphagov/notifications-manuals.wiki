@@ -15,7 +15,7 @@ See the GOV.UK style guide for [abbreviations and acronyms](https://www.gov.uk/g
 Use the active rather than passive voice. Try to communicate one idea per sentence. The average sentence length should be between 15 and 20 words. ‘You need to’ is usually more appropriate than ‘you must’.
 
 ### address
-Use address, not postal address. It’s ok to abbreviate email address to address if it’s clear what you’re talking about.
+Use address, not postal address. It’s ok to abbreviate email address to address if you've already made clear what you’re talking about.
 
 ### Americanisms
 See the GOV.UK style guide for [Americanisms](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#americanisms).
