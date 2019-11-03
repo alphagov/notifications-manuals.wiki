@@ -92,7 +92,7 @@ Use phone number or international phone number.
 ### plain English
 
 All content on Notify should be written in plain English. Sometimes it won’t be obvious which plain English term to use. If you’re not sure, speak to a content designer.
-See the GOV.UK style guide for [plain English](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#plain-english).
+See the Writing for GOV.UK guidance for more information about [plain English](https://www.gov.uk/guidance/content-design/writing-for-gov-uk#plain-english).
 
 ## Q
 ### quotes and speech marks
