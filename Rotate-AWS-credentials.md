@@ -52,3 +52,14 @@ Create PR for:
 
 ### Remove the old key
 Remove the old key from IAM. You should notice that the old key has not been used recently by looking at the `last used date` on the IAM console. It is recommended to leave both keys available until you are sure the old key is not being used.
+
+## For jenkins user
+Log on to AWS UI, for IAM user jenkins create new credentials
+
+Using ansible edit the jenkins vault and update the jenkins credentials. 
+```bash
+notifications-aws/ansible>make clean init
+notifications-aws/ansible>make jenkins-view-vault
+notifications-aws/ansible>make jenkins-edit-vault
+notifications-aws/ansible>make tools jenkins-credentials 
+```
