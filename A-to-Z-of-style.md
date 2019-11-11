@@ -119,7 +119,9 @@ See the GOV.UK style guide for [times](https://www.gov.uk/guidance/style-guide/a
 
 ## U
 ### users
-Our users work for a service as part of a team. Their teams belong to organisations. Address them as ‘you’ where possible and call their colleagues ‘team members’. Do not say users unless you’re talking about message [recipients](#recipients) (‘your users’).
+Do not say users to describe people using Notify. Our users work for a service as part of a team. Their teams belong to organisations. Address them as ‘you’ where possible and call their colleagues ‘team members’.
+
+When you’re talking about message [recipients](#recipients), call them ‘your users’.
 
 ## V
 
