@@ -119,7 +119,7 @@ See the GOV.UK style guide for [times](https://www.gov.uk/guidance/style-guide/a
 
 ## U
 ### users
-Our users work for a service as part of a team. Their teams belong to organisations. Address them as ‘you’ where possible and call their colleagues team members. Only say ‘(your) users’ when you’re talking about message [recipients](#recipients).
+Our users work for a service as part of a team. Their teams belong to organisations. Address them as ‘you’ where possible and call their colleagues team members. Do not say ‘users’ unless you’re talking about message [recipients](#recipients) – 'your users'.
 
 ## V
 
