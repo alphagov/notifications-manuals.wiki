@@ -1,0 +1,29 @@
+### How to replay notification callbacks
+
+If callbacks have failed to be sent to a service, for example because their service was down and we have retried the maximum number of times, the service may ask to have the callbacks sent again. To do this:
+
+1. Find the client references for all the notifications that need to be replaced and put these in a CSV file without a header e.g.
+
+```
+\copy (select client_reference
+from notifications
+where notification_type = 'email'
+and service_id = 'your-service-id'
+and updated_at >= '2019-12-04 05:45'
+and updated_at <= '2019-12-04 07:25') To 'callbacks.csv';
+```
+Your file should look like:
+```
+client-reference-uuid-1
+client-reference-uuid-2
+client-reference-uuid-3
+```
+
+2. Run the replay-service-callbacks command from the API
+
+```
+cat callbacks.csv | cf v3-ssh notify-api -i 0 -c "cat > remote_path.csv" # copy your local file to instance
+cf v3-ssh notify-api -i 0
+exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" "" # source the environment
+flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
+```
