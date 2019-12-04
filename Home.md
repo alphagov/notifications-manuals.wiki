@@ -14,7 +14,7 @@ Feel free to add links and headings below.
 ### Support
 * [Support ticket replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0)
 * [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
-* [Support runbook](../Support-Runbook)
+* [Support runbook](Support-Runbook)
 * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
 * [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
 
