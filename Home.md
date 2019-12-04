@@ -11,6 +11,12 @@ Feel free to add links and headings below.
 
 ## Links
 
+### Support
+* [Support ticket replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0)
+* [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
+* [Support runbook](../Support-Runbook)
+* [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
+
 ### Developer resources
 
 * [GOV.UK Notify team manuals](https://alphagov.github.io/notifications-manuals/) (probably out of date)
