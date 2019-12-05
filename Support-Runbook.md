@@ -2,6 +2,7 @@
 
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
+* [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 
 ## Replay notification callbacks
 
@@ -35,3 +36,11 @@ flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
 
 ## Add an external developer to the team
 We are supported by a company called Unboxed. If they add a new developer to the support rota then you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170102316).
+
+## Deal with services with high failure rates or sending sms to tv numbers
+
+### What are TV numbers?
+These are numbers reserved for the use in TV and drama. The range of TV numbers are 07700 900000 to 900999. When an SMS notification is sent to such a number, we get a 'permanent-failure' status back and we are billed for this notification
+
+### Actions
+First, confirm problem through investigating the service dashboard. Next, contact the service about the issue. There is a big chance they are using a live api key for tests without knowing that sending to TV numbers is billable.
