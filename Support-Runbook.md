@@ -1,4 +1,9 @@
-### How to replay notification callbacks
+# Support Runbook
+
+* [Replay notification callbacks](#Replay-notification-callbacks)
+* [Add an external developer to the team](#Add-an-external-developer-to-the-team)
+
+## Replay notification callbacks
 
 If callbacks have failed to be sent to a service, for example because their service was down and we have retried the maximum number of times, the service may ask to have the callbacks sent again. To do this:
 
@@ -27,3 +32,6 @@ cf v3-ssh notify-api -i 0
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" "" # source the environment
 flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
 ```
+
+## Add an external developer to the team
+We are supported by a company called Unboxed. If they add a new developer to the support rota then you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170102316).
