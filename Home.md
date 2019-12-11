@@ -17,6 +17,7 @@ Feel free to add links and headings below.
 * [Support runbook](Support-Runbook)
 * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
 * [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
+* [Provider status pages](Provider-status-pages)
 
 ### Developer resources
 
