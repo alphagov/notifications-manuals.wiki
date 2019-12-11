@@ -1,0 +1,13 @@
+List of users with `manage_settings` or `manage_api_keys` permissions, useful when we need to send an email to services. 
+
+```sql
+select distinct(u.name), u.email_address, s.name service_name
+from services s
+join user_to_service us on (s.id = us.service_id)
+join users u on (us.user_id = u.id)
+join permissions p on (s.id = p.service_id and u.id = p.user_id)
+where p.permission in ('manage_settings', 'manage_api_keys')
+and s.active = True
+and s.id in ('service_id', 'service_id')
+order by s.name;
+```
