@@ -1,4 +1,6 @@
-List of users with `manage_settings` or `manage_api_keys` permissions, useful when we need to send an email to services. 
+# List of users with `manage_settings` or `manage_api_keys` permissions
+
+Useful when we need to send an email to services. 
 
 ```sql
 select distinct(u.name), u.email_address, s.name service_name
@@ -11,3 +13,7 @@ and s.active = True
 and s.id in ('service_id', 'service_id')
 order by s.name;
 ```
+
+# Chris’ big gist of queries
+
+https://gist.github.com/quis/5076e25dae9014771dee65f24daf2682
