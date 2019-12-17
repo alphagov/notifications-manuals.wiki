@@ -2,6 +2,7 @@
 
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
+* [Leavers ticket](#Leavers-ticket)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 
 ## Replay notification callbacks
@@ -33,6 +34,9 @@ cf v3-ssh notify-api -i 0
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" "" # source the environment
 flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
 ```
+
+## Leavers ticket
+When someone leaves you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170126452). Even if they are not a developer, you should check all the tasks as we often give permissions to non developers such as allowing product managers and content designers to edit Github.
 
 ## Add an external developer to the team
 We are supported by a company called Unboxed. If they add a new developer to the support rota then you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170102316).
