@@ -20,7 +20,7 @@ To view the value of a single key, you can use the following command.
 aws ssm get-parameter --name /cd/concourse/pipelines/notify/MY-KEY-NAME --region eu-west-2 --with-decryption
 ```
 
-The info pipeline user has permission for the following actions [aws reference docs](https://docs.aws.amazon.com/cli/latest/reference/ssm/index.html).
+The info pipeline user has permission for the following actions as defined in the [aws reference docs](https://docs.aws.amazon.com/cli/latest/reference/ssm/index.html).
 
 * get-parameter
 * get-parameters
