@@ -4,6 +4,7 @@
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
 * [Leavers ticket](#Leavers-ticket)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
+* [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 
 ## Replay notification callbacks
 
@@ -48,3 +49,18 @@ These are numbers reserved for the use in TV and drama. The range of TV numbers 
 
 ### Actions
 First, confirm problem through investigating the service dashboard. Next, contact the service about the issue. There is a big chance they are using a live api key for tests without knowing that sending to TV numbers is billable.
+
+## Deal with letter manually printed by postal provider
+Sometimes we get an email from our postal provider to say they had to manually print a letter. This can be because they have included font small than 6pt for example. If they have manually printed the letter will will not get a delivery receipt for the letter.
+
+## Action
+Typically they attach the letter to the email, which means we can find the notification id from the db. 
+```
+Select * from notifications where reference=?
+```
+Then update the letter to delivered.
+```
+UPDATE notifications
+SET notification_status = 'delivered', updated_at=now()
+where id = ?
+```
