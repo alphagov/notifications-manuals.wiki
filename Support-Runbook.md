@@ -84,3 +84,15 @@ Because the new PR is created from within the repo rather than from a fork, conc
 
 If you rebase, merge, or add commits to your branch (or if they add commits to their branch) this won't work.
 
+## Deal with Letters still in sending
+We have an alert that triggers at 15:30 to check if we have a delivery response file from our postal providers. The postal providers do receive this Zendesk ticket as well, however, they didn't always respond to it until I asked them about it. 
+
+Query to find letters still in sending
+```psql
+SELECT count(id),  date(created_at) sent_at, notification_status
+  FROM notifications
+ WHERE notification_type = 'letter'
+   AND key_type='normal'
+GROUP BY date(created_at), notification_status
+ORDER BY 2;
+```
