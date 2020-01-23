@@ -4,11 +4,13 @@ A list of useful documents and files for the GOV.UK Notify team.
 ## Support
 * [Support ticket replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0)
 * [Instructions for how to make a service go live](https://docs.google.com/document/d/1RtNFed2NANuU5_Zd1WXflr9Hr-kWQy-zG8OI1exYFtE)
-* [Support runbook](Support-Runbook)
 * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
+* [Provider status pages](Provider-status-pages)
+
+## Technical Support
+* [Support runbook](Support-Runbook)
 * [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
 * [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
-* [Provider status pages](Provider-status-pages)
 
 ## Developer resources
 
