@@ -21,6 +21,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Monitoring and Alerting notes](https://hackmd.cloudapps.digital/p-MIPBvaQnGjkTQfY1plOg)
 * [Notify operations manual](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Useful database queries](Useful-queries)
+* [JavaScript documentation](JavaScript-documentation)
 
 ## Content and style
 
