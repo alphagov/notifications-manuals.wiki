@@ -6,6 +6,6 @@ These patterns have been designed for user-facing content on https://www.notific
 * [how to label links and headings](https://github.com/alphagov/notifications-manuals/wiki/How-to-label-links-and-headings)
 
 ## Be consistent not uniform
-These may be the best solutions generally, but they’re not always the best-suited to every piece of content.
+These may be the best solutions generally, but they may not suit every piece of content.
 
 If you have a question, speak to a content designer.
