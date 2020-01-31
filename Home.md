@@ -25,11 +25,12 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Content and style
 
-* [Controlled vocabulary](https://docs.google.com/document/d/1yjvhiCV9vZF3M7ka9Vv4S4jhEkzSocr7BuZ8T96aB-A/edit)
-* [GOV.UK Notify style guide](https://docs.google.com/document/d/1ZAFbtnk1z_WuTk-hh97hBeBKB1ciqqP9v3fxejpb2HE/edit?usp=sharing) (work in progress)
-* [When (and how) to label ‘Change’ links and H1s](https://docs.google.com/document/d/1dTj9T68067I01PwuTk9pC2lxsBCuj3q41QI4y0L7Sa8/edit?usp=sharing) (guidance for the Settings page)
-* [Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) (Service manual)
+* [GOV.UK Notify style guide](A-to-Z-of-style)
+* [How to label links and headings](How-to-label-links-and-headings)
 * [GOV.UK style guide](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style) (Government content and publishing guidance)
+* [Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) (Service manual)
+* [Planning and writing text messages and emails](https://www.gov.uk/service-manual/design/sending-emails-and-text-messages) (Service manual)
+* [Writing effective letters](https://www.gov.uk/service-manual/design/writing-effective-letters) (Service manual)
 
 ## Things to share with our users
 
