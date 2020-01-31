@@ -25,8 +25,9 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Content and style
 
-* [GOV.UK Notify style guide](A-to-Z-of-style)
-* [How to label links and headings](How-to-label-links-and-headings)
+* [GOV.UK Notify style guide](GOV.UK-Notify-style-guide)
+** [A to Z of style](A-to-Z-of-style)
+** [How to label links and headings](How-to-label-links-and-headings)
 * [GOV.UK style guide](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style) (Government content and publishing guidance)
 * [Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) (Service manual)
 * [Planning and writing text messages and emails](https://www.gov.uk/service-manual/design/sending-emails-and-text-messages) (Service manual)
