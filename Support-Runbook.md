@@ -46,15 +46,20 @@ We are supported by a company called Unboxed. If they add a new developer to the
 ## Deal with services with high failure rates or sending sms to tv numbers
 
 ### What are TV numbers?
-These are numbers reserved for the use in TV and drama. The range of TV numbers are 07700 900000 to 900999. When an SMS notification is sent to such a number, we get a 'permanent-failure' status back and we are billed for this notification
+These are numbers reserved for the use in TV and drama. The range of TV numbers are 07700 900000 to 900999. When an SMS notification is sent to such a number using a live API key, we get a 'permanent-failure' status back and we are billed for this notification.
 
 ### Actions
-First, confirm problem through investigating the service dashboard. Next, contact the service about the issue. There is a big chance they are using a live api key for tests without knowing that sending to TV numbers is billable.
+First, confirm whether they are sending to a TV number. If so, contact the service about the issue. It is likely they are using a live API key for tests without knowing that this will cost them money. 
+
+If the tests they are running are smoke tests, they should use our reserved numbers for smoke testing in production - https://docs.notifications.service.gov.uk/rest-api.html#testing.
+
+If they are doing other forms of testing, they should swap to using a test API key - https://docs.notifications.service.gov.uk/rest-api.html#testing
+
 
 ## Deal with letter manually printed by postal provider
 Sometimes we get an email from our postal provider to say they had to manually print a letter. This can be because they have included font small than 6pt for example. If they have manually printed the letter will will not get a delivery receipt for the letter.
 
-## Action
+### Action
 Typically they attach the letter to the email, which means we can find the notification id from the db. 
 ```
 Select * from notifications where reference=?
