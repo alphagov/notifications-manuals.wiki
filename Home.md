@@ -21,6 +21,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Deploying applications with Concourse](Deploying-with-concourse)
 * [Monitoring and Alerting](https://hackmd.cloudapps.digital/p-MIPBvaQnGjkTQfY1plOg)
 * [JavaScript and analytics](JavaScript-documentation)
+* [Rotating secrets](Rotating-secrets)
 
 
 ## Content and style
