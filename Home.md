@@ -19,7 +19,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Notify operations manual](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Getting started from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
 * [Deploying applications with Concourse](Deploying-with-concourse)
-* [Monitoring and Alerting](https://hackmd.cloudapps.digital/p-MIPBvaQnGjkTQfY1plOg)
+* [Monitoring and Alerting](Monitoring-and-alerting)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
 
