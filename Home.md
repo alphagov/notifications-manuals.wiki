@@ -11,17 +11,17 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Support runbook](Support-Runbook)
 * [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
 * [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
+* [Useful database queries](Useful-queries)
 
 ## Developer resources
 
 * [GOV.UK Notify team manuals](https://alphagov.github.io/notifications-manuals/) (probably out of date)
-* [Notify team manuals files on this repo](https://github.com/alphagov/notifications-manuals) (probably out of date)
-* [Concourse info](Deploying-with-concourse)
-* [Getting started from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
-* [Monitoring and Alerting notes](https://hackmd.cloudapps.digital/p-MIPBvaQnGjkTQfY1plOg)
 * [Notify operations manual](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
-* [Useful database queries](Useful-queries)
+* [Getting started from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
+* [Deploying applications with Concourse](Deploying-with-concourse)
+* [Monitoring and Alerting](https://hackmd.cloudapps.digital/p-MIPBvaQnGjkTQfY1plOg)
 * [JavaScript documentation](JavaScript-documentation)
+
 
 ## Content and style
 
