@@ -1,5 +1,3 @@
-# Support Runbook
-
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
 * [Leavers ticket](#Leavers-ticket)
