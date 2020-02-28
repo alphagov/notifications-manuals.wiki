@@ -14,7 +14,7 @@ For our applications to talk our API they must use one of the API keys found in 
 
 ## API key for our apps to talk to document download API
 
-For our applications to talk to the document download API they must use one of the API keys found in `AUTH_TOKENS` in `credentials/<env>/document-download/paas-environment. If you want to rotate these keys then you should:
+For our applications to talk to the document download API they must use one of the API keys found in `AUTH_TOKENS` in `credentials/<env>/document-download/paas-environment`. If you want to rotate these keys then you should:
 
 1. Add the new secret to `AUTH_TOKENS` in `credentials/<env>/document-download/paas-environment` using a `:` separated list, for example `secret1:secret2`
 2. Deploy the document download API so it now allows apps to auth with the new secret
