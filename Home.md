@@ -20,7 +20,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Getting started from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
 * [Deploying applications with Concourse](Deploying-with-concourse)
 * [Monitoring and Alerting](https://hackmd.cloudapps.digital/p-MIPBvaQnGjkTQfY1plOg)
-* [JavaScript documentation](JavaScript-documentation)
+* [JavaScript and analytics](JavaScript-documentation)
 
 
 ## Content and style
