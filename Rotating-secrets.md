@@ -18,7 +18,7 @@ For our applications to talk to the document download API they must use one of t
 
 1. Add the new secret to `AUTH_TOKENS` in `credentials/<env>/document-download/paas-environment` using a `:` separated list, for example `secret1:secret2`
 2. Deploy the document download API so it now allows apps to auth with the new secret
-3. Change `DOCUMENT_DOWNLOAD_API_KEY` in `credentials/<env>/paas/environment_variables` to be the new secret
+3. Change `DOCUMENT_DOWNLOAD_API_KEY` in `credentials/<env>/paas/environment_variables` and `credentials/functional-tests/<env>-functional` to be the new secret
 4. Deploy the API
 5. Remove the old secret from `AUTH_TOKENS` in `credentials/<env>/document-download/paas-environment`
 6. Deploy the document download API to preview and then run functional tests for all the other apps (admin, api, document download, antivirus) to check they can still talk to the document download API. If so, you can then continue to deploy the document download API to production
