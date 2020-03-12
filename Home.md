@@ -22,7 +22,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
-
+* [Testing PDFs](Testing-PDFs)
 
 ## Content and style
 
