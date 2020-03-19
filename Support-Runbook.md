@@ -1,4 +1,5 @@
 * [Replay notification callbacks](#Replay-notification-callbacks)
+* [Rerun a task in production](#Rerun-a-task-in-production)
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
 * [Leavers ticket](#Leavers-ticket)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
@@ -33,6 +34,17 @@ cat callbacks.csv | cf v3-ssh notify-api -i 0 -c "cat > remote_path.csv" # copy 
 cf v3-ssh notify-api -i 0
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" "" # source the environment
 flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
+```
+
+## Rerun a task in production
+```
+cf v3-ssh notify-delivery-worker-periodic
+exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""  # source environment
+flask shell
+
+# then run the appropriate task, for example
+from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
+collate_letter_pdfs_to_be_sent.apply_async(queue='letter-tasks')
 ```
 
 ## Leavers ticket
