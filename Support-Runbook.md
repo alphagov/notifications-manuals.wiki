@@ -95,6 +95,7 @@ select id, reference, notification_status from notifications where id = 'put-not
 
 4. Rerun the scan file task. Follow the instructions to [Rerun a task in production](#Rerun-a-task-in-production) with the following task:
 ```
+from app import notify_celery
 notify_celery.send_task(name='scan-file', kwargs={'filename': 'put-filename-here'}, queue='antivirus-tasks')
 ```
 
