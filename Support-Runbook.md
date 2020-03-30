@@ -3,6 +3,7 @@
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
 * [Leavers ticket](#Leavers-ticket)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
+* [Deal with letter pending virus scan for 90 minutes](#Deal-with-letter-pending-virus-scan-for-90-minutes)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 
@@ -79,6 +80,22 @@ Then update the letter to delivered.
 UPDATE notifications
 SET notification_status = 'delivered', updated_at=now()
 where id = ?
+```
+
+## Deal with letter pending virus scan for 90 minutes
+
+1. Get the reference for the notification
+
+```
+select id, reference, notification_status from notifications where id = 'put-notification-id-here';
+```
+2. Log into AWS and look in the `production-letters-scan` to check that the file is in there. You are looking for the file which contains the reference from the previous step in the name
+
+3. Copy the filename for the notification from the file in S3.
+
+4. Rerun the scan file task. Follow the instructions to [Rerun a task in production](#Rerun-a-task-in-production) with the following task:
+```
+notify_celery.send_task(name='scan-file', kwargs={'filename': 'put-filename-here'}, queue='antivirus-tasks')
 ```
 
 ## How to run tests on Concourse for a third-party PR
