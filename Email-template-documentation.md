@@ -4,13 +4,13 @@
 
 The jinja template can render emails with 1 of 4 different brands. 
 
-![The different brands the email template can use. They are: 1. GOV.UK only, 2. GOV.UK and your logo, 3. Your logo, Your logo on a colour](https://github.com/alphagov/notifications-utils/raw/master/docs/images/email-branding-types.png)
+![The different brands the email template can use. They are: 1. GOV.UK only, 2. GOV.UK and your logo, 3. Your logo, Your logo on a colour](https://user-images.githubusercontent.com/87140/78019892-550d5c80-7348-11ea-913a-359096823607.png)
 
 Email templates for services without an associated logo will use the first brand, GOV.UK, by default.
 
 Each of the other brands require certain attributes for the template to render them successfully.
 
-![Diagrams showing how each brand looks in emails. All are left-aligned. GOV.UK only just shows the crown on black, GOV.UK and your logo adds your logo underneath, your logo has your logo instead of the crown and on white with a bar of your brand colour to the left and your logo on a colour is the same but without the bar and on your brand colour](https://raw.githubusercontent.com/alphagov/notifications-utils/master/docs/images/email-template-branding-modes.svg)
+![Diagrams showing how each brand looks in emails. All are left-aligned. GOV.UK only just shows the crown on black, GOV.UK and your logo adds your logo underneath, your logo has your logo instead of the crown and on white with a bar of your brand colour to the left and your logo on a colour is the same but without the bar and on your brand colour](https://user-images.githubusercontent.com/87140/78020871-1d9faf80-734a-11ea-926e-f3d7f9029ed5.png)
 
 Note: the term 'government identity' refers to logos from the [government identity system (PDF, 4.2MB)](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/362346/hmg_identity_system_guidelines_2012.pdf).
 
