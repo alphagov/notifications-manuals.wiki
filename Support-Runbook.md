@@ -6,6 +6,7 @@
 * [Deal with letter pending virus scan for 90 minutes](#Deal-with-letter-pending-virus-scan-for-90-minutes)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
+* [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 
 ## Replay notification callbacks
 
@@ -129,3 +130,17 @@ SELECT count(id),  date(created_at) sent_at, notification_status
 GROUP BY date(created_at), notification_status
 ORDER BY 2;
 ```
+
+## Log into the DB as a particular postgres user
+Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
+
+Use the host string to run:
+
+```cf v3-ssh  -L 15432:<db host>:5432 notify-api```
+
+This will ssh to one of the notify-api instances, open a tunnel and expose the db port on 15432.
+
+In another window connect psql to localhost on 15432:
+
+```psql -h localhost -U <username> -p 15432 <name>```
+
