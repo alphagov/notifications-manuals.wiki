@@ -1,0 +1,13 @@
+## Actions for when an incident starts
+- Nominate an incident lead and comms lead and write their names in slack
+- Comms lead to begin note taking in #govuk-notify-incident
+- Comms lead to update relevant members of the Notify team, in particular on what the current user impact is
+- Comms lead to update any stakeholders, including cyber security and IA, if necessary
+- Comms lead to update status page if necessary
+- Comms lead to monitor Zendesk tickets
+
+## Guidance and links
+- [Support runbook](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook)
+- [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
+- [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
+- [What to do for a security incident or data breach](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/security/security-incidents)
