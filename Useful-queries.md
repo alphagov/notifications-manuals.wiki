@@ -17,3 +17,15 @@ order by s.name;
 # Chris’ big gist of queries
 
 https://gist.github.com/quis/5076e25dae9014771dee65f24daf2682
+
+## Text message status by provider
+```sql
+select count(*), notification_status, sent_by as provider
+from notifications
+where notification_type = 'sms'
+and key_type != 'test'
+and notification_status != 'created'
+and created_at >= '2020-04-24 00:00'      -- Add the correct date here
+group by status, provider
+order by status, provider;
+```
