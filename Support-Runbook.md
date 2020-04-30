@@ -8,7 +8,7 @@
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
-* Revoke an inbound SMS number(#Revoke-an-inbound-SMS-number)
+* [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 
 ## Replay notification callbacks
 
