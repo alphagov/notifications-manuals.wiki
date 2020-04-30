@@ -8,6 +8,7 @@
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
+* Revoke an inbound SMS number(#Revoke-an-inbound-SMS-number)
 
 ## Replay notification callbacks
 
@@ -145,3 +146,12 @@ In another window connect psql to localhost on 15432:
 
 ```psql -h localhost -U <username> -p 15432 <name>```
 
+## Revoke an inbound SMS number
+We may need to revoke an inbound number (also known as a Virtual Mobile Number or VMN), for example if a user requests a change in inbound number.
+
+```
+update inbound_numbers set service_id IS NULL and active='false' where id='id of the inbound number';
+update service_sms_senders set archived='true' where id = 'id of the service sms sender that links to the inbound number';
+```
+
+If the user wishes to change to a new inbound number then go to the service settings and assign a new inbound SMS number in the user interface.
