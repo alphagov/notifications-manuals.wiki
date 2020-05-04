@@ -1,10 +1,14 @@
 ## Actions for when an incident starts
 - Nominate an incident lead and comms lead and write their names in slack
-- Comms lead to begin note taking in #govuk-notify-incident
+- Comms lead to begin note taking, either in #govuk-notify-incident or in a google doc
 - Comms lead to update relevant members of the Notify team, in particular on what the current user impact is
 - Comms lead to update any stakeholders, including cyber security and IA, if necessary
 - Comms lead to update status page if necessary
 - Comms lead to monitor Zendesk tickets
+
+## Actions for high severity incidents
+- Comms lead to nominate a separate person to be scribe so they can focus purely on comms
+- Scribe to put notes in a google doc and share an open link in Slack to the document so other teams can follow along
 
 ## Guidance and links
 - [Support runbook](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook)
