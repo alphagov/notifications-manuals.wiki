@@ -20,6 +20,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Getting started from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
 * [Deploying applications with Concourse](Deploying-with-concourse)
 * [Monitoring and Alerting](Monitoring-and-alerting)
+* [AWS Accounts](aws-accounts)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
 * [Testing PDFs](Testing-PDFs)
