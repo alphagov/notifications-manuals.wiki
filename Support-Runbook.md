@@ -133,6 +133,8 @@ GROUP BY date(created_at), notification_status
 ORDER BY 2;
 ```
 
+Write a note on Zendesk ticket if you contact DVLA in this matter. This will help the person who is on support after you.
+
 ## Log into the DB as a particular postgres user
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
 
