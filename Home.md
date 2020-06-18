@@ -24,6 +24,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
 * [Testing PDFs](Testing-PDFs)
+* [API Client libraries](API-Client-libraries)
 * [Email template documentation](Email-template-documentation)
 
 ## Content and style
