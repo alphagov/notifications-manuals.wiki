@@ -187,6 +187,6 @@ CF_APP=notify-api-canary make staging cf-deploy
 
 You should then send some load to the staging API and look at the Grafana Apps dashboard and choose `notify-api-canary` to check that it responded to requests successfully before you canary this code in production.
 
-Then repeat the same process as above but use `production` instead of `staging.
+Then repeat the same process as above but use `production` instead of `staging`.
 
 After your experiment, remember to delete your canary app because otherwise it will not be running the up to date code from the deployment pipeline.
