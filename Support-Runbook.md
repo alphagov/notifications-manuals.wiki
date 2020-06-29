@@ -9,6 +9,7 @@
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
+* [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
 
 ## Replay notification callbacks
 
@@ -157,3 +158,35 @@ update service_sms_senders set archived='true' where id = 'id of the service sms
 ```
 
 If the user wishes to change to a new inbound number then go to the service settings and assign a new inbound SMS number in the user interface.
+
+## Deploy an API canary to production
+
+If you wish to deploy a single instance of the API as a canary then you should:
+
+First, set up the manifest for the canary. Do this by editing the `notify-api` entry in manifest.yml.j2 to become the following:
+
+```
+'notify-api-canary': {
+    'NOTIFY_APP_NAME': 'api-canary',
+    ...
+    'instances': {
+      'preview': None,
+      'staging': 1,
+      'production': 1
+    },
+}
+```
+
+Then deploy the canary:
+
+```
+cf target -s staging
+cf v3-create-app notify-api-canary # if not already created
+CF_APP=notify-api-canary make staging cf-deploy
+```
+
+You should then send some load to the staging API and look at the Grafana Apps dashboard and choose `notify-api-canary` to check that it responded to requests successfully before you canary this code in production.
+
+Then repeat the same process as above but use `production` instead of `staging.
+
+After your experiment, remember to delete your canary app because otherwise it will not be running the up to date code from the deployment pipeline.
