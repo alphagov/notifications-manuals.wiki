@@ -126,11 +126,11 @@ We have an alert that triggers at 15:30 to check if we have a delivery response 
 
 Query to find letters still in sending
 ```psql
-SELECT count(id),  date(created_at) sent_at, notification_status
+SELECT count(id),  date(sent_at) sent_at, notification_status
   FROM notifications
  WHERE notification_type = 'letter'
    AND key_type='normal'
-GROUP BY date(created_at), notification_status
+GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
