@@ -49,7 +49,7 @@ flask shell
 
 # then run the appropriate task, for example
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
-collate_letter_pdfs_to_be_sent.apply_async(queue='letter-tasks')
+collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
 
 ## Leavers ticket
