@@ -1,27 +1,47 @@
-## Metrics
-We collect the following kinds of metrics:
-* Service metrics (tooled inside the apps)
-* Platform metrics (CPU, memory etc. from PaaS)
-* Database metrics
-* IaaS/SaaS metrics (SQS, ELB etc. from AWS)
-### Service Metrics
-Service metrics (mostly) use the `statsd` metrics system. The apps use some custom `@statsd` wrappers from `notifications-utils` that allow functions to be timed, counted etc. The apps are then configured with a `STATSD_HOST` and `STATSD_PORT` which the host + port of a UDP server to receive the metrics. On PaaS, this is another app called `notify-statsd-exporter`. All these metrics are then available in the shared/Observe [Prometheus](https://prom-1.monitoring.gds-reliability.engineering/) + [Grafana](https://grafana-paas.cloudapps.digital/?orgId=2) (these are supported by the `#re-autom8` team). 
-> Note: `document-download-api` is natively tooled with Prometheus and so is bound/scraped directly.
-#### Statsd exporter
-The `notify-statsd-exporter` is an app maintained by the Prometheus community which acts as a statsd server and then maps these metrics into labelled Prometheus metrics which are then exposed on `/metrics`. The mappings and deployment tasks for the exporter we deploy into each space can be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas). To provide UDP routing, the exporter runs on an `apps.internal` domain in the PaaS (using container-to-container networking). To allow the apps to access the exporter, there needs to be a CloudFoundry `network-policy` between the app and the exporter. These network policies and a script to manage them can also be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas). The exporter is configured to be scraped by Prometheus by binding it to the `notify-prometheus` service.
+## Sources of metrics
 
-### Platform + Database Metrics
-Platform metrics (CPU, memory, responses etc.) are collected by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). Database metrics are collected by the [paas-postgres-exporter](https://github.com/alphagov/postgres-exporter-paas) (this is likely very old - PaaS are hoping to provide more metrics from backing services soon). These metrics are then available in the shared Prometheus + Grafana.
+We have the following sources of metrics:
 
-### IaaS/SaaS metrics
-Most of the AWS services we use export some metrics to CloudWatch by default. These can be viewed either through the service homepage (e.g. SQS) directly or via the CloudWatch homepage.
+### PaaS level metrics for our apps and services provided by the paas-prometheus-exporter
+Platform metrics for apps and services are provided by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). We only deploy one of these, called the `notify-metric-exporter`, as it provides metrics from all PaaS spaces. This has been done manually and this infrastructure is not yet managed in code.
+
+The paas-prometheus-exporter gives us metrics such as CPU, memory, disk space, requests counts and request times for our applications. It also provides database metrics such as CPU, DB connections and IO for our databases.
+
+### Database level metrics provided by the prometheus-postgres-exporter
+Database metrics are collected by running the [paas-postgres-exporter](https://github.com/alphagov/notifications-aws/tree/master/paas). This is a wrapper around https://github.com/wrouesnel/postgres_exporter. It exposes metrics for our databases. There is now a lot of duplication between the metrics provided by this and the database metrics provided by the paas-prometheus-exporter so we may be able to retire this in the future.
+
+### Application level metrics provided by adding gds-metrics-python to our flask apps
+For some of our Flask applications we have added the [gds-metrics-python](https://github.com/alphagov/gds_metrics_python) library. This exposes flask level metrics for our python apps at a /metrics endpoint on the application. It is also easy to add our own custom application level metrics using this. Applications that use the gds-metrics-python library will need to be bound to the `gds-prometheus` service so their metrics are scraped by Prometheus.
+
+### Application level metrics provided by the python statsd-client and the prometheus statsd-exporter
+
+#### StatsD client
+
+For some of our Flask applications we use the [statsd-client](https://github.com/gaelen/python-statsd-client), often using custom `@statsd` wrappers from `notifications-utils`, that allow functions to be timed, counted etc. The apps are then configured with a `STATSD_HOST` and `STATSD_PORT` which are the host + port of a UDP server where we send these metrics to. On PaaS, this is another app called `notify-statsd-exporter`.
+
+#### StatsD exporter
+The `notify-statsd-exporter` is an app maintained by the Prometheus community which acts as a statsd server and then maps these metrics into labelled Prometheus metrics which are then exposed on `/metrics`. The mappings and deployment tasks for the exporter we deploy into each space can be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas). To provide UDP routing, the exporter runs on an `apps.internal` domain in the PaaS (using container-to-container networking). To allow the apps to access the exporter, there needs to be a CloudFoundry `network-policy` between the app and the exporter. These network policies and a script to manage them can also be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas).
+
+We are looking to minimise our use of StatsD in the future where possible.
+
+
+## AWS Cloudwatch Metrics
+For non PaaS services that we run in AWS, these automatically export their metrics to AWS Cloudwatch. These can be viewed directly in Cloudwatch.
+
+
+## Prometheus
+Reliability Engineering provide Prometheus for us to use at https://prom-1.monitoring.gds-reliability.engineering/. Most of the time you won't need to interact with this as instead you will use Grafana for visualising our metrics.
+
+For any exporter or application that we wish to have it's metrics scraped then you need to bind that app to the `gds-prometheus` service in PaaS. 
+
 
 ## Grafana
 Reliability Engineering provide Grafana for us to use at https://grafana-paas.cloudapps.digital/. 
 
+
 ## Alerting
 We use the following alerting systems:
-* CloudWatch Alarms
-* Elastalert
+* CloudWatch Alarms (configured in our terraform code)
+* Elastalert (configured as part of the Logit ELK stack and stored as code in https://github.com/alphagov/notifications-aws/tree/master/logit/elastalert)
 * Functional tests
 * Zendesk tickets (through admin app)
