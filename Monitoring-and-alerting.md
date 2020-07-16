@@ -16,6 +16,9 @@ Platform metrics (CPU, memory, responses etc.) are collected by deploying the [p
 ### IaaS/SaaS metrics
 Most of the AWS services we use export some metrics to CloudWatch by default. These can be viewed either through the service homepage (e.g. SQS) directly or via the CloudWatch homepage.
 
+## Grafana
+Reliability Engineering provide Grafana for us to use at https://grafana-paas.cloudapps.digital/. 
+
 ## Alerting
 We use the following alerting systems:
 * CloudWatch Alarms
