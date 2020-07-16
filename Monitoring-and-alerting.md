@@ -25,8 +25,10 @@ The `notify-statsd-exporter` is an app maintained by the Prometheus community wh
 We are looking to minimise our use of StatsD in the future where possible.
 
 
-## AWS Cloudwatch Metrics
+### AWS Cloudwatch Metrics
 For non PaaS services that we run in AWS, these automatically export their metrics to AWS Cloudwatch. These can be viewed directly in Cloudwatch.
+
+Unlike the other sources of metrics mentioned above, the AWS Cloudwatch metrics are not scraped by Prometheus.
 
 
 ## Prometheus
