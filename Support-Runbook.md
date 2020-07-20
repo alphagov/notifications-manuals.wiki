@@ -10,6 +10,7 @@
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
+* [Update provider priority](#Update-provider-priority)
 
 ## Replay notification callbacks
 
@@ -190,3 +191,14 @@ You should then send some load to the staging API and look at the Grafana Apps d
 Then repeat the same process as above but use `production` instead of `staging`.
 
 After your experiment, remember to delete your canary app because otherwise it will not be running the up to date code from the deployment pipeline.
+
+## Update provider priority
+To update the resting priority points for the SMS providers, update the [configuration](https://github.com/alphagov/notifications-api/blob/master/app/config.py#L146) and redeploy. 
+
+### How it works
+When we send a SMS we choose which provider to send using a random selection with a weighting based on the priorities set for each provider. Each provider has a resting priority set in the config file at start up of the app. There are a couple ways the priority levels can change. 
+
+If the provider is returning a 500 when we post we reduce this priority level. Or we can manual change the priority levels from the [platform admin provider page]( https://www.notifications.service.gov.uk/provider/edit-sms-provider-ratio)
+
+Every five minutes there is a task that will reset the priority to the resting levels if the priorities have been updated because of an exception from the provider or been updated by a platform admin user. 
+
