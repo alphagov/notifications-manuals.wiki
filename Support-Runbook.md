@@ -11,6 +11,7 @@
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
 * [Update provider priority](#Update-provider-priority)
+* [FTP upload failed - resend notifications in technical-failure](FTP-upload-failed-resend-notifications-in-technical-failure)
 
 ## Replay notification callbacks
 
@@ -202,3 +203,22 @@ If the provider is returning a 500 when we post we reduce this priority level. O
 
 Every five minutes there is a task that will reset the priority to the resting levels if the priorities have been updated because of an exception from the provider or been updated by a platform admin user. 
 
+## FTP upload failed - resend notifications in technical-failure
+If the FTP upload fails we will have a number of letters with a `technical-failure` status. In order to resend the letters we need to update the status to `created` and then re-run the `collate_letter_pdfs_to_be_sent` task.
+
+Query
+```psql
+UPDATE notifications
+   SET notification_status = 'created', updated_at=now()
+WHERE notification_type = 'letter'
+AND notification_status = 'technical-failure'
+AND created_at = 'yesterday at midnight';
+```
+
+Re-run the task
+```
+cf v3-ssh notify-api # any app will be ok
+/tmp/lifecycle/shell # source the environment
+from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
+collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
+```
