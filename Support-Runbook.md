@@ -11,7 +11,7 @@
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
 * [Update provider priority](#Update-provider-priority)
-* [FTP upload failed resend notifications in technical failure](FTP-upload-failed-resend-notifications-in-technical-failure)
+* [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 
 ## Replay notification callbacks
 
