@@ -220,6 +220,7 @@ Re-run the task
 ```
 cf v3-ssh notify-api # any app will be ok
 /tmp/lifecycle/shell # source the environment
+flask shell
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
