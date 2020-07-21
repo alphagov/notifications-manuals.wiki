@@ -212,8 +212,9 @@ UPDATE notifications
    SET notification_status = 'created', updated_at=now()
 WHERE notification_type = 'letter'
 AND notification_status = 'technical-failure'
-AND created_at = 'yesterday at midnight';
+AND created_at > 'previous deadline';
 ```
+`previous deadline` is 17:30 2 days ago, for instance if it's 2020-07-21 09:00 and you want to re-run yesterdays print run, then use 2020-07-19 17:30 as the `previous deadline`
 
 Re-run the task
 ```
