@@ -277,6 +277,8 @@ Host prod-egress-proxy
   ProxyCommand ssh -W %h:%p prod
 ```
 
-You will need to replace the values with IP and DNS addresses for the environment and instance of your choice. Note, the public DNS addresses for the bastion will always remain the same but the private IP addresses for the instances will regularly rotate so may need updating every time you want to SSH.
+You will need to replace the values with IP and DNS addresses for the environment and instance of your choice. You will find the values in the AWS user interface in details for the EC2 instances.
+
+Note, the public DNS addresses for the bastion will always remain the same but the private IP addresses for the instances will regularly rotate so may need updating every time you want to SSH.
 
 You can then ssh by doing `ssh preview-ftp` or `ssh prod-paas-proxy`
