@@ -12,6 +12,7 @@
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
 * [Update provider priority](#Update-provider-priority)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
+* [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
 
 ## Replay notification callbacks
 
@@ -224,3 +225,58 @@ flask shell
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
+
+## SSH into one of our EC2 instances
+
+Save the following file as your `.ssh/config`.
+
+```
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_rsa
+
+Host preview
+    ForwardAgent yes
+    HostName <REPLACE WITH THE PUBLIC DNS FOR THE PREVIEW BASTION EC2>
+Host staging
+    ForwardAgent yes
+    HostName <REPLACE WITH THE PUBLIC DNS FOR THE STAGING BASTION EC2>
+Host prod
+    ForwardAgent yes
+    HostName <REPLACE WITH THE PRIVATE DNS FOR THE PREVIEW BASTION EC2>
+
+Host preview-ftp
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE PREVIEW FTP EC2>
+  ProxyCommand ssh -W %h:%p preview
+Host preview-paas-proxy
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE PREVIEW PAAS PROXY EC2>
+  ProxyCommand ssh -W %h:%p preview
+Host preview-egress-proxy
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE PREVIEW EGRESS PROXY EC2>
+  ProxyCommand ssh -W %h:%p preview
+
+Host staging-ftp
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE STAGING FTP EC2>
+  ProxyCommand ssh -W %h:%p staging
+Host staging-paas-proxy
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE STAGING PAAS PROXY EC2>
+  ProxyCommand ssh -W %h:%p staging
+Host staging-egress-proxy
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE STAGING EGRESS PROXY EC2>
+  ProxyCommand ssh -W %h:%p staging
+
+Host prod-ftp
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE PROD FTP EC2>
+  ProxyCommand ssh -W %h:%p prod
+Host prod-paas-proxy
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE PROD PAAS PROXY EC2>
+  ProxyCommand ssh -W %h:%p prod
+Host prod-egress-proxy
+  Hostname <REPLACE WITH THE PRIVATE IP FOR THE PROD EGRESS PROXY EC2>
+  ProxyCommand ssh -W %h:%p prod
+```
+
+You will need to replace the values with IP and DNS addresses for the environment and instance of your choice. Note, the public DNS addresses for the bastion will always remain the same but the private IP addresses for the instances will regularly rotate so may need updating every time you want to SSH.
+
+You can then ssh by doing `ssh preview-ftp` or `ssh prod-paas-proxy`
