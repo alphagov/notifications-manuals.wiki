@@ -228,7 +228,7 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 
 ## SSH into one of our EC2 instances
 
-Save the following file as your `.ssh/config`.
+Save the following file as your `~/.ssh/config`.
 
 ```
 Host *
