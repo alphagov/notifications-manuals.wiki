@@ -3,7 +3,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Support
 * [Support ticket replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0)
-* [Instructions for how to make a service go live](https://docs.google.com/document/d/1RtNFed2NANuU5_Zd1WXflr9Hr-kWQy-zG8OI1exYFtE)
+* [Instructions for how to make a service go live](https://docs.google.com/document/d/1jjoW3UfQK_facy1Pux6cNrMqEPorQjhGMVTEt0hcPtA)
 * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
 * [Provider status pages](Provider-status-pages)
 
