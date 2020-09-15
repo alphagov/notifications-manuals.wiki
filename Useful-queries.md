@@ -26,6 +26,6 @@ where notification_type = 'sms'
 and key_type != 'test'
 and notification_status != 'created'
 and created_at >= '2020-04-24 00:00'      -- Add the correct date here
-group by status, provider
-order by status, provider;
+group by notification_status, provider
+order by notification_status, provider;
 ```
