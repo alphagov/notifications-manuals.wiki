@@ -29,3 +29,9 @@ and created_at >= '2020-04-24 00:00'      -- Add the correct date here
 group by notification_status, provider
 order by notification_status, provider;
 ```
+
+## Number of sms messages and billable units sent for time period
+select sum(notifications_sent) as notifications_sent, sum(billable_units) as billable_units
+from ft_billing
+where notification_type = 'sms'
+and bst_date >= '2020-09-01';
