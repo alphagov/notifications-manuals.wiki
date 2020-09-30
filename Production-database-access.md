@@ -32,6 +32,7 @@ cf conduit notify-db -- psql
 # Safety tips 
 
 Running `update` queries on production is inherently dangerous. To reduce your chance of learning this the hard way by, you should:
+- always use your local environment for testing and development
 - consider whether writing a migration would be better than running a query on production
 - always pair with another developer
 - write the query in a text editor first where you can format it for readability
