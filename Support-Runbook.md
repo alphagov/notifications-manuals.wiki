@@ -7,6 +7,7 @@
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
+* [Deal with Letters still in created](#deal-with-Letters-still-in-created)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
@@ -138,6 +139,32 @@ ORDER BY 2;
 ```
 
 Write a note on Zendesk ticket if you contact DVLA in this matter. This will help the person who is on support after you.
+
+## Deal with Letters still in created
+We have an alert that runs at 09:00 every morning Monday to Fridays.
+There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider but typically it is usually a problem with sending the files via SFTP. I recommend re-running the `collate-letter-pdfs-to-be-sent` task. This will look for letters due to be sent and is safe to run the next morning. 
+
+You can use this query to find all the notifications still in created but should be in sending.
+```psql
+SELCT count(*)
+ FROM notifications
+WHERE created_at <= '2020-10-06 16:30'
+  AND notification_status = 'created'
+  AND notification_type = 'letter';
+```
+The created_at filter should use the right timestamp, 16:30 if we are in BST or 17:30 if we are not.
+
+```bash
+cf v3-ssh notify-delivery-worker-periodic
+#source environment
+exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""
+flask shell
+from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
+collate_letter_pdfs_to_be_sent.apply_async(queue='letter-tasks')
+```
+
+Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
+
 
 ## Log into the DB as a particular postgres user
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
