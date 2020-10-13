@@ -316,7 +316,7 @@ You can then ssh by doing `ssh preview-ftp` or `ssh prod-paas-proxy`
 To query redis, you need to do it from one of the admin instances:
 
 ```
-cf v3-ssh notify-admin
+cf v3-ssh notify-api
 /tmp/lifecycle/shell
 flask shell
 from app import redis_store
