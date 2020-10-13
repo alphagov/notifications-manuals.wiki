@@ -14,6 +14,7 @@
 * [Update provider priority](#Update-provider-priority)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
+* [Query redis](#query-redis)
 
 ## Replay notification callbacks
 
@@ -309,3 +310,19 @@ You will need to replace the values with IP and DNS addresses for the environmen
 Note, the public DNS addresses for the bastion will always remain the same but the private IP addresses for the instances will regularly rotate so may need updating every time you want to SSH.
 
 You can then ssh by doing `ssh preview-ftp` or `ssh prod-paas-proxy`
+
+## Query redis
+
+To query redis, you need to do it from one of the admin instances:
+
+```
+cf v3-ssh notify-admin
+/tmp/lifecycle/shell
+flask shell
+from app import redis_store
+```
+
+Then you can query keys
+```
+redis_store.redis_store.keys('user-*')
+```
