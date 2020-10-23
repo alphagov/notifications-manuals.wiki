@@ -161,7 +161,7 @@ cf v3-ssh notify-delivery-worker-periodic
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""
 flask shell
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
-collate_letter_pdfs_to_be_sent.apply_async(queue='letter-tasks')
+collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
