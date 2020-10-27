@@ -87,7 +87,7 @@ See the GOV.UK style guide for [numbers](https://www.gov.uk/guidance/style-guide
 
 ## P
 ### phone number
-Use phone number or international phone number.
+Use phone number, mobile phone number or international phone number. There’s no need to write telephone in full.
 
 ### plain English
 
