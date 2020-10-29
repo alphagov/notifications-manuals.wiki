@@ -1,3 +1,4 @@
+# GOV.UK Notify team manual
 A list of useful documents and files for the GOV.UK Notify team.
 
 ## Support
