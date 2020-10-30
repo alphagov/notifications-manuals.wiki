@@ -25,7 +25,7 @@ cf update-service notify-db -p large-11
 
 #### Provider stubs
 
-If you're sending text messages as part of your test, or sending more than 500 emails per second, you may want to use the provider stubs. These are simple apps that accept the requests and then send a callback. 
+If you are sending many messages as part of your load testing, you should likely use the provider stubs. This will avoid the costs from our providers of doing this, which grow rapidly, especially for text messages. Similarly, if you need to send emails at a higher rate than staging supports (500 per second), you should use the provider stub too.
 
 We have two stubs:
 * https://github.com/alphagov/notifications-sms-provider-stub
