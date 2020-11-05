@@ -31,7 +31,11 @@ order by notification_status, provider;
 ```
 
 ## Number of sms messages and billable units sent for time period
-select sum(notifications_sent) as notifications_sent, sum(billable_units) as billable_units
+```
+select provider, sum(notifications_sent) as notifications_sent, sum(billable_units) as billable_units
 from ft_billing
 where notification_type = 'sms'
-and bst_date >= '2020-09-01';
+and bst_date >= '2020-10-01'
+and bst_date < '2020-11-01'
+group by provider;
+```
