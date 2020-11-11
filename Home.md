@@ -28,6 +28,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [API Client libraries](API-Client-libraries)
 * [Email template documentation](Email-template-documentation)
 * [Load testing](Load-testing)
+* [Yubikeys](Yubikeys)
 
 ## Content and style
 
