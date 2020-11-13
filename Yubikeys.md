@@ -25,7 +25,7 @@ To get the MFA secret code for your user you need to
 - (Optional) You can also scan the QR into an authenticator app if you wish to have a back up until you are confident that your yubikey is working. When you are confident, you should remove the QR code from your authenticator app
 
 ```
-ykman oath add gds-users YOUR_MFA_SECRET --touch
+ ykman oath add gds-users YOUR_MFA_SECRET --touch
 ```
 
 And test it:
