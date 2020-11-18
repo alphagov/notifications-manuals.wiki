@@ -43,5 +43,23 @@ Then test it by running
 gds aws notify-tools -l
 ```
 
+## Set up GDS VPN
+
+First, if you haven't already, you'll need to set up your VPN and request an MFA token. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
+
+If you've already set it up, then you need to get the ~20 character secret code from the VPN confirmation email. Search your inbox for an email with subject "GDS VPN Enrolment" sent by 2fa.donotreply@digital.cabinet-office.gov.uk. If this no longer exists, you'll need to request a new MFA token from IT.
+
+Once you have the token, simply run this command 
+
+```sh
+ykman oath add GDS2FA YOUR_MFA_SECRET
+gds config yubikey true  # you may have already run this command while setting up your aws key
+```
+
+Then test it by running
+```
+gds vpn connect
+```
+
 ## Getting yubikeys and replacing them
 Reliability Engineering have provided the yubikeys for us to use. If a yubikey is broken or lost, Reliability Engineering will be able to advise on next steps
