@@ -47,3 +47,4 @@ We use the following alerting systems:
 * Elastalert (configured as part of the Logit ELK stack and stored as code in https://github.com/alphagov/notifications-aws/tree/master/logit/elastalert)
 * Functional tests
 * Zendesk tickets (through admin app)
+* Prometheus alerts sent through Reliability Engineering (configured in https://github.com/alphagov/prometheus-aws-configuration-beta/blob/master/terraform/modules/prom-ec2/alerts-config/alerts/notify-alerts.yml)
