@@ -33,6 +33,10 @@ We have two stubs:
 
 The repositories include information on how to swap them in on staging.
 
+#### Logit stacks
+
+Because we will be sending many logs to logit during these tests, you may need to upgrade the size of our logit stack for staging whilst doing the load testing. Afterwards it can be downgraded.
+
 ### Getting access to the load testing box
 
 * Log in to AWS staging `gds aws notify-staging -l`
