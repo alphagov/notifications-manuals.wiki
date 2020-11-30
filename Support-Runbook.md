@@ -68,9 +68,9 @@ Remove user from:
 * notifications-aws/scripts/add_paas_users.sh
 * notifications-aws/ansible/inventory/group_vars/all/main.yml
 
-Run terraform on all environments
-
 Run AMI builds from concourse, https://cd.gds-reliability.engineering/teams/notify/pipelines/ami
+
+Run terraform on all environments
 
 
 ## Add an external developer to the team
