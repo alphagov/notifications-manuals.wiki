@@ -70,7 +70,8 @@ Remove user from:
 
 Run terraform on all environments
 
-Run ansible on all environments
+Run AMI builds from concourse, https://cd.gds-reliability.engineering/teams/notify/pipelines/ami
+
 
 ## Add an external developer to the team
 We are supported by a company called Unboxed. If they add a new developer to the support rota then you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170102316).
