@@ -40,15 +40,15 @@ client-reference-uuid-3
 2. Run the replay-service-callbacks command from the API
 
 ```
-cat callbacks.csv | cf v3-ssh notify-api -i 0 -c "cat > remote_path.csv" # copy your local file to instance
-cf v3-ssh notify-api -i 0
+cat callbacks.csv | cf ssh notify-api -i 0 -c "cat > remote_path.csv" # copy your local file to instance
+cf ssh notify-api -i 0
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" "" # source the environment
 flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
 ```
 
 ## Rerun a task in production
 ```
-cf v3-ssh notify-delivery-worker-periodic
+cf ssh notify-delivery-worker-periodic
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""  # source environment
 flask shell
 
@@ -169,7 +169,7 @@ WHERE created_at <= '2020-10-06 16:30'
 The created_at filter should use the right timestamp, 16:30 if we are in BST or 17:30 if we are not.
 
 ```bash
-cf v3-ssh notify-delivery-worker-periodic
+cf ssh notify-delivery-worker-periodic
 #source environment
 exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""
 flask shell
@@ -185,7 +185,7 @@ Run `cf env <app name>` to get the postgres host (for example `cf env notify-api
 
 Use the host string to run:
 
-```cf v3-ssh  -L 15432:<db host>:5432 notify-api```
+```cf ssh  -L 15432:<db host>:5432 notify-api```
 
 This will ssh to one of the notify-api instances, open a tunnel and expose the db port on 15432.
 
@@ -260,7 +260,7 @@ AND created_at > 'previous deadline';
 
 Re-run the task
 ```
-cf v3-ssh notify-api # any app will be ok
+cf ssh notify-api # any app will be ok
 /tmp/lifecycle/shell # source the environment
 flask shell
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
@@ -329,7 +329,7 @@ You can then ssh by doing `ssh preview-ftp` or `ssh prod-paas-proxy`
 To query redis, you need to do it from one of the admin instances:
 
 ```
-cf v3-ssh notify-api
+cf ssh notify-api
 /tmp/lifecycle/shell
 flask shell
 from app import redis_store
