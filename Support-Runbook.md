@@ -225,7 +225,7 @@ Then deploy the canary:
 
 ```
 cf target -s staging
-cf v3-create-app notify-api-canary # if not already created
+cf create-app notify-api-canary # if not already created
 CF_APP=notify-api-canary make staging cf-deploy
 ```
 
