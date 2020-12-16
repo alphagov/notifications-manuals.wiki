@@ -8,6 +8,7 @@
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
+* [Updating letters or other notifications to technical-failure](#Updating-letters-or-other-notifications-to-technical-failure)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
@@ -179,6 +180,64 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
 
+## Updating letters or other notifications to technical-failure
+We have had situations where a letter can not be printed and delivered, which means we need to update the notification status of the letter to technical-failure. Any time you are altering production data make sure to have a pair.
+
+Query to update the letter to technical-failure
+
+```psql
+UPDATE notifications
+   SET notification_status = 'technical-failure', updated_at=now(), sent_at = null, sent_by = null
+ WHERE notification_id = 'id-of-letter';
+```
+
+Delete rows in ft_billing and re-run the task, where bst_date is the day the notification was created (make sure to take BST into account if the letter is created around 23:00 in the summer.
+
+You may want to take a copy of ft_billing before you delete rows from the table.
+
+```psql
+CREATE TABLE back_up_ft_billing (SELECT * FROM ft_billing WHERE bst_date = '2020-10-15');
+```
+
+```psql
+delete from ft_billing
+where bst_date = '2020-10-15'
+and notification_type = 'letter';
+```
+
+```bash
+cf ssh notify-delivery-worker-reporting
+exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""
+flask shell
+from app.celery.reporting_tasks import create_nightly_billing_for_day
+create_nightly_billing_for_day.apply_async(kwargs={"process_day": "2020-10-15"}, queue="reporting-tasks")
+```
+
+Re-run the query to check billing.
+```psql
+SELECT *
+  FROM ft_billing
+ WHERE bst_date = '2020-10-15'
+   AND service_id = 'notification.service'
+   AND template_id = 'notification.template_id';
+```
+
+Compare to back up table
+```psql
+SELECT *
+  FROM back_up_ft_billing
+ WHERE bst_date = '2020-10-15'
+   AND service_id = 'notification.service'
+   AND template_id = 'notification.template_id';
+```
+
+Drop the back up table once you are happy with the results. PLEASE be careful and double/triple check you have the right table name.
+
+```psql
+DROP TABLE back_up_ft_billing;
+```
+
+Any time you are altering production data make sure to have a pair. 
 
 ## Log into the DB as a particular postgres user
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
