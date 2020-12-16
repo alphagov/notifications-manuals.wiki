@@ -21,20 +21,6 @@ image. The width will adjust to keep the aspect-ratio.
 
 The following hacks have been added to make the template work with assistive technologies.
 
-### Empty alt text replaced with a single space
-
-By convention, an empty value for the alt attribute of images tells user agents the image is
-presentational and to be ignored from the normal flow.
-
-This rule is not respected by some clients and some screenreaders are therefore announcing the
-images. What's worse is, because of their having no alt text, the images are announced as the URL of
-the image.
-
-We found giving these images an alt value of " " makes some screenreaders ignore them and others
-announce them as 'graphic'.
-
-More details of this problem can be found in [pull request #542](https://github.com/alphagov/notifications-utils/pull/542).
-
 ### No spacer images
 
 A common hack for HTML emails is to use blank images, set to a dimension to create empty space in
