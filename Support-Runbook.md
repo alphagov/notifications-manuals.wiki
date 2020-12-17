@@ -187,7 +187,7 @@ Query to update the letter to technical-failure
 
 ```psql
 UPDATE notifications
-   SET notification_status = 'technical-failure', updated_at=now(), sent_at = null, sent_by = null
+   SET notification_status = 'technical-failure', updated_at=now()
  WHERE notification_id = 'id-of-letter';
 ```
 
