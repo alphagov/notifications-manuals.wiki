@@ -1,7 +1,6 @@
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
 * [Add an external developer to the team](#Add-an-external-developer-to-the-team)
-* [Leavers ticket](#Leavers-ticket)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Deal with letter pending virus scan for 90 minutes](#Deal-with-letter-pending-virus-scan-for-90-minutes)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
@@ -58,20 +57,7 @@ from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
 
-## Leavers ticket
-When someone leaves you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170126452). Even if they are not a developer, you should check all the tasks as we often give permissions to non developers such as allowing product managers and content designers to edit Github.
 
-### Removing access to AWS account
-Remove user from:
-* notifications-aws/terraform/modules/main/modules/iam/users.tf
-* notifications-aws/terraform/notify-staging/main.tf
-* notifications-aws/terraform/notify-production/main.tf
-* notifications-aws/scripts/add_paas_users.sh
-* notifications-aws/ansible/inventory/group_vars/all/main.yml
-
-Run AMI builds from concourse, https://cd.gds-reliability.engineering/teams/notify/pipelines/ami
-
-Run terraform on all environments
 
 
 ## Add an external developer to the team
