@@ -29,6 +29,8 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Email template documentation](Email-template-documentation)
 * [Load testing](Load-testing)
 * [Yubikeys](Yubikeys)
+
+## Joiners and leavers
 * [New Dev Joiner Process](New-Dev-Joiner-Process)
 
 ## Content and style
