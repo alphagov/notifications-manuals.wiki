@@ -1,6 +1,5 @@
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
-* [Add an external developer to the team](#Add-an-external-developer-to-the-team)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Deal with letter pending virus scan for 90 minutes](#Deal-with-letter-pending-virus-scan-for-90-minutes)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
@@ -56,12 +55,6 @@ flask shell
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
-
-
-
-
-## Add an external developer to the team
-We are supported by a company called Unboxed. If they add a new developer to the support rota then you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170102316).
 
 ## Deal with services with high failure rates or sending sms to tv numbers
 
