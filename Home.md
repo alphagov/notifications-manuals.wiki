@@ -32,6 +32,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Joiners and leavers
 * [New Dev Joiner Process](New-Dev-Joiner-Process)
+* [Leavers Process](Leavers-Process)
 
 ## Content and style
 
