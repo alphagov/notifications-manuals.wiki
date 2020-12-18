@@ -18,21 +18,7 @@ You should use this whenever you're working in the web interface.
 
 Your gds-users user name will match your GDS email address. This user can assume any role (typically admin or readonly) on any of our AWS accounts. 
 
-## Notify Tools
-
-notify-tools is one of the environments Notify uses. We all need additional accounts on this, because gds-users access keys don't work well with local development for a variety of reasons, including that they expire very quickly and don't work well with celery 3.
-
-### What is my Notify Tools user name?
-
-Your notify tools username can be chosen by you, and should be set here: https://github.com/alphagov/notifications-aws/blob/master/terraform/notify-tools/main.tf#L80-L88
-
-### What's it for?
-
-This account has the AWS credentials that you:
-- have in the `environment.sh` or `~/.aws/credentials` file for most of the apps
-- use when you're running locally to connect to ses/sqs/s3
-
-## How to access the web console
+### How to access the web console
 
 The `gds-cli` tool is recommended to easily switch between environments/roles. See https://github.com/alphagov/gds-cli for installation. Once it's set up locally, you can use it to open a new tab logged in to your chosen aws environment. For example:
 
@@ -43,7 +29,7 @@ Alternatively, you can sign in to gds-users at https://gds-users.signin.aws.amaz
 - account being the environment you want to connect to (eg `notify-tools`, `notify-production`) 
 - role being either `admin` or `readonly`
 
-## How to log in to aws to perform actions from the command line (eg terraform, `aws cli`)
+### How to log in to aws to perform actions from the command line (eg terraform, `aws cli`)
 
 Install `gds-cli` (see above), and then you can set environment variables by invoking:
 ```sh
@@ -51,3 +37,27 @@ eval $(gds aws notify-tools-admin -e)
 ```
 
 See `gds aws --help` for a full list of accounts. Note that the production account is shortened to `notify-prod`
+
+## Notify Tools
+
+notify-tools is one of the environments Notify uses. We all need additional accounts on this, because gds-users access keys don't work well with local development for a variety of reasons, including that they expire very quickly and don't work well with celery 3.
+
+### What's it for?
+
+This account has the AWS credentials that you:
+- save in your `~/.aws/credentials` file that is used for most of the apps
+- use when you're running locally to connect to ses/sqs/s3
+
+## How to set up local development
+
+* Create a user at https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/local-development/variables.tf
+* Apply the terraform change to notify-tools (https://github.com/alphagov/notifications-aws/blob/master/terraform/README.md)
+* Log in to your main notify tools account (`gds aws notify-tools-admin -l`), navigate to iam, then users
+* Find your new local development user
+* Create an access key and save it to `~/.aws/credentials` as follows
+
+```
+[default]
+aws_access_key_id=...
+aws_secret_access_key=...
+```
