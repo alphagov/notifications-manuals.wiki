@@ -1,0 +1,68 @@
+# Joiners process
+
+These steps need to be done after the new starter has a gov email address. Not all of these steps are relevant to all roles, so consider whether each one is needed. Some of these steps (which?) may need to wait until security clearance has been confirmed.
+
+## Confirm security clearance
+
+Which of these steps can happen before their SC clearance is confirmed, and which need to happen after?
+
+## Github notify team
+
+You'll first need a github owner to add them to the organisation. Contact an org owner (see list: https://github.com/orgs/alphagov/people?query=role%3Aowner). Becca is on this list.
+You'll then need to add them to the notify team (https://github.com/orgs/alphagov/teams/notify). This can be done by David, Becca and Leo.
+
+If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
+You can get their public key from GPG
+
+## PaaS access
+
+Ask David, Becca or Leo to add the user account. They'll need to go to https://admin.cloud.service.gov.uk/organisations/55b1eb7d-e4c5-4359-9466-dd3ca5b0e457/users and add the user from there.
+
+## Grafana
+
+Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/users/invite. You'll see an SMTP error message, however, they'll now be able to sign in to grafana using their google account.
+
+## AWS access
+
+https://github.com/alphagov/notifications-manuals/wiki/aws-accounts
+
+## Platform admin
+
+Ask them to create a Notify account. Note: This doesn't need to happen immediately when the person joins. This shouldn't happen if they don't have security clearance. 
+Once they've done that, you should log in to the database with read_only turned off, and run:
+
+```sql
+update users set platform_admin = true where email_address ilike 'firstname.lastname@digital.cabinet-office.gov.uk';
+```
+
+You may want to do this on more than one environment (preview, staging, production).
+
+## VPN
+
+The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn
+Note that if they have a yubikey, they can use the GDS cli (https://github.com/alphagov/paas-cli) to log in using that.
+
+## Pivotal
+
+Ask Becca, David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
+
+## SSH access to EC2 instances
+
+You'll need to add their SSH key to https://github.com/alphagov/notifications-aws/tree/master/ansible/files/ssh_keys, 
+and then create a user account for them here: https://github.com/alphagov/notifications-aws/blob/master/ansible/inventory/group_vars/all/main.yml
+
+You'll then need to run ansible on all environments.
+
+## Logit
+
+Ask David to do it
+Note: They should sign in by typing their email, not using the google SSO option.
+
+## Credentials
+
+Make sure they create and upload a GPG key following the instructions at https://github.com/alphagov/notifications-credentials/blob/master/README.md. 
+Then get their GPG id and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id
+
+## Let new developer know everything is set up for them
+
+...
