@@ -19,6 +19,12 @@ You'll then need to add them to the notify team (https://github.com/orgs/alphago
 If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
 You can get their public key from GPG
 
+## VPN
+
+The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
+
+Note that if they have a yubikey, they can use the GDS cli (https://github.com/alphagov/paas-cli) to log in using that.
+
 ## PaaS access
 
 Ask David, Becca or Leo to add the user account. They'll need to go to https://admin.cloud.service.gov.uk/organisations/55b1eb7d-e4c5-4359-9466-dd3ca5b0e457/users and add the user from there.
@@ -40,12 +46,6 @@ update users set platform_admin = true where email_address ilike 'firstname.last
 ```
 
 You may want to do this on more than one environment (preview, staging, production).
-
-## VPN
-
-The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
-
-Note that if they have a yubikey, they can use the GDS cli (https://github.com/alphagov/paas-cli) to log in using that.
 
 ## Pivotal
 
