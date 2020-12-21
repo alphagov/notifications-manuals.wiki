@@ -2,6 +2,9 @@
 Yubikeys must be used
 - by developers for AWS MFA
 
+Yubikeys can optionally be used
+- by developers for VPN access
+
 ## How to use
 - Do not share your yubikey with anyone
 - If you are going to have your yubikey plugged into your laptop all the time, you must have it set up so that it requires a physical tap to authenticate
