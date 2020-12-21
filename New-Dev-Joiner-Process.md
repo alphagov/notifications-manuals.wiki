@@ -1,14 +1,15 @@
 # Joiners process
 
-These steps need to be done after the new starter has a gov email address. Not all of these steps are relevant to all roles, so consider whether each one is needed. Some of these steps (which?) may need to wait until security clearance has been confirmed.
+These steps need to be done after the new starter has a gov email address. Not all of these steps are relevant to all roles, so consider whether each one is needed.
 
 ## Confirm security clearance
 
-Which of these steps can happen before their SC clearance is confirmed, and which need to happen after?
+If the joiner does not have security clearance, then do not follow the below steps and instead ask for help to figure out what they should and shouldn't be given access to (we haven't had this situation happen in a long time so that is why we don't know the answers yet).
 
 ## Github notify team
 
 You'll first need a github owner to add them to the organisation. Contact an org owner (see list: https://github.com/orgs/alphagov/people?query=role%3Aowner). Becca is on this list.
+
 You'll then need to add them to the notify team (https://github.com/orgs/alphagov/teams/notify). This can be done by David, Becca and Leo.
 
 If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
@@ -28,8 +29,7 @@ https://github.com/alphagov/notifications-manuals/wiki/aws-accounts
 
 ## Platform admin
 
-Ask them to create a Notify account. Note: This doesn't need to happen immediately when the person joins. This shouldn't happen if they don't have security clearance. 
-Once they've done that, you should log in to the database with read_only turned off, and run:
+Ask them to create a Notify account. Once they've done that, you should log in to the database with read_only turned off, and run:
 
 ```sql
 update users set platform_admin = true where email_address ilike 'firstname.lastname@digital.cabinet-office.gov.uk';
