@@ -6,6 +6,10 @@ These steps need to be done after the new starter has a gov email address. Not a
 
 If the joiner does not have security clearance, then do not follow the below steps and instead ask for help to figure out what they should and shouldn't be given access to (we haven't had this situation happen in a long time so that is why we don't know the answers yet).
 
+## Google groups
+
+...
+
 ## Yubikey
 
 They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
@@ -66,6 +70,14 @@ Ask David to do it. They should sign in by typing their email, not using the goo
 
 Make sure they create and upload a GPG key following the instructions at https://github.com/alphagov/notifications-credentials/blob/master/README.md. 
 Then get their GPG id and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id
+
+## Pagerduty (optional)
+
+...
+
+## StatusPage (optional)
+
+...
 
 ## Let new developer know everything is set up for them
 
