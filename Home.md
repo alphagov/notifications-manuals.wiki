@@ -31,7 +31,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Yubikeys](Yubikeys)
 
 ## Joiners and leavers
-* [New Dev Joiner Process](New-Dev-Joiner-Process)
+* [Joiners Process](Joiners-Process)
 * [Leavers Process](Leavers-Process)
 
 ## Content and style
