@@ -8,7 +8,7 @@ If the joiner does not have security clearance, then do not follow the below ste
 
 ## Yubikey
 
-They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the [Yubikeys section of this manual](Yubikeys).
+They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
 
 ## Github notify team
 
@@ -29,7 +29,7 @@ Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/
 
 ## AWS access
 
-https://github.com/alphagov/notifications-manuals/wiki/aws-accounts
+[Instructions found in the AWS accounts section of this team manual](aws-accounts)
 
 ## Platform admin
 
