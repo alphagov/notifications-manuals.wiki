@@ -3,7 +3,7 @@ Yubikeys must be used
 - by developers for AWS MFA
 
 Yubikeys can optionally be used
-- by developers for VPN access
+- by developers for VPN MFA
 
 ## How to use
 - Do not share your yubikey with anyone
@@ -46,7 +46,7 @@ Then test it by running
 gds aws notify-tools -l
 ```
 
-## Set up GDS VPN
+## Set up GDS VPN MFA
 
 First, if you haven't already, you'll need to set up your VPN and request an MFA token. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
 
