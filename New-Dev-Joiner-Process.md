@@ -6,9 +6,13 @@ These steps need to be done after the new starter has a gov email address. Not a
 
 If the joiner does not have security clearance, then do not follow the below steps and instead ask for help to figure out what they should and shouldn't be given access to (we haven't had this situation happen in a long time so that is why we don't know the answers yet).
 
+## Yubikey
+
+They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the Yubikeys section of this manual
+
 ## Github notify team
 
-You'll first need a github owner to add them to the organisation. Contact an org owner (see list: https://github.com/orgs/alphagov/people?query=role%3Aowner). Becca is on this list.
+You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). Becca is on this list.
 
 You'll then need to add them to the notify team (https://github.com/orgs/alphagov/teams/notify). This can be done by David, Becca and Leo.
 
@@ -39,7 +43,8 @@ You may want to do this on more than one environment (preview, staging, producti
 
 ## VPN
 
-The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn
+The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
+
 Note that if they have a yubikey, they can use the GDS cli (https://github.com/alphagov/paas-cli) to log in using that.
 
 ## Pivotal
@@ -55,8 +60,7 @@ You'll then need to run ansible on all environments.
 
 ## Logit
 
-Ask David to do it
-Note: They should sign in by typing their email, not using the google SSO option.
+Ask David to do it. They should sign in by typing their email, not using the google SSO option.
 
 ## Credentials
 
