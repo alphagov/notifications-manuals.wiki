@@ -23,7 +23,7 @@ You can get their public key from GPG
 
 The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
 
-Note that if they have a yubikey, they can use the GDS cli (https://github.com/alphagov/paas-cli) to log in using that.
+Note that if they have a yubikey, they can use the GDS cli (https://github.com/alphagov/gds-cli) to log in using that.
 
 ## PaaS access
 
