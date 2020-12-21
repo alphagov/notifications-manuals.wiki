@@ -1,6 +1,7 @@
-When someone leaves you should copy the process found in [this pivotal ticket](https://www.pivotaltracker.com/story/show/170126452). Even if they are not a developer, you should check all the tasks as we often give permissions to non developers such as allowing product managers and content designers to edit Github.
+When someone leaves you should reverse the [joiners process](joiners-process) steps. Even if they are not a developer, you should check all the tasks as we often give permissions to non developers such as allowing product managers and content designers to edit Github.
 
-### Removing access to AWS account
+
+### Extra details for removing access to AWS account
 Remove user from:
 * notifications-aws/terraform/modules/main/modules/iam/users.tf
 * notifications-aws/terraform/notify-staging/main.tf
