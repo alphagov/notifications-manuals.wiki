@@ -1,4 +1,4 @@
-When someone leaves you should reverse the [joiners process](joiners-process) steps. Even if they are not a developer, you should check all the tasks as we often give permissions to non developers such as allowing product managers and content designers to edit Github.
+When someone leaves you should reverse the [joiners process](joiners-process) steps. You should similarly make a Pivotal ticket to track the progress of the tasks. Even if they are not a developer, you should check all the tasks as we often give permissions to non developers such as allowing product managers and content designers to edit Github.
 
 
 ### Extra details for removing access to AWS account
