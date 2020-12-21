@@ -29,7 +29,7 @@ Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/
 
 ## AWS access
 
-[Instructions found in the AWS accounts section of this team manual](aws-accounts)
+Instructions found in the [AWS accounts section of this team manual](aws-accounts)
 
 ## Platform admin
 
