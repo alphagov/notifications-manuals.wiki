@@ -65,4 +65,4 @@ Then get their GPG id and add to https://github.com/alphagov/notifications-crede
 
 ## Let new developer know everything is set up for them
 
-...
+Make sure they know everything is set up and they know how to and have checked that they can access each of the above
