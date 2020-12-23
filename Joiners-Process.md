@@ -12,7 +12,7 @@ Make a pivotal 'joiners ticket' with a task list for each of the steps below so 
 
 ## Google groups
 
-You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, you should add them to each relevant group
+You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Becca, Leo and David are able to add them to each relevant group.
 
 ## Yubikey
 
