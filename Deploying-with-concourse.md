@@ -27,3 +27,7 @@ The info pipeline user has permission for the following actions as defined in th
 * get-parameters-by-path
 * delete-parameter
 * put-parameter
+
+## Continuous deployment
+
+more info here
