@@ -18,11 +18,11 @@ You can find a list of our google groups by searching for 'notify' on https://gr
 
 They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
 
-## Github notify team
+## Github teams
 
 You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). Becca is on this list.
 
-You'll then need to add them to the notify team (https://github.com/orgs/alphagov/teams/notify). This can be done by David, Becca and Leo.
+You'll then need to add them to all relevant Notify github teams (https://github.com/orgs/alphagov/teams?query=notify) based on whether they should contribute code, deploy code and edit deployment pipelines. This can be done by David, Becca and Leo.
 
 If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
 You can get their public key from GPG
