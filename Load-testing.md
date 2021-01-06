@@ -35,7 +35,7 @@ The repositories include information on how to swap them in on staging.
 
 #### Logit stacks
 
-Because we will be sending many logs to logit during these tests, you may need to upgrade the size of our logit stack for staging whilst doing the load testing. Afterwards it can be downgraded.
+Because we will be sending many logs to logit during these tests, you may need to upgrade the size of our logit stack for staging whilst doing the load testing.
 
 ### Getting access to the load testing box
 
@@ -66,6 +66,44 @@ scp -i ~/.ssh/id_perf_tests -r ubuntu@$PUBLIC_IP_ADDRESS:~/notifications-perform
 ```
 
 If you have several to download you can use glob patterns if you put quotes round the `-r` argument. For example, to download everything for October the 29th, run `scp -i ~/.ssh/id_perf_tests -r 'ubuntu@$PUBLIC_IP_ADDRESS:/home/ubuntu/notifications-performance-tests/results/*20201029*' ~/Downloads`
+
+# Rolling Back
+
+Remove the stub URLs:
+
+```
+# for SES_STUB_URL, FIRETEXT_URL, MMG_URL
+# for notify-api, notify-delivery-worker-sender, notify-delivery-worker-retry-tasks, notify-delivery-worker-priority, notify-delivery-worker-internal
+cf unset-env $APP_NAME $ENV_VAR
+```
+
+Then, roll back the database to the previous pre-loadtesting backup.
+
+```
+cf service notify-db
+
+# for every bound app listed above:
+cf unbind-service $APP_NAME notify-db
+
+cf rename notify-db notify-db-extra-large-and-expensive-please-delete-me
+cf rename notify-db-backup notify-db
+
+cf bind-service notify-api notify-db
+cf bind-service notify-paas-postgres-exporter notify-db
+cf bind-service notify-paas-autoscaler notify-db
+
+# this is required so that the "check migrations" step doesn't fail.
+cf restart notify-api
+```
+
+Then kick off the staging deploy again https://cd.gds-reliability.engineering/teams/notify/pipelines/apps/jobs/deploy-api-staging. 
+You might need to do this twice if there have been migrations since the backup was made. If there are migrations, it'll run that step, then run functional tests, which will fail because all the other apps are crashing. Then, run again, it'll detect there are no migrations to run, and should deploy all the apps. If you still get issues you may need to `cf restart` every DB app.
+
+Then revert any autoscaler changes, and merge that.
+
+Then roll back the logit log size. It should be at the same size as preview, since they both receive around the same amount of traffic.
+
+You might not be able to do this immediately if we've exceeded the log plan within the last month.
 
 
 # Future enhancement ideas:
