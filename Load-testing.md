@@ -67,9 +67,9 @@ scp -i ~/.ssh/id_perf_tests -r ubuntu@$PUBLIC_IP_ADDRESS:~/notifications-perform
 
 If you have several to download you can use glob patterns if you put quotes round the `-r` argument. For example, to download everything for October the 29th, run `scp -i ~/.ssh/id_perf_tests -r 'ubuntu@$PUBLIC_IP_ADDRESS:/home/ubuntu/notifications-performance-tests/results/*20201029*' ~/Downloads`
 
-# Rolling Back
+## Rolling Back
 
-Remove the stub URLs:
+#### provider stubs
 
 ```
 # for SES_STUB_URL, FIRETEXT_URL, MMG_URL
@@ -77,7 +77,7 @@ Remove the stub URLs:
 cf unset-env $APP_NAME $ENV_VAR
 ```
 
-Then, roll back the database to the previous pre-loadtesting backup.
+#### database
 
 ```
 cf service notify-db
@@ -96,10 +96,14 @@ cf bind-service notify-paas-autoscaler notify-db
 cf restart notify-api
 ```
 
+#### apps
+
 Then kick off the staging deploy again https://cd.gds-reliability.engineering/teams/notify/pipelines/apps/jobs/deploy-api-staging. 
 You might need to do this twice if there have been migrations since the backup was made. If there are migrations, it'll run that step, then run functional tests, which will fail because all the other apps are crashing. Then, run again, it'll detect there are no migrations to run, and should deploy all the apps. If you still get issues you may need to `cf restart` every DB app.
 
-Then revert any autoscaler changes, and merge that.
+You will also need to revert any autoscaler changes, and merge that.
+
+#### logit
 
 Then roll back the logit log size. It should be at the same size as preview, since they both receive around the same amount of traffic.
 
