@@ -17,7 +17,7 @@ In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifica
 
 decide whether to upgrade the DB. staging is on medium-11, which only supports 500 connections (you can see plans here: cf marketplace -e postgres)
 
-```
+```sh
 export NOTIFY_DB_GUID=$(cf service notify-db --guid)
 cf create-service postgres medium-11 notify-db-backup -c '{"restore_from_latest_snapshot_of": "$NOTIFY_DB_GUID"}'
 cf update-service notify-db -p large-11
@@ -71,7 +71,7 @@ If you have several to download you can use glob patterns if you put quotes roun
 
 #### provider stubs
 
-```
+```sh
 # for SES_STUB_URL, FIRETEXT_URL, MMG_URL
 # for notify-api, notify-delivery-worker-sender, notify-delivery-worker-retry-tasks, notify-delivery-worker-priority, notify-delivery-worker-internal
 cf unset-env $APP_NAME $ENV_VAR
@@ -79,7 +79,7 @@ cf unset-env $APP_NAME $ENV_VAR
 
 #### database
 
-```
+```sh
 cf service notify-db
 
 # for every bound app listed above:
@@ -87,6 +87,9 @@ cf unbind-service $APP_NAME notify-db
 
 cf rename notify-db notify-db-extra-large-and-expensive-please-delete-me
 cf rename notify-db-backup notify-db
+
+# you can skip this command or run it later if you're not sure, or want to keep it for some reason like debugging.
+cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 
 cf bind-service notify-api notify-db
 cf bind-service notify-paas-postgres-exporter notify-db
