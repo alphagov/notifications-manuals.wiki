@@ -9,6 +9,14 @@ Normally, we run load tests on staging, from an EC2 instance (so that we know ra
 
 Staging is much smaller than prod. Normally for load tests, we make staging look as close to live as possible.
 
+#### PaaS isolation segment
+
+When we've run load tests in the past against staging, we've ended up using lots of the platforms CPU and this has noisy neighboured our production environment and other tenants. Production has now been placed in it's own isolation segment for improved capacity reasons but there is still a chance we will noisy neighbour other tenants if we don't also put our staging environment in an isolation segment. Also, we want to put it in an isolation segment so that it mimics production.
+
+To put staging in an isolation segment, you should request this from the PaaS team. It usually takes about a day to do and requires redeploying all the staging apps.
+
+It costs money to run an isolation segment for us so after we are done, we should ask to have the isolation segment removed and return to using the normal PaaS host machines.
+
 #### Apps
 
 In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production command to the staging one. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Deploy this change through to staging.
