@@ -14,6 +14,7 @@
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
 * [Query redis](#query-redis)
+* [Insert reply-to email address](#insert-reply-to-email-address)
 
 ## Replay notification callbacks
 
@@ -376,4 +377,12 @@ from app import redis_store
 Then you can query keys
 ```
 redis_store.redis_store.keys('user-*')
+```
+
+## Insert reply-to email address 
+Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. Below is a query to add the reply-to address in the database.
+
+```psql
+insert into service_email_reply_to(id, service_id, email_address, is_default, created_at)
+values(uuid_generate_v4(), 'service_id', 'email_address', true, now());
 ```
