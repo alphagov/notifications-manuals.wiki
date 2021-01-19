@@ -42,14 +42,14 @@ client-reference-uuid-3
 ```
 cat callbacks.csv | cf ssh notify-api -i 0 -c "cat > remote_path.csv" # copy your local file to instance
 cf ssh notify-api -i 0
-exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" "" # source the environment
+/tmp/lifecycle/shell # source the environment
 flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
 ```
 
 ## Rerun a task in production
 ```
 cf ssh notify-delivery-worker-periodic
-exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""  # source environment
+/tmp/lifecycle/shell # source the environment
 flask shell
 
 # then run the appropriate task, for example
@@ -152,7 +152,7 @@ The created_at filter should use the right timestamp, 16:30 if we are in BST or 
 ```bash
 cf ssh notify-delivery-worker-periodic
 #source environment
-exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""
+/tmp/lifecycle/shell # source the environment
 flask shell
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
@@ -187,7 +187,7 @@ and notification_type = 'letter';
 
 ```bash
 cf ssh notify-delivery-worker-reporting
-exec /tmp/lifecycle/launcher /home/vcap/app "bash -l" ""
+/tmp/lifecycle/shell # source the environment
 flask shell
 from app.celery.reporting_tasks import create_nightly_billing_for_day
 create_nightly_billing_for_day.apply_async(kwargs={"process_day": "2020-10-15"}, queue="reporting-tasks")
