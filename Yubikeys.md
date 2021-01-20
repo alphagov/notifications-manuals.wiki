@@ -1,6 +1,7 @@
 ## When to use
 Yubikeys must be used
 - by developers for AWS MFA
+- by all Notify team members for Google MFA
 
 Yubikeys can optionally be used
 - by developers for VPN MFA
@@ -8,6 +9,12 @@ Yubikeys can optionally be used
 ## How to use
 - Do not share your yubikey with anyone
 - If you are going to have your yubikey plugged into your laptop all the time, you must have it set up so that it requires a physical tap to authenticate
+
+## Set up Google MFA
+
+You can use your YubiKey as your 2FA device for Google Account.
+
+Visit your [Google account settings](https://myaccount.google.com/signinoptions/two-step-verification) to add your YubiKey as a Security Key
 
 ## Set up AWS MFA
 
