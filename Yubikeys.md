@@ -1,6 +1,7 @@
 ## When to use
 Yubikeys must be used
 - by developers for AWS MFA
+- by developers for Github MFA
 - by all Notify team members for Google MFA
 
 Yubikeys can optionally be used
@@ -12,9 +13,16 @@ Yubikeys can optionally be used
 
 ## Set up Google MFA
 
-You can use your YubiKey as your 2FA device for Google Account.
+You can use your YubiKey as your 2FA device for your Google Account.
 
 Visit your [Google account settings](https://myaccount.google.com/signinoptions/two-step-verification) to add your YubiKey as a Security Key
+
+## Set up Github MFA
+
+You can use your YubiKey as your 2FA device for your Github Account.
+
+Visit your [Github security settings](https://github.com/settings/security) to add your YubiKey as a Security Key
+
 
 ## Set up AWS MFA
 
