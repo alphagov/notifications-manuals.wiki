@@ -37,6 +37,8 @@ Note that if they have a yubikey, they can use the GDS cli (https://github.com/a
 
 Ask David, Becca or Leo to add the user account. They'll need to go to https://admin.cloud.service.gov.uk/organisations/55b1eb7d-e4c5-4359-9466-dd3ca5b0e457/users and add the user from there.
 
+When they have accepted their invitation, they need to log in to https://www.cloud.service.gov.uk/ and activate Google Single Sign On so they have to use their Google account which uses MFA.
+
 ## Grafana
 
 Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/users/invite. You'll see an SMTP error message, however, they'll now be able to sign in to grafana using their google account.
