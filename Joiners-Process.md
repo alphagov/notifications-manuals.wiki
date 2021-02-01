@@ -85,6 +85,9 @@ Ask David to do it. They should sign in by typing their email, not using the goo
 Make sure they create and upload a GPG key following the instructions at https://github.com/alphagov/notifications-credentials/blob/master/README.md. 
 Then get their GPG id and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id
 
+## Zendesk
+Add new joiner to Zendesk
+
 ## Pagerduty (optional)
 
 ...
