@@ -14,6 +14,10 @@ Make a pivotal 'joiners ticket' with a task list for each of the steps below so 
 
 You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Becca, Leo and David are able to add them to each relevant group.
 
+## Slack channels
+
+Add the new joiner to Notify slack channels, and the x-gov slack channel.
+
 ## Yubikey
 
 They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
