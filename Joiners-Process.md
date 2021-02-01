@@ -51,6 +51,10 @@ Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/
 
 Instructions found in the [AWS accounts section of this team manual](aws-accounts)
 
+## Ansible
+
+Add them to Ansible in AWS repo. [details in this commit](https://github.com/alphagov/notifications-aws/commit/6223ccd2813faaf14698684b1912d9f5f96e7b87#diff-e6dea753310ded2c91bd18060943c9aa08184269d640224329f8867cc9896d8f)
+
 ## Platform admin
 
 Ask them to create a Notify account. Once they've done that, you should log in to the database with read_only turned off, and run:
