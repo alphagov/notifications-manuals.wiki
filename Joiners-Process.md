@@ -86,7 +86,8 @@ Make sure they create and upload a GPG key following the instructions at https:/
 Then get their GPG id and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id
 
 ## Zendesk
-Add new joiner to Zendesk
+Add new joiner to Zendesk. Create a Zendesk ticket with your request and assign to 2nd/3rd Line Zendesk Administration.
+Include new joiner's full email and what Zendesk groups they need to be added to.
 
 ## Pagerduty (optional)
 
