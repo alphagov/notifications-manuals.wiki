@@ -12,6 +12,8 @@ You should have single-sign-on set up on your PaaS account, so that you sign in 
 
 # Getting a PostgreSQL shell
 
+You will need the [pass-cf-conduit plugin](https://github.com/alphagov/paas-cf-conduit) to run the following.
+
 ```bash
 cf conduit notify-db -c '{"read_only": true}' -- psql
 ```
@@ -42,7 +44,7 @@ Running `update` queries on production is inherently dangerous. To reduce your c
 - write the query as a `select` first
   - `select from services where id = 'aaaa-bbbb-cccc-dddd'`
   - `1 RESULT` – looks good 
-  - `updates services set name = 'foo' where id = 'aaaa-bbbb-cccc-dddd'`
+  - `updates services where id = 'aaaa-bbbb-cccc-dddd set name = 'foo''`
   - consider saving the result of the `select` somewhere as a backup or audit trail
 
 # Commands you probably shouldn’t be running anywhere except your local machine
