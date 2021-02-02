@@ -2,16 +2,21 @@
 A list of useful documents and files for the GOV.UK Notify team.
 
 ## Support
+
 * [Support ticket replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0)
 * [Instructions for how to make a service go live](https://docs.google.com/document/d/1jjoW3UfQK_facy1Pux6cNrMqEPorQjhGMVTEt0hcPtA)
 * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
 * [Provider status pages](Provider-status-pages)
 
 ## Technical Support
+
 * [Support runbook](Support-Runbook)
 * [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
 * [What to do during an incident](What-to-do-during-an-incident)
 * [Useful database queries](Useful-queries)
+* [Production database access](Production-database-access)
+* [Logging](Logging)
+* [Monitoring and Alerting](Monitoring-and-alerting)
 
 ## Developer resources
 
@@ -19,9 +24,6 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Setting up your local dev environment from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
 * [Deploying applications with Concourse](Deploying-with-concourse)
-* [Production database access](Production-database-access)
-* [Logging](Logging)
-* [Monitoring and Alerting](Monitoring-and-alerting)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
 * [Testing PDFs](Testing-PDFs)
@@ -30,6 +32,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Load testing](Load-testing)
 
 ## Joiners and leavers
+
 * [Joiners Process](Joiners-Process)
 * [Leavers Process](Leavers-Process)
 * [AWS Accounts](aws-accounts)
