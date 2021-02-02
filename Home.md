@@ -22,18 +22,18 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Production database access](Production-database-access)
 * [Logging](Logging)
 * [Monitoring and Alerting](Monitoring-and-alerting)
-* [AWS Accounts](aws-accounts)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
 * [Testing PDFs](Testing-PDFs)
 * [API Client libraries](API-Client-libraries)
 * [Email template documentation](Email-template-documentation)
 * [Load testing](Load-testing)
-* [Yubikeys](Yubikeys)
 
 ## Joiners and leavers
 * [Joiners Process](Joiners-Process)
 * [Leavers Process](Leavers-Process)
+* [AWS Accounts](aws-accounts)
+* [Yubikeys](Yubikeys)
 
 ## Content and style
 
