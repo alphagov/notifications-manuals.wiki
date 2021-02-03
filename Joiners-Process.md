@@ -74,7 +74,7 @@ Ask Becca, David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https:/
 You'll need to add their SSH key to https://github.com/alphagov/notifications-aws/tree/master/ansible/files/ssh_keys, 
 and then create a user account for them here: https://github.com/alphagov/notifications-aws/blob/master/ansible/inventory/group_vars/all/main.yml
 
-You'll then need to run ansible on all environments.
+You'll then need to redeploy jobs in Ansible pipelines on all environments (bastion, ftp server, paas proxy and egress proxy).
 
 ## Logit
 
