@@ -53,7 +53,9 @@ Instructions found in the [AWS accounts section of this team manual](aws-account
 
 ## Ansible
 
-Add them to Ansible in AWS repo. [details in this commit](https://github.com/alphagov/notifications-aws/commit/6223ccd2813faaf14698684b1912d9f5f96e7b87#diff-e6dea753310ded2c91bd18060943c9aa08184269d640224329f8867cc9896d8f)
+Add them to Ansible in AWS repo ([details in this commit](https://github.com/alphagov/notifications-aws/commit/6223ccd2813faaf14698684b1912d9f5f96e7b87#diff-e6dea753310ded2c91bd18060943c9aa08184269d640224329f8867cc9896d8f)).
+
+Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions are here](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#ssh-into-one-of-our-ec2-instances)).
 
 ## Platform admin
 
