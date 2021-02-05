@@ -1,8 +1,8 @@
-Notify has [quite a few repos](https://github.com/topics/govuk-notify). Most of the repos are Python and similar to each other, so you only need to setup one or two to get the gist for the rest. Notify has been around since 2015. Here are some pointers if you want to get a bit more context:
+Notify has been around since 2015 and has [quite a few repos](https://github.com/topics/govuk-notify). Most of the repos are Python and similar to each other, so you only need to setup one or two to get the gist. Here are some pointers if you want to get a bit more context:
 
-- 👉 Try sending an email / SMS with [the preview site](https://www.notify.works/).
 - 👉 Take a look at the [architecture of Notify](https://github.com/alphagov/notifications-manuals/wiki/Architecture-diagrams).
-- 👉 Read a few of the past blogs, like [the first one](https://governmentasaplatform.blog.gov.uk/2016/01/06/introducing-notify/) and [more recent ones](https://gds.blog.gov.uk/category/gov-uk-notify/).
+- 👉 Read a few of the past blogs, like [the first one](https://gds.blog.gov.uk/2015/08/26/gov-wheres-my-stuff/) and [more recent ones](https://gds.blog.gov.uk/category/gov-uk-notify/).
+- 👉 Try sending an email / SMS with [the preview site](https://www.notify.works/).
 
 # Development environment
 
@@ -11,6 +11,7 @@ You will need the following (on a Mac):
 - [Homebrew](https://brew.sh/) to manage packages
 - `pyenv` to manage Python versions (`brew install pyenv`)
 - [Docker](https://docs.docker.com/docker-for-mac/install/) for repos with fiddly dependencies
+- [gds-cli](https://github.com/alphagov/gds-cli) to check your AWS access
 
 It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial/venv.html) for each project, to avoid dependency clashes where different repos are using different versions. There are several options here, but we prefer `pyenv-virtualenv` as it works seamlessly with pyenv.
 
@@ -20,21 +21,25 @@ It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial
 - [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/latest/). 
   - Make a new environment with e.g. `mkvirtualenv notifications-admin` and use it with `workon notifications-admin`.
 
-You'll need to check the README for the repo to see if it has any other specific prerequisites e.g. Python version, database, NPM.
+You'll need to check the README for the repo to see if it has any other specific prerequisites e.g. Python version, database, NPM. Note that some of the READMEs still refer to `virtualenvwrapper` specifically, but will work with either.
 
 # Working with Notify
 
 Here are a few suggested steps to get you familiar with the apps. 
 
-1. Clone the [notifications-api](https://github.com/alphagov/notifications-api) and [notifications-admin](https://github.com/alphagov/notifications-admin) repo and follow the READMEs to get the tests passing locally. These are representative examples of other Notify projects.
+Note that the way you setup and run apps locally is currently [under review](https://github.com/alphagov/notifications-manuals/issues), so you may need to ask for help if the READMEs aren't totally clear.
 
-2. Complete the [joiners process](https://github.com/alphagov/notifications-manuals/wiki/Joiners-Process). Some repos still use remote APIs in development/test e.g. to send email. You will need:
+1. Clone the [notifications-api](https://github.com/alphagov/notifications-api) and [notifications-admin](https://github.com/alphagov/notifications-admin) repos and follow the READMEs to get the tests passing locally. These are representative examples of other Notify projects.
 
-   - 👉 [Access to credentials](https://github.com/alphagov/notifications-credentials), for testing against AWS APIs.
-   - 👉 [Access to AWS](https://github.com/alphagov/notifications-manuals/wiki/aws-accounts), for developing against AWS APIs.
+2. Complete the [joiners process](https://github.com/alphagov/notifications-manuals/wiki/Joiners-Process). Some repos need access to remote APIs in development/test e.g. to send email. You will need:
 
-3. Follow the instructions in the Notifications API/Admin READMEs to get both apps running locally. Test this works by signing in to Notifications Admin app and sending a test email / SMS.
+   - 👉 [Access to credentials](https://github.com/alphagov/notifications-credentials) to get various API keys
+   - 👉 [Access to AWS](https://github.com/alphagov/notifications-manuals/wiki/aws-accounts) to run apps against AWS APIs
 
-4. Clone the [notifications-functional-tests](https://github.com/alphagov/notifications-functional-tests) repo and follow the instructions to get the tests passing with your local environment. This will involving setting up a bunch of other apps and get more familiar with Notify as a whole.
+3. Follow the instructions in the Notifications API / Admin READMEs to get both apps running locally. Test this works by signing in to the Notifications Admin app (`http://localhost:6012`) and sending a test email / SMS.
 
-2. Clone the [notifications-python-client](https://github.com/alphagov/notifications-python-client) repo and get the unit and integration tests passing. You'll need to [do some additional setup](https://github.com/alphagov/notifications-manuals/wiki/API-Client-libraries) for the integration tests, which run against the preview environment.
+4. Clone the [notifications-functional-tests](https://github.com/alphagov/notifications-functional-tests) repo and follow the instructions to get the tests passing with your local environment. This will lead you to set up a bunch of other apps and get more familiar with Notify as a whole.
+
+5. Now that you have more apps running, you can also test sending a letter locally. Try creating a new letter template, viewing the preview, and sending it. Note: letters only actually send in production.
+
+6. Clone the [notifications-python-client](https://github.com/alphagov/notifications-python-client) repo and get the unit and integration tests passing. You'll need to do [some additional setup](https://github.com/alphagov/notifications-manuals/wiki/API-Client-libraries) for the integration tests, which run against the preview environment.
