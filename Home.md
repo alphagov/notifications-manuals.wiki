@@ -33,6 +33,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Joiners and leavers
 
+* [Getting started](Getting-Started)
 * [Joiners Process](Joiners-Process)
 * [Leavers Process](Leavers-Process)
 * [AWS Accounts](aws-accounts)
