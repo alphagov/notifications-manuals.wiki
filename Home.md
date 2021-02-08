@@ -22,7 +22,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 * [Architecture diagrams](Architecture-diagrams)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
-* [Setting up your local dev environment from scratch](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
+* [Notifications FTP Setup](https://docs.google.com/document/d/13rr223F7CYHcPZADUz-9IVWaTZITNWX3yUtZ23jecqE/edit)
 * [Deploying applications with Concourse](Deploying-with-concourse)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
