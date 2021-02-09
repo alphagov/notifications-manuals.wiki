@@ -15,6 +15,7 @@
 * [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
 * [Query redis](#query-redis)
 * [Insert reply-to email address](#insert-reply-to-email-address)
+* [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 
 ## Replay notification callbacks
 
@@ -386,3 +387,11 @@ Sometimes the service is having trouble getting the reply-to email address to va
 insert into service_email_reply_to(id, service_id, email_address, is_default, created_at)
 values(uuid_generate_v4(), 'service_id', 'email_address', true, now());
 ```
+
+## Provider 5xx vs 2xx stats
+
+We need to fetch quarterly stats on our SMS provider's HTTP status responses. You'll need to log in to AWS, then head to Cloudwatch > Logs > Insights: https://eu-west-1.console.aws.amazon.com/cloudwatch/home?region=eu-west-1#logsV2:logs-insights
+
+From here you can load up the query by clicking on the queries tab on the right and choosing "SMS provider http response status counts". Set the date range to the desired range and click run.
+
+You'll then need to work out a percentage for each provider value by dividing `(num failures) / (num successes + num failures)`. Note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
