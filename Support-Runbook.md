@@ -394,6 +394,6 @@ We need to fetch quarterly stats on our SMS provider's HTTP status responses. Yo
 
 From here you can load up the query by clicking on the queries tab on the right and choosing "SMS provider http response status counts". Set the date range to the desired range and click run.
 
-Note: Cloudwatch Insights will time out after 15 minutes so may not get a full picture, but should hopefully be enough of a random spread to get a good idea. If you want exact figures you'll want to break down the stats month by month and sum them.
+Note: Cloudwatch Insights will time out after 15 minutes so may not get a full picture, but should hopefully be enough of a random spread to get a good idea. If you want exact figures you'll need to run the query month by month (or some other smaller length of time) and then sum them.
 
 You'll then need to work out a percentage for each provider value by dividing `(1 - ((num failures) / (num successes + num failures))) * 100`. Note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
