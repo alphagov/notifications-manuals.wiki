@@ -56,7 +56,7 @@ gpg/card> generate
 
 When prompted, get the revocation key and store this somewhere safe (not on your Mac).
 
-## Mac
+## Mac (local file system)
 
 Run the following:
 
