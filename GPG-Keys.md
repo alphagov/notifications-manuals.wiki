@@ -26,6 +26,21 @@ GPG will automatically use the right key, depending on the task (signing, encryp
 
 An important part of your GPG setup is the revocation certificate, which you **must** keep safe somewhere else, such as Google Drive. In the event your keys are lost or compromised, you will need this to avoid your key being valid forever.
 
+# Get the GPG tools
+
+This manual is written using the `gpg` command line. **Make sure you have v2.0` or greater**. Graphical tools are available, but may not offer all the functionality needed for the following steps (and have also been known to mess up the native `gpg` config).
+
+Check and remove any < 2.0 versions of gpg:
+
+```
+gpg --version
+
+# if needed
+brew uninstall gpg --ignore-dependencies
+
+brew install gnupg
+```
+
 # Creating a new key
 
 Ideally we should use a Yubikey in the first instance, as this is more secure: if your Mac is compromised the keys are still safe, as they're kept on the Yubikey and never exposed in the file system.
@@ -111,3 +126,7 @@ echo 'message' | gpg --encrypt --armor --recipient <your email> | gpg --decrypt
 Follow the instructions [here](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work). 
 
 You may want to create a shell alias for `git commit -S`, so that you automatically sign all your commits in future.
+
+# Migrating to Yubikey
+
+Following the instructions [here](https://developers.yubico.com/PGP/Importing_keys.html). Be sure to migrate **both** your master key **and** your encryption key.
