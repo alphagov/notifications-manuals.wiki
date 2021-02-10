@@ -52,4 +52,5 @@ Running `update` queries on production is inherently dangerous. To reduce your c
 - `insert`
 - `delete`
 - `truncate`
+- `alter table`
 - `vacuum` (unless you really understand the consequences – it can lock tables, [sometimes for hours](https://status.notifications.service.gov.uk/incidents/hsvmhjqyg29b) if they’re very big tables)
