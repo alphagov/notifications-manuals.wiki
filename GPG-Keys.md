@@ -73,7 +73,7 @@ This will only generate a master key (`SC`) and an encryption subkey (`E`). If y
 
 - All the GPG keys are stored together anyway (on your Mac or Yubikey), and it's easy to change them if we need to. (In more security-conscious setups, you would typically store your master key offline in a safe, or something like that.)
 
-# Upload your public key
+# Upload public key
 
 After you create your keys, make sure you upload the public key to a remote key server, so that others can verify your commits and encrypt stuff for you to see. To do this, run the following:
 
