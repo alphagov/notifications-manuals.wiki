@@ -38,7 +38,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Leavers Process](Leavers-Process)
 * [AWS Accounts](aws-accounts)
 * [Yubikeys](Yubikeys)
-* [GPG Keys](GPG_keys)
+* [GPG Keys](GPG-Keys)
 
 ## Content and style
 
