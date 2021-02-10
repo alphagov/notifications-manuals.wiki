@@ -1,8 +1,18 @@
-# Concourse
+Concourse can be found at https://cd.gds-reliability.engineering/teams/notify/pipelines/info. 
 
-Concourse can be found at https://cd.gds-reliability.engineering/teams/notify/pipelines/info. You need to be on the VPN to access it.
+You need to be on the VPN to access it.
 
-## Secrets
+# Tooling
+
+You can use the `fly` CLI to see and modify pipelines for the Notify team.
+
+```
+brew install fly
+
+fly login -c https://cd.gds-reliability.engineering/ -n notify -t notify
+```
+
+# Secrets
 
 Concourse has a gpg key for access to our credentials repo from within bash scripts run by tasks. However, some resources need credentials or other secrets, and these can't be grabbed from the notifications-credentials repo directly. Concourse has its own secure store (using aws ssm), that can be referenced by calling the variable names within `((double-brackets))`. You can manipulate it via the info pipeline:
 
@@ -28,13 +38,13 @@ The info pipeline user has permission for the following actions as defined in th
 * delete-parameter
 * put-parameter
 
-## Continuous deployment
+# Continuous Deployment
 
 Some but not all of our apps are continuously deployed. This means that as long as the functional tests pass they when you merge a pull request it will be automatically deployed to preview, then staging and then production. If functional tests fail at any point then they won't progress past that point.
 
 Apps which are continuously deployed will tell you they are in their pull request template. Apps which are not continuously deployed when you merge a pull request will be deployed to preview automatically but you will need to deploy it yourself to staging and then to production.
 
-### Override continuous deployment
+## Override Continuous Deployment
 
 To stop a continuously deploying app from deploying automatically, you should pause the concourse job that deploys to staging. To do this
 
@@ -49,5 +59,3 @@ To stop a continuously deploying app from deploying automatically, you should pa
 5. As long as your changes are fine, you can unpause the staging deploy job by repeating steps 1-3 and clicking the play symbol. Your job in the pipeline view should go green again and will automatically deploy.
 
 If you wish to test changes on staging, you should follow the above instructions but pause the production deploy job instead of the staging deploy job.
-
-
