@@ -32,9 +32,11 @@ You'll first need a github owner to add them to the organisation. Contact an org
 
 This can be done by David, Becca and Leo.
 
+## Commit signing
+
 If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
 
-You can get their public key from GPG as follows:
+See [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys) for instructions on generating new GPG keys. Once they have generated their key, they can get their public key from GPG as follows:
 
 ```
 # get the key fingerprint
@@ -95,7 +97,8 @@ Ask David to do it. They should sign in by typing their email, not using the goo
 ## Credentials
 
 Make sure they create and upload a GPG key following the instructions at https://github.com/alphagov/notifications-credentials/blob/master/README.md. 
-Then get their GPG id and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id
+
+Then get their GPG ID (by asking them to run `gpg -K`) and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id.
 
 ## Zendesk
 
