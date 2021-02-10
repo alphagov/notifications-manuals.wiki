@@ -26,7 +26,13 @@ They should be given a Yubikey to use as a hardware token. David will be able to
 
 You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). Becca is on this list.
 
-You'll then need to add them to all relevant Notify github teams (https://github.com/orgs/alphagov/teams?query=notify) based on whether they should contribute code, deploy code and edit deployment pipelines. This can be done by David, Becca and Leo.
+You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
+
+- `notify` - if they should contribute code
+- `notify-deployers` - if they should deploy code
+- `notify-deployment-pipeline-admins` - if they should edit deployment pipelines (or hijack containers). 
+
+This can be done by David, Becca and Leo.
 
 If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
 
