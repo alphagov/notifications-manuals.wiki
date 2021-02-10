@@ -24,9 +24,7 @@ They should be given a Yubikey to use as a hardware token. David will be able to
 
 ## Github teams
 
-You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). Becca is on this list.
-
-You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
+You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). Becca is on this list. You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
 
 - `notify` - if they should contribute code
 - `notify-deployers` - if they should deploy code
