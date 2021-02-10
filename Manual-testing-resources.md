@@ -1,6 +1,12 @@
-# Testing PDFs
+# Testing SMS
 
-## Sample PDFs
+There are fake numbers you can use instead of your personal one:
+
+- Special "test" numbers allocated by Ofcom ([here](https://www.ofcom.org.uk/phones-telecoms-and-internet/information-for-industry/numbering/numbers-for-drama)).
+
+- Special "smoke test" numbers that will simulate successful deliver ([here](https://docs.notifications.service.gov.uk/python.html#testing)).
+
+# Testing PDFs
 
 There are samples of most types of PDF letter in the template preview repository:
 
