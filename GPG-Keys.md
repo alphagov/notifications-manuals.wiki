@@ -28,7 +28,7 @@ An important part of your GPG setup is the revocation certificate, which you **m
 
 # Get the GPG tools
 
-This manual is written using the `gpg` command line. **Make sure you have v2.0` or greater**. Graphical tools are available, but may not offer all the functionality needed for the following steps (and have also been known to mess up the native `gpg` config).
+This manual is written using the `gpg` command line. **Make sure you have v2.0 or greater**. Graphical tools are available, but may not offer all the functionality needed for the following steps (and have also been known to mess up the native `gpg` config).
 
 Check and remove any < 2.0 versions of gpg:
 
