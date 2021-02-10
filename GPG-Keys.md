@@ -108,4 +108,6 @@ echo 'message' | gpg --encrypt --armor --recipient <your email> | gpg --decrypt
 
 ## Commit signing
 
-Follow the instructions [here](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work).
+Follow the instructions [here](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work). 
+
+You may want to create a shell alias for `git commit -S`, so that you automatically sign all your commits in future.
