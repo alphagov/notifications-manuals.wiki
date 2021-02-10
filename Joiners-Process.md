@@ -29,7 +29,16 @@ You'll first need a github owner to add them to the organisation. Contact an org
 You'll then need to add them to all relevant Notify github teams (https://github.com/orgs/alphagov/teams?query=notify) based on whether they should contribute code, deploy code and edit deployment pipelines. This can be done by David, Becca and Leo.
 
 If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
-You can get their public key from GPG
+
+You can get their public key from GPG as follows:
+
+```
+# get the key fingerprint
+gpg -K
+
+# print the public key
+gpg --armor --export <fingerprint>
+```
 
 ## VPN
 
@@ -85,6 +94,7 @@ Make sure they create and upload a GPG key following the instructions at https:/
 Then get their GPG id and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id
 
 ## Zendesk
+
 Add new joiner to Zendesk. Create a Zendesk ticket with your request and assign to 2nd/3rd Line Zendesk Administration.
 Include new joiner's full email and what Zendesk groups they need to be added to.
 
