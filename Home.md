@@ -26,7 +26,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Merging and deploying](Merging-and-deploying)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Rotating secrets](Rotating-secrets)
-* [Manual testing resource](Manual-testing-resources)
+* [Manual testing resources](Manual-testing-resources)
 * [API Client libraries](API-Client-libraries)
 * [Email template documentation](Email-template-documentation)
 * [Load testing](Load-testing)
