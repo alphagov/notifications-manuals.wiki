@@ -6,6 +6,7 @@ Yubikeys must be used
 
 Yubikeys can optionally be used
 - by developers for VPN MFA
+- for GPG keys (see [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys))
 
 ## How to use
 - Do not share your yubikey with anyone
