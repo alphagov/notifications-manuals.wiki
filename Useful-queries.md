@@ -39,3 +39,18 @@ and bst_date >= '2020-10-01'
 and bst_date < '2020-11-01'
 group by provider;
 ```
+
+## The free allowance and number of billable units used per service 
+(This example is for the start of the 2020 financial year to yesterday)
+```sql
+select services.id as service_id, services.name as service_name, annual_billing.free_sms_fragment_limit as free_allowance, coalesce(sum(billable_units * rate_multiplier), 0) as units_used from services
+join annual_billing on services.id = annual_billing.service_id
+left outer join ft_billing on services.id = ft_billing.service_id and bst_date >= '2020-04-01'
+where services.active = 't'
+and services.restricted = 'f'
+and services.count_as_live = 't'
+and financial_year_start = 2020
+and (bst_date is null or bst_date >= '2020-04-01')
+group by(services.id, annual_billing.free_sms_fragment_limit)
+order by services.name;
+```
