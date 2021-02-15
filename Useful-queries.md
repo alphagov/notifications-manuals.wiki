@@ -51,6 +51,7 @@ and services.restricted = 'f'
 and services.count_as_live = 't'
 and financial_year_start = 2020
 and (bst_date is null or bst_date >= '2020-04-01')
+and ft_billing.notification_type = 'sms'
 group by(services.id, annual_billing.free_sms_fragment_limit)
 order by services.name;
 ```
