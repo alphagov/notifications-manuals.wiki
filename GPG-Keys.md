@@ -125,7 +125,13 @@ echo 'message' | gpg --encrypt --armor --recipient <your email> | gpg --decrypt
 
 Follow the instructions [here](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work). 
 
-You may want to create a shell alias for `git commit -S`, so that you automatically sign all your commits in future.
+You may want to sign commits globally, for all repos:
+
+```
+git config --global commit.gpgsign true
+```
+
+It can get a bit annoying to enter the PIN every 5 minutes, which is the `default-cache-ttl` for the GPG key. You can edit this in `~/.gnupg/gpg-agent.conf`. Note that you'll need to run `gpgconf --reload gpg-agent` to apply the change.
 
 # Migrating to Yubikey
 
