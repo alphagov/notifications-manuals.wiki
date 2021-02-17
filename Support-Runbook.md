@@ -9,6 +9,7 @@
 * [Updating letters or other notifications to technical-failure](#Updating-letters-or-other-notifications-to-technical-failure)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
+* [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
 * [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
 * [Update provider priority](#Update-provider-priority)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
@@ -242,6 +243,25 @@ update service_sms_senders set archived='true' where id = 'id of the service sms
 ```
 
 If the user wishes to change to a new inbound number then go to the service settings and assign a new inbound SMS number in the user interface.
+
+## Add new inbound SMS numbers
+
+We may run out of inbound numbers from time to time. If we do, we'll need to provision more from MMG. Email their support email address requesting additional numbers. They'll send back a CSV containing new numbers.
+
+First, you'll need to go into the CSV and make sure all numbers are written `07xxxxxxxxx` rather than `447xxxxxxxxx` or any other variant.
+
+To upload them, make sure you're logged in to cloudfoundry and pointing at prod. Then run the following. (Note: The app chosen to ssh on to is not important as long as it is an API app, but reporting is chosen since it doesn't do any work during the day.)
+
+```
+cat <FILENAME>.csv | cf ssh notify-delivery-worker-reporting -i 0 -c "cat > new_inbound_numbers.csv" # copy your local file to instance
+
+cf ssh notify-delivery-worker-reporting -i 0
+
+/tmp/lifecycle/shell
+flask command insert-inbound-numbers -f /home/vcap/new_inbound_numbers.csv
+```
+
+You should then test the numbers are good by sending a message to them using the CSV (you'll need to add a `phone_number` header row) and this template: https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/39d2f2d6-90eb-40b1-893a-5557868af95f. You should expect to see delivery receipts. The messages won't go anywhere as they won't be assigned to services yet, but there should be logs in kibana reading "Inbound number "{}" from mmg not associated with a service"
 
 ## Deploy an API canary to production
 
