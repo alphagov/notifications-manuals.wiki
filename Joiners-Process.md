@@ -115,4 +115,13 @@ Include new joiner's full email and what Zendesk groups they need to be added to
 
 ## Let new developer know everything is set up for them
 
-Make sure they know everything is set up and they know how to and have checked that they can access each of the above
+Make sure they know everything is set up and they know how to and have checked that they can access each of the above. This is also a good time to talk them through how we work as a team (the Tech Lead may also do this). 
+
+Some talking points:
+
+- How the Pivotal board works (stages of a story)
+- How standup works (what to do, when to speak)
+- What meetings we have and why we have them
+- What goes in the backlog and how is it prioritised
+- What story to pick up from the backlog
+- How to get your PRs reviewed
