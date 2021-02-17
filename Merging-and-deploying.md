@@ -27,6 +27,26 @@ Apps which are not continuously deployed when you merge a pull request will be d
 2. Click on the stage to deploy to staging / production.
 3. Click the "+" button (top right) to kick off the deployment.
 
+## Deploying a branch before merging
+
+This is a quick way to get extra confidence about a change before merging it. You can do this from your local machine. Start by checking out the branch you want to deploy.
+
+**Make sure you have the latest `cf` CLI installed: `brew install cloudfoundry/tap/cf-cli@7`.**
+
+Run the following:
+
+```
+cf login --sso
+
+cf target -s <deploy environment e.g. preview>
+
+make <deploy environment> cf-deploy
+```
+
+You may see a prompt for your GPG key passphrase. Your GPG key is needed in order to decrypt credentials needed for the deployment.
+
+Once you have finished testing the branch, use the above steps to manually restore the latest version of the code to the environment you were testing in.
+
 ## Override Continuous Deployment
 
 To stop a continuously deploying app from deploying automatically, you should pause the concourse job that deploys to staging. To do this
