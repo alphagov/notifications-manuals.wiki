@@ -125,6 +125,12 @@ echo 'message' | gpg --encrypt --armor --recipient <your email> | gpg --decrypt
 
 Follow the instructions [here](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work). 
 
+You'll then want to add your gpg public key to github [here](https://github.com/settings/keys). You can get your public key by running:
+
+```
+gpg -a --export "<my name>"
+```
+
 You may want to sign commits globally, for all repos:
 
 ```
