@@ -261,7 +261,11 @@ cf ssh notify-delivery-worker-reporting -i 0
 flask command insert-inbound-numbers -f /home/vcap/new_inbound_numbers.csv
 ```
 
-You should then test the numbers are good by sending a message to them using the CSV (you'll need to add a `phone_number` header row) and this template: https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/39d2f2d6-90eb-40b1-893a-5557868af95f. You should expect to see delivery receipts. The messages won't go anywhere as they won't be assigned to services yet, but there should be logs in kibana reading "Inbound number "{}" from mmg not associated with a service"
+You should then test the numbers are good by sending a message to them using the CSV (you'll need to add a `phone_number` header row) and this template:
+
+https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/39d2f2d6-90eb-40b1-893a-5557868af95f.
+
+You should expect to see delivery receipts for the messages sent. The messages won't go anywhere as they won't be assigned to services yet, but there should be logs in kibana reading `Inbound number "{}" from mmg not associated with a service`
 
 ## Deploy an API canary to production
 
