@@ -412,6 +412,8 @@ insert into service_email_reply_to(id, service_id, email_address, is_default, cr
 values(uuid_generate_v4(), 'service_id', 'email_address', true, now());
 ```
 
+You then need to clear both the service and template caches in the Notify admin - https://www.notifications.service.gov.uk/platform-admin/clear-cache.
+
 ## Provider 5xx vs 2xx stats
 
 We need to fetch quarterly stats on our SMS provider's HTTP status responses. You'll need to log in to AWS, then head to Cloudwatch > Logs > Insights: https://eu-west-1.console.aws.amazon.com/cloudwatch/home?region=eu-west-1#logsV2:logs-insights
