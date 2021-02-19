@@ -145,7 +145,7 @@ You can use this query to find all the notifications still in created but should
 ```psql
 SELECT count(*)
  FROM notifications
-WHERE created_at <= '2021-10-06 17:30'
+WHERE created_at <= '2021-10-06 16:30'
   AND notification_status = 'created'
   AND notification_type = 'letter';
 ```
