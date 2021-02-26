@@ -28,15 +28,16 @@ You'll first need a github owner to add them to the organisation. Contact an org
 
 - `notify` - if they should contribute code
 - `notify-deployers` - if they should deploy code
-- `notify-deployment-pipeline-admins` - if they should edit deployment pipelines (or hijack containers). 
+
+Depending on their role, they may also need to be added to `notify-deployment-pipeline-admins`. This enables them to edit deployment pipelines and merge PRs on certain restricted repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra).
 
 This can be done by David, Becca and Leo.
 
 ## Commit signing
 
-If the user is expected to contribute to the broadcasts repo, you'll need to add their GPG key to https://github.com/alphagov/notifications-broadcasts-infra/blob/main/ci/pipeline.yml.
+If the user is expected to contribute to certain repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra), they will need to start signing their commits with a GPG key.
 
-See [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys) for instructions on generating new GPG keys. Once they have generated their key, they can get their public key from GPG as follows:
+See [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys) for instructions on generating new GPG keys. Once they have generated their key, they will need to [add it to their GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-gpg-key-to-your-github-account), using the following commands to export the public key:
 
 ```
 # get the key fingerprint
