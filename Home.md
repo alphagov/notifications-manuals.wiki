@@ -49,6 +49,10 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [GOV.UK style guide](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style) (Government content and publishing guidance)
 * [Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) (Service manual)
 
+## History
+* [Decision records](Decision-records)
+
+
 ## Things to share with our users
 
 * [Documentation](https://www.notifications.service.gov.uk/documentation)
