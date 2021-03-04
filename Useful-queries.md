@@ -14,6 +14,29 @@ and s.id in ('service_id', 'service_id')
 order by s.name;
 ```
 
+# List of users with `manage_settings` or `manage_api_keys` permissions for all live services
+Useful if we need to email all live services an update about Notify, this will copy a CSV file to your Downloads folder.
+You might need to copy this into an editor from the PSQL command line tool (sometimes the editor doesn't like the linebreaks when pasting this query). To access an editor type `\e`. 
+
+```sql
+\copy (select s.id service_id,
+       s.name service_name,
+       u.name user_name,
+       u.email_address
+ from users u
+ join user_to_service us on (u.id = us.user_id)
+ join services s on (s.id = us.service_id)
+ join permissions p on (s.id = p.service_id and u.id = p.user_id)
+where p.permission = 'manage_api_keys'
+and s.restricted = False
+and s.research_mode = False
+and s.active = True
+and s.name not ilike ('%test%')
+order by s.name) To '~/Downloads/service_managers.csv' delimiter ',' CSV HEADER
+```
+
+
+
 # Chris’ big gist of queries
 
 https://gist.github.com/quis/5076e25dae9014771dee65f24daf2682
