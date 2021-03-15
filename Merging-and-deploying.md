@@ -33,6 +33,8 @@ This is a quick way to get extra confidence about a change before merging it. Yo
 
 **Make sure you have the latest `cf` CLI installed: `brew install cloudfoundry/tap/cf-cli@7`.**
 
+Some apps are deployed as multiple containers, such as [the API](https://github.com/alphagov/notifications-aws/blob/f88543d45ba145f2b548c4ff2a34c933e28dc98d/concourse/templates/api.yml.j2#L278-L293) so you will need to decide in advance which of the containers you need to deploy to in order to test your code. Run `cf apps` to see the containers across all apps.
+
 Run the following:
 
 ```
@@ -40,7 +42,7 @@ cf login --sso
 
 cf target -s <deploy environment e.g. preview>
 
-make <deploy environment> cf-deploy
+CF_APP=<container-to-deploy> make <deploy environment> cf-deploy
 ```
 
 You may see a prompt for your GPG key passphrase. Your GPG key is needed in order to decrypt credentials needed for the deployment.
