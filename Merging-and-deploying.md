@@ -65,6 +65,38 @@ To stop a continuously deploying app from deploying automatically, you should pa
 
 If you wish to test changes on staging, you should follow the above instructions but pause the production deploy job instead of the staging deploy job.
 
+## Deploy an API canary to production
+
+This is a way to partially test a change against real work / traffic, by deploying an extra instance of an app / worker with the change under test. A worker instance can poll the same queues as other workers; an app instance will receive load-balanced traffic from the PaaS router.
+
+- First, edit the `notify-api` entry in manifest.yml.j2 to become the following:
+
+```
+'notify-api-canary': {
+    'NOTIFY_APP_NAME': 'api-canary',
+    ...
+    'instances': {
+      'preview': None,
+      'staging': 1,
+      'production': 1
+    },
+}
+```
+
+- Then deploy and check the canary works in staging:
+
+```
+cf target -s staging
+cf create-app notify-api-canary # if not already created
+CF_APP=notify-api-canary make staging cf-deploy
+```
+
+You should make some requests to the staging API. Look at the Grafana [Apps dashboard](https://grafana-paas.cloudapps.digital/d/_GlGBNbmk/notify-apps?orgId=2) and choose `notify-api-canary` to check that it responded to requests successfully before you canary this code in production.
+
+- Then repeat the same process as above in `production` instead of `staging`.
+
+After your experiment, remember to delete your canary app because otherwise it will not be running the up to date code from the deployment pipeline.
+
 # Configuration
 
 You can use the `fly` CLI to see and modify pipelines for the Notify team.
