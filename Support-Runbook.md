@@ -10,7 +10,6 @@
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
-* [Deploy an API canary to production](#Deploy-an-API-canary-to-production)
 * [Update provider priority](#Update-provider-priority)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
@@ -266,38 +265,6 @@ You should then test the numbers are good by sending a message to them using the
 https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/39d2f2d6-90eb-40b1-893a-5557868af95f.
 
 You should expect to see delivery receipts for the messages sent. The messages won't go anywhere as they won't be assigned to services yet, but there should be logs in kibana reading `Inbound number "{}" from mmg not associated with a service`
-
-## Deploy an API canary to production
-
-If you wish to deploy a single instance of the API as a canary then you should:
-
-First, set up the manifest for the canary. Do this by editing the `notify-api` entry in manifest.yml.j2 to become the following:
-
-```
-'notify-api-canary': {
-    'NOTIFY_APP_NAME': 'api-canary',
-    ...
-    'instances': {
-      'preview': None,
-      'staging': 1,
-      'production': 1
-    },
-}
-```
-
-Then deploy the canary:
-
-```
-cf target -s staging
-cf create-app notify-api-canary # if not already created
-CF_APP=notify-api-canary make staging cf-deploy
-```
-
-You should then send some load to the staging API and look at the Grafana Apps dashboard and choose `notify-api-canary` to check that it responded to requests successfully before you canary this code in production.
-
-Then repeat the same process as above but use `production` instead of `staging`.
-
-After your experiment, remember to delete your canary app because otherwise it will not be running the up to date code from the deployment pipeline.
 
 ## Update provider priority
 To update the resting priority points for the SMS providers, update the [configuration](https://github.com/alphagov/notifications-api/blob/master/app/config.py#L146) and redeploy. 
