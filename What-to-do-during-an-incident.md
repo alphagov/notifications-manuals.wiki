@@ -3,7 +3,7 @@
 - Comms lead to begin note taking, either in #govuk-notify-incident or in a google doc
 - Comms lead to update relevant members of the Notify team, in particular on what the current user impact is
 - Comms lead to update any stakeholders, including cyber security and IA, if necessary
-- Comms lead to update status page if necessary
+- Comms lead to update [Statuspage](https://manage.statuspage.io/) if necessary
 - Comms lead to monitor Zendesk tickets
 
 ## Actions for high severity incidents
