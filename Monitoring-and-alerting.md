@@ -22,7 +22,7 @@ For some of our Flask applications we use the [statsd-client](https://github.com
 #### StatsD exporter
 The `notify-statsd-exporter` is an app maintained by the Prometheus community which acts as a statsd server and then maps these metrics into labelled Prometheus metrics which are then exposed on [`/metrics`](https://notify-statsd-exporter-preview.cloudapps.digital/metrics). The mappings and deployment tasks for the exporter we deploy into each space can be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas). To provide UDP routing, the exporter runs on an `apps.internal` domain in the PaaS (using container-to-container networking). To allow the apps to access the exporter, there needs to be a CloudFoundry `network-policy` between the app and the exporter. These network policies and a script to manage them can also be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas).
 
-We are looking to minimise our use of StatsD in the future where possible.
+Using a "push" system like StatsD is necessary for worker metrics, which don't have their own interface for Prometheus to scrape from. In general, though, we are looking to minimise our use of StatsD in the future where possible.
 
 
 ### AWS Cloudwatch Metrics
