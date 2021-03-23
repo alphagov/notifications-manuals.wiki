@@ -16,6 +16,7 @@
 * [Query redis](#query-redis)
 * [Insert reply-to email address](#insert-reply-to-email-address)
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
+* [Requests for historical delivery records](#requests-for-historical-delivery-records)
 
 ## Replay notification callbacks
 
@@ -384,3 +385,27 @@ From here you can load up the query by clicking on the queries tab on the right 
 Note: Cloudwatch Insights will time out after 15 minutes so may not get a full picture, but should hopefully be enough of a random spread to get a good idea. If you want exact figures you'll need to run the query month by month (or some other smaller length of time) and then sum them.
 
 You'll then need to work out a percentage for each provider value by dividing `(1 - ((num failures) / (num successes + num failures))) * 100`. Note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
+
+## Requests for historical delivery records
+
+Sometimes we get asked for records of notifications after they've been archived and are no longer visible in the service dashboard. This could be in response to a legal challenge about whether we sent a notification, for example.
+
+**WARNING: the `notification_history` table can be slow to query due to its size, so use as many `WHERE` clauses as possible.**
+
+```
+select                                                                          
+  notification_history.id as notification_id,                                                                                    
+  client_reference,                                                                                                              
+  service_id,                                                                                                                   
+  services.name as service_name,                                                                                                 
+  notification_status,                                                                                                           
+  notification_history.created_at as created_at,                                                                                 
+  sent_at,                                                                                                                       
+  updated_at as delivery_time                                                                                                  
+from notification_history                                                                                                      
+inner join services on service_id = services.id                                                                                
+where                                                                                                                            
+  service_id='<service_id>' and  
+  notification_type='email' and                                                                        
+  client_reference in ('<ref_1>')                                                                                                                                                       
+```
