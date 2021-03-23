@@ -393,6 +393,8 @@ Sometimes we get asked for records of notifications after they've been archived 
 **WARNING: the `notification_history` table can be slow to query due to its size, so use as many `WHERE` clauses as possible.**
 
 ```
+\x # turn on extended display to format output
+
 select                                                                          
   notification_history.id as notification_id,                                                                                    
   client_reference,                                                                                                              
