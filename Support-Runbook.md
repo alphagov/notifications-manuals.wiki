@@ -117,7 +117,7 @@ Because the new PR is created from within the repo rather than from a fork, conc
 If you rebase, merge, or add commits to your branch (or if they add commits to their branch) this won't work.
 
 ## Deal with Letters still in sending
-We have an alert that triggers at 15:30 to check if we have a delivery response file from our postal providers. The postal providers do receive this Zendesk ticket as well, so we should expect a response from them anyway for this. If letters are still in sending a few hours after this alert and we haven't heard from them, then send them a chaser email.
+We have [an alert](https://github.com/alphagov/notifications-api/blob/7c304f67532400c99098911742d5cb2b58bbce6d/app/celery/nightly_tasks.py#L181) that triggers at 15:30 to check if we have a delivery response file from our postal providers. The postal providers do receive this Zendesk ticket as well, so we should expect a response from them anyway for this. If letters are still in sending a few hours after this alert and we haven't heard from them, then send them a chaser email.
 
 Query to find letters still in sending
 ```psql
