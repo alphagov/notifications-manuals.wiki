@@ -16,7 +16,7 @@ You can find a list of our google groups by searching for 'notify' on https://gr
 
 ## Slack channels
 
-Add the new joiner to Notify slack channels, and the x-gov slack channel.
+Add the new joiner to Notify slack channels, and the x-gov slack channel. It may also be useful for them to join the Unboxed Slack channel. If so, you will need to ask someone from Unboxed to invite them.
 
 ## Yubikey
 
