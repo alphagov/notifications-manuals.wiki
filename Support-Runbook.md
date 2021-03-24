@@ -129,7 +129,18 @@ GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
-Write a note on Zendesk ticket if you contact DVLA in this matter. This will help the person who is on support after you.
+Write a note on Zendesk ticket if you contact DVLA in this matter. This will help the person who is on support after you. We suspect the alert is often because DVLA haven't yet uploaded any delivery receipts for a particular day. On the other hand, if there are just a few letters still sending, then it's worth investigating further and including a report in the email.
+
+```
+SELECT service_id, postage, template_id, array_agg(reference) as references
+FROM notifications
+WHERE
+  notification_type = 'letter' AND
+  notification_status = 'sending' AND
+  key_type='normal' AND
+  date(sent_at) = '<date>'
+GROUP BY service_id, postage, template_id
+```
 
 ## Deal with Letters still in created
 We have an alert that runs at 09:00 every morning Monday to Fridays.
