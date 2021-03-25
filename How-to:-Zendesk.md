@@ -39,6 +39,6 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
 
-- **Ask the user if they have any more questions**. Don't assume you've solved their problem, unless it's a standard action like changing service branding. It's frustrating to get a "we've solved your problem" spiel if there's more to discuss.
+- **Don't assume you've solved their problem**. Unless it's a standard action like changing service branding, or the user has said they're happy, leave a ticket as "pending" and invite them to let you know if they have any other questions. It's frustrating to get a "we've solved your problem" spiel if there's more to discuss.
 
 - **Use the "on-hold" status for tickets with planned work**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work.
