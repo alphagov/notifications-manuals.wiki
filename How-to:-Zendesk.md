@@ -24,6 +24,8 @@ We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk
 
 We try to add tags to each ticket we work on. See here for [Zendesk tags we use](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U). This helps us analyse the tickets we get, to see how we can improve support. Standard tickets (like branding requests) should have tags set automatically.
 
+We also have macros setup for common replies. You can see the original text for these [here](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0). Using macros makes it easy for us to consistently give users a high quality response. If you want to propose or change a macro, add a comment in the Google Doc.
+
 ## Rules of thumb
 
 Since multiple people are working on the same pile of tickets, it helps if we can all do a few things to make it clear who's working on what. These are a few suggestions you can try to bear in mind:
