@@ -41,4 +41,4 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 
 - **Don't assume you've solved their problem**. Unless it's a standard action like changing service branding, or the user has said they're happy, leave a ticket as "pending" and invite them to let you know if they have any other questions. It's frustrating to get a "we've solved your problem" spiel if there's more to discuss.
 
-- **Use the "on-hold" status for tickets with planned work**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work.
+- **Use the "on-hold" status for tickets with planned work**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work. (If you want to see all "on-hold" tickets, you'll need to skip to the last page of the view in Zendesk.)
