@@ -1,0 +1,41 @@
+## Overview
+
+A Zendesk ticket is created when a user:
+
+- Submits our [support form](https://www.notifications.service.gov.uk/support)
+- Requests a change, such as a branding or go-live request
+
+We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385). **PMs** prioritise **1st** and **2nd** line tickets, **developers** prioritise **3rd** line tickets. Tickets are roughly grouped into "lines" as follows:
+
+- **1st line** - these are general questions about Notify. Examples:
+
+  - Features Notify supports (or not).
+  - Questions about pricing and eligibility.
+
+- **2nd line** - these are standard actions that require admin access. Examples:
+
+  - Requests to go live - see [here for instructions](https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ).
+  - Branding requests.
+
+- **3rd line** - these are technical issues or questions. Examples:
+
+  - Problems using Notify.
+  - Questions about using the API.
+
+We try to add tags to each ticket we work on. See here for [Zendesk tags we use](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U). This helps us analyse the tickets we get, to see how we can improve support. Standard tickets (like branding requests) should have tags set automatically.
+
+## Rules of thumb
+
+Since multiple people are working on the same pile of tickets, it helps if we can all do a few things to make it clear who's working on what. These are a few suggestions you can try to bear in mind:
+
+- **Provide a first response when you start on a ticket**. This avoids the user submitting another ticket if we're slow to provide a full response. It also keeps the number of "new" tickets down, so we have a better sense of how much of a backlog we have.
+
+- **Use the "pending" status if you ask a question**. This moves the ticket out of the way, until the user replies with the info we need.
+
+- **Assign yourself to tickets you intend to solve**. This makes it easy for other people on support to see which tickets they do/n't need to look at. You should **unassign** yourself if you're no longer working on a ticket.
+
+- **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left, and may stop someone else responding to a ticket if they think you're on it already.
+
+- **Ask the user if they have any more questions**. Don't assume you've solved their problem, unless it's a standard action like changing service branding.
+
+- **Use the "on-hold" status for planned work tickets**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work.
