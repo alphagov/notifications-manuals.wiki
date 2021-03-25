@@ -35,7 +35,7 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 
 - **Use the "pending" status if you ask a question**. This moves the ticket out of the way, until the user replies with the info we need.
 
-- **Assign yourself to tickets you intend to solve**. This makes it easy for other people on support to see which tickets they do/n't need to look at. You should **unassign** yourself if you're no longer working on a ticket.
+- **Assign yourself to tickets you alone will work on**. This makes it easy for other people on support to see which tickets they do/n't need to look at. You should **unassign** yourself if you're no longer working on a ticket.
 
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
 
