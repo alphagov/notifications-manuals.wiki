@@ -3,9 +3,9 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Support
 
-* [Support ticket replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0)
-* [Instructions for how to make a service go live](https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ)
-* [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
+* [How to: Zendesk](https://github.com/alphagov/notifications-manuals/wiki/How-to:-Zendesk)
+  * [Instructions for how to make a service go live](https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ)
+  * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
 * [Provider status pages](Provider-status-pages)
 * [Old support site](https://github.com/alphagov/notify-support)
 
