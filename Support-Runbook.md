@@ -92,7 +92,7 @@ where id = ?
 1. Get the reference for the notification from the zendesk ticket
 2. Log into AWS and look in the `production-letters-scan` to check that the file is in there. You are looking for the file which contains the reference from the previous step in the name
 3. Copy the filename for the notification from the file in S3.
-4. Rerun the scan file task. Follow the instructions to [Rerun a task in production](#Rerun-a-task-in-production) with the following task:
+4. Rerun the scan file task. Follow the instructions to [Rerun a task in production](#Rerun-a-task-in-production) with the following task. **Change the filename before you paste into the shell**, as it will likely run without you having to press "Enter")
 ```
 from app import notify_celery
 notify_celery.send_task(name='scan-file', kwargs={'filename': 'put-filename-here'}, queue='antivirus-tasks')
