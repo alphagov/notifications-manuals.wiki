@@ -5,7 +5,7 @@ A Zendesk ticket is created when a user:
 - Submits our [support form](https://www.notifications.service.gov.uk/support)
 - Requests a change, such as a branding or go-live request
 
-We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385). **PMs** prioritise **1st** and **2nd** line tickets, **developers** prioritise **3rd** line tickets. Tickets are roughly grouped into "lines" as follows:
+We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385). **PMs and DMs** prioritise **1st** and **2nd** line tickets, **developers** prioritise **3rd** line tickets. Tickets are roughly grouped into "lines" as follows:
 
 - **1st line** - these are general questions about Notify. Examples:
 
@@ -16,6 +16,7 @@ We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk
 
   - Requests to go live - see [here for instructions](https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ).
   - Branding requests.
+  - Billing and Purchase Order (PO) queries.
 
 - **3rd line** - these are technical issues or questions. Examples:
 
