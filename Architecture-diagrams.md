@@ -1,1 +1,1 @@
-See our current diagrams in https://docs.google.com/document/d/1BvtmGTSzIDgcJ3rULr3HyfI8izX9S7RaQGyXMlekKOI/edit and please add more as you see fit
+See our current diagrams in https://drive.google.com/drive/folders/0ByhfTGUd3a0DUWs0MWZZWG1Hem8 and please add more as you see fit. In particular, the "Component Interaction Diagram" has lots of detail, although may not be up-to-date.
