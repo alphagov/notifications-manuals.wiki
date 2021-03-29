@@ -1,3 +1,4 @@
+* [Local Emergency alerts runbook](#Local-emergency-alerts-runbook)
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
@@ -17,6 +18,12 @@
 * [Insert reply-to email address](#insert-reply-to-email-address)
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
+
+## Local Emergency Alerts runbook
+https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
+
+Contains runbook plays for everything to do with emergency alerts. Private (for the moment).
+
 
 ## Replay notification callbacks
 
