@@ -105,6 +105,8 @@ from app import notify_celery
 notify_celery.send_task(name='scan-file', kwargs={'filename': 'put-filename-here'}, queue='antivirus-tasks')
 ```
 
+Note, it is possible for the letter not to be in the scan bucket but to have a status of `pending-virus-check`. We keep letters in that status while they are sanitised by template preview, so you may need to check the logs to see where the letter "got stuck" and to run a different task.
+
 ## How to run tests on Concourse for a third-party PR
 
 If a third-party user creates a PR against any of our repos, concourse won't automatically run any tests against it. This is because it would be simple for that user to edit the PR to perform malicious actions in the test script. For these pull requests, the process should be two-stage.
