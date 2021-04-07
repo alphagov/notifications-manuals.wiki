@@ -22,7 +22,9 @@ As Github accounts are not administrated by GDS, if you lose your form of MFA th
 
 ## Set up Github MFA
 
-You can use your YubiKey as your 2FA device for your Github Account.
+You can use your YubiKey as your 2FA device for your Github account.
+
+If you lose or break your Yubikey and you do not have a backup form of MFA for your Github account then you will lose access to your Github account permanently. There is no GDS admin who will be able to give you access back. For this reason, unlike Google, you should have a means of second MFA for Github such as recovery codes stored in a password manager.
 
 Visit your [Github security settings](https://github.com/settings/security) to add your YubiKey as a Security Key
 
