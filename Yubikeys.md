@@ -18,13 +18,11 @@ You can use your YubiKey as your 2FA device for your Google Account.
 
 Visit your [Google account settings](https://myaccount.google.com/signinoptions/two-step-verification) to add your YubiKey as a Security Key.
 
-As Github accounts are not administrated by GDS, if you lose your form of MFA then you may be locked out forever. Therefore, you should at the very least have recovery codes stored securely and/or have a back up form of MFA such as a OTP app.
-
 ## Set up Github MFA
 
 You can use your YubiKey as your 2FA device for your Github account.
 
-If you lose or break your Yubikey and you do not have a backup form of MFA for your Github account then you will lose access to your Github account permanently. There is no GDS admin who will be able to give you access back. For this reason, unlike Google, you should have a means of second MFA for Github such as recovery codes stored in a password manager.
+As Github accounts are not administrated by GDS, if you lose your form of MFA then you may be locked out forever. Therefore, you should at the very least have recovery codes stored securely and/or have a back up form of MFA such as a OTP app.
 
 Visit your [Github security settings](https://github.com/settings/security) to add your YubiKey as a Security Key
 
