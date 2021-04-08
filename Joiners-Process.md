@@ -82,7 +82,7 @@ Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions 
 Ask them to create a Notify account. Once they've done that, you should log in to the database with read_only turned off, and run:
 
 ```sql
-update users set platform_admin = true where email_address ilike 'firstname.lastname@digital.cabinet-office.gov.uk';
+update users set platform_admin = true where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 ```
 
 You may want to do this on more than one environment (preview, staging, production).
