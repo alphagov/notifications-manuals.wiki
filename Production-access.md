@@ -1,6 +1,10 @@
-# Database access
+## Two eye process
 
-## Logging in
+...
+
+## Database access
+
+### Logging in
 
 Authentication is via your GOV.UK Platform as a Service (PaaS) account. Log in by running this command:
 
@@ -12,7 +16,7 @@ That command will give you access to the `preview` environment. Change to `stagi
 
 You should have single-sign-on set up on your PaaS account, so that you sign in via your digital.cabinet-office.gov.uk Google account.
 
-## Getting a PostgreSQL shell
+### Getting a PostgreSQL shell
 
 You will need the [pass-cf-conduit plugin](https://github.com/alphagov/paas-cf-conduit) to run the following.
 
@@ -33,7 +37,7 @@ cf conduit notify-db -- psql
 
 </details>
 
-## Safety tips 
+### Safety tips 
 
 Running `update` queries on production is inherently dangerous. To reduce your chance of learning this the hard way by, you should:
 - always use your local environment for testing and development
@@ -49,7 +53,7 @@ Running `update` queries on production is inherently dangerous. To reduce your c
   - `updates services where id = 'aaaa-bbbb-cccc-dddd set name = 'foo''`
   - consider saving the result of the `select` somewhere as a backup or audit trail
 
-## Commands you probably shouldn’t be running anywhere except your local machine
+### Commands you probably shouldn’t be running anywhere except your local machine
 
 - `insert`
 - `delete`
