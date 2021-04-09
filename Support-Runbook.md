@@ -18,6 +18,7 @@
 * [Insert reply-to email address](#insert-reply-to-email-address)
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
+* [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
 
 ## Local Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
@@ -431,3 +432,49 @@ where
   notification_type='email' and                                                                        
   client_reference in ('<ref_1>')                                                                                                                                                       
 ```
+
+## Request to remove ability to receive text messages for a service
+
+When a service no longer wishes to receive text messages we need run some updates in the database and determine if it's okay to reuse the inbound number for another service. The only time it's okay to release the inbound number is if the service is in trial mode and the inbound number has never been used. You can check `inbound_sms` and `inbound_sms_history` to see if any messages for the service have been received. 
+
+#### Queries to update the service to remove the ability to receive text messages and release the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
+
+```psql
+
+select * from service_sms_senders where service_id= 'service_id';
+select * from inbound_numbers where service_id = 'service_id';
+
+select * from service_permissions where service_id= 'service_id';
+
+delete from service_permissions where service_id = 'service_id' and permission = 'inbound_sms';
+
+update inbound_numbers 
+set service_id = null, updated_at = now()
+where id = 'inbound_number_id_from query 2';
+
+delete from service_sms_senders where id = 'service_sms_senders_id from query 1';
+```
+
+You will need to clear the service cache in order to see the permission update on the front end. 
+
+#### Queries to update the service to remove the ability to receive text messages and archive the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
+
+```psql
+
+select * from service_sms_senders where service_id= 'service_id';
+select * from inbound_numbers where service_id = 'service_id';
+
+select * from service_permissions where service_id= 'service_id';
+
+delete from service_permissions where service_id = 'service_id' and permission = 'inbound_sms';
+
+update inbound_numbers 
+set service_id = null, updated_at = now(), active = false
+where id = 'inbound_number_id_from query 2';
+
+delete from service_sms_senders where id = 'service_sms_senders_id from query 1';
+```
+
+You will need to clear the service cache in order to see the permission update on the front end. 
+Notice the only difference in the queries is to mark the inbound number as inactive. 
+
