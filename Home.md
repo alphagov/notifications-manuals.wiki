@@ -15,7 +15,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
 * [What to do during an incident](What-to-do-during-an-incident)
 * [Useful database queries](Useful-queries)
-* [Production database access](Production-database-access)
+* [Production access](Production-access)
 * [Logging](Logging)
 * [Monitoring and Alerting](Monitoring-and-alerting)
 
