@@ -1,5 +1,7 @@
 ## Two eye process
 
+The GDS cyber team will be alerted every time there is production access. Because of this all actions should be approved by a second team member to make sure they are genuine. This lets cyber know it's OK. If they don't get approved then cyber will investigate to see if it is malicious and will raise via slack and maybe even call us to check it is genuine.
+
 ### When to do it
 
 - if you assume a role into one of the production AWS accounts with an admin role, for example `gds aws notify-prod-admin -l` or `gds aws cell-broadcast-prod-admin -- terraform plan`
