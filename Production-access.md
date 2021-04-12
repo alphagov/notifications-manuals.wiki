@@ -1,6 +1,22 @@
 ## Two eye process
 
-...
+### When to do it
+
+- if you assume a role into one of the production AWS accounts with an admin role, for example `gds aws notify-prod-admin -l` or `gds aws cell-broadcast-prod-admin -- terraform plan`
+- if you ssh into a production PaaS app, for example `cf ssh notify-api`
+- if you go into the production DB with a edit role, for example `cf conduit notify-db -- psql`
+
+### What to do
+
+- before you do the action, go to the #cyber-security-help channel in Slack
+- click on the 'Shortcuts' button which looks like a lightening rod
+- click 'Action Notification'
+- write a brief sentence for what are you doing, for example - going into Notify production database to manually update a record
+- pick another team member to confirm the action is not unexpected
+- once the the team member has confirmed your action, then do it!
+
+If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve. 
+
 
 ## Database access
 
