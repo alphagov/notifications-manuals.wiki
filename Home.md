@@ -21,6 +21,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Developer resources
 
+* [Getting started](Getting-Started)
 * [Architecture diagrams](Architecture-diagrams)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Merging and deploying](Merging-and-deploying)
@@ -33,7 +34,6 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Joiners and leavers
 
-* [Getting started](Getting-Started)
 * [Joiners Process](Joiners-Process)
 * [Leavers Process](Leavers-Process)
 * [AWS Accounts](aws-accounts)
