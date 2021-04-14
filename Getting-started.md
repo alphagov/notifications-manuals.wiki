@@ -13,6 +13,8 @@ You will need the following (on a Mac):
 - [Docker](https://docs.docker.com/docker-for-mac/install/) for repos with fiddly dependencies
 - [gds-cli](https://github.com/alphagov/gds-cli) to check your AWS access
 
+You should [change your Docker settings](https://docs.docker.com/docker-for-mac/#resources) so it has a generous proportion of system resources available to it, in case it needs them. Our suggestion is to give it 6 CPUs, 12GB RAM, 3GB swap.
+
 It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial/venv.html) for each project, to avoid dependency clashes where different repos are using different versions. There are several options here, but we prefer `pyenv-virtualenv` as it works seamlessly with pyenv.
 
 - [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv) (recommended). 
