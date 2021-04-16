@@ -190,10 +190,10 @@ UPDATE notifications
 
 Delete rows in ft_billing and re-run the task, where bst_date is the day the notification was created (make sure to take BST into account if the letter is created around 23:00 in the summer.
 
-You may want to take a copy of ft_billing before you delete rows from the table.
+Make a copy of the relevant rows from the ft_billing table before you delete them.
 
 ```psql
-CREATE TABLE back_up_ft_billing (SELECT * FROM ft_billing WHERE bst_date = '2020-10-15');
+CREATE TABLE back_up_ft_billing_15_10_20 AS (SELECT * FROM ft_billing WHERE bst_date = '2020-10-15');
 ```
 
 ```psql
