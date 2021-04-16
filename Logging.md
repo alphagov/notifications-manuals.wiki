@@ -10,12 +10,27 @@ This is our preferred way to search logs for PaaS apps, since it's easier to sea
 
 ### How to use it
 
-Kibana queries can be quite unintuitive. Here are some hints to help you get the data you need:
+By default, all searches do a partial, case-insensitive match:
 
-- A \<space\> is interpreted as an "or". Use `AND` or `&&` to match multiple terms - little `and` will be interpreted as a search term.
-- `field: string` does a case sensitive, exact match. Only use with the full string, or surround with wildcard operators, like `*`.
+```
+# search all fields for a string
+"SES bounce"
 
-### Example queries
+# search a specific field (case insensitive)
+levelname: error
+
+# search a specific field (partial match)
+request: "/documents"
+```
+
+You can also force an exact match on a field by adding `.keyword`:
+
+```
+# all logs for a specific Celery worker
+cf.app.keyword: notify-delivery-worker-periodic
+```
+
+Space are interpreted as "or". Use `AND` or `&&` to match multiple terms e.g.
 
 ```
 # logs containing 'pdfs' and 'upload' for a worker
