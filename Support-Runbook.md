@@ -139,6 +139,20 @@ GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
+If there are unsent letters going back multiple days, the following query can be used to get an overview of which organisations are affected, to assess the impact and point towards queries to run next.
+
+```
+select date(sent_at), organisation.name, postage, count(*) from notifications
+inner join services on notifications.service_id = services.id
+inner join organisation on services.organisation_id = organisation.id
+where notification_type = 'letter'
+and key_type = 'normal'
+and notification_status = 'sending'
+and notifications.sent_at between localtimestamp - interval '14 days' and localtimestamp - interval '2 days'
+group by organisation.name, date(sent_at), postage
+order by date(sent_at) asc;
+```
+
 Write a note on Zendesk ticket if you contact DVLA in this matter. This will help the person who is on support after you. We suspect the alert is often because DVLA haven't yet uploaded any delivery receipts for a particular day. On the other hand, if there are just a few letters still sending, then it's worth investigating further and including a report in the email.
 
 ```
