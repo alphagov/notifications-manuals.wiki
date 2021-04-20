@@ -79,13 +79,24 @@ Logs are sent by running the AWS `cwlogs` agent alongside our applications. The 
 
 ## AWS Athena
 
-Athena is a query interface on top of structured log files stored in S3 buckets.
+Athena is a query interface on top of structured log files stored in S3 buckets:
+
+- `*-paas-cloudfront-proxy-logs` - request logs for the Admin, API or Document Download apps
+- `*-paas-forwarder-logs-bucket` - legacy request logs (now going to `-cloudfront-` buckets)
+- `notifications.service.gov.uk-elb-access-logs` - legacy request logs (pre-Cloudfront)
+- `production-document-download-logs` - S3 logs for Document Download (no table in Athena)
+
+Note that, at the time of writing, API traffic is not yet going through CloudFront, so request logs are still going to the legacy bucket.
 
 ### How to use it
 
-- Go to "Saved queries" to view and run any saved queries for the environment.
-- In the query view, click the three dots to the right of a table name to preview the data.
+- Choose a database in the selector on the left to see which tables it contains. 
+- Click the three dots to the right of a table name to preview the data.
 - **Always use a LIMIT or WHERE clause**. We are charged for the volume of data queried.
+
+Alternatively, you can also go to "Saved queries" to view and run any saved queries for the environment. Several saved queries are created by Terraform, for convenience.
+
+If you want to know which table is associated with which bucket in S3, click on the three dots to the right of the table name, and choose `Generate Create Table DDL` to see how it's configured.
 
 ### Example queries
 
