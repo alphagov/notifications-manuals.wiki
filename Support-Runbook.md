@@ -1,4 +1,4 @@
-* [Local Emergency alerts runbook](#Local-emergency-alerts-runbook)
+* [Emergency alerts runbook](#Emergency-alerts-runbook)
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
@@ -20,10 +20,10 @@
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
 
-## Local Emergency Alerts runbook
+## Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
 
-Contains runbook plays for everything to do with emergency alerts. Private (for the moment).
+Contains runbook plays for everything to do with emergency alerts. Private due to contact details in there.
 
 
 ## Replay notification callbacks
