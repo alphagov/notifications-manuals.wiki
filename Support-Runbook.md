@@ -69,16 +69,17 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 
 ## Deal with services with high failure rates or sending sms to tv numbers
 
-### What are TV numbers?
-These are numbers reserved for the use in TV and drama. The range of TV numbers are 07700 900000 to 900999. When an SMS notification is sent to such a number using a live API key, we get a 'permanent-failure' status back and we are billed for this notification.
+Relates to [an automated ticket in Zendesk](https://github.com/alphagov/notifications-api/pull/2667).
 
-### Actions
-First, confirm whether they are sending to a TV number. If so, contact the service about the issue. It is likely they are using a live API key for tests without knowing that this will cost them money. 
+This means the service is wasting a lot of money sending SMS notifications that aren't being received. Even though the notifications aren't delivered (`permanent-failure`), we still get billed for them.
 
-If the tests they are running are smoke tests, they should use our reserved numbers for smoke testing in production - https://docs.notifications.service.gov.uk/rest-api.html#testing.
+Possible reasons for the failures include:
 
-If they are doing other forms of testing, they should swap to using a test API key - https://docs.notifications.service.gov.uk/rest-api.html#testing
+- The service is using a live API key and sending to TV numbers. TV numbers are fake and in the range 07700 900000 to 900999. The service should use a test API key, or use [the specific numbers we give out for smoke testing](https://docs.notifications.service.gov.uk/rest-api.html#smoke-testing).
 
+- The notifications are incorrectly being marked as spam and blocked at the provider/receiver end.
+
+You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service to explain the problem and suggest a next step. You can use [the live GOV.UK Notify service](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553) for this purpose. Send the email to at least two of the admins for the service in question.
 
 ## Deal with letter manually printed by postal provider
 Sometimes we get an email from our postal provider to say they had to manually print a letter. This can be because they have included font small than 6pt for example. If they have manually printed the letter will will not get a delivery receipt for the letter.
