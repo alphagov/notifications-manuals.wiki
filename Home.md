@@ -3,7 +3,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Support
 
-* [Support process overview](https://github.com/alphagov/notifications-manuals/wiki/How-to:-Zendesk)
+* [Support process overview](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview)
 * [Non-technical support runbook](https://github.com/alphagov/notifications-manuals/wiki/Non-technical-support-runbook)
 * [Zendesk tags](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U)
 * [Provider status pages](Provider-status-pages)
