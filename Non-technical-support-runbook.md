@@ -1,6 +1,8 @@
-# Non-technical support runbook
+- [Common replies](#common-replies)
+- [Closing a service](#closing-a-service)
+- [Making a service live](#making-a-service-live)
 
-## Common replies
+# Common replies
 
 These are currently in a Google Doc, as well as Zendesk macros.
 
@@ -12,11 +14,11 @@ TODO: organise macros into a folder in Zendesk, so they're easy to browse at the
 
 TODO: allow Notify team members to update macros (so it's a team effort).
 
-## Closing a service
+# Closing a service
 
 TODO: list steps and things to check
 
-## Making a service live
+# Making a service live
 
 TODO: revise and move instructions here
 
