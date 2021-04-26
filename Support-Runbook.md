@@ -79,7 +79,7 @@ Possible reasons for the failures include:
 
 - The notifications are incorrectly being marked as spam and blocked at the provider/receiver end.
 
-You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service to explain the problem and suggest a next step. You can use [the live GOV.UK Notify service](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553) for this purpose. Send the email to at least two of the admins for the service in question.
+You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service from your normal work email to explain the problem and suggest a next step. Send the email to at least two of the admins for the service in question.
 
 ## Deal with letter manually printed by postal provider
 Sometimes we get an email from our postal provider to say they had to manually print a letter. This can be because they have included font small than 6pt for example. If they have manually printed the letter will will not get a delivery receipt for the letter.
