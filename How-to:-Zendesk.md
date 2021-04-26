@@ -14,7 +14,7 @@ We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk
 
 - **2nd line** - these are standard actions that require admin access. Examples:
 
-  - Requests to go live - see [here for instructions](https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ).
+  - Requests to go live.
   - Branding requests.
   - Billing and Purchase Order (PO) queries.
 
@@ -25,7 +25,7 @@ We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk
 
 We try to add tags to each ticket we work on. See here for [Zendesk tags we use](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U). This helps us analyse the tickets we get, to see how we can improve support. Standard tickets (like branding requests) should have tags set automatically.
 
-We also have macros setup for common replies. You can see the original text for these [here](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0). Using macros makes it easy for us to consistently give users a high quality response. If you want to propose or change a macro, add a comment in the Google Doc.
+We have runbooks for [technical](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook) and [non-technical](https://github.com/alphagov/notifications-manuals/wiki/Non-technical-support-runbook) support, as well as [Zendesk macros](https://govuk.zendesk.com/agent/admin/macros?active=true&group_id=360000036529&page=1&per_page=100&sort_by=position) to make it easy for us to consistently give users a high quality response. If you want to change a macro, make a Google Doc with your proposal, so people can comment on the change.
 
 ## Rules of thumb
 
