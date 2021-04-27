@@ -27,6 +27,16 @@ We try to add tags to each ticket we work on. See here for [Zendesk tags we use]
 
 We have runbooks for [technical](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook) and [non-technical](https://github.com/alphagov/notifications-manuals/wiki/Non-technical-support-runbook) support, as well as [Zendesk macros](https://govuk.zendesk.com/agent/admin/macros?active=true&group_id=360000036529&page=1&per_page=100&sort_by=position) to make it easy for us to consistently give users a high quality response. If you want to change a macro, make a Google Doc with your proposed changes.
 
+## Zendesk macros
+
+[Link to all Notify macros in Zendesk](https://govuk.zendesk.com/agent/admin/macros?active=true&group_id=360000036529&page=1&per_page=100&sort_by=position). 
+
+All macros begin with `GOV.UK Notify::`, so they appear in a `GOV.UK Notify` group when you click on "Apply macro". Having the macros in a group makes them easier to browse, as it separates them from ones that aren't related to our team.
+
+Only certain people in the team have permission to edit the macros. Ask in Slack if you want to update one of them. We should draft changes to a macro in a disposable Google doc, so it's easy for people to comment on the proposal.
+
+[Link to legacy Google Doc with out-of-date replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit)
+
 ## Rules of thumb
 
 Since multiple people are working on the same pile of tickets, it helps if we can all do a few things to make it clear who's working on what. These are a few suggestions you can try to bear in mind:
