@@ -497,3 +497,4 @@ Notice the only difference in the queries is to mark the inbound number as inact
 ## Rotate all yearly credentials
 
 TBC but we should put in place a list of credentials that need to be rotated every year and instructions here for how to do it
+An example credential that we want to rotate every year is the GOV.UK Fastly API keys
