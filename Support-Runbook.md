@@ -19,6 +19,7 @@
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
+* [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
 
 ## Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
@@ -493,3 +494,6 @@ delete from service_sms_senders where id = 'service_sms_senders_id from query 1'
 You will need to clear the service cache in order to see the permission update on the front end. 
 Notice the only difference in the queries is to mark the inbound number as inactive. 
 
+## Rotate all yearly credentials
+
+TBC but we should put in place a list of credentials that need to be rotated every year and instructions here for how to do it
