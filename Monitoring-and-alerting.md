@@ -15,31 +15,34 @@ For some of our Flask applications we have added the [gds-metrics-python](https:
 
 ### Application level metrics provided by the python statsd-client and the prometheus statsd-exporter
 
+Celery workers can't expose a `/metrics` endpoint to Prometheus, since they have no web frontend. Instead, we have a StatsD server (`notify-statsd-exporter`), which acts as an intermediary. Using StatsD as a way to get metrics into Prometheus isn't ideal, since StatsD does its own manipulation of the data. **We should only use StatsD in code run by Celery workers.**
+
 #### StatsD client
 
-For some of our Flask applications we use the [statsd-client](https://github.com/gaelen/python-statsd-client), often using custom `@statsd` wrappers from `notifications-utils`, that allow functions to be timed, counted etc. The apps are then configured with a `STATSD_HOST` and `STATSD_PORT` which are the host + port of a UDP server where we send these metrics to. On PaaS, this is another app called `notify-statsd-exporter`.
+We have several ways we use StatsD in our worker code:
+
+- In [a common base class for Celery tasks](https://github.com/alphagov/notifications-api/blob/master/app/celery/celery.py). This means we get timing and counter data about all tasks.
+
+- Ad-hoc uses of the `@statsd` decorator on lower-level functions. The decorator is provided by [notifications-utils](https://github.com/alphagov/notifications-utils/blob/b0b420f1de9f1f4de06c769e2976d57e53c495bc/notifications_utils/statsd_decorators.py).
+
+In order to send stats to our StatsD server, Celery workers are [configured](https://github.com/alphagov/notifications-api/blob/f3fdd3b09b15f9ce6787073f892d3a38df5eee14/manifest.yml.j2#L132) with `STATSD_HOST` and `STATSD_PORT` environment variables. All data is sent over UDP, to avoid the connection to the server becoming a bottleneck in critical worker code.
 
 #### StatsD exporter
 The `notify-statsd-exporter` is an app maintained by the Prometheus community which acts as a statsd server and then maps these metrics into labelled Prometheus metrics which are then exposed on [`/metrics`](https://notify-statsd-exporter-preview.cloudapps.digital/metrics). The mappings and deployment tasks for the exporter we deploy into each space can be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas). To provide UDP routing, the exporter runs on an `apps.internal` domain in the PaaS (using container-to-container networking). To allow the apps to access the exporter, there needs to be a CloudFoundry `network-policy` between the app and the exporter. These network policies and a script to manage them can also be found [here](https://github.com/alphagov/notifications-aws/tree/master/paas).
 
-Using a "push" system like StatsD is necessary for worker metrics, which don't have their own interface for Prometheus to scrape from. In general, though, we are looking to minimise our use of StatsD in the future where possible.
-
-
 ### AWS Cloudwatch Metrics
+
 For non PaaS services that we run in AWS, these automatically export their metrics to AWS Cloudwatch. These can be viewed directly in Cloudwatch.
 
 Unlike the other sources of metrics mentioned above, the AWS Cloudwatch metrics are not scraped by Prometheus.
-
 
 ## Prometheus
 Reliability Engineering provide Prometheus for us to use at https://prom-1.monitoring.gds-reliability.engineering/. Most of the time you won't need to interact with this as instead you will use Grafana for visualising our metrics.
 
 For any exporter or application that we wish to have it's metrics scraped then you need to bind that app to the `gds-prometheus` service in PaaS. 
 
-
 ## Grafana
 Reliability Engineering provide Grafana for us to use at https://grafana-paas.cloudapps.digital/. 
-
 
 ## Alerting
 We use the following alerting systems:
