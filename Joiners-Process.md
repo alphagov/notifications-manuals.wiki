@@ -59,6 +59,8 @@ When they have accepted their invitation, they need to log in to https://www.clo
 
 ## Grafana
 
+We give access to everyone in the team.
+
 Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/users/invite. You'll see an SMTP error message, however, they'll now be able to sign in to grafana using their google account.
 
 ## AWS access
@@ -90,6 +92,8 @@ You may want to do this on more than one environment (preview, staging, producti
 Ask Becca, David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
 
 ## Logit
+
+Non-developers shouldn't need this.
 
 Ask David to do it. They should sign in by typing their email, not using the google SSO option.
 
