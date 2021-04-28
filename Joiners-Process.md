@@ -59,7 +59,7 @@ When they have accepted their invitation, they need to log in to https://www.clo
 
 ## Grafana
 
-We give access to everyone in the team.
+We give access to everyone in the team. David should be able to invite new people.
 
 Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/users/invite. You'll see an SMTP error message, however, they'll now be able to sign in to grafana using their google account.
 
