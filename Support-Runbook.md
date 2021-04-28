@@ -9,7 +9,6 @@
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
 * [Updating letters or other notifications to technical-failure](#Updating-letters-or-other-notifications-to-technical-failure)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
-* [Revoke an inbound SMS number](#Revoke-an-inbound-SMS-number)
 * [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
 * [Update provider priority](#Update-provider-priority)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
@@ -264,16 +263,6 @@ This will ssh to one of the notify-api instances, open a tunnel and expose the d
 In another window connect psql to localhost on 15432:
 
 ```psql -h localhost -U <username> -p 15432 <name>```
-
-## Revoke an inbound SMS number
-We may need to revoke an inbound number (also known as a Virtual Mobile Number or VMN), for example if a user requests a change in inbound number.
-
-```
-update inbound_numbers set service_id IS NULL and active='false' where id='id of the inbound number';
-update service_sms_senders set archived='true' where id = 'id of the service sms sender that links to the inbound number';
-```
-
-If the user wishes to change to a new inbound number then go to the service settings and assign a new inbound SMS number in the user interface.
 
 ## Add new inbound SMS numbers
 
