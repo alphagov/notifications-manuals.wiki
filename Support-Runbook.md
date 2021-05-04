@@ -104,7 +104,7 @@ where id = ?
 4. Rerun the scan file task. Follow the instructions to [Rerun a task in production](#Rerun-a-task-in-production) with the following task. **Change the filename before you paste into the shell**, as it will likely run without you having to press "Enter")
 ```
 from app import notify_celery
-notify_celery.send_task(name='scan-file', kwargs={'filename': 'put-filename-here'}, queue='antivirus-tasks')
+notify_celery.send_task(name='scan-file', kwargs={'filename': letter_filename}, queue='antivirus-tasks')
 ```
 
 Note, it is possible for the letter not to be in the scan bucket but to have a status of `pending-virus-check`. We keep letters in that status while they are sanitised by template preview, so you may need to check the logs to see where the letter "got stuck" and to run a different task.
