@@ -10,7 +10,7 @@ The GDS cyber team will be alerted every time there is production access. Becaus
 
 ### What to do
 
-- before you do the action, go to the #cyber-security-help channel in Slack
+- before you do the action, go to the #cyber-security-notifications channel in Slack
 - click on the 'Shortcuts' button which looks like a lightening rod
 - click 'Action Notification'
 - write a brief sentence for what are you doing, for example - going into Notify production database to manually update a record
