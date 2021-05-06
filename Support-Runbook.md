@@ -79,6 +79,8 @@ Possible reasons for the failures include:
 
 - The notifications are incorrectly being marked as spam and blocked at the provider/receiver end.
 
+- The service has out-of-date phone records for their users. In this case we should check they're aware of the failures, and use another contact method to update their records.
+
 You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service from your normal work email to explain the problem and suggest a next step. Send the email to at least two of the admins for the service in question.
 
 ## Deal with letter manually printed by postal provider
