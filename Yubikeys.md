@@ -51,7 +51,7 @@ To get the MFA secret code for your user you need to
 
 And test it:
 ```
-ykman oath code gds-users
+ykman oath accounts code gds-users
 ```
 
 If you use the GDS CLI:
