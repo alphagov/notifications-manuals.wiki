@@ -5,7 +5,6 @@ Yubikeys must be used
 - by all Notify team members for Google MFA
 
 Yubikeys can optionally be used
-- by developers for VPN MFA
 - for GPG keys (see [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys))
 
 ## How to use
@@ -17,6 +16,9 @@ Yubikeys can optionally be used
 You can use your YubiKey as your 2FA device for your Google Account.
 
 Visit your [Google account settings](https://myaccount.google.com/signinoptions/two-step-verification) to add your YubiKey as a Security Key.
+
+When you use your Google account to log in to the GDS VPN, when prompted you will need to choose 'Get a one-time security code' as the pop up does not support your Yubikey by default.
+
 
 ## Set up Github MFA
 
@@ -62,24 +64,6 @@ gds config yubikey true
 Then test it by running
 ```
 gds aws notify-tools -l
-```
-
-## Set up GDS VPN MFA
-
-First, if you haven't already, you'll need to set up your VPN and request an MFA token. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
-
-If you've already set it up, then you need to get the ~20 character secret code from the VPN confirmation email. Search your inbox for an email with subject "GDS VPN Enrolment" sent by 2fa.donotreply@digital.cabinet-office.gov.uk. If this no longer exists, you'll need to request a new MFA token from IT.
-
-Once you have the token, simply run this command 
-
-```sh
-ykman oath add GDS2FA YOUR_MFA_SECRET
-gds config yubikey true  # you may have already run this command while setting up your aws key
-```
-
-Then test it by running
-```
-gds vpn connect
 ```
 
 ## Getting yubikeys and replacing them
