@@ -205,6 +205,8 @@ UPDATE notifications
  WHERE notification_id = 'id-of-letter';
 ```
 
+We will need to fix ft_billing, the table that aggregates billing data for a whole day, by service, template, etc. Before doing that you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to technical-failure.
+
 Delete rows in ft_billing and re-run the task, where bst_date is the day the notification was created (make sure to take BST into account if the letter is created around 23:00 in the summer.
 
 Make a copy of the relevant rows from the ft_billing table before you delete them.
