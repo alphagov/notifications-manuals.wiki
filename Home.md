@@ -40,6 +40,10 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Yubikeys](Yubikeys)
 * [GPG Keys](GPG-Keys)
 
+## Team
+
+* [Notify Team Calendar(Team)
+
 ## Content and style
 
 * [GOV.UK Notify style guide](GOV.UK-Notify-style-guide)
