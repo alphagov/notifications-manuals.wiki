@@ -20,7 +20,7 @@ Add the new joiner to Notify slack channels, and the x-gov slack channel. It may
 
 ## Yubikey
 
-They should be given a Yubikey to use as a hardware token. David will be able to give them this. Instructions on how and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
+They need to get a Yubikey to use as an hardware token. Instructions on how to get a yubikey, how to use it and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
 
 ## Github teams
 
@@ -79,11 +79,22 @@ Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions 
 
 ## Platform admin
 
-Ask them to create a Notify account. Once they've done that, you should log in to the database with read_only turned off, and run:
+Ask them to create a Notify account.
+
+Once they've done that and got their yubikey, you should log in to the database with read_only turned off, and run:
 
 ```sql
 update users set platform_admin = true where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 ```
+
+Then they will need to log in and add their yubikey as a security key here: https://www.notifications.service.gov.uk/user-profile.
+
+Then you will need to set their auth type as webauthn using
+
+```sql
+update users set auth_type='webauthn_auth' where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
+```
+Ask them to log out and log in again to check that this has been set up successfully.
 
 You may want to do this on more than one environment (preview, staging, production).
 
