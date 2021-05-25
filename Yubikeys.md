@@ -67,4 +67,11 @@ gds aws notify-tools -l
 ```
 
 ## Getting yubikeys and replacing them
-Reliability Engineering have provided the yubikeys for us to use. If a yubikey is broken or lost, Reliability Engineering will be able to advise on next steps
+Reliability Engineering have provided the yubikeys for us to use. If a yubikey is broken or lost, Reliability Engineering will be able to advise on next steps.
+
+If you lose your yubikey:
+1. Tell the team immediately.
+2. Arrange a video call with a teammate to confirm your identity.
+3. Ask to have your account temporarily downgraded from platform admin to regular user, and to have your auth type changed to SMS.
+4. Get a new yubikey - ask for details in Notify slack channel.
+5. Pair with a developer: they will make you a platform admin. Log in, set up your new key, then revoke the old key, then log out. The developer will set your auth to webauthn. Then log back in with your new yubikey to check everything works fine.
