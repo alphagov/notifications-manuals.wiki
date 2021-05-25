@@ -1,3 +1,6 @@
+## Getting a yubikey
+Ask in the Notify slack channel for the latest advice. Historically these have been purchased from Amazon and expensed. It may take a couple of days to get hold of one.
+
 ## When to use
 Yubikeys must be used
 - by developers for AWS MFA
@@ -66,14 +69,11 @@ Then test it by running
 gds aws notify-tools -l
 ```
 
-## Getting a yubikey
-Ask in the Notify slack channel for the latest advice. Historically these have been purchased from Amazon and expensed. It may take a couple of days to get hold of one.
-
 ## Replacing a lost/broken yubikey
 
 ### Notify access
 
-1. Tell the team immediately.
+1. Tell the team as soon as possible.
 2. Arrange a video call with the developer on support to confirm your identity.
 3. Developer on support will need to downgrade your Notify account from platform admin to regular user, and change your auth type to SMS.
 4. Get a new yubikey.
