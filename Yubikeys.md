@@ -66,12 +66,23 @@ Then test it by running
 gds aws notify-tools -l
 ```
 
-## Getting yubikeys and replacing them
-Reliability Engineering have provided the yubikeys for us to use. If a yubikey is broken or lost, Reliability Engineering will be able to advise on next steps.
+## Getting a yubikey
+Ask in the Notify slack channel for the latest advice. Historically these have been purchased from Amazon and expensed. It may take a couple of days to get hold of one.
 
-If you lose your yubikey:
+## Replacing a lost/broken yubikey
+
+### Notify access
+
 1. Tell the team immediately.
-2. Arrange a video call with a teammate to confirm your identity.
-3. Ask to have your account temporarily downgraded from platform admin to regular user, and to have your auth type changed to SMS.
-4. Get a new yubikey - ask for details in Notify slack channel.
-5. Pair with a developer: they will make you a platform admin. Log in, set up your new key, then revoke the old key, then log out. The developer will set your auth to webauthn. Then log back in with your new yubikey to check everything works fine.
+2. Arrange a video call with the developer on support to confirm your identity.
+3. Developer on support will need to downgrade your Notify account from platform admin to regular user, and change your auth type to SMS.
+4. Get a new yubikey.
+5. Once you have your new yubikey, ask the developer on support to make you a platform admin again.
+6. Log in to Notify, set up your new key, revoke your old key and log out.
+7. Developer on support will need to set your auth type to webauthn.
+8. Log in to Notify using webauthn to check it all works correctly.
+
+### Other accounts
+
+- For AWS access you will need to ask Reliability Engineering to reset your MFA
+- For Google access you may need to ask IT to help you reset your MFA if you do not have a sufficient fall back method
