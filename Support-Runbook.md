@@ -397,14 +397,7 @@ redis_store.redis_store.keys('user-*')
 ```
 
 ## Insert reply-to email address 
-Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. Below is a query to add the reply-to address in the database.
-
-```psql
-insert into service_email_reply_to(id, service_id, email_address, is_default, created_at)
-values(uuid_generate_v4(), 'service_id', 'email_address', true, now());
-```
-
-You then need to clear both the service and template caches in the Notify admin - https://www.notifications.service.gov.uk/platform-admin/clear-cache.
+Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
 
 ## Provider 5xx vs 2xx stats
 
