@@ -78,3 +78,70 @@ and ft_billing.notification_type = 'sms'
 group by(services.id, annual_billing.free_sms_fragment_limit)
 order by services.name;
 ```
+
+## Total volumes for all services.
+
+```sql
+select service_id,
+       service_name,
+       sum(total_sms) total_sms,
+       sum(total_sms_fragments) as total_sms_fragments,
+       free_sms_fragment_limit,
+       sum(total_letters) total_letters,
+       sum(total_letter_cost) total_letter_cost,
+       sum(total_emails) total_emails
+from (
+    select b.service_id,
+           s.name service_name,
+           sum(notifications_sent) total_sms,
+           sum(billable_units * b.rate_multiplier) total_sms_fragments,
+           a.free_sms_fragment_limit,
+           0 as total_letters,
+           0 as total_letter_cost,
+           0 as total_emails
+     from ft_billing b
+     join services s on s.id = b.service_id
+     join annual_billing a on s.id = a.service_id
+     where bst_date >= '2020-04-01'
+     and bst_date >= '2021-03-31'
+     and a.financial_year_start = 2020
+     and notification_type = 'sms'
+    group by b.service_id, s.name, a.free_sms_fragment_limit
+    UNION ALL
+    select b.service_id,
+           s.name service_name,
+           0 total_sms,
+           0 total_sms_fragments,
+           a.free_sms_fragment_limit,
+           sum(notifications_sent) as total_letters,
+           sum(notifications_sent * b.rate) as total_letter_cost,
+           0 as total_emails
+     from ft_billing b
+     join services s on s.id = b.service_id
+     join annual_billing a on s.id = a.service_id
+     where bst_date >= '2020-04-01'
+     and bst_date >= '2021-03-31'
+     and a.financial_year_start = 2020
+     and notification_type = 'letter'
+    group by b.service_id, s.name, a.free_sms_fragment_limit
+    UNION ALL
+    select b.service_id,
+           s.name service_name,
+           0 total_sms,
+           0 total_sms_fragments,
+           a.free_sms_fragment_limit,
+           0 as total_letters,
+           0 as total_letter_cost,
+           sum(notifications_sent) as total_emails
+     from ft_billing b
+     join services s on s.id = b.service_id
+     join annual_billing a on s.id = a.service_id
+     where bst_date >= '2020-04-01'
+     and bst_date >= '2021-03-31'
+     and a.financial_year_start = 2020
+     and notification_type = 'letter'
+    group by b.service_id, s.name, a.free_sms_fragment_limit
+    ) as results
+group by service_id, service_name, free_sms_fragment_limit
+order by 2;
+```
