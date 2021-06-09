@@ -103,7 +103,7 @@ from (
      join services s on s.id = b.service_id
      join annual_billing a on s.id = a.service_id
      where bst_date >= '2020-04-01'
-     and bst_date >= '2021-03-31'
+     and bst_date <= '2021-03-31'
      and a.financial_year_start = 2020
      and notification_type = 'sms'
     group by b.service_id, s.name, a.free_sms_fragment_limit
@@ -120,7 +120,7 @@ from (
      join services s on s.id = b.service_id
      join annual_billing a on s.id = a.service_id
      where bst_date >= '2020-04-01'
-     and bst_date >= '2021-03-31'
+     and bst_date <= '2021-03-31'
      and a.financial_year_start = 2020
      and notification_type = 'letter'
     group by b.service_id, s.name, a.free_sms_fragment_limit
@@ -137,7 +137,7 @@ from (
      join services s on s.id = b.service_id
      join annual_billing a on s.id = a.service_id
      where bst_date >= '2020-04-01'
-     and bst_date >= '2021-03-31'
+     and bst_date <= '2021-03-31'
      and a.financial_year_start = 2020
      and notification_type = 'letter'
     group by b.service_id, s.name, a.free_sms_fragment_limit
