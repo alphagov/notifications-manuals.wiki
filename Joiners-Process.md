@@ -14,6 +14,10 @@ Make a pivotal 'joiners ticket' with a task list for each of the steps below so 
 
 You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Becca, Leo and David are able to add them to each relevant group.
 
+## Google Drive
+
+Add them to [our shared GOV.UK Notify folder](https://drive.google.com/drive/folders/0B4LzWFFIubCTZVJLUjdWckswc00). Click on the folder name, then "Share", and then start typing their email.
+
 ## Slack channels
 
 Add the new joiner to Notify slack channels, and the x-gov slack channel. It may also be useful for them to join the Unboxed Slack channel. If so, you will need to ask someone from Unboxed to invite them.
