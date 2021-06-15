@@ -129,7 +129,10 @@ Include new joiner's full email and what Zendesk groups they need to be added to
 
 ## StatusPage (optional)
 
-...
+We have limited seats (currently 10) on our StatusPage. Historically, we use StatusPage to:
+
+- Tell people about a technical incident with Notify. If the new joiner is likely to be a comms lead on future incidents, then they'll need access (or someone else will have to update StatusPage on their behalf).
+- Tell people about issues with our providers, such as delays with sending letters. If the new joiner is going to be liaising with our providers, they'll need access - often this falls to developers on support.
 
 ## Let new developer know everything is set up for them
 
