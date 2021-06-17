@@ -93,54 +93,19 @@ select service_id,
 from (
     select b.service_id,
            s.name service_name,
-           sum(notifications_sent) total_sms,
-           sum(billable_units * b.rate_multiplier) total_sms_fragments,
+           case when notification_type = 'sms' then sum(notifications_sent) else 0 end total_sms,
+           case when notification_type = 'sms' then sum(billable_units * b.rate_multiplier) else 0 end total_sms_fragments,
            a.free_sms_fragment_limit,
-           0 as total_letters,
-           0 as total_letter_cost,
-           0 as total_emails
+           case when notification_type = 'letter' then sum(notifications_sent) else 0 end as total_letters,
+            case when notification_type = 'letter' then sum(notifications_sent * b.rate) else 0 end as total_letter_cost,
+           case when notification_type = 'email' then sum(notifications_sent) else 0 end as total_emails
      from ft_billing b
      join services s on s.id = b.service_id
      join annual_billing a on s.id = a.service_id
      where bst_date >= '2020-04-01'
      and bst_date <= '2021-03-31'
      and a.financial_year_start = 2020
-     and notification_type = 'sms'
-    group by b.service_id, s.name, a.free_sms_fragment_limit
-    UNION ALL
-    select b.service_id,
-           s.name service_name,
-           0 total_sms,
-           0 total_sms_fragments,
-           a.free_sms_fragment_limit,
-           sum(notifications_sent) as total_letters,
-           sum(notifications_sent * b.rate) as total_letter_cost,
-           0 as total_emails
-     from ft_billing b
-     join services s on s.id = b.service_id
-     join annual_billing a on s.id = a.service_id
-     where bst_date >= '2020-04-01'
-     and bst_date <= '2021-03-31'
-     and a.financial_year_start = 2020
-     and notification_type = 'letter'
-    group by b.service_id, s.name, a.free_sms_fragment_limit
-    UNION ALL
-    select b.service_id,
-           s.name service_name,
-           0 total_sms,
-           0 total_sms_fragments,
-           a.free_sms_fragment_limit,
-           0 as total_letters,
-           0 as total_letter_cost,
-           sum(notifications_sent) as total_emails
-     from ft_billing b
-     join services s on s.id = b.service_id
-     join annual_billing a on s.id = a.service_id
-     where bst_date >= '2020-04-01'
-     and bst_date <= '2021-03-31'
-     and a.financial_year_start = 2020
-     and notification_type = 'letter'
-    group by b.service_id, s.name, a.free_sms_fragment_limit
+    group by b.service_id, s.name, a.free_sms_fragment_limit, notification_type
     ) as results
 group by service_id, service_name, free_sms_fragment_limit
 order by 2;
