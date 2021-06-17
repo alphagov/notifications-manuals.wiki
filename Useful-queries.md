@@ -145,3 +145,20 @@ from (
 group by service_id, service_name, free_sms_fragment_limit
 order by 2;
 ```
+
+# Total volumes on the platform
+
+```sql
+select sum(total_sms) total_sms,
+       sum(total_letters) total_letters,
+       sum(total_emails) total_emails
+from (
+select case when notification_type = 'sms' then sum(notifications_sent) else 0 end total_sms,
+       case when notification_type = 'letter' then sum(notifications_sent) else 0 end as total_letters,
+       case when notification_type = 'email' then sum(notifications_sent) else 0 end as total_emails
+ from ft_billing b
+ where bst_date >= '2020-05-01'
+ and bst_date <= '2021-05-31'
+group by notification_type
+    ) as results;
+```
