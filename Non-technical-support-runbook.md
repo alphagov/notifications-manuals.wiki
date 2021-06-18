@@ -2,6 +2,7 @@
 - [Deleting a service](#deleting-a-service)
 - [Making a service live](#making-a-service-live)
 - [Reset MFA](#reset-mfa)
+- [Set up email authentication for a service](#set-up-email-authentication-for-a-service)
 
 ## Common replies
 
@@ -32,3 +33,7 @@ https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ
 ## Reset MFA
 
 TODO: but essentially, we shouldn't support requests for bypassing MFA if someone has lost access to their second factor. They need a team member to do this for them
+
+## Set up email authentication for a service
+
+TODO. We have the macro but what other further checks do we need
