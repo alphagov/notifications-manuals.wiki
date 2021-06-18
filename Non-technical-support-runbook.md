@@ -1,12 +1,13 @@
 - [Common replies](#common-replies)
 - [Deleting a service](#deleting-a-service)
 - [Making a service live](#making-a-service-live)
+- [Reset MFA](#reset-mfa)
 
-# Common replies
+## Common replies
 
 See the [Support process overview manual](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview#zendesk-macros)
 
-# Deleting a service
+## Deleting a service
 
 If a user wishes, we can delete services for them. Checklist:
 
@@ -22,8 +23,12 @@ Open questions for the team:
 * Should we ask for second approval from another service member?
 * Should we release any inbound numbers they have, especially if the service was low usage in the end? Do we have a process for this written down?
 
-# Making a service live
+## Making a service live
 
 TODO: revise and move instructions here
 
 https://docs.google.com/document/d/12zofU5AKerOUDEEKpDFtz7GQETBQ1GH0oT7j42ELMTQ
+
+## Reset MFA
+
+TODO: but essentially, we shouldn't support requests for bypassing MFA if someone has lost access to their second factor. They need a team member to do this for them
