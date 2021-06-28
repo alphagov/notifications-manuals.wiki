@@ -1,6 +1,10 @@
 # In-hours support
 
-Core support hours are from 10AM to 4PM. It's OK if you start / leave a bit earlier or later. 
+Core support hours are from 10AM to 4PM. 
+
+- It's OK if you start / leave a bit earlier or later. 
+- You're not expected to be there 100% of the time  e.g. you should have lunch!
+- Find someone to step in if you're going to be away for a while.
 
 We have PagerDuty setup for the most critical failures, which is separate from day-to-day support rota.
 
@@ -26,6 +30,9 @@ We have PagerDuty setup for the most critical failures, which is separate from d
 
 # Out-of-hours support
 
-This is currently provided by Unboxed.
+This is currently provided by Unboxed, for PagerDuty alerts only:
+
+- on weekends; and 
+- before 09:30AM and after 05:30PM on weekdays.
 
 Unboxed have a separate Slack workspace, as well as access to GDS Slack.
