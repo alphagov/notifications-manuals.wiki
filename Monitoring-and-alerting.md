@@ -22,11 +22,11 @@ We have a couple of folders that contain dashboards for Notify.
 
 Our main datasources are Prometheus and AWS CloudWatch. We also have StatsD, which feeds in to Prometheus.
 
-### AWS CloudWatch
+### Data Source: AWS CloudWatch
 
 Non-PaaS services in AWS automatically export their metrics to AWS Cloudwatch. These can be viewed directly in Cloudwatch, or via Grafana.
 
-### Prometheus
+### Data Source: Prometheus
 
 Reliability Engineering provide Prometheus for us to use at https://prom-1.monitoring.gds-reliability.engineering/. Most of the time you won't need to interact with this as instead you will use Grafana for visualising our metrics.
 
@@ -44,7 +44,7 @@ Database metrics are collected by running the [paas-postgres-exporter](https://g
 
 For some of our Flask applications we have added the [gds-metrics-python](https://github.com/alphagov/gds_metrics_python) library. This exposes flask level metrics for our python apps at a /metrics endpoint on the application. It is also easy to add our own custom application level metrics using this. Applications that use the gds-metrics-python library will need to be bound to the `gds-prometheus` service so their metrics are scraped by Prometheus.
 
-### StatsD
+### Data Source: StatsD
 
 Celery workers can't expose a `/metrics` endpoint to Prometheus, since they have no web frontend. Instead, we have a StatsD server (`notify-statsd-exporter`), which acts as an intermediary. Using StatsD as a way to get metrics into Prometheus isn't ideal, since StatsD does its own manipulation of the data. **We should only use StatsD in code run by Celery workers.**
 
