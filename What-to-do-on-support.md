@@ -8,7 +8,7 @@ We have PagerDuty setup for the most critical failures, which is separate from d
 
 - Update the channel description in #govuk-notify.
 
-## During the day
+## While you're on support
 
 - Monitor X Gov Slack and respond to technical questions.
   - You can optionally respond to non-technical questions, or @ someone else in the team.
@@ -27,3 +27,5 @@ We have PagerDuty setup for the most critical failures, which is separate from d
 # Out-of-hours support
 
 This is currently provided by Unboxed.
+
+Unboxed have a separate Slack workspace, as well as access to GDS Slack.
