@@ -25,6 +25,8 @@ Core support hours are from 10AM to 5PM.
 - Monitor emails to notify-support@
   - Messages from Logit with `*-critical` in the subject.
   - Messages from users (encourage them to use our support form!).
+  - Messages from AWS SNS with `critical` in the subject.
+  - Messages from cronitor.io
 
 - Help out with any incidents that occur.
   - Senior devs currently get all PagerDuty alerts, but may ask you to step in.
