@@ -16,7 +16,11 @@ We use the following alerting systems:
 
 ## Monitoring
 
-Reliability Engineering provide Grafana for us to use at https://grafana-paas.cloudapps.digital/. We have a couple of folders that contain dashboards for Notify. Our main datasources are Prometheus and AWS CloudWatch.
+Reliability Engineering provide Grafana for us to use at https://grafana-paas.cloudapps.digital/. 
+
+We have a couple of folders that contain dashboards for Notify. 
+
+Our main datasources are Prometheus and AWS CloudWatch. We also have StatsD, which feeds in to Prometheus.
 
 ### AWS CloudWatch
 
