@@ -13,6 +13,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 * [Support runbook](Support-Runbook)
 * [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
+* [What to do on support](What-to-do-on-support)
 * [What to do during an incident](What-to-do-during-an-incident)
 * [Useful database queries](Useful-queries)
 * [Production access](Production-access)
