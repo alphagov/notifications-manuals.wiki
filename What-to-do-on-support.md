@@ -1,0 +1,29 @@
+# In-hours support
+
+Core support hours are from 10AM to 4PM. It's OK if you start / leave a bit earlier or later. 
+
+We have PagerDuty setup for the most critical failures, which is separate from day-to-day support rota.
+
+## At the start of the day
+
+- Update the channel description in #govuk-notify.
+
+## During the day
+
+- Monitor X Gov Slack and respond to technical questions.
+  - You can optionally respond to non-technical questions, or @ someone else in the team.
+
+- Monitor #govuk-notify-release for any alerts.
+
+- Monitor Zendesk for any new or updated technical tickets.
+  - We have [guidance for how we process Zendesk tickets](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview).
+
+- Monitor your email for `*-critical` messages from Logit.
+
+## At the end of the day
+
+- Nothing, go home!
+
+# Out-of-hours support
+
+This is currently provided by Unboxed.
