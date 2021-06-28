@@ -6,8 +6,6 @@ Core support hours are from 10AM to 5PM.
 - You're not expected to be there 100% of the time  e.g. you should have lunch!
 - Find someone to step in if you're going to be away for a while.
 
-We have PagerDuty setup for the most critical failures, which is separate from day-to-day support rota.
-
 ## At the start of the day
 
 - Update the channel description in #govuk-notify.
@@ -23,6 +21,9 @@ We have PagerDuty setup for the most critical failures, which is separate from d
   - We have [guidance for how we process Zendesk tickets](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview).
 
 - Monitor your email for `*-critical` messages from Logit.
+
+- Help out with any incidents that occur.
+  - Senior devs currently get all PagerDuty alerts, but may ask you to step in.
 
 ## At the end of the day
 
