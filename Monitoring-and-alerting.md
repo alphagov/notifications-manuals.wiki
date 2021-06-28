@@ -2,18 +2,17 @@
 We use the following alerting systems:
 
 * Emails to notify-support@
-  * Elastalert (configured as part of the Logit ELK stack and stored as code in [notifications-aws](https://github.com/alphagov/notifications-aws/tree/master/logit/elastalert))
-  * Cronitor ([configured in our code](https://github.com/alphagov/notifications-api/blob/f85dad5acfa7e6da4bb64aaa82e918c114b6dd5f/app/cronitor.py))
+  * Elastalert (configured as part of the Logit ELK stack and stored as code in [notifications-aws](https://github.com/alphagov/notifications-aws/tree/master/logit/elastalert)).
+  * Cronitor ([configured in our code](https://github.com/alphagov/notifications-api/blob/f85dad5acfa7e6da4bb64aaa82e918c114b6dd5f/app/cronitor.py)).
 
 * CloudWatch Alarms (configured in our terraform code)
 * Slack
-  * Functional tests
-  * PagerDuty alerts
+  * Functional tests.
+  * PagerDuty alerts.
 
 * Zendesk tickets
   * Automated tickets from checks in the API app.
-  * Prometheus alerts sent through AlertManager. 
-    * This is tooling provided by Reliability Engineering and configured in [their repo](https://github.com/alphagov/prometheus-aws-configuration-beta/blob/master/terraform/modules/prom-ec2/alerts-config/alerts/notify-alerts.yml).
+  * Prometheus alerts sent through AlertManager (configured [in a Reliability Engineering repo](https://github.com/alphagov/prometheus-aws-configuration-beta/blob/master/terraform/modules/prom-ec2/alerts-config/alerts/notify-alerts.yml)).
 
 ## Monitoring
 
