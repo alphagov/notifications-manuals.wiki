@@ -46,7 +46,9 @@ For some of our Flask applications we have added the [gds-metrics-python](https:
 
 ### Data Source: StatsD
 
-Celery workers can't expose a `/metrics` endpoint to Prometheus, since they have no web frontend. Instead, we have a StatsD server (`notify-statsd-exporter`), which acts as an intermediary. Using StatsD as a way to get metrics into Prometheus isn't ideal, since StatsD does its own manipulation of the data. **We should only use StatsD in code run by Celery workers.**
+Celery workers can't expose a `/metrics` endpoint to Prometheus, since they have no web frontend. Instead, we have a StatsD server (`notify-statsd-exporter`), which acts as an intermediary. 
+
+Using StatsD as a way to get metrics into Prometheus isn't ideal, since StatsD does its own manipulation of the data. **We should only use StatsD in code run by Celery workers.**
 
 #### StatsD client
 
