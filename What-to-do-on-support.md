@@ -17,6 +17,8 @@ Core support hours are from 10AM to 5PM.
 
 - Monitor #govuk-notify-release for any alerts.
 
+- Monitor #govuk-notify-incident for any alerts.
+
 - Monitor Zendesk for any new or updated technical tickets.
   - We have [guidance for how we process Zendesk tickets](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview).
 
