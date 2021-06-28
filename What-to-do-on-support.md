@@ -24,6 +24,9 @@ Core support hours are from 10AM to 5PM.
 
 - Monitor your email for `*-critical` messages from Logit.
 
+- Monitor emails from users sent to notify-support@.
+  - We should encourage users to use our support form instead.
+
 - Help out with any incidents that occur.
   - Senior devs currently get all PagerDuty alerts, but may ask you to step in.
 
