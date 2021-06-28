@@ -15,17 +15,16 @@ Core support hours are from 10AM to 5PM.
 - Monitor X Gov Slack and respond to technical questions.
   - You can optionally respond to non-technical questions, or @ someone else in the team.
 
-- Monitor #govuk-notify-release for any alerts.
-
-- Monitor #govuk-notify-incident for any alerts.
+- Monitor GDS Slack for any alerts.
+  - #govuk-notify-release channel
+  - #govuk-notify-incident channel
 
 - Monitor Zendesk for any new or updated technical tickets.
   - We have [guidance for how we process Zendesk tickets](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview).
 
-- Monitor your email for `*-critical` messages from Logit.
-
-- Monitor emails from users sent to notify-support@.
-  - We should encourage users to use our support form instead.
+- Monitor emails to notify-support@
+  - Messages from Logit with `*-critical` in the subject.
+  - Messages from users (encourage them to use our support form!).
 
 - Help out with any incidents that occur.
   - Senior devs currently get all PagerDuty alerts, but may ask you to step in.
