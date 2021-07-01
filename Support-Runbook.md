@@ -7,7 +7,7 @@
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
-* [Updating letters or other notifications to technical-failure or permanent-failure](#Updating-letters-or-other-notifications-to-technical-failure-or-permanent-failure)
+* [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
 * [Update provider priority](#Update-provider-priority)
