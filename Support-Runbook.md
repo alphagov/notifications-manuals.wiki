@@ -204,7 +204,7 @@ Query to update the letter to permanent-failure
 ```psql
 UPDATE notifications
    SET notification_status = 'permanent-failure', updated_at=now()
- WHERE notification_id = 'id-of-letter';
+ WHERE id = 'id-of-letter';
 ```
 
 We will need to fix ft_billing, the table that aggregates billing data for a whole day, by service, template, etc. Before doing that you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to permanent-failure or technical-failure.
