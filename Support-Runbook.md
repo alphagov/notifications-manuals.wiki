@@ -7,7 +7,7 @@
 * [How to run tests on Concourse for a third-party PR](#How-to-run-tests-on-Concourse-for-a-third-party-PR)
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
-* [Updating letters or other notifications to technical-failure](#Updating-letters-or-other-notifications-to-technical-failure)
+* [Updating letters or other notifications to technical-failure or permanent-failure](#Updating-letters-or-other-notifications-to-technical-failure-or-permanent-failure)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
 * [Update provider priority](#Update-provider-priority)
@@ -194,18 +194,20 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
 
-## Updating letters or other notifications to technical-failure
-We have had situations where a letter can not be printed and delivered, which means we need to update the notification status of the letter to technical-failure. Any time you are altering production data make sure to have a pair.
+## Updating letters or other notifications to either technical-failure or permanent-failure
+We have had situations where a letter can not be printed and delivered, which means we need to update the notification status of the letter to either technical-failure or permanent-failure. Any time you are altering production data make sure to have a pair.
 
-Query to update the letter to technical-failure
+Whether you update the letter to technical-failure or permanent-failure depends on whether we can fix the issue for that letter or not. When DVLA tell us they can't print the letter, update it to permanent-failure
+
+Query to update the letter to permanent-failure
 
 ```psql
 UPDATE notifications
-   SET notification_status = 'technical-failure', updated_at=now()
+   SET notification_status = 'permanent-failure', updated_at=now()
  WHERE notification_id = 'id-of-letter';
 ```
 
-We will need to fix ft_billing, the table that aggregates billing data for a whole day, by service, template, etc. Before doing that you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to technical-failure.
+We will need to fix ft_billing, the table that aggregates billing data for a whole day, by service, template, etc. Before doing that you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to permanent-failure or technical-failure.
 
 Delete rows in ft_billing and re-run the task, where bst_date is the day the notification was created (make sure to take BST into account if the letter is created around 23:00 in the summer.
 
