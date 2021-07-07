@@ -20,6 +20,7 @@
 * [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
 * [Upload returned letters](#Upload-returned-letters)
+* [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 
 ## Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
@@ -495,3 +496,36 @@ The list of letters is now too long to copy in one go, we get SQS error that the
 ```bash
 split -l 2000 returned-letters.csv
 ``` 
+
+## Performance/Availability Stats Summary
+
+Every ~fortnight Caley needs single number summaries for two values:
+
+#### Platform Availability
+
+For this we need to get the X% of requests successfully processed.
+
+You'll need to log in to production AWS (`gds aws notify-prod -l`). Go to the cloudwatch insights page, and make sure you're on the region "eu-west-1".
+
+Then run the following insight query for the date range requested, against the log group `paas-api-nginx-access`.
+
+```
+fields status
+| filter request like /\/v2\/notifications/
+| stats count(*) as status_count by status
+```
+
+You'll then need to sum up all the 2xx, 3xx, 4xx results (except 499!) vs 499, 500, 502, 503 or 504, to find the percentage of failed requests. (`100 * sum_good_requests / (sum_good_requests + sum_bad_requests)`).
+
+##### Processing Performance
+
+For this we need to retrieve Y% of messages being sent within 10 seconds of request
+
+log in to the production notify-db
+
+```sql
+SELECT
+sum(messages_within_10_secs)::float / sum(messages_total)::float * 100.0
+FROM ft_processing_time 
+WHERE bst_date >= '2021-04-01';
+```
