@@ -19,6 +19,7 @@
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
+* [Upload returned letters](#Upload-returned-letters)
 
 ## Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
@@ -485,3 +486,12 @@ Notice the only difference in the queries is to mark the inbound number as inact
 ## Rotate all yearly credentials
 
 TBC but we should put in place a list of credentials that need to be rotated every year and instructions here for how to do it. An example credential that we want to rotate every year is the GOV.UK Fastly API keys
+
+## Upload returned letters
+
+On the first of every month we get a list of letter file names that have been returned. We need to upload that list using [returned letters page](https://www.notifications.service.gov.uk/platform-admin/returned-letters).
+The list of letters is now too long to copy in one go, we get SQS error that the message is too big. If you save the XLS file as CSV, then split the file with 2000 rows in each file. 
+
+```bash
+split -l 2000 returned-letters.csv
+``` 
