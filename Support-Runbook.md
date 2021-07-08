@@ -559,3 +559,5 @@ select distinct event_type from events;
  archive_user
 (8 rows
 ```
+
+It's also worth remembering that the services/{id}/history page gives us a lot of information about what changes have happened. 
