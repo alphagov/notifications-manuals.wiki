@@ -83,8 +83,6 @@ Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions 
 
 ## Platform admin
 
-**Prerequisite: they need to login with a [Yubikey](#yubikey) before they can be a Platform Admin**
-
 Invite them to the "GOV.UK Notify" service in each environment. They don't need any permissions - accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
 
 When they register their Yubikey, their login method should automatically change to `webauthn_auth`. Ask them to log out and log in again to check that this has been set up successfully.
@@ -96,7 +94,6 @@ Once they've registered their Yubikey and checked they can log in with it, you c
 select auth_type from users where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 
 update users set platform_admin = true where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
-```
 ```
 
 You may want to do this for them on Preview and Staging as well.
