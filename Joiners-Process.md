@@ -83,24 +83,23 @@ Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions 
 
 ## Platform admin
 
-Ask them to create a Notify account.
+**Prerequisite: they need to login with a [Yubikey](#yubikey) before they can be a Platform Admin**
 
-Once they've done that and got their yubikey, you should log in to the database with read_only turned off, and run:
+Invite them to the "GOV.UK Notify" service in each environment. They don't need any permissions - accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
+
+When they register their Yubikey, their login method should automatically change to `webauthn_auth`. Ask them to log out and log in again to check that this has been set up successfully.
+
+Once they've registered their Yubikey and checked they can log in with it, you can promote them to a Platform Admin. To do this, you should log in to the database with read_only turned off, and run:
 
 ```sql
+# check they are using a security key
+select auth_type from users where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
+
 update users set platform_admin = true where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 ```
-
-Then they will need to log in and add their yubikey as a security key here: https://www.notifications.service.gov.uk/user-profile.
-
-Then you will need to set their auth type as webauthn using
-
-```sql
-update users set auth_type='webauthn_auth' where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 ```
-Ask them to log out and log in again to check that this has been set up successfully.
 
-You may want to do this on more than one environment (preview, staging, production).
+You may want to do this for them on Preview and Staging as well.
 
 ## Pivotal
 
