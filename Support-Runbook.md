@@ -21,7 +21,7 @@
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
 * [Upload returned letters](#Upload-returned-letters)
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
-* [Search events table](#search_events_table)
+* [Search events table](#search-events-table)
 
 ## Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
