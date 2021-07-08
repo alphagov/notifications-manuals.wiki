@@ -21,6 +21,7 @@
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
 * [Upload returned letters](#Upload-returned-letters)
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
+* [Search events table](#search_events_table)
 
 ## Emergency Alerts runbook
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
@@ -528,4 +529,33 @@ SELECT
 sum(messages_within_10_secs)::float / sum(messages_total)::float * 100.0
 FROM ft_processing_time 
 WHERE bst_date >= '2021-04-01';
+```
+
+# Search events table
+
+If a user questions why something happened, for instance why am I no longer on a service. You can search the events table using a query like below.
+
+```psql
+select data, data ->> 'user_id' from events where event_type = 'remove_user_from_service' and data ->> 'user_id' = '7e230e3d-0f42-4594-9fd2-98cecd978058' order by created_at desc;
+```
+
+The data field in the events table is json, you can search the json for a specific attribute like user_id by using that syntax above. 
+
+### What events to do we have?
+
+Other than looking in the code for the events we save you can query for distinct event_types
+
+```psql
+select distinct event_type from events;
+          event_type           
+-------------------------------
+ sucessful_login_remember_me
+ sucessful_login
+ add_user_to_service
+ update_user_mobile_number
+ update_user_email
+ remove_user_from_service
+ change_broadcast_account_type
+ archive_user
+(8 rows
 ```
