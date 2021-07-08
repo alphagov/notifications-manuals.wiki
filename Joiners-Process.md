@@ -83,7 +83,7 @@ Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions 
 
 ## Platform admin
 
-Invite them to the "GOV.UK Notify" service in each environment. They don't need any permissions - accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
+Invite them to the "GOV.UK Notify" service in each environment, they don't need any permissions. Accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
 
 When they register their Yubikey, their login method should automatically change to `webauthn_auth`. Ask them to log out and log in again to check that this has been set up successfully.
 
