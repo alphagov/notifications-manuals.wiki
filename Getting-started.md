@@ -19,6 +19,7 @@ It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial
 
 - [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv) (recommended). 
   - Make a new environment with e.g. `pyenv virtualenv 3.6.12 notifications-admin` and use it with `pyenv local notifications-admin`.
+  - Run `echo .python-version >> ~/.gitignore` to avoid the version lockfiles turning polluting your Git diffs.
 
 - [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/latest/). 
   - Make a new environment with e.g. `mkvirtualenv notifications-admin` and use it with `workon notifications-admin`.
