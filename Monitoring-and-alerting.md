@@ -12,6 +12,7 @@ We use the following alerting systems:
 
 * Zendesk tickets
   * Automated tickets from checks in the API app.
+  * Automated tickets generated from Cyber Security team's splunk (see [Production Access](https://github.com/alphagov/notifications-manuals/wiki/Production-access) for more information)
   * Prometheus alerts sent through AlertManager (configured [in a Reliability Engineering repo](https://github.com/alphagov/prometheus-aws-configuration-beta/blob/master/terraform/modules/prom-ec2/alerts-config/alerts/notify-alerts.yml)).
 
 ## Monitoring
