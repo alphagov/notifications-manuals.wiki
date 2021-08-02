@@ -96,6 +96,8 @@ select auth_type from users where email_address = 'firstname.lastname@digital.ca
 update users set platform_admin = true where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 ```
 
+You will then need to clear the user Redis cache for this to take effect - https://www.notifications.service.gov.uk/platform-admin/clear-cache.
+
 You may want to do this for them on Preview and Staging as well.
 
 ## Pivotal
