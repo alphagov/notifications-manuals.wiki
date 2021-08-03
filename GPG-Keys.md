@@ -56,7 +56,7 @@ gpg/card> admin # expose admin commands
 gpg/card> passwd # change the PIN and the admin PIN
 ```
 
-Insert your Yubikey and then do the following:
+Now generate a new key pair on on the Yubikey:
 
 ```
 gpg --edit-card
