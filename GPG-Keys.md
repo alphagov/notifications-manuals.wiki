@@ -52,8 +52,8 @@ First you should change the default PIN for the OpenPGP applet on the Yubikey:
 ```
 gpg --edit-card
 
-gpg/card> admin # expose admin commands
-gpg/card> passwd # change the PIN and the admin PIN
+gpg/card> admin # expose admin commands / admin mode
+gpg/card> passwd # change the PIN (default is 123456) and the admin PIN (default is 12345678)
 ```
 
 Now generate a new key pair on on the Yubikey:
