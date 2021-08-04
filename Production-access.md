@@ -1,6 +1,6 @@
 ## Cyber Security alerting and the Two Eye process
 
-The GDS cyber team will be alerted every time there is production access. Because of this all actions should be approved by a second team member to make sure they are genuine. This lets cyber know it's OK. Regardless of whether the two-eye process is followed, a P1 zendesk ticket will be raised automatically detailing the action. It's up to us to triage and resolve these in a timely manner. These will wake up Unboxed too if sent out of hours, so strongly consider if what you're doing is urgent if before 9:30 or after 5:30.
+The GDS cyber team will be alerted every time there is production access. Because of this all actions should be approved by a second team member to make sure they are genuine. See the [two eye process](#triggering-the-two-eye-process) section below. This lets cyber know it's OK. If cyber get an alert, they'll check to make sure we had an appropriate two-eye sign-off. If we didn't, cyber will contact us via slack to make sure it's genuine. If the event is out of hours, they'll be woken up and then will in turn wake up unboxed to check, so strongly consider if what you're doing is urgent if before 9:30 or after 5:30.
 
 If we need to add/remove alerting or tweak the configuration (for example, filter what apps alerts get fired on), we should email Gabriel Currie/Romina Ahmad from the Cyber Security team, and they'll look at the feasibility and schedule time to do the work on it.
 
@@ -12,9 +12,10 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 - on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
   - `cf run-task`
   - `cf env`
-  - things we should never be doing manually, like pushing code or altering droplets.
+  - some other things we should never be doing manually, like pushing code or altering droplets.
+- if you add a user to any notify github team
 
-### What to do
+### Triggering the two-eye process
 
 - before you do the action, go to the #cyber-security-notifications channel in Slack
 - click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box
@@ -22,10 +23,8 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 - write a brief sentence for what are you doing, for example - going into Notify production database to manually update a record
 - pick another team member to confirm the action is not unexpected
 - once the the team member has confirmed your action, then do it!
-- Once you've done the action, a pagerduty alert will fire. You should then mark the pagerduty incident as *resolved* in the #govuk-notify-incident channel.
-  It's important to resolve, not just acknowledge, or it will suppress all future alerts.
 
-If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve. 
+If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve.
 
 
 ## Database access
