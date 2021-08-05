@@ -114,7 +114,15 @@ gpg -K
 gpg --send-keys <fingerprint>
 ```
 
-If you encounter a `General error` here, you can try using a different keyserver. To do this, change the keyserver in `~/.gnupg/dirmngr.conf` to something else e.g. `hkps://hkps.pool.sks-keyservers.net`. Then run `gpgconf --reload dirmngr`.
+If you encounter a `General error` here, you can try using a different keyserver.
+
+The keyserver should be set in `~/.gnupg/dirmngr.conf`. If you don't have this file, copy [this example dirmngr.conf](https://github.com/bfrg/gpg-guide/blob/master/dirmngr.conf) and remove the `hkp-cacert` field.
+
+Example keyservers you could use are:
+- hkps://keys.openpgp.org
+- http://keyserver.ubuntu.com
+
+Then run `gpgconf --reload dirmngr`.
 
 # Start using the key
 
