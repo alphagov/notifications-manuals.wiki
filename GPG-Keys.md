@@ -62,7 +62,10 @@ If the applet is set to generate keys of 2048 bits (check the `key attributes` f
 
 ```
 gpg --edit-card
-gpg/card> key-attr # choose RSA with a keysize of 4096 for each
+# follow the instructions for each key
+# choose a kind of RSA
+# choose a keysize of 4096
+gpg/card> key-attr
 ```
 
 Now generate a new key pair on on the Yubikey:
