@@ -62,6 +62,7 @@ If the applet is set to generate keys of 2048 bits (check the `key attributes` f
 
 ```
 gpg --edit-card
+
 # follow the instructions for each key
 # set kind to RSA
 # set keysize to 4096
