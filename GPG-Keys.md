@@ -43,7 +43,9 @@ brew install gnupg
 
 # Creating a new key
 
-Ideally we should use a Yubikey in the first instance, as this is more secure: if your Mac is compromised the keys are still safe, as they're kept on the Yubikey and never exposed in the file system.
+Ideally the keys should be created on your Yubikey in the first instance, as this is more secure. This way, if your Mac is compromised the keys are still safe as they're kept on the Yubikey and never exposed in the file system.
+
+There are also instructions here for creating them on your Mac (local file system), if it's not possible to use your Yubikey.
 
 ## Yubikey (recommended)
 
@@ -54,6 +56,13 @@ gpg --edit-card
 
 gpg/card> admin # expose admin commands / admin mode
 gpg/card> passwd # change the PIN (default is 123456) and the admin PIN (default is 12345678)
+```
+
+If the applet is set to generate keys of 2048 bits (check the `key attributes` field when you run `gpg --edit-card`), change it to 4096:
+
+```
+gpg --edit-card
+gpg/card> key-attr # choose RSA with a keysize of 4096 for each
 ```
 
 Now generate a new key pair on on the Yubikey:
@@ -77,6 +86,7 @@ Run the following:
 
 ```
 # follow the instructions
+# don't make a backup
 # set keysize to 4096
 # set expiry to 0 (never)
 gpg --full-gen-key
