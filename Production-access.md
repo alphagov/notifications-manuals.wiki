@@ -17,12 +17,12 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 
 ### Triggering the two-eye process
 
-- before you do the action, go to the #cyber-security-notifications channel in Slack
-- click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box
-- click 'Action Notification'
-- write a brief sentence for what are you doing, for example - going into Notify production database to manually update a record
-- pick another team member to confirm the action is not unexpected
-- once the the team member has confirmed your action, then do it!
+- Before you do the action, go to the #cyber-security-notifications channel in Slack.
+- Click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box.
+- Click 'Action Notification'.
+- Write a brief sentence for what are you doing, for example - going into Notify production database to manually update a record. **Include the exact name of the app if you're using SSH**, to avoid any ambiguity.
+- Pick another team member to confirm the action is not unexpected.
+- Once the the team member has confirmed your action, then do it!
 
 If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve.
 
