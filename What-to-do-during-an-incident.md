@@ -22,6 +22,8 @@ Once the incident report is in a good state and we understand the nature of the 
 
 2. Comms lead to update [Statuspage](https://manage.statuspage.io/) if necessary.
 
+Once the incident is over, the incident lead should schedule a meeting to review the report.
+
 ## Guidance and links
 
 - [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
