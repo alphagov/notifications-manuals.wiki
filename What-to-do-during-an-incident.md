@@ -11,6 +11,8 @@
 - Scribe to put notes in a google doc and share an open link in Slack to the document so other teams can follow along
 
 ## Guidance and links
+
+- [Old incident management process (contains useful emails)](https://docs.google.com/document/d/1Gz_hNbafNAN5CgSgit08PDEmUlPLaBziHkDevM3jOuM/edit)
 - [Support runbook](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook)
 - [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
 - [Previous incidents](https://drive.google.com/drive/folders/0BwAZXqVzWPShSUlxLWprZ1g3SDA)
