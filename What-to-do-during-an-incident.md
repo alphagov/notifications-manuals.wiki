@@ -11,7 +11,11 @@ It's better to assume something is an incident and start documenting it early. I
    - The comms lead should ensure events are well documented in an incident report.
    - If an incident is severe or high profile, ask a PM or designer to help with public comms.
 
-2. Comms lead to begin note taking in a Google Doc and share in #govuk-notify-incident.
+2. Comms lead to begin note taking in a Google Doc and share in #govuk-notify-incident:
+
+   - [Previous incidents](https://drive.google.com/drive/folders/0BwAZXqVzWPShSUlxLWprZ1g3SDA)
+   - [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
+
 3. Start a huddle in #govuk-notify-incident and invite relevant team members:
    - Only the comms lead and the incident lead _need_ to be in the huddle.
    - Other people can listen in for info or if one of the incident people asks for help.
@@ -29,5 +33,3 @@ Once the incident is over, the incident lead should schedule a meeting to review
 ## Guidance and links
 
 - [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
-- [Previous incidents](https://drive.google.com/drive/folders/0BwAZXqVzWPShSUlxLWprZ1g3SDA)
-- [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
