@@ -12,7 +12,9 @@ It's better to assume something is an incident and start documenting it early. I
    - If an incident is severe or high profile, ask a PM or designer to help with public comms.
 
 2. Comms lead to begin note taking in a Google Doc and share in #govuk-notify-incident.
-3. Start a huddle in #govuk-notify-incident and invite relevant team members.
+3. Start a huddle in #govuk-notify-incident and invite relevant team members:
+   - Only the comms lead and the incident lead _need_ to be in the huddle.
+   - Other people can listen in for info or if one of the incident people asks for help.
 
 Once the incident report is in a good state and we understand the nature of the incident and the impact:
 
