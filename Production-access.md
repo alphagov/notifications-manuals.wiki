@@ -20,7 +20,10 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 - Before you do the action, go to the #cyber-security-notifications channel in Slack.
 - Click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box.
 - Click 'Action Notification'.
-- Write a brief sentence for what are you doing, for example - going into Notify production database to manually update a record. **Include the exact name of the app if you're using SSH**, to avoid any ambiguity.
+- Write a brief sentence for what are you doing:
+   - **Connecting to Notify DB with write access** e.g. to update a record.
+   - **SSHing onto <exact app name>** e.g. to run a manual task.
+   - **Assume Admin role in Notify / Broadcasts AWS** e.g. to run Terraform.
 - Pick another team member to confirm the action is not unexpected.
 - Once the the team member has confirmed your action, then do it!
 
