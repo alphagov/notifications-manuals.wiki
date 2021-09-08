@@ -22,6 +22,10 @@ Add them to [our shared GOV.UK Notify folder](https://drive.google.com/drive/fol
 
 Add the new joiner to Notify slack channels, and the x-gov slack channel. It may also be useful for them to join the Unboxed Slack channel. If so, you will need to ask someone from Unboxed to invite them.
 
+## Trello
+
+.. 
+
 ## Yubikey
 
 They need to get a Yubikey to use as an hardware token. Instructions on how to get a yubikey, how to use it and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
@@ -131,6 +135,22 @@ We have limited seats (currently 10) on our StatusPage. Historically, we use Sta
 
 - Tell people about a technical incident with Notify. If the new joiner is likely to be a comms lead on future incidents, then they'll need access (or someone else will have to update StatusPage on their behalf).
 - Tell people about issues with our providers, such as delays with sending letters. If the new joiner is going to be liaising with our providers, they'll need access - often this falls to developers on support.
+
+## Google Analytics (optional)
+
+...
+
+## Splunk (optional)
+
+...
+
+## Twilio
+
+...
+
+## SMS registry
+
+...
 
 ## Let new developer know everything is set up for them
 
