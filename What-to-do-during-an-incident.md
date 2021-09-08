@@ -1,6 +1,8 @@
 ## Security incidents
 
-TODO
+You should follow the normal procedure below but you should also inform the Cyber Security team as per https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/we-are-gds/delivery-and-support/technology-operations/cyber-security/how-to-report-a-cyber-security-incident
+
+You may also need to involve GDS Information Assurance and GDS Privacy teams.
 
 ## Normal incidents
 
@@ -9,12 +11,12 @@ It's better to assume something is an incident and start documenting it early. I
 1. Nominate an incident lead and comms lead and write their names in slack:
    - The incident lead should prioritise technical investigation and fixes.
    - The comms lead should ensure events are well documented in an incident report.
-   - If an incident is severe or high profile, ask a PM or designer to help with public comms.
+   - If an incident is severe or high profile, ask a product manager or designer to help with public comms.
 
 2. Comms lead to begin note taking in a Google Doc and share in #govuk-notify-incident:
 
-   - [Previous incidents](https://drive.google.com/drive/folders/0BwAZXqVzWPShSUlxLWprZ1g3SDA)
    - [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
+   - [Previous incidents](https://drive.google.com/drive/folders/0BwAZXqVzWPShSUlxLWprZ1g3SDA)
 
 3. Start a huddle in #govuk-notify-incident and invite relevant team members:
    - Only the comms lead and the incident lead _need_ to be in the huddle.
@@ -23,7 +25,7 @@ It's better to assume something is an incident and start documenting it early. I
 Once the incident report is in a good state and we understand the nature of the incident and the impact:
 
 1. Comms lead to notify GDS stakeholders about the incident:
-   - Send a link to the incident report to the "Government as a Platform incidents" group.
+   - Send a link to the incident report to the "Government as a Platform incidents" group. You should assume the readers have minimal knowledge of Notify so make sure in your email you are clear about if and what the user impact is in plain english.
    - Send a link to the incident report to notify-support@ for reference.
 
 2. Comms lead to update [Statuspage](https://manage.statuspage.io/) if necessary.
