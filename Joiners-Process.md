@@ -24,7 +24,7 @@ Add the new joiner to Notify slack channels, and the x-gov slack channel. It may
 
 ## Trello
 
-.. 
+We have a team workspace for Trello. Any team member should be able to invite you at https://trello.com/gds_govuk_notify/members
 
 ## Yubikey
 
