@@ -1,6 +1,8 @@
 # Notify Support Compendium
 
-Information relating to Notify Support can be found in the [Notify Support Compendium](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/). This includes our internal guidance and current Zendesk macros.
+Information relating to Notify Support can be found in the [Notify Support Compendium](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/).
+
+This includes our internal guidance and current Zendesk macros.
 
 # Overview
 
