@@ -1,6 +1,5 @@
 - [Reset MFA](#reset-mfa)
 - [Give more permissions to a user](#give-more-permissions-to-a-user)
-- [Set up email authentication for a service](#set-up-email-authentication-for-a-service)
 
 ## Reset MFA
 
@@ -28,7 +27,3 @@ Best wishes,
 
 2. wait a week
 3. if no one replies, then give requested permission to the user
-
-## Set up email authentication for a service
-
-TODO. We have the macro but what other further checks do we need
