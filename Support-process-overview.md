@@ -30,3 +30,9 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
 
 - **Use the "on-hold" status for tickets with planned work**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work. (If you want to see all "on-hold" tickets, you'll need to skip to the last page of the view in Zendesk.)
+
+# Old support site
+
+- https://alphagov.github.io/notify-support/
+
+- https://github.com/alphagov/notify-support
