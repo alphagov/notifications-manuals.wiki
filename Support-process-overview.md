@@ -13,7 +13,9 @@ A Zendesk ticket is created when a user:
 
 We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385).
 
-The developer on support prioritises technical issues and questions. Product and delivery managers prioritise all other queries.
+The developer on support prioritises technical issues and questions.
+
+Product and delivery managers prioritise all other queries.
 
 We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
 
