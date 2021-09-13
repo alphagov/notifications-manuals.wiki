@@ -3,8 +3,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 
 ## Support
 
-* [Support process overview](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview)
-* [Old support site](https://github.com/alphagov/notify-support)
+* [Overview of Notify Support](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview)
 
 ## Technical Support
 
