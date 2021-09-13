@@ -1,8 +1,6 @@
 # Notify Support Compendium
 
-Information relating to Notify Support can be found in the '[Notify Support Compendium](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/)'.
-
-This includes our internal guidance and current Zendesk macros.
+Information relating to Notify Support can be found in the [Notify Support Compendium](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/). This includes our internal guidance and current Zendesk macros.
 
 # Overview
 
@@ -11,23 +9,9 @@ A Zendesk ticket is created when a user:
 - Submits our [support form](https://www.notifications.service.gov.uk/support)
 - Requests a change, such as a branding or go-live request
 
-We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385). **PMs and DMs** prioritise **1st** and **2nd** line tickets, **developers** prioritise **3rd** line tickets. Tickets are roughly grouped into "lines" as follows:
+We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385).
 
-- **1st line** - these are general questions about Notify. Examples:
-
-  - Features Notify supports (or not).
-  - Questions about pricing and eligibility.
-
-- **2nd line** - these are standard actions that require admin access. Examples:
-
-  - Requests to go live.
-  - Branding requests.
-  - Billing and Purchase Order (PO) queries.
-
-- **3rd line** - these are technical issues or questions. Examples:
-
-  - Problems using Notify.
-  - Questions about using the API.
+The developer on support prioritises technical issues and questions. Product and delivery managers prioritise all other queries.
 
 We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
 
