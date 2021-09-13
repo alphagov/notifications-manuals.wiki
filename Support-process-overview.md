@@ -29,9 +29,7 @@ We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk
   - Problems using Notify.
   - Questions about using the API.
 
-We try to add tags to each ticket we work on. See here for [Zendesk tags we use](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U). This helps us analyse the tickets we get, to see how we can improve support. Standard tickets (like branding requests) should have tags set automatically.
-
-We have runbooks for [technical](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook) and [non-technical](https://github.com/alphagov/notifications-manuals/wiki/Non-technical-support-runbook) support, as well as [Zendesk macros](https://govuk.zendesk.com/agent/admin/macros?active=true&group_id=360000036529&page=1&per_page=100&sort_by=position) to make it easy for us to consistently give users a high quality response. If you want to change a macro, make a Google Doc with your proposed changes.
+We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
 
 # Rules of thumb
 
@@ -41,10 +39,6 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 
 - **Use the "pending" status if you ask a question**. This moves the ticket out of the way, until the user replies with the info we need.
 
-- **Assign yourself to tickets you alone will work on**. This makes it easy for other people on support to see which tickets they do/n't need to look at. You should **unassign** yourself if you're no longer working on a ticket.
-
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
-
-- **Don't assume you've solved their problem**. Unless it's a standard action like changing service branding, or the user has said they're happy, leave a ticket as "pending" and invite them to let you know if they have any other questions. It's frustrating to get a "we've solved your problem" spiel if there's more to discuss.
 
 - **Use the "on-hold" status for tickets with planned work**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work. (If you want to see all "on-hold" tickets, you'll need to skip to the last page of the view in Zendesk.)
