@@ -127,7 +127,7 @@ Include new joiner's full email and what Zendesk groups they need to be added to
 
 ## Pagerduty (optional)
 
-...
+We have limited seats on Pagerduty. Pagerduty accounts are managed centrally by GDS. Generally as a new joiner you won't need an account for Pagerduty. After a while of being on the team you may end up being asked to get an account as part of helping support Notify.
 
 ## StatusPage (optional)
 
@@ -142,11 +142,11 @@ We have limited seats (currently 10) on our StatusPage. Historically, we use Sta
 
 ## Splunk (optional)
 
-...
+We are currently trying to avoid using Splunk or requiring access to it as we already have several logging tools. If you do want access then speak to David.
 
 ## Twilio
 
-...
+You don't need to be added to our Twilio account. We use a shared account for it generally instead.
 
 ## SMS registry
 
