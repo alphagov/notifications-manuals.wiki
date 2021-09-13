@@ -1,3 +1,9 @@
+# Notify Support Compendium
+
+Information relating to Notify Support can be found in the '[Notify Support Compendium](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/)'.
+
+This includes our internal guidance and current Zendesk macros.
+
 # Overview
 
 A Zendesk ticket is created when a user:
@@ -26,18 +32,6 @@ We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk
 We try to add tags to each ticket we work on. See here for [Zendesk tags we use](https://docs.google.com/spreadsheets/d/11kEAGj9mKsgtMpzNskZmzgM4gVpGLMfGjCTmHkhPO7U). This helps us analyse the tickets we get, to see how we can improve support. Standard tickets (like branding requests) should have tags set automatically.
 
 We have runbooks for [technical](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook) and [non-technical](https://github.com/alphagov/notifications-manuals/wiki/Non-technical-support-runbook) support, as well as [Zendesk macros](https://govuk.zendesk.com/agent/admin/macros?active=true&group_id=360000036529&page=1&per_page=100&sort_by=position) to make it easy for us to consistently give users a high quality response. If you want to change a macro, make a Google Doc with your proposed changes.
-
-# Zendesk macros
-
-[Link to all Notify macros in Zendesk](https://govuk.zendesk.com/agent/admin/macros?active=true&group_id=360000036529&page=1&per_page=100&sort_by=position). 
-
-All macros begin with `GOV.UK Notify::`, so they appear in a `GOV.UK Notify` group when you click on "Apply macro". Having the macros in a group makes them easier to browse, as it separates them from ones that aren't related to our team.
-
-Our macros are only available to the `3rd Line--Notify Support` Zendesk group (this is the only Zendesk group for Notify). This means they don't clutter up the view of macros for other teams, and it's easy for us to list them all (link above).
-
-Only certain people in the team have permission to edit the macros. Ask in Slack if you want to update one of them. We should draft changes to a macro in a disposable Google doc, so it's easy for people to comment on the proposal.
-
-[Link to legacy Google Doc with out-of-date replies](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit)
 
 # Rules of thumb
 
