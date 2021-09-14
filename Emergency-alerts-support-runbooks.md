@@ -1,4 +1,4 @@
-# Emergency Alerts Support Runbooks
+# Emergency alerts support runbooks
 
 Support tasks for Emergency Alerts are described in [the runbook](https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit?usp=sharing) in our team drive. 
 
