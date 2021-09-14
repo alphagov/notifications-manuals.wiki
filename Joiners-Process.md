@@ -32,12 +32,17 @@ They need to get a Yubikey to use as an hardware token. Instructions on how to g
 
 ## Github teams
 
-You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). Becca is on this list. You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
+Even those not contributing code will need a Github account.
 
+You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). David and Becca are on this list.
+
+You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
+
+- `notify-wiki-editors` - if they should not contribute code but should be able to edit the team wiki
 - `notify` - if they should contribute code
 - `notify-deployers` - if they should deploy code
 
-Depending on their role, they may also need to be added to `notify-deployment-pipeline-admins`. This enables them to edit deployment pipelines and merge PRs on certain restricted repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra).
+Depending on their role, they may also need to be added to `notify-infra-deployers`. This enables them to edit deployment pipelines and merge PRs on certain restricted repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra).
 
 This can be done by David, Becca and Leo.
 
