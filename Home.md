@@ -15,7 +15,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Production access](Production-access)
 * [Logging](Logging)
 * [Monitoring and Alerting](Monitoring-and-alerting)
-* [Emergency Alerts Support Runbooks](Emergency-alerts-support-runbooks)
+* [Emergency alerts support runbooks](Emergency-alerts-support-runbooks)
 
 ## Developer resources
 
