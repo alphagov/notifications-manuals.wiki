@@ -80,16 +80,6 @@ Invite the user by adding them here: https://grafana-paas.cloudapps.digital/org/
 
 Instructions found in the [AWS accounts section of this team manual](aws-accounts)
 
-## Ansible / SSH access to EC2 instances
-
-You'll need to add their SSH key to https://github.com/alphagov/notifications-aws/tree/master/ansible/files/ssh_keys, 
-and then create a user account for them here: https://github.com/alphagov/notifications-aws/blob/master/ansible/inventory/group_vars/all/main.yml
-([details in this commit](https://github.com/alphagov/notifications-aws/commit/6223ccd2813faaf14698684b1912d9f5f96e7b87#diff-e6dea753310ded2c91bd18060943c9aa08184269d640224329f8867cc9896d8f)).
-
-You'll then need to redeploy jobs in Ansible pipelines on all environments (bastion, ftp server, paas proxy and egress proxy).
-
-Test it works by asking them to SSH into the "bastion" jumpboxes ([instructions are here](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#ssh-into-one-of-our-ec2-instances)).
-
 ## Platform admin
 
 Invite them to the "GOV.UK Notify" service in each environment, they don't need any permissions. Accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
