@@ -209,8 +209,9 @@ UPDATE notifications
    SET notification_status = 'permanent-failure', updated_at=now()
  WHERE id = 'id-of-letter';
 ```
+Don't forget to check if you need to fix ft_billing. If a letter is less than four days old you will still need to update ft_billing if it is the only letter in its row in ft_billing (i.e. when you look at the row it is included in in the ft_billing table, the notifications_sent column shows a value of 1). If this is the case, we can just delete the row - it will get re-built by the nightly task.
 
-We will need to fix ft_billing, the table that aggregates billing data for a whole day, by service, template, etc. Before doing that you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to permanent-failure or technical-failure.
+Otherwise, you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to permanent-failure or technical-failure.
 
 Delete rows in ft_billing and re-run the task, where bst_date is the day the notification was created (make sure to take BST into account if the letter is created around 23:00 in the summer.
 
