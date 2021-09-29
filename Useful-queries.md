@@ -63,6 +63,17 @@ and bst_date < '2020-11-01'
 group by provider;
 ```
 
+## Number of total letters sent and cost for time period
+```
+select bst_date, postage, rate as cost_per_letter, sum(notifications_sent) as num_letters, rate * sum(notifications_sent) as total_cost
+from ft_billing
+where notification_type = 'letter' 
+and bst_date >= '2021-04-01'
+and bst_date <= '2021-06-30'
+group by bst_date, postage, rate
+order by bst_date, postage, rate;
+```
+
 ## The free allowance and number of billable units used per service 
 (This example is for the start of the 2020 financial year to yesterday)
 ```sql
