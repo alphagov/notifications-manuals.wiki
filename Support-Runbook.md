@@ -182,7 +182,7 @@ Once the tasks on the ftp application are complete you can run the query again, 
 
 We no longer manually set letters to `technical-failure`. Any letter that cannot be printed should be set to `permanent-failure`.
 
-1. First update the letter to `permanent-failure`
+1. **First update the letter to `permanent-failure`**
 
 ```psql
 UPDATE notifications
@@ -190,7 +190,7 @@ UPDATE notifications
  WHERE id = 'id-of-letter';
 ```
 
-2. Check if you need to manually delete from the `ft_billing` table
+2. **Check if you need to manually delete from the `ft_billing` table**
 
 Our task to compute rows in `ft_billing` will only create or update rows. It won't delete a row or update it to represent "£0.00". We need to check the row in `ft_billing` associated with the notification that failed.
 
@@ -202,7 +202,7 @@ and bst_date = 'date-letter-was-sent';
 
 If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
 
-3. Check if you need to manually regenerate the row in `ft_billing`
+3. **Check if you need to manually regenerate the row in `ft_billing`**
 
 You can skip this step is you deleted a row in the previous step. There's nothing more to do. Otherwise...
 
