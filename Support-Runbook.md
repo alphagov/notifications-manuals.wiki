@@ -212,7 +212,7 @@ You can skip this step is you deleted a row in the previous step. There's nothin
 
 We automatically recompute all the rows in `ft_billing` for the last 4 days every day around midnight. This means that if the notification was created in the previous 3 days, then the row in `ft_billing` will automatically get updated when the nightly task runs (make sure to take BST into account if the letter is created around 23:00 in the summer).
 
-Otherwise, you will need to re-run the billing task manually. **However**, first you need to make sure all the notifications for that day are in the same table: if the notification exceeds the retention period, then you will need to wait a day for it to be archived into the `notifications_history` table with all the others.
+Otherwise, you will need to re-run the billing task manually. **However**, first you need to make sure all the notifications for that day are in the same table: if the notification exceeds the retention period, then you will need to wait a day for it to be archived into the `notifications_history` table with all the others for that day.
 
 To re-run the billing task for a particular day:
 
