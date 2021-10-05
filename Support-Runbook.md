@@ -179,34 +179,38 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
 
 ## Updating letters or other notifications to either technical-failure or permanent-failure
-We have had situations where a letter can not be printed and delivered, which means we need to update the notification status of the letter to either technical-failure or permanent-failure. Any time you are altering production data make sure to have a pair.
 
-Whether you update the letter to technical-failure or permanent-failure depends on whether we can fix the issue for that letter or not. When DVLA tell us they can't print the letter, update it to permanent-failure
+We no longer manually set letters to `technical-failure`. Any letter that cannot be printed should be set to `permanent-failure`.
 
-Query to update the letter to permanent-failure
+1. First update the letter to `permanent-failure`
 
 ```psql
 UPDATE notifications
    SET notification_status = 'permanent-failure', updated_at=now()
  WHERE id = 'id-of-letter';
 ```
-Don't forget to check if you need to fix ft_billing. If a letter is less than four days old you will still need to update ft_billing if it is the only letter in its row in ft_billing (i.e. when you look at the row it is included in in the ft_billing table, the notifications_sent column shows a value of 1). If this is the case, we can just delete the row - it will get re-built by the nightly task.
 
-Otherwise, you'll need to check if today is after the data retention for the service. If this has happened 7 days after the letter was created it is possible some of the notifications have been purged and moved to notification_status. If that is the case you'll need to follow the instructions below the day after you've updated the notifications to permanent-failure or technical-failure.
+2. Check if you need to manually delete from the `ft_billing` table
 
-Delete rows in ft_billing and re-run the task, where bst_date is the day the notification was created (make sure to take BST into account if the letter is created around 23:00 in the summer.
-
-Make a copy of the relevant rows from the ft_billing table before you delete them.
+Our task to compute rows in `ft_billing` will only create or update rows. It won't delete a row or update it to represent "£0.00". We need to check the row in `ft_billing` associated with the notification that failed.
 
 ```psql
-CREATE TABLE back_up_ft_billing_15_10_20 AS (SELECT * FROM ft_billing WHERE bst_date = '2020-10-15');
+select * from ft_billing
+where service_id = 'id-of-service'
+and bst_date = 'date-letter-was-sent';
 ```
 
-```psql
-delete from ft_billing
-where bst_date = '2020-10-15'
-and notification_type = 'letter';
-```
+If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
+
+3. Check if you need to manually regenerate the row in `ft_billing`
+
+You can skip this step is you deleted a row in the previous step. There's nothing more to do. Otherwise...
+
+We automatically recompute all the rows in `ft_billing` for the last 4 days every day around midnight. If the notification was created within this time then the row in `ft_billing` will automatically get updated when the nightly task runs (make sure to take BST into account if the letter is created around 23:00 in the summer).
+
+Otherwise, you will need to re-run the billing task manually. **However**, first you need to make sure all the notifications for that day are in the same table, which depends on the service's retention period. If the notification exceeds the retention period, then you will need to wait a day for it to be archived into the `notifications_history` table with all the others.
+
+To re-run the billing task for a particular day:
 
 ```bash
 cf ssh notify-delivery-worker-reporting
@@ -214,33 +218,7 @@ cf ssh notify-delivery-worker-reporting
 flask shell
 from app.celery.reporting_tasks import create_nightly_billing_for_day
 create_nightly_billing_for_day.apply_async(kwargs={"process_day": "2020-10-15"}, queue="reporting-tasks")
-```
-
-Re-run the query to check billing.
-```psql
-SELECT *
-  FROM ft_billing
- WHERE bst_date = '2020-10-15'
-   AND service_id = 'notification.service'
-   AND template_id = 'notification.template_id';
-```
-
-Compare to back up table
-```psql
-SELECT *
-  FROM back_up_ft_billing
- WHERE bst_date = '2020-10-15'
-   AND service_id = 'notification.service'
-   AND template_id = 'notification.template_id';
-```
-
-Drop the back up table once you are happy with the results. PLEASE be careful and double/triple check you have the right table name.
-
-```psql
-DROP TABLE back_up_ft_billing;
-```
-
-Any time you are altering production data make sure to have a pair. 
+``` 
 
 ## Log into the DB as a particular postgres user
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
