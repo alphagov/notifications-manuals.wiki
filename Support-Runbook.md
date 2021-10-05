@@ -192,7 +192,9 @@ UPDATE notifications
 
 2. **Check if you need to manually delete from the `ft_billing` table**
 
-The task to compute rows in `ft_billing` will only create or update rows. It won't delete a row or update it to represent "£0.00". We need to check the row in `ft_billing` associated with the notification that failed.
+The task to compute rows in `ft_billing` will only create or update rows. It won't delete a row or update it to represent "£0.00" if it was only associated with one notification.
+
+Query the row in `ft_billing` associated with the notification that failed:
 
 ```psql
 select * from ft_billing
