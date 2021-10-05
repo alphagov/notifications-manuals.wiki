@@ -180,7 +180,9 @@ Once the tasks on the ftp application are complete you can run the query again, 
 
 ## Updating letters or other notifications to either technical-failure or permanent-failure
 
-We no longer manually set letters to `technical-failure`. Any letter that cannot be printed should be set to `permanent-failure`.
+We no longer manually set letters to `technical-failure`. 
+
+Any letter that cannot be printed should be set to `permanent-failure`.
 
 1. **First update the letter to `permanent-failure`**
 
