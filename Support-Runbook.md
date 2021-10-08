@@ -7,6 +7,7 @@
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
+* [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
 * [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
 * [Update provider priority](#Update-provider-priority)
@@ -223,6 +224,22 @@ flask shell
 from app.celery.reporting_tasks import create_nightly_billing_for_day
 create_nightly_billing_for_day.apply_async(kwargs={"process_day": "2020-10-15"}, queue="reporting-tasks")
 ``` 
+
+## Letter ack file does not contain all zip files sent
+
+We get this error if DVLA does not respond with acknowledgment files for every zip that we sent out the previous evening. The check runs at 11pm every evening. DVLA send these files automatically over to us - if the responses they send don't match the zip files we sent out they may have missed some of our letters despite the FTP succeeding.
+
+To check:
+
+* Log into production S3
+* Check the `notifications.service.gov.uk-ftp` bucket, add a filter prefix of `NOTIFY.YYYY-MM-DD` with yesterday's date in to filter for zip files sent that day, and count how many have been sent
+* Check the `production-letters-pdf` bucket, in the `YYYY-MM-DD/zips_sent/` folder, and count how many files are present in that folder.
+  - If the two counts match, the zip files did send properly and no further work needs to be done.
+  - If the two counts are different, you'll need to email DVLA and ask what happened, and possibly re-send those letters, which may involve:
+    + Extracting the names of all the letters out of the affected txt files in the zips_sent folder (ie: those files that didn't get sent)
+    + Setting those letters to created in the database
+    + Let those letters go out in the next evening's batch, or re-triggering the collate task to re-send them if we need to do so promptly.
+    + Update this manual to note exactly what you did.
 
 ## Log into the DB as a particular postgres user
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
