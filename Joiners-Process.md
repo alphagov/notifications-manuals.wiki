@@ -22,7 +22,7 @@ Add them to [our shared GOV.UK Notify folder](https://drive.google.com/drive/fol
 
 Add the new joiner to Notify slack channels, and the x-gov slack channel. It may also be useful for them to join the Unboxed Slack channel. If so, you will need to ask someone from Unboxed to invite them.
 
-They should also go to 'Edit profile' and set their display name in x-gov slack to be `Full name – GOV.UK Notify` to match all our other team members.
+They should also go to 'Edit profile' and set their display name in x-gov slack to be `Full name - GOV.UK Notify` to match all our other team members.
 
 ## Trello
 
