@@ -41,6 +41,8 @@ We have two stubs:
 
 The repositories include information on how to swap them in on staging.
 
+**WARNING:** switching to stubs will mean anyone using the Staging environment won't be able to sign in. This could have an impact on Mobile Network Operators (MNOs), who use Staging to run cell broadcast tests. If you need to switch to stubs, you should identify MNO services - currently they all have "test" or "operator" in their names - and email their team members.
+
 #### Logit stacks
 
 Because we will be sending many logs to logit during these tests, you may need to upgrade the size of our logit stack for staging whilst doing the load testing.
