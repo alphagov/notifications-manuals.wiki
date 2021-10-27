@@ -61,8 +61,22 @@ Because we will be sending many logs to logit during these tests, you may need t
 
 ### Running performance tests from the load test box
 
-we've sometimes done these in the past via crontab - you can use `crontab -e` from the load test box to see what's going on.
-This is best if you want to quit the shell and go about your day, or schedule, say, a long test over the weekend. The `%4` at the end of each line is to let crontab select the 4th option in the interactive prompt.
+The simulation needs a `simulation.conf` file in order to run. You can copy and edit [the default config](https://github.com/alphagov/notifications-performance-tests/blob/master/simulation_example.conf) or copy an existing profile on the machine (if there is one) e.g. `cp simulation_uk_gov.conf simulation.conf`. If you're making a new profile you'll need to populate all the missing values manually. 
+
+If you're running a long load test then you may lose connection to the box. To ensure the load tests keep running, use `screen` e.g.
+
+```
+screen
+... # normal load test stuff
+Ctrl+A Ctrl+D # background process
+
+screen -x # come back later on
+exit # quit the screen
+```
+
+You can also schedule load tests using Cron: run `crontab -e` from the load test box to see what's going on. Note: the `%4` at the end of each line is to let crontab select the 4th option in the interactive prompt.
+
+ 
 
 If you want to run manually, you can copy one of those commands and run them from within the `~/notifications-performance-tests` folder on the load tests box. There may be a variety of pre-made simulation config files on the box based on simulating key Notify users traffic loads. If none of them suit, you can create your own. You can define which one is run by setting the `SIMULATION_CONF` environment variable, for example:
 
