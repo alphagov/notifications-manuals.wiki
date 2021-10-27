@@ -39,7 +39,7 @@ We have two stubs:
 * https://github.com/alphagov/notifications-sms-provider-stub
 * https://github.com/alphagov/notifications-email-provider-stub
 
-The repositories include information on how to swap them in on staging.
+The repositories include information on how to swap them in on staging. Both stubs also simulate delivery receipts, so functional tests will continue to pass once you switch API to use them.
 
 **WARNING:** switching to stubs will mean anyone using the Staging environment won't be able to sign in. This could have an impact on Mobile Network Operators (MNOs), who use Staging to run cell broadcast tests. If you need to switch to stubs, you should identify MNO services - currently they all have "test" or "operator" in their names - and email their team members.
 
@@ -75,12 +75,6 @@ exit # quit the screen
 ```
 
 You can also schedule load tests using Cron: run `crontab -e` from the load test box to see what's going on. Note: the `%4` at the end of each line is to let crontab select the 4th option in the interactive prompt.
-
- 
-
-If you want to run manually, you can copy one of those commands and run them from within the `~/notifications-performance-tests` folder on the load tests box. There may be a variety of pre-made simulation config files on the box based on simulating key Notify users traffic loads. If none of them suit, you can create your own. You can define which one is run by setting the `SIMULATION_CONF` environment variable, for example:
-
-`SIMULATION_CONF=simulation_govuk.conf make run`
 
 ### Viewing results
 
