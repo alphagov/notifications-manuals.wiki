@@ -1,3 +1,4 @@
+* [Changing service rate limits](#Changing-service-rate-limits)
 * [Emergency alerts runbook](#Emergency-alerts-runbook)
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
@@ -23,11 +24,32 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 * [Search events table](#search-events-table)
 
+## Changing service rate limits
+
+Based on [decisions made in a team discussion](https://docs.google.com/document/d/1gY5F8H5T4V-Lto4560kc5pkpR6Fb-8P4jaEnUCJFygA/edit#).
+
+Any request to increase a rate limit should be posted in Slack to allow the team to comment. You don’t have to wait for comments from the team or further information from the service if the request is about email or SMS and:
+
+* The messages are time-critical e.g. MFA, Covid results.
+* The service has started getting 429 responses and can’t handle them (yet).
+* The service wants to increase their daily limit to 5M or below.
+
+If the requested increase is not specific (e.g. if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% on the default limit e.g. 3000/min => 4500/min.
+
+After taking any immediate action (see above) you should ask the service how long they need the new limits and why. Make the increase temporary if possible. You only have to wait for comments from the team if the increase is for longer than a month. 
+
+All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set “Type” to “Task” and “Due date” to when it should expire, then document the previous limits in an internal note, and submit as “Pending”.
+
+It’s worth checking we’re still within our capacity:
+
+* Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M).
+* SMS: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M).
+
 ## Emergency Alerts runbook
+
 https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
 
 Contains runbook plays for everything to do with emergency alerts. Private due to contact details in there.
-
 
 ## Replay notification callbacks
 
