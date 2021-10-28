@@ -7,7 +7,7 @@ Normally, we run load tests on staging, from an EC2 instance (so that we know ra
 
 ### Making staging look like prod
 
-Staging is much smaller than prod. Normally for load tests, we make staging look as close to live as possible.
+Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible. In particular, we often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscalar catches up.
 
 #### PaaS isolation segment
 
@@ -23,7 +23,7 @@ In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifica
 
 #### Database
 
-decide whether to upgrade the DB. staging is on medium-11, which only supports 500 connections (you can see plans here: cf marketplace -e postgres)
+Decide whether to upgrade the DB. staging is on `medium-11`, which only supports 500 connections. Anecdotally, you will need more than this if you're load testing at 800+ requests per second. You can see plans here: `cf marketplace -e postgres`.
 
 ```sh
 export NOTIFY_DB_GUID=$(cf service notify-db --guid)
