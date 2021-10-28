@@ -35,7 +35,7 @@ Reliability Engineering provide Prometheus for us to use at https://prom-1.monit
 
 Platform metrics for apps and services are provided by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). We only deploy one of these, called the `notify-metric-exporter`, as it provides metrics from all PaaS spaces. This has been done manually and this infrastructure is not yet managed in code.
 
-The paas-prometheus-exporter gives us metrics such as CPU, memory, disk space, requests counts and request times for our applications. It also provides database metrics such as CPU, DB connections and IO for our databases. **For any exporter or application that we wish to have it's metrics scraped then you need to bind that app to the `gds-prometheus` service in PaaS.**
+The paas-prometheus-exporter gives us metrics such as CPU, memory, disk space, requests counts and request times for our applications. It also provides database metrics such as CPU, DB connections and IO for our databases. **For any exporter or application that we wish to have it's metrics scraped then you need to bind that app to the `notify-prometheus` service in PaaS**: `cf bind-service <app> notify-prometheus`.
 
 #### Database level metrics provided by the `prometheus-postgres-exporter`
 
