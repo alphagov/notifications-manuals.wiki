@@ -100,10 +100,8 @@ You can also schedule load tests using Cron: run `crontab -e` from the load test
 
 After a performance test is finished, a timestamped folder is created containing an html based report. Download the folder by running the following command from a local bash shell (not inside the ssh)
 ```sh
-scp -i ~/.ssh/id_perf_tests -r ubuntu@$PUBLIC_IP_ADDRESS:~/notifications-performance-tests/results/$RESULTS_FOLDER ~/Downloads/perf-test-results
+scp -i ~/.ssh/id_perf_tests -r ubuntu@$LOAD_TEST_BOX:~/notifications-performance-tests/results/$RESULTS_FOLDER ~/Downloads/perf-test-results
 ```
-
-If you have several to download you can use glob patterns if you put quotes round the `-r` argument. For example, to download everything for October the 29th, run `scp -i ~/.ssh/id_perf_tests -r 'ubuntu@$PUBLIC_IP_ADDRESS:/home/ubuntu/notifications-performance-tests/results/*20201029*' ~/Downloads`
 
 ## Rolling Back
 
