@@ -53,11 +53,17 @@ Suggested apps / workers to deploy with stubs turned on:
 - `notify-delivery-worker-sender`
 - `notify-delivery-worker-retry-tasks`
 
-You will need to scale the stubs for high volume load tests e.g.
+For small load tests - as in 100 requests per second - you'll typically need to scale the email stub e.g.
 
 ```
-cf scale notify-sms-provider-stub -i 5
-cf scale notify-email-provider-stub -i 10
+cf scale notify-email-provider-stub -i 5
+```
+
+For larger load tests - as in 800 requests per second - you'll need a much larger number of instances. This is less about the number of CPUs - you may notice each instance doesn't do much - and more about the number of network connections available.
+
+```
+cf scale notify-sms-provider-stub -i 15
+cf scale notify-email-provider-stub -i 30
 ```
 
 #### Logit stacks
