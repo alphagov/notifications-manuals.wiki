@@ -23,9 +23,7 @@ We often have more instances on standby in Production ([example](https://github.
 
 #### Database
 
-Decide whether to upgrade the DB. staging is on `medium-11`, which only supports 500 connections.
-
-You can see plans here: `cf marketplace -e postgres`.
+Upgrade the DB - Staging is on `medium-11`, which only supports 500 connections.
 
 ```sh
 export NOTIFY_DB_GUID=$(cf service notify-db --guid)
