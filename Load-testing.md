@@ -38,10 +38,11 @@ cf update-service notify-db -p xlarge-11-high-iops
 #### Provider stubs
 
 We have two stubs:
+
 * https://github.com/alphagov/notifications-sms-provider-stub
 * https://github.com/alphagov/notifications-email-provider-stub
 
-The repositories include information on how to swap them in on staging. Both stubs also simulate delivery receipts, so functional tests will continue to pass once you switch API to use them. You don't need to switch every API app / worker to use stubs - in particular, keep `notify-delivery-worker-internal` sending real emails so people can login!
+The repositories include information on how to swap them in on staging. Both stubs also simulate delivery receipts, so functional tests will continue to pass once you switch API to use them. You don't need to switch every API app / worker to use stubs - in particular, keep `notify-delivery-worker-internal` sending for real so people can login!
 
 Suggested apps / workers to deploy with stubs turned on:
 
