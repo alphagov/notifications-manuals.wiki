@@ -7,7 +7,11 @@ Normally, we run load tests on staging, from an EC2 instance (so that we know ra
 
 ### Making staging look like prod
 
-Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible. In particular, we often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscalar catches up.
+Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible.
+
+You don't need to do everything below for small load tests, except switching to use stubs for email and SMS. For example, a load test at 100 requests per second shouldn't require any modifications to the number of instances, DB size, etc.
+
+For high volume load tests - 800+ requests per second - you will need to do *all* of the following.
 
 #### PaaS isolation segment
 
@@ -19,11 +23,11 @@ It costs money to run an isolation segment for us so after we are done, we shoul
 
 #### Apps
 
-In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production command to the staging one. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Deploy this change through to staging.
+We often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscaler catches up. In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production recipe to the staging one. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Deploy this change through to staging.
 
 #### Database
 
-Decide whether to upgrade the DB. staging is on `medium-11`, which only supports 500 connections. Anecdotally, you will need more than this if you're load testing at 800+ requests per second. 
+Decide whether to upgrade the DB. staging is on `medium-11`, which only supports 500 connections.
 
 You can see plans here: `cf marketplace -e postgres`.
 
@@ -52,6 +56,13 @@ Suggested apps / workers to deploy with stubs turned on:
 - `notify-api`
 - `notify-delivery-worker-sender`
 - `notify-delivery-worker-retry-tasks`
+
+You will need to scale the stubs for high volume load tests e.g.
+
+```
+cf scale notify-sms-provider-stub -i 5
+cf scale notify-email-provider-stub -i 10
+```
 
 #### Logit stacks
 
