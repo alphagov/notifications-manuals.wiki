@@ -45,9 +45,13 @@ We have two stubs:
 * https://github.com/alphagov/notifications-sms-provider-stub
 * https://github.com/alphagov/notifications-email-provider-stub
 
-The repositories include information on how to swap them in on staging. Both stubs also simulate delivery receipts, so functional tests will continue to pass once you switch API to use them.
+The repositories include information on how to swap them in on staging. Both stubs also simulate delivery receipts, so functional tests will continue to pass once you switch API to use them. You don't need to switch every API app / worker to use stubs - in particular, keep `notify-delivery-worker-internal` sending real emails so people can login!
 
-**WARNING:** switching to stubs will mean anyone using the Staging environment won't be able to sign in. This could have an impact on Mobile Network Operators (MNOs), who use Staging to run cell broadcast tests. If you need to switch to stubs, you should identify MNO services - currently they all have "test" or "operator" in their names - and email their team members.
+Suggested apps / workers to deploy with stubs turned on:
+
+- `notify-api`
+- `notify-delivery-worker-sender`
+- `notify-delivery-worker-retry-tasks`
 
 #### Logit stacks
 
