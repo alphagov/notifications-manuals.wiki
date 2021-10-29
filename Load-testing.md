@@ -64,7 +64,7 @@ cf scale notify-email-provider-stub -i 10
 
 #### Logit stacks
 
-Because we will be sending many logs to logit during these tests, you may need to upgrade the size of our logit stack for staging whilst doing the load testing.
+Because we will be sending many logs to Logit during these tests, you may need to upgrade the size of our logit stack for Staging whilst doing the load testing. Logit has a grace period of a few days for stacks exceeding their capacity, so you'll need to think about how many days you're intending to do load tests to decide if it's worth the effort.
 
 ### Getting access to the load testing box
 
