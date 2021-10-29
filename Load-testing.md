@@ -120,24 +120,28 @@ cf unset-env $APP_NAME $ENV_VAR
 #### database
 
 ```sh
-cf service notify-db
+APPS=cf service notify-db | grep '^notify' | cut -d ' ' -f 1
 
 # for every bound app listed above:
-cf unbind-service $APP_NAME notify-db
+for app in $APPS; do cf unbind-service $app notify-db; done
 
 cf rename notify-db notify-db-extra-large-and-expensive-please-delete-me
 cf rename notify-db-backup notify-db
 
-# you can skip this command or run it later if you're not sure, or want to keep it for some reason like debugging.
+# skip this command or run it later if you're not sure, or want to keep it for some reason like debugging.
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 
+for app in $APPS; do cf bind-service $app notify-db; done 
 cf bind-service notify-api notify-db
-cf bind-service notify-paas-postgres-exporter notify-db
-cf bind-service notify-paas-autoscaler notify-db
 
-# this is required so that the "check migrations" step doesn't fail.
+# required so that the "check migrations" step doesn't fail.
 cf restart notify-api
+
+# you may want to skip this until you've verified everything still works
+cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 ```
+
+Now redeploy API using Concourse.
 
 #### apps
 
