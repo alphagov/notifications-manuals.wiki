@@ -28,7 +28,7 @@ Decide whether to upgrade the DB. staging is on `medium-11`, which only supports
 ```sh
 export NOTIFY_DB_GUID=$(cf service notify-db --guid)
 cf create-service postgres medium-11 notify-db-backup -c '{"restore_from_latest_snapshot_of": "$NOTIFY_DB_GUID"}'
-cf update-service notify-db -p large-11
+cf update-service notify-db -p xlarge-11-high-iops
 ```
 
 #### Provider stubs
