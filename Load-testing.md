@@ -1,27 +1,26 @@
-Load tests runbook
-===================
+# Load tests
 
 We primarily use gatling to run our performance tests. We have a repo here: https://github.com/alphagov/notifications-performance-tests.
 
 Normally, we run load tests on staging, from an EC2 instance (so that we know rates aren't limited by local laptop CPU/Memory/Network constraints) using live API keys. We sometimes send real messages, and sometimes we use provider stubs so that we don't have to pay or worry about deliverability stats.
 
-### Making staging look like prod
+## Making staging look like prod
 
 Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible. If you're only doing a low volume test - say 100 requests per second - you don't need to do everything below, except switching to use stubs for email and SMS.
 
 For high volume load tests - 800+ requests per second - you will need to do *all* of the following.
 
-#### PaaS isolation segment
+### PaaS isolation segment
 
 When we've run load tests in the past against staging, we've ended up using lots of the platforms CPU and this has noisy neighboured our production environment and other tenants. Production has now been placed in it's own isolation segment for improved capacity reasons but there is still a chance we will noisy neighbour other tenants if we don't also put our staging environment in an isolation segment. Also, we want to put it in an isolation segment so that it mimics production.
 
 To put staging in an isolation segment, you should request this from the PaaS team - type "paas support" in a new email to find the address to create a Zendesk ticket. It usually takes about a day to do and requires redeploying all the staging apps. It also costs us more money to run in an isolation segment, so after we are done, we should ask to have the isolation segment removed and return to using the normal PaaS host machines.
 
-#### Apps
+### Autoscaling apps
 
 We often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscaler catches up. In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production recipe to the staging. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Run `make staging cf-deploy` to apply the change temporarily.
 
-#### Database
+### Database size
 
 Upgrade the DB - Staging is on `medium-11`, which only supports 500 connections.
 
@@ -35,7 +34,7 @@ cf create-service postgres medium-11 notify-db-backup -c "{\"restore_from_latest
 cf update-service notify-db -p xlarge-11-high-iops
 ```
 
-#### Provider stubs
+### Provider stubs
 
 We have two stubs:
 
@@ -62,11 +61,13 @@ For larger load tests - as in 800 requests per second - you'll need to scale eve
 cf scale notify-email-provider-stub -i 10
 ```
 
-#### Logit stacks
+### Logit stacks
 
 Because we will be sending many logs to Logit during these tests, you may need to upgrade the size of our logit stack for Staging whilst doing the load testing. Logit has a grace period of a few days for stacks exceeding their capacity, so you'll need to think about how many days you're intending to do load tests to decide if it's worth the effort.
 
-### Getting access to the load testing box
+## Actually running a load test
+
+### Get access to the load test box
 
 * Log in to AWS staging `gds aws notify-staging -l`
 * Find the "Load test" instance in the EC2 dashboard
@@ -78,7 +79,7 @@ Because we will be sending many logs to Logit during these tests, you may need t
     ssh -i ~/.ssh/id_perf_tests -l ubuntu $LOAD_TEST_BOX
     ```
 
-### Running performance tests from the load test box
+### Configure and run a simulation
 
 The simulation needs a `simulation.conf` file in order to run. You can copy and edit [the default config](https://github.com/alphagov/notifications-performance-tests/blob/master/simulation_example.conf) or copy an existing profile on the machine (if there is one) e.g. `cp simulation_uk_gov.conf simulation.conf`. If you're making a new profile you'll need to populate all the missing values manually. 
 
@@ -95,7 +96,7 @@ exit # quit the screen
 
 You can also schedule load tests using Cron: run `crontab -e` from the load test box to see what's going on. Note: the `%4` at the end of each line is to let crontab select the 4th option in the interactive prompt.
 
-### Viewing results
+### Viewing results about requests
 
 After a performance test is finished, a timestamped folder is created containing an html based report. Download the folder by running the following command from a local bash shell (not inside the ssh)
 ```sh
@@ -106,7 +107,7 @@ If you have several to download you can use glob patterns if you put quotes roun
 
 ## Rolling Back
 
-#### provider stubs
+### Provider stubs
 
 ```sh
 # for SES_STUB_URL, FIRETEXT_URL, MMG_URL
@@ -114,7 +115,7 @@ If you have several to download you can use glob patterns if you put quotes roun
 cf unset-env $APP_NAME $ENV_VAR
 ```
 
-#### database
+### Database size
 
 ```sh
 APPS=cf service notify-db | grep '^notify' | cut -d ' ' -f 1
@@ -137,19 +138,18 @@ for app in $APPS; do cf restart $app notify-db; done
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 ```
 
-#### apps
+### Autoscaling apps
 
 Then kick off the staging deploy again https://cd.gds-reliability.engineering/teams/notify/pipelines/apps/jobs/deploy-api-staging. 
 You might need to do this twice if there have been migrations since the backup was made. If there are migrations, it'll run that step, then run functional tests, which will fail because all the other apps are crashing. Then, run again, it'll detect there are no migrations to run, and should deploy all the apps. If you still get issues you may need to `cf restart` every DB app.
 
 You will also need to revert any autoscaler changes, and merge that.
 
-#### logit
+### Logit stack
 
 Then roll back the logit log size. It should be at the same size as preview, since they both receive around the same amount of traffic.
 
 You might not be able to do this immediately if we've exceeded the log plan within the last month.
-
 
 # Future enhancement ideas:
 
