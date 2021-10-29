@@ -4,7 +4,7 @@ We primarily use gatling to run our performance tests. We have a repo here: http
 
 Normally, we run load tests on staging, from an EC2 instance (so that we know rates aren't limited by local laptop CPU/Memory/Network constraints) using live API keys. We sometimes send real messages, and sometimes we use provider stubs so that we don't have to pay or worry about deliverability stats.
 
-## Making staging look like prod
+## Making Staging look like Prod
 
 Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible. If you're only doing a low volume test - say 100 requests per second - you don't need to do everything below, except switching to use stubs for email and SMS.
 
