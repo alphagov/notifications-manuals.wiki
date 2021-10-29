@@ -70,12 +70,12 @@ Because we will be sending many logs to Logit during these tests, you may need t
 
 * Log in to AWS staging `gds aws notify-staging -l`
 * Find the "Load test" instance in the EC2 dashboard
-* Copy the public IP address
+* Copy the public DNS name: `export LOAD_TEST_BOX="<DNS>"`
 * Run the following in a local shell
     ```sh
     notify-pass show credentials/staging/performance_tests_ssh_key > ~/.ssh/id_perf_tests
     chmod 600 ~/.ssh/id_perf_tests
-    ssh -i ~/.ssh/id_perf_tests -l ubuntu $PUBLIC_IP_ADDRESS
+    ssh -i ~/.ssh/id_perf_tests -l ubuntu $LOAD_TEST_BOX
     ```
 
 ### Running performance tests from the load test box
