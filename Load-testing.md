@@ -7,9 +7,7 @@ Normally, we run load tests on staging, from an EC2 instance (so that we know ra
 
 ### Making staging look like prod
 
-Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible.
-
-You don't need to do everything below for small load tests, except switching to use stubs for email and SMS. For example, a load test at 100 requests per second shouldn't require any modifications to the number of instances, DB size, etc.
+Staging is much smaller than Production. Normally for load tests, we make Staging look as close to live as possible. If you're only doing a low volume test - say 100 requests per second - you don't need to do everything below, except switching to use stubs for email and SMS.
 
 For high volume load tests - 800+ requests per second - you will need to do *all* of the following.
 
