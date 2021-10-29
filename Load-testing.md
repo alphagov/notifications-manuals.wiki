@@ -23,11 +23,17 @@ In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifica
 
 #### Database
 
-Decide whether to upgrade the DB. staging is on `medium-11`, which only supports 500 connections. Anecdotally, you will need more than this if you're load testing at 800+ requests per second. You can see plans here: `cf marketplace -e postgres`.
+Decide whether to upgrade the DB. staging is on `medium-11`, which only supports 500 connections. Anecdotally, you will need more than this if you're load testing at 800+ requests per second. 
+
+You can see plans here: `cf marketplace -e postgres`.
 
 ```sh
 export NOTIFY_DB_GUID=$(cf service notify-db --guid)
+
+# takes at least 10 minutes
 cf create-service postgres medium-11 notify-db-backup -c "{\"restore_from_latest_snapshot_of\": \"$NOTIFY_DB_GUID\"}"
+
+# takes at least 10 minutes
 cf update-service notify-db -p xlarge-11-high-iops
 ```
 
