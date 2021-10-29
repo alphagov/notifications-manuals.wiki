@@ -137,16 +137,15 @@ for app in $APPS; do cf restart $app notify-db; done
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 ```
 
+It's a good idea to redeploy API as well, just to check everything works.
+
 ### Autoscaling apps
 
-Then kick off the staging deploy again https://cd.gds-reliability.engineering/teams/notify/pipelines/apps/jobs/deploy-api-staging. 
-You might need to do this twice if there have been migrations since the backup was made. If there are migrations, it'll run that step, then run functional tests, which will fail because all the other apps are crashing. Then, run again, it'll detect there are no migrations to run, and should deploy all the apps. If you still get issues you may need to `cf restart` every DB app.
-
-You will also need to revert any autoscaler changes, and merge that.
+Just redeploy the autoscaler in Concourse.
 
 ### Logit stack
 
-Then roll back the logit log size. It should be at the same size as preview, since they both receive around the same amount of traffic.
+Roll back the Logit stack size. It should be at the same size as preview, since they both receive around the same amount of traffic.
 
 You might not be able to do this immediately if we've exceeded the log plan within the last month.
 
