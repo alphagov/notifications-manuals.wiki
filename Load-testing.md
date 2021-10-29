@@ -19,7 +19,7 @@ To put staging in an isolation segment, you should request this from the PaaS te
 
 #### Apps
 
-We often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscaler catches up. In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production recipe to the staging one. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Deploy this change through to staging.
+We often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscaler catches up. In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production recipe to the staging. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Run `make staging cf-deploy` to apply the change temporarily.
 
 #### Database
 
