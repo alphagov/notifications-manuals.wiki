@@ -132,16 +132,13 @@ cf rename notify-db-backup notify-db
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 
 for app in $APPS; do cf bind-service $app notify-db; done 
-cf bind-service notify-api notify-db
 
-# required so that the "check migrations" step doesn't fail.
-cf restart notify-api
+# make each app pick up the new DB binding
+for app in $APPS; do cf restart $app notify-db; done 
 
 # you may want to skip this until you've verified everything still works
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 ```
-
-Now redeploy API using Concourse.
 
 #### apps
 
