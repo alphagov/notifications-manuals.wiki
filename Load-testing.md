@@ -116,9 +116,10 @@ cf unset-env $APP_NAME $ENV_VAR
 ### Database size
 
 ```sh
+# get a list of all apps using the DB
 APPS=cf service notify-db | grep '^notify' | cut -d ' ' -f 1
 
-# for every bound app listed above:
+# detach all the apps from the DB (they will stop working)
 for app in $APPS; do cf unbind-service $app notify-db; done
 
 cf rename notify-db notify-db-extra-large-and-expensive-please-delete-me
