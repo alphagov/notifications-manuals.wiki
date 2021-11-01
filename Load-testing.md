@@ -49,6 +49,8 @@ Suggested apps / workers to deploy with stubs turned on:
 - `notify-delivery-worker-sender`
 - `notify-delivery-worker-retry-tasks`
 
+**WARNING:** in the past we've had problems with `-canary` workers being present and actually sending messages. You should check for any unexpected apps / workers by doing `cf service notify-db` and seeing what's bound to the DB.
+
 For small load tests - as in 100 requests per second - you'll typically need to scale the email stub e.g.
 
 ```
