@@ -35,7 +35,19 @@ and s.name not ilike ('%test%')
 order by s.name) To '~/Downloads/service_managers.csv' delimiter ',' CSV HEADER
 ```
 
+# Daily notifications by channel
 
+```sql
+select
+  bst_date,
+  sum(case when notification_type = 'sms' then notifications_sent else 0 end) as sms,
+  sum(case when notification_type = 'letter' then notifications_sent else 0 end) as letter,
+  sum(case when notification_type = 'email' then notifications_sent else 0 end) as email
+from ft_billing
+where bst_date >= '2021-10-01' and bst_date < '2021-11-01'
+group by bst_date
+order by bst_date asc;
+```
 
 # Chris’ big gist of queries
 
