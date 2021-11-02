@@ -87,7 +87,7 @@ To stop a continuously deploying app from deploying automatically, you should pa
 
 If you wish to test changes on staging, you should follow the above instructions but pause the production deploy job instead of the staging deploy job.
 
-## Deploy an API canary to production
+## Deploy an API or worker canary to production
 
 This is a way to partially test a change against real work / traffic, by deploying an extra instance of an app / worker with the change under test. A worker instance can poll the same queues as other workers; an app instance will receive load-balanced traffic from the PaaS router.
 
@@ -103,6 +103,15 @@ This is a way to partially test a change against real work / traffic, by deployi
       'production': 1
     },
 }
+```
+
+- Then add the canary app name in `scripts/paas_app_wrapper.sh`
+
+```
+ api-canary)
+   unset GUNICORN_CMD_ARGS
+   exec scripts/run_app_paas.sh gunicorn -c /home/vcap/app/gunicorn_config.py application
+   ;;
 ```
 
 - Then deploy and check the canary works in staging:
