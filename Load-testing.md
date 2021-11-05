@@ -133,11 +133,7 @@ from (
 
 ### Provider stubs
 
-```sh
-# for SES_STUB_URL, FIRETEXT_URL, MMG_URL
-# for notify-api, notify-delivery-worker-sender, notify-delivery-worker-retry-tasks, notify-delivery-worker-priority, notify-delivery-worker-internal
-cf unset-env $APP_NAME $ENV_VAR
-```
+Refer to the instructions for enabling the stubs, but use `cf unset-env` instead of `cf set-env`.
 
 ### Database size
 
