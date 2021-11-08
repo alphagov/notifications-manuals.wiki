@@ -45,7 +45,6 @@ The repositories include information on how to swap them in on staging. Both stu
 
 Suggested apps / workers to deploy with stubs turned on:
 
-- `notify-api`
 - `notify-delivery-worker-sender`
 - `notify-delivery-worker-retry-tasks`
 
