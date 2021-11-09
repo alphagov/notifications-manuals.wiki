@@ -25,6 +25,7 @@ It's better to assume something is an incident and start documenting it early.
    - Other people can listen in for info or if one of the incident people asks for help.
 
 4. Comms lead to update [Statuspage](https://manage.statuspage.io/) if necessary.
+   - Where appropriate, we like to include a link to our support form e.g. "If you have any questions or feedback for us, please use our support form at https://www.notifications.service.gov.uk/support."
 
 5. Once the incident investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident. You should assume the readers have minimal knowledge of Notify so make sure in your email you are clear about what the user impact is in plain english. Comms to our users should take priority over comms to GDS stakeholders.
 
