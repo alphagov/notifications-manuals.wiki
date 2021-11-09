@@ -458,7 +458,8 @@ Every ~fortnight Caley needs single number summaries for two values:
 
 For this we need to get the X% of requests successfully processed.
 
-You'll need to log in to production AWS (read-only access, no security notification needed) (`gds aws notify-prod -l`). Go to the cloudwatch insights page, and make sure you're on the region "eu-west-1".
+You'll need to log in to production AWS (read-only access, no security notification needed) (`gds aws notify-prod -l`). Go to the Cloudwatch 
+Logs insights page, and make sure you're on the region "eu-west-1".
 
 Then run the following insight query for the date range requested, against the log group `paas-api-nginx-access`.
 
