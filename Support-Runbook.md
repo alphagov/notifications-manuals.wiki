@@ -463,6 +463,8 @@ Logs insights page, and make sure you're on the region "eu-west-1".
 
 Then run the following insight query for the date range requested, against the log group `paas-api-nginx-access`.
 
+Attention: please note that for queries encompassing long time periods (like many months) the query will time out at some point. If it does, just use the data that it managed to gather.
+
 ```
 fields status
 | filter request like /\/v2\/notifications/
