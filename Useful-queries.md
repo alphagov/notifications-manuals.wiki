@@ -150,3 +150,24 @@ select case when notification_type = 'sms' then sum(notifications_sent) else 0 e
 group by notification_type
     ) as results;
 ```
+
+
+# Live Services - SMS and letter notifications and costs for a financial year
+```sql
+select
+ s.name,
+ s.id,
+ o.name,
+ o.id,
+ sum(case when ft_b.notification_type = 'sms' then ft_b.billable_units else 0 end) as sms_fragments,
+ sum(case when ft_b.notification_type = 'sms' then ft_b.notifications_sent else 0 end) as sms_notifications,
+ sum(case when ft_b.notification_type = 'letter' then ft_b.notifications_sent else 0 end) as letter_notifications,
+ sum(case when ft_b.notification_type = 'letter' then ft_b.notifications_sent * ft_b.rate else 0 end) as letter_cost
+ from ft_billing ft_b
+ join services s on ft_b.service_id = s.id
+ join organisation o on s.organisation_id = o.id
+ where not s.restricted and s.count_as_live and s.active
+ and bst_date between '2020-04-01' and '2021-03-31'
+ group by 1, 2, 3, 4
+ order by 3, 1;
+```
