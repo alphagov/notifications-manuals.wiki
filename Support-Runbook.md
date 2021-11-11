@@ -138,7 +138,7 @@ Note, it is possible for the letter not to be in the scan bucket but to have a s
 
 ## Deal with Letters still in sending
 
-We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6f9c1164017cdfc7a221c81678382bc/app/celery/nightly_tasks.py#L184) that runs at 15:30 and creates a Zendeks ticket if there are letters that haven't been sent from several days ago. 
+We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6f9c1164017cdfc7a221c81678382bc/app/celery/nightly_tasks.py#L184) that runs at 15:30 and creates a Zendesk ticket if there are letters that haven't been sent from several days ago. 
 
 The ticket CCs a Google Group which will automatically notify DVLA about this. Any public replies we make on the ticket will also go to the group. Any replies from DVLA will appear as internal notes on the ticket and the replier will be added to the CC list.
 
@@ -173,7 +173,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
    order by date(sent_at) asc;
    ```
 
-2. Once DVLA have confirmed from their side, doule check in the DB:
+2. Once DVLA have confirmed that they have sent missing delivery receipts, double-check it in the DB:
 
 ```psql
 SELECT count(id),  date(sent_at) sent_at, notification_status
@@ -184,7 +184,7 @@ GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
-3. Make a public reply (so DVLA know) and submit the ticket as solved.
+3. Make a public reply in the Zendesk ticket (so DVLA know) and submit it as solved.
 
 ## Deal with Letters still in created
 We have an alert that runs at 09:00 every morning Monday to Fridays.
