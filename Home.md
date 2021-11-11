@@ -42,6 +42,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 ## Team
 
 * [Notify Team Calendar](Notify-Team-Calendar)
+* [Google Groups](Google-Groups)
 
 ## Content and style
 
