@@ -137,9 +137,44 @@ notify_celery.send_task(name='scan-file', kwargs={'filename': letter_filename}, 
 Note, it is possible for the letter not to be in the scan bucket but to have a status of `pending-virus-check`. We keep letters in that status while they are sanitised by template preview, so you may need to check the logs to see where the letter "got stuck" and to run a different task.
 
 ## Deal with Letters still in sending
-We have [an alert](https://github.com/alphagov/notifications-api/blob/7c304f67532400c99098911742d5cb2b58bbce6d/app/celery/nightly_tasks.py#L181) that triggers at 15:30 to check if we have a delivery response file from our postal providers. The postal providers do receive this Zendesk ticket as well, so we should expect a response from them anyway for this. If letters are still in sending a few hours after this alert and we haven't heard from them, then send them a chaser email.
 
-Query to find letters still in sending
+We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6f9c1164017cdfc7a221c81678382bc/app/celery/nightly_tasks.py#L184) that runs at 15:30 and creates a Zendeks ticket if there are letters that haven't been sent from several days ago. 
+
+The ticket CCs a Google Group which will automatically notify DVLA about this. Any public replies we make on the ticket will also go to the group. Any replies from DVLA will appear as internal notes on the ticket and the replier will be added to the CC list.
+
+1. Wait for DVLA to reply on the ticket and confirm the issue is resolved. 
+
+   - If they haven't replied by the next day then chase them with a public reply to the ticket.
+
+   - Sometimes it may be necessary to attach a CSV to the ticket with a list of affected letters.
+
+   ```
+   SELECT service_id, postage, template_id, array_agg(reference) as references
+   FROM notifications
+   WHERE
+     notification_type = 'letter' AND
+     notification_status = 'sending' AND
+     key_type='normal' AND
+     date(sent_at) = '<date>'
+   GROUP BY service_id, postage, template_id
+   ```
+
+   - In the past we've worked with DVLA to separate malformed letters for specific services.
+
+   ```
+   select date(sent_at), organisation.name, postage, count(*) from notifications
+   inner join services on notifications.service_id = services.id
+   inner join organisation on services.organisation_id = organisation.id
+   where notification_type = 'letter'
+   and key_type = 'normal'
+   and notification_status = 'sending'
+   and notifications.sent_at between localtimestamp - interval '14 days' and localtimestamp - interval '2 days'
+   group by organisation.name, date(sent_at), postage
+   order by date(sent_at) asc;
+   ```
+
+2. Once DVLA have confirmed all receipts have been issued, confirm that the issue is resolved:
+
 ```psql
 SELECT count(id),  date(sent_at) sent_at, notification_status
   FROM notifications
@@ -149,32 +184,7 @@ GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
-If there are unsent letters going back multiple days, the following query can be used to get an overview of which organisations are affected, to assess the impact and point towards queries to run next.
 
-```
-select date(sent_at), organisation.name, postage, count(*) from notifications
-inner join services on notifications.service_id = services.id
-inner join organisation on services.organisation_id = organisation.id
-where notification_type = 'letter'
-and key_type = 'normal'
-and notification_status = 'sending'
-and notifications.sent_at between localtimestamp - interval '14 days' and localtimestamp - interval '2 days'
-group by organisation.name, date(sent_at), postage
-order by date(sent_at) asc;
-```
-
-Write a note on Zendesk ticket if you contact DVLA in this matter. This will help the person who is on support after you. We suspect the alert is often because DVLA haven't yet uploaded any delivery receipts for a particular day. On the other hand, if there are just a few letters still sending, then it's worth investigating further and including a report in the email.
-
-```
-SELECT service_id, postage, template_id, array_agg(reference) as references
-FROM notifications
-WHERE
-  notification_type = 'letter' AND
-  notification_status = 'sending' AND
-  key_type='normal' AND
-  date(sent_at) = '<date>'
-GROUP BY service_id, postage, template_id
-```
 
 ## Deal with Letters still in created
 We have an alert that runs at 09:00 every morning Monday to Fridays.
