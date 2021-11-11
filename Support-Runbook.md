@@ -184,6 +184,8 @@ GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
+3. Make a public reply (so DVLA know) and submit the ticket as solved.
+
 ## Deal with Letters still in created
 We have an alert that runs at 09:00 every morning Monday to Fridays.
 There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider but typically it is usually a problem with sending the files via SFTP. I recommend re-running the `collate-letter-pdfs-to-be-sent` task. This will look for letters due to be sent and is safe to run the next morning. 
