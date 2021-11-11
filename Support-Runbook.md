@@ -173,7 +173,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
    order by date(sent_at) asc;
    ```
 
-2. Once DVLA have confirmed all receipts have been issued, confirm that the issue is resolved:
+2. Once DVLA have confirmed from their side, doule check in the DB:
 
 ```psql
 SELECT count(id),  date(sent_at) sent_at, notification_status
@@ -183,8 +183,6 @@ SELECT count(id),  date(sent_at) sent_at, notification_status
 GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
-
-
 
 ## Deal with Letters still in created
 We have an alert that runs at 09:00 every morning Monday to Fridays.
