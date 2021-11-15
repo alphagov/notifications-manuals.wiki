@@ -44,7 +44,7 @@ brew install curl openssl@1.1
 PYCURL_SSL_LIBRARY="openssl" \
 LDFLAGS="-L/usr/local/opt/curl/lib" \
 CPPFLAGS="-I/usr/local/opt/curl/include" \
-pip install --ignore-installed pycurl==7.43.0.6 --global-option="--with-openssl" --global-option="--openssl-dir=/usr/local/opt/openssl@1.1"
+pip install --ignore-installed pycurl==<VERSION_IN_REQUIREMENTS_TXT> --global-option="--with-openssl" --global-option="--openssl-dir=/usr/local/opt/openssl@1.1"
 
 # check if it works - should not error
 python -c "import pycurl; print(pycurl.version)"
