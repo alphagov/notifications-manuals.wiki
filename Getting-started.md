@@ -6,6 +6,8 @@ Notify has been around since 2015 and has [quite a few repos](https://github.com
 
 # Development environment
 
+## Packages
+
 You will need the following (on a Mac):
 
 - [Homebrew](https://brew.sh/) to manage packages
@@ -13,7 +15,13 @@ You will need the following (on a Mac):
 - [Docker](https://docs.docker.com/docker-for-mac/install/) for repos with fiddly dependencies
 - [gds-cli](https://github.com/alphagov/gds-cli) to check your AWS access
 
+You'll need to check the README for the repo to see if it has any other specific prerequisites e.g. Python version, database, NPM.
+
+## Docker
+
 You should [change your Docker settings](https://docs.docker.com/docker-for-mac/#resources) so it has a generous proportion of system resources available to it, in case it needs them. Our suggestion is to give it 6 CPUs, 12GB RAM, 3GB swap.
+
+## Virtualenv
 
 It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial/venv.html) for each project, to avoid dependency clashes where different repos are using different versions. There are several options here, but we prefer `pyenv-virtualenv` as it works seamlessly with pyenv.
 
@@ -24,7 +32,21 @@ It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial
 - [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/latest/). 
   - Make a new environment with e.g. `mkvirtualenv notifications-admin` and use it with `workon notifications-admin`.
 
-You'll need to check the README for the repo to see if it has any other specific prerequisites e.g. Python version, database, NPM. Note that some of the READMEs still refer to `virtualenvwrapper` specifically, but will work with either.
+## pycurl
+
+Installing `pycurl` is a common problem in several of our repos. When you setup a new virtualenv, you may need to install it separately ([adapted from a gist](https://gist.github.com/vidakDK/de86d751751b355ed3b26d69ecdbdb99)):
+
+```
+brew install curl openssl@1.1
+
+PYCURL_SSL_LIBRARY="openssl" \
+LDFLAGS="-L/usr/local/opt/curl/lib" \
+CPPFLAGS="-I/usr/local/opt/curl/include" \
+pip install --ignore-installed pycurl==7.43.0.6 --global-option="--with-openssl" --global-option="--openssl-dir=/usr/local/opt/openssl@1.1"
+
+# check if it works - should not error
+python -c "import pycurl; print(pycurl.version)"
+```
 
 # Working with Notify
 
