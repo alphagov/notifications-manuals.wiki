@@ -1,10 +1,14 @@
-## Cyber Security alerting and the Two Eye process
+## Two Eye (2i) process
 
-The GDS cyber team will be alerted every time there is production access. Because of this all actions should be approved by a second team member to make sure they are genuine. See the [two eye process](#triggering-the-two-eye-process) section below. This lets cyber know it's OK. If cyber get an alert, they'll check to make sure we had an appropriate two-eye sign-off. If we didn't, cyber will contact us via slack to make sure it's genuine. If the event is out of hours, they'll be woken up and then will in turn wake up unboxed to check, so strongly consider if what you're doing is urgent if before 9:30 or after 5:30.
+**The GDS cyber team will be alerted every time there is production access.**
+
+All actions should be approved by a second team member to make sure they are genuine. See the [2i process](#triggering-the-2i-process) section below. Each approval counts for a _single_ action - if you need to e.g. SSH onto a machine multiple times, you will need to go through the process again.
+
+If Cyber get an alert, they'll check for a corresponding approval. If they can't see one, Cyber will contact us via Slack to make sure it's genuine. If the event is out of hours, they'll be woken up and then will in turn wake up Unboxed to check.
 
 If we need to add/remove alerting or tweak the configuration (for example, filter what apps alerts get fired on), we should email Gabriel Currie/Romina Ahmad from the Cyber Security team, and they'll look at the feasibility and schedule time to do the work on it.
 
-### When the Cyber Security alert will fire
+### When the alert will fire
 
 - if you assume a role into one of the production AWS accounts with an admin role, for example `gds aws notify-prod-admin -l` or `gds aws cell-broadcast-prod-admin -- terraform plan`
 - if you ssh into a production PaaS app, for example `cf ssh notify-api`
@@ -12,23 +16,23 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 - on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
   - `cf run-task`
   - `cf env`
-  - some other things we should never be doing manually, like pushing code or altering droplets.
+  - `cf push`
+  - some other things we should never be doing manually, like altering droplets.
 - if you add a user to any notify github team
 
-### Triggering the two-eye process
+### Triggering the 2i process
 
-- Before you do the action, go to the #cyber-security-notifications channel in Slack.
-- Click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box.
-- Click 'Action Notification'.
-- Write a brief sentence for what are you doing:
+1. Before you do the action, go to the #cyber-security-notifications channel in Slack.
+2. Click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box.
+3. Click 'Action Notification'.
+4. Write a brief sentence for what are you doing:
    - **Connecting to Notify DB with write access** e.g. to update a record.
    - **SSHing onto <exact app name>** e.g. to run a manual task.
    - **Assume Admin role in Notify / Broadcasts AWS** e.g. to run Terraform.
-- Pick another team member to confirm the action is not unexpected.
-- Once the the team member has confirmed your action, then do it!
+5. Pick another team member to confirm the action is not unexpected.
+6. Once the the team member has confirmed your action, then do it!
 
-If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve.
-
+If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve. If ongoing access is required for an **incident**, ask for the approval to be "pinned" for up to a few hours in #cyber-security-help.
 
 ## Database access
 
