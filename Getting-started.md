@@ -54,8 +54,6 @@ python -c "import pycurl; print(pycurl.version)"
 
 Here are a few suggested steps to get you familiar with the apps. 
 
-Note that the way you setup and run apps locally is currently [under review](https://github.com/alphagov/notifications-manuals/issues), so you may need to ask for help if the READMEs aren't totally clear.
-
 1. Clone the [notifications-api](https://github.com/alphagov/notifications-api) and [notifications-admin](https://github.com/alphagov/notifications-admin) repos and follow the READMEs to get the tests passing locally. These are representative examples of other Notify projects.
 
 2. Complete the [joiners process](https://github.com/alphagov/notifications-manuals/wiki/Joiners-Process). Some repos need access to remote APIs in development/test e.g. to send email. You will need:
