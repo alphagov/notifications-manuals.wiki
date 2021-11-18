@@ -80,7 +80,7 @@ First upload a fresh image of the app to a Docker registry:
 ```
 # used to push up the image
 export DOCKER_USER_NAME=$(notify-pass credentials/concourse/github/username)
-export DOCKER_PASSWORD=$(notify-pass credentials/concourse/github/access-token) 
+export CF_DOCKER_PASSWORD=$(notify-pass credentials/concourse/github/access-token) 
 
 # build local image and upload
 make upload-to-docker-registry
@@ -90,9 +90,6 @@ Then deploy the app using the image from the registry:
 
 ```
 cf login --sso
-
-# used to fetch the image
-export CF_DOCKER_PASSWORD=$(notify-pass credentials/concourse/github/access-token) 
 
 CF_APP=<container-to-deploy> make <deploy environment> cf-deploy
 ```
