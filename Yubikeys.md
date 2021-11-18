@@ -86,3 +86,7 @@ gds aws notify-tools -l
 
 - For AWS access you will need to ask Reliability Engineering to reset your MFA
 - For Google access you may need to ask IT to help you reset your MFA if you do not have a sufficient fall back method
+
+## Returning Yubikeys if you leave the team
+
+We would like Yubikeys to be returned to the team if you leave so they can be factory reset and given out to other team members
