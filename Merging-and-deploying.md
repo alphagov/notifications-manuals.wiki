@@ -78,11 +78,8 @@ This is a two stage process.
 First upload a fresh image of the app to a Docker registry:
 
 ```
-# get credentials for the login
-notify-pass credentials/dockerhub/login_details
-
-# create a session
-docker login
+# used to push up the image
+export DOCKERHUB_PASSWORD=$(notify-pass credentials/dockerhub/access-token)
 
 # build local image and upload
 make upload-to-dockerhub
@@ -92,6 +89,9 @@ Then deploy the app using the image from the registry:
 
 ```
 cf login --sso
+
+# used to fetch the image
+export CF_DOCKER_PASSWORD=$(notify-pass credentials/dockerhub/access-token)
 
 CF_APP=<container-to-deploy> make <deploy environment> cf-deploy
 ```
