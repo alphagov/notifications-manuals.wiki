@@ -86,6 +86,8 @@ export CF_DOCKER_PASSWORD=$(notify-pass credentials/concourse/github/access-toke
 make upload-to-docker-registry
 ```
 
+You can see uploaded images in the GitHub UI e.g. [here](https://github.com/orgs/alphagov/packages/container/package/notify%2Fnotifications-antivirus).
+
 Then deploy the app using the image from the registry:
 
 ```
