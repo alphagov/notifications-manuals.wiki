@@ -31,7 +31,7 @@ It's better to assume something is an incident and start documenting it early.
 
    - Send a link to the incident report to the "Government as a Platform incidents" group. 
    - Send a link to the incident report to notify-support@ for reference.
-
+   - Optional: post in #incident if it would help other parts of GDS to know about it.
 
 After the incident, the incident lead should schedule a meeting to review the report.
 
