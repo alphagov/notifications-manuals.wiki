@@ -214,9 +214,9 @@ Once the tasks on the ftp application are complete you can run the query again, 
 
 ## Deal with email or SMS still in created
 
-Normally we expect email and SMS notifications to be sent very quickly.
+Normally we expect email and SMS notifications to be sent soon after creation.
 
-If some email or SMS notifications are still in 'created' after an hour, we'll start logging an error message, which should get picked up by our monitoring. We should investigate why we're not sending these messages.
+If some email or SMS notifications are still in 'created' after an hour, we'll start logging an error about this, which should get picked up by our monitoring. We should investigate why we're not sending these messages.
 
 ```sql
 select * from notifications 
