@@ -216,7 +216,7 @@ Once the tasks on the ftp application are complete you can run the query again, 
 
 Normally we expect email and SMS notifications to be sent soon after creation.
 
-If some email or SMS notifications are still in 'created' after an hour, we'll start logging an error about this, which should get picked up by our monitoring. You should investigate why we're not sending these notifications.
+If some email or SMS notifications are still in 'created' after an hour, we'll [start logging an error about this](https://github.com/alphagov/notifications-api/pull/3383), which should get picked up by our monitoring. You should investigate why we're not sending these notifications.
 
 ```sql
 select * from notifications 
