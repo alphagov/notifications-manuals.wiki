@@ -1,5 +1,5 @@
-* [Changing service rate limits](#Changing-service-rate-limits)
 * [Emergency alerts runbook](#Emergency-alerts-runbook)
+* [Changing service rate limits](#Changing-service-rate-limits)
 * [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
@@ -25,6 +25,12 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 * [Search events table](#search-events-table)
 
+## Emergency Alerts runbook
+
+https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
+
+Contains runbook plays for everything to do with emergency alerts. Private due to contact details in there.
+
 ## Changing service rate limits
 
 Based on [decisions made in a team discussion](https://docs.google.com/document/d/1gY5F8H5T4V-Lto4560kc5pkpR6Fb-8P4jaEnUCJFygA/edit#).
@@ -45,12 +51,6 @@ It’s worth checking we’re still within our capacity:
 
 * Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M).
 * SMS: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M).
-
-## Emergency Alerts runbook
-
-https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
-
-Contains runbook plays for everything to do with emergency alerts. Private due to contact details in there.
 
 ## Replay notification callbacks
 
