@@ -28,10 +28,7 @@ Core support hours are from 10AM to 5PM.
   - Messages from AWS SNS with `critical` in the subject.
   - Messages from cronitor.io
 
-- Monitor errors and exceptions we get, either through email notifications or on Kibana. On Kibana, enter this query to check for errors and exceptions:
-```
-access.response_code: [500 TO 599] OR levelname: ERROR
-```
+- Monitor errors and exceptions we get, either through email notifications or on Kibana. On Kibana, enter this query to check for errors and exceptions: `access.response_code: [500 TO 599] OR levelname: ERROR`
 
 - Help out with any incidents that occur.
   - Senior devs currently get all PagerDuty alerts, but may ask you to step in.
