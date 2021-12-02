@@ -487,6 +487,12 @@ The list of letters is now too long to copy in one go, we get SQS error that the
 split -l 2000 returned-letters.csv
 ``` 
 
+You can then copy each contents easily using
+
+```bash
+pbcopy < filename
+```
+
 ## Performance/Availability Stats Summary
 
 Every ~fortnight Caley needs single number summaries for two values:
