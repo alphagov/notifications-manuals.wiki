@@ -401,7 +401,7 @@ From here you can load up the query by clicking on the queries tab on the right 
 
 Note: Cloudwatch Insights will time out after 15 minutes so may not get a full picture, but should hopefully be enough of a random spread to get a good idea. If you want exact figures you'll need to run the query month by month (or some other smaller length of time) and then sum them.
 
-You'll then need to work out a percentage for each provider value by dividing `(1 - ((num failures) / (num successes + num failures))) * 100`. Note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
+You'll then need to work out a percentage for each provider value by dividing `(num successes / (num successes + num failures)) * 100`. Note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
 
 ## Requests for historical delivery records
 
