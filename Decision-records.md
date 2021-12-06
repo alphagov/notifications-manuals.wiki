@@ -1,3 +1,12 @@
+## Use github container registry (ghcr) instead of Dockerhub - 6/12/2021
+We have decided to stop using Dockerhub in favour of ghcr for the following reasons:
+
+- Cost: Notify has a Dockerhub "Pro" account, which costs $60/year which used to allow up to 50,000 pulls/day [[link](https://www.docker.com/pricing)]. Back in May, Dockerhub notified us that we were averaging ~56,000 pulls/day and we should either reduce the usage or pay $18,000 for a "service account" which would increase our allowance to 150,000 pulls/day. In contrast, ghcr is already provided as part of our enterprise agreement with Github without any limit in the number of pulls.
+- Security: Since ghcr is part of Github we can take advantage of the same access controls as with the rest of our repos, meaning that we will have one less thing to manage
+
+### Consequences:
+As a result of this decision, we should be keeping an eye out for any images that we pull from Dockerhub and use [this pipeline](https://github.com/alphagov/notifications-aws/blob/master/concourse/copy-from-docker-pipeline.yml.j2) to copy them to ghcr instead.
+
 ## No cookies on gov.uk/alerts - 3/3/2021
 We have decided we will not have cookies on gov.uk/alerts for the following reasons
 
