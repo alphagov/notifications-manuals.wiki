@@ -7,7 +7,6 @@
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
-* [Deal with email or SMS still in created](#deal-with-email-or-sms-still-in-created)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
@@ -211,32 +210,6 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
-
-## Deal with email or SMS still in created
-
-Normally we expect email and SMS notifications to be sent soon after creation.
-
-If some email or SMS notifications are still in 'created' after an hour, we'll [start logging an error about this](https://github.com/alphagov/notifications-api/pull/3383), which should get picked up by our monitoring. You should investigate why we're not sending these notifications.
-
-```sql
-select * from notifications 
-where notification_status = 'created' 
-and notification_type != 'letter' 
-and (now() - created_at) > interval '1 hour';
-```
-
-You should try to fix the problem in the first instance, so the notifications start sending. If the work to send the original notifications has been lost, it should get recreated automatically by the periodic [replay-created-notifications](https://github.com/alphagov/notifications-api/blob/ad263f617287c197e8481f9ad658e54f79e72107/app/config.py#L246) task.
-
-In some circumstances it may never be possible to send the notifications e.g. if a bug has allowed invalid notifications to slip through. You'll need to manually update their status to `technical-failure` and [run any service callbacks](#replay-notification-callbacks).
-
-Rough query to update notification statuses:
-
-```sql
-update notifications
-set notification_status = 'technical-failure'
-updated_at = now()
-where id in (<ids>);
-```
 
 ## Updating letters or other notifications to either technical-failure or permanent-failure
 
