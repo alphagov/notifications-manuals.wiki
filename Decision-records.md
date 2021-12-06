@@ -1,3 +1,7 @@
+This page is a record of some of the decisions we've made. 
+
+**We also have [separate documents for individual decisions](https://drive.google.com/drive/folders/1wC-MeiROY6Wtw4HwwDAYzPAdpaju9bQF)**. If a decision is long and complex or there are lots of aspects to discuss, a separate document may be more appropriate. Otherwise, document the key points here.
+
 ## Use github container registry (ghcr) instead of Dockerhub - 6/12/2021
 We have decided to stop using Dockerhub in favour of ghcr for the following reasons:
 
