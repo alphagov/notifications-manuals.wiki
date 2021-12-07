@@ -2,6 +2,16 @@ This page is a record of some of the decisions we've made.
 
 **We also have [separate documents for individual decisions](https://drive.google.com/drive/folders/1wC-MeiROY6Wtw4HwwDAYzPAdpaju9bQF)**. If a decision is long and complex or there are lots of aspects to discuss, a separate document may be more appropriate. Otherwise, document the key points here.
 
+## Use Cronitor to monitor daily tasks - 7/12/2021
+
+Note: this is retrospective documentation of a past decision. More details can be found in [this discussion PR](https://github.com/alphagov/notifications-api/pull/3380). 
+
+We use Cronitor to monitor infrequent but critical tasks have run as expected e.g. `collate-letter-pdfs-to-be-sent` _must_ run on schedule. While we usually get an alert if a task logs an exception, Cronitor covers us if a task fails silently, which is usually due to a deployment or if an instance gets recycled.
+
+We don't add Cronitor to more frequent tasks. Adding a task requires [extra config in `-credentials`](https://github.com/alphagov/notifications-credentials/pull/147) and costs more. There's also a risk of reducing the value of Cronitor alerts if we alert on all tasks indiscriminately, since more frequent tasks naturally recur without needing any action from us.
+
+We did consider the potential for Cronitor to cover us for schedule / scheduler bugs, but we should get alerts about these together with other errors. We don't add Cronitor for daily `-alert-` tasks (e.g. `check-if-letters-still-in-created`) - although these are critical, they are really temporary until we have more timely alerts.
+
 ## Use github container registry (ghcr) instead of Dockerhub - 6/12/2021
 
 We have decided to stop using Dockerhub in favour of ghcr for the following reasons:
@@ -35,13 +45,3 @@ We have decided for the interim to host gov.uk/alerts as a [static website in S3
 - We get easy built in security permissions and access logging in AWS that match the rest of our broadcast infrastructure for free, without needing to replicate them in a different environment like the PaaS
 
 This decision is likely one to last a few months, until we find that we outgrow this solution. When we do more exploration into publishing alerts in real time, our infrastructure needs will become more complex and we should be open to completely changing this decision if we see fit. The team has already discussed some of the many alternatives we may have at that point.
-
-## Use Cronitor to monitor daily tasks - 7/12/2021
-
-Note: this is retrospective documentation of a past decision. More details can be found in [this discussion PR](https://github.com/alphagov/notifications-api/pull/3380). 
-
-We use Cronitor to monitor infrequent but critical tasks have run as expected e.g. `collate-letter-pdfs-to-be-sent` _must_ run on schedule. While we usually get an alert if a task logs an exception, Cronitor covers us if a task fails silently, which is usually due to a deployment or if an instance gets recycled.
-
-We don't add Cronitor to more frequent tasks. Adding a task requires [extra config in `-credentials`](https://github.com/alphagov/notifications-credentials/pull/147) and costs more. There's also a risk of reducing the value of Cronitor alerts if we alert on all tasks indiscriminately, since more frequent tasks naturally recur without needing any action from us.
-
-We did consider the potential for Cronitor to cover us for schedule / scheduler bugs, but we should get alerts about these together with other errors. We don't add Cronitor for daily `-alert-` tasks (e.g. `check-if-letters-still-in-created`) - although these are critical, they are really temporary until we have more timely alerts.
