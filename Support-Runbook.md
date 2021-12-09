@@ -1,6 +1,5 @@
 * [Emergency alerts runbook](#Emergency-alerts-runbook)
 * [Changing service rate limits](#Changing-service-rate-limits)
-* [Replay notification callbacks](#Replay-notification-callbacks)
 * [Rerun a task in production](#Rerun-a-task-in-production)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Deal with letter pending virus scan for 90 minutes](#Deal-with-letter-pending-virus-scan-for-90-minutes)
@@ -50,36 +49,6 @@ It’s worth checking we’re still within our capacity:
 
 * Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M).
 * SMS: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M).
-
-## Replay notification callbacks
-
-If callbacks have failed to be sent to a service, for example because their service was down and we have retried the maximum number of times, the service may ask to have the callbacks sent again. To do this:
-
-1. Find the client references for all the notifications that need to be replaced and put these in a CSV file without a header e.g.
-
-```
-\copy (select client_reference
-from notifications
-where notification_type = 'email'
-and service_id = 'your-service-id'
-and updated_at >= '2019-12-04 05:45'
-and updated_at <= '2019-12-04 07:25') To 'callbacks.csv';
-```
-Your file should look like:
-```
-client-reference-uuid-1
-client-reference-uuid-2
-client-reference-uuid-3
-```
-
-2. Run the replay-service-callbacks command from the API
-
-```
-cat callbacks.csv | cf ssh notify-api -i 0 -c "cat > remote_path.csv" # copy your local file to instance
-cf ssh notify-api -i 0
-/tmp/lifecycle/shell # source the environment
-flask command replay-service-callbacks -f ../remote_path.csv -s your-service-id
-```
 
 ## Rerun a task in production
 ```
