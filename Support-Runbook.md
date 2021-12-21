@@ -196,10 +196,12 @@ Letters that fail to print will still be overridden as `delivered`:
 
 If the letter is still in `sending`, create a Zendesk ticket / reminder:
 
-- Assign yourself as the requester.
+- Set yourself as the requester.
+- Assign "3rd Line--Notify Support".
 - Set the "Form" to "Notify support".
+- Add a tag of "govuk_notify_support" (so it shows up in our filters).
 - Set “Type” to “Task”.
-- Set “Due date” to a few days hence.
+- Set “Due date” to the next day.
 - Set the title to "Update letter to failed".
 - Add all the details to the description.
 - Submit the ticket as "Pending".
