@@ -190,11 +190,9 @@ Any letter that cannot be printed should be set to `permanent-failure`.
 
 Letters that fail to print will still be overridden as `delivered`:
 
-```
-We tend to send all print requests back in the response if they make it through to print.  We do not currently have it set up to mark the print as rejected in the response file. 
-
-Only time we don't respond within a response file is if the original data fails in Composition (pre-print).
-```
+> We tend to send all print requests back in the response if they make it through to print.  We do not currently have it set up to mark the print as rejected in the response file. 
+>
+> Only time we don't respond within a response file is if the original data fails in Composition (pre-print).
 
 If the letter is still in `sending`, create a Zendesk ticket / reminder:
 
