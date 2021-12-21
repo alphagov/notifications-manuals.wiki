@@ -184,7 +184,7 @@ Once the tasks on the ftp application are complete you can run the query again, 
 
 We no longer manually set letters to `technical-failure`. 
 
-Any letter that cannot be printed should be set to `permanent-failure`. This should be done after the response file from DVLA containing the letter has arrived. The letter's reference will still be in the response file - if it is updated before this arrives, its status will be changed from `permanent-failure` to `delivered`.
+Any letter that cannot be printed should be set to `permanent-failure`. **This should be done after the response file from DVLA containing the letter has arrived.** The letter's reference will still be in the response file - if it is updated before this arrives, its status will be changed from `permanent-failure` to `delivered`.
 
 1. **First update the letter to `permanent-failure`**
 
