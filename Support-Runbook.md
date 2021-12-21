@@ -184,9 +184,29 @@ Once the tasks on the ftp application are complete you can run the query again, 
 
 We no longer manually set letters to `technical-failure`. 
 
-Any letter that cannot be printed should be set to `permanent-failure`. **This should be done after the response file from DVLA containing the letter has arrived.** The letter's reference will still be in the response file - if it is updated before this arrives, its status will be changed from `permanent-failure` to `delivered`.
+Any letter that cannot be printed should be set to `permanent-failure`. 
 
-1. **First update the letter to `permanent-failure`**
+1. **Check for a delivery receipt for the letter**
+
+Letters that fail to print will still be overridden as `delivered`:
+
+```
+We tend to send all print requests back in the response if they make it through to print.  We do not currently have it set up to mark the print as rejected in the response file. 
+
+Only time we don't respond within a response file is if the original data fails in Composition (pre-print).
+```
+
+If the letter is still in `sending`, create a Zendesk ticket / reminder:
+
+- Assign yourself as the requester.
+- Set the "Form" to "Notify support".
+- Set “Type” to “Task”.
+- Set “Due date” to a few days hence.
+- Set the title to "Update letter to failed".
+- Add an internal note with all the details.
+- Submit the ticket as "Pending".
+
+2. **Now update the letter to `permanent-failure`**
 
 ```psql
 UPDATE notifications
@@ -194,7 +214,7 @@ UPDATE notifications
  WHERE id = 'id-of-letter';
 ```
 
-2. **Check if you need to manually delete from the `ft_billing` table**
+3. **Check if you need to manually delete from the `ft_billing` table**
 
 The task to compute rows in `ft_billing` will only create or update rows. It won't delete a row or update it to represent "£0.00" if it was only associated with one notification (the one that failed, which is no longer billable).
 
@@ -208,7 +228,7 @@ and bst_date = 'date-letter-was-sent';
 
 If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
 
-3. **Check if you need to manually regenerate the row in `ft_billing`**
+4. **Check if you need to manually regenerate the row in `ft_billing`**
 
 You can skip this step is you deleted a row in the previous step. There's nothing more to do. Otherwise...
 
