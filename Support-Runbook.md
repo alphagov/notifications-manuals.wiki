@@ -201,7 +201,7 @@ If the letter is still in `sending`, create a Zendesk ticket / reminder:
 - Set “Type” to “Task”.
 - Set “Due date” to a few days hence.
 - Set the title to "Update letter to failed".
-- Add an internal note with all the details.
+- Add all the details to the description.
 - Submit the ticket as "Pending".
 
 2. **Now update the letter to `permanent-failure`**
