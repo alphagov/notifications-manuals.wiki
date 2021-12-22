@@ -22,6 +22,7 @@
 * [Upload returned letters](#Upload-returned-letters)
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 * [Search events table](#search-events-table)
+* [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
 
 ## Emergency Alerts runbook
 
@@ -521,3 +522,26 @@ select distinct event_type from events;
 ```
 
 It's also worth remembering that the services/{id}/history page gives us a lot of information about what changes have happened. 
+
+
+# Update agreement for organisation
+
+If you need to update who signed an agreement for an organisation, you will have to run an update query on the organisation table. 
+
+The query will look something like:
+
+```
+UPDATE organisation 
+SET
+agreement_signed_at = now(),
+agreement_signed_version = '5.2',
+agreement_signed_on_behalf_of_email_address = 'email@domain.gov.uk',
+agreement_signed_on_behalf_of_name = 'Name Surname',
+updated_at = now()
+WHERE id = 'that-organisation-uuid';
+
+```
+
+### Things to note:
+- `agreement_signed_by_id` can be left blank - it is only for when the agreement is being accepted by someone using the admin app
+- check which agreement version this is for
