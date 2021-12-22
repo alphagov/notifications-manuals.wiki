@@ -543,5 +543,5 @@ WHERE id = 'that-organisation-uuid';
 ```
 
 ### Things to note:
-- `agreement_signed_by_id` can be left blank - it is only for when the agreement is being accepted by someone using the admin app
+- `agreement_signed_by_id` can be left blank - it is only needed when the agreement is being accepted by someone using the admin app
 - check which agreement version this is for
