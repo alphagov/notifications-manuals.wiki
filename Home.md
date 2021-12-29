@@ -32,6 +32,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Load testing](Load-testing)
 * [Disaster recovery](Disaster-recovery)
 * [Dependencies](Dependencies)
+* [DVLA & Letters](Letters)
 
 ## Joiners and leavers
 
@@ -44,7 +45,6 @@ A list of useful documents and files for the GOV.UK Notify team.
 ## Team
 
 * [Notify Team Calendar](Notify-Team-Calendar)
-* [Google Groups](Google-Groups)
 * [Planning and cards](Planning-and-cards)
 
 ## Content and design
