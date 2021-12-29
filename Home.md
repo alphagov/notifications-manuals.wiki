@@ -32,7 +32,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Load testing](Load-testing)
 * [Disaster recovery](Disaster-recovery)
 * [Dependencies](Dependencies)
-* [DVLA & Letters](Letters)
+* [DVLA & Letters](DVLA-&-Letters)
 
 ## Joiners and leavers
 
