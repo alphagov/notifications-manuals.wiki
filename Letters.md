@@ -27,6 +27,8 @@ fields @timestamp, @message
 | stats fromMillis(sortsLast(@timestamp)) as lastFTP by bin(1d)
 ```
 
+Over the last month (December 2021), the latest we've finished processing 1st class letters was 7:20PM, and all letters 7:45PM.
+
 # Automated emails
 
 We use the [notify-dvla@](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/notify-dvla) group to send automated messages to DVLA. Using a group means we avoid hard-coding lists of emails elsewhere.
