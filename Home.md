@@ -31,6 +31,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Email template documentation](Email-template-documentation)
 * [Load testing](Load-testing)
 * [Disaster recovery](Disaster-recovery)
+* [Dependencies](Dependencies)
 
 ## Joiners and leavers
 
