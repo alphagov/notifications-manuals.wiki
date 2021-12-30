@@ -61,3 +61,14 @@ This account has the AWS credentials that you:
 aws_access_key_id=...
 aws_secret_access_key=...
 ```
+
+If you don't wish to save your access keys in plain text on your local drive, instead, you can do the following steps instead of that last bullet point.:
+
+* Create an access key as above and save it to your local aws-vault secure keychain using `aws-vault add local-dev`
+* add `export AWS_PROFILE=local-dev` to your environment.sh
+* add `aws-vault exec local-dev --no-session` to your environment.sh file in appropriate folders.
+* update your `~/.aws/config` file to explain 
+```toml
+[profile local-dev]
+credential_process = aws-vault exec --no-session --json local-dev
+```
