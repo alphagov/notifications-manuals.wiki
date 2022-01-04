@@ -3,6 +3,12 @@ General resources:
 - [Google Drive folder for DVLA](https://drive.google.com/drive/folders/0B4LzWFFIubCTQWcyQ0s0ZHhra1k?resourcekey=0-yupGwLeqGXEpCj4AF-RsTA)
 - [Template Preview docs](https://github.com/alphagov/notifications-template-preview/tree/master/docs)
 
+# FTP vs API
+
+Currently we send letters to DVLA via FTP and receive responses the same way. Ideally we would use an API instead. DVLA have confirmed an API exists that could meet our needs, but their may be security barriers to overcome.
+
+See email chain: "Question about processing time"
+
 # Letter timings
 
 - 5:30PM - Cutuff for new letters to be sent the next day.
