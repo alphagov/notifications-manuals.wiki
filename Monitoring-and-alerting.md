@@ -6,6 +6,8 @@ We use the following alerting systems:
   * Cronitor ([configured in our code](https://github.com/alphagov/notifications-api/blob/f85dad5acfa7e6da4bb64aaa82e918c114b6dd5f/app/cronitor.py)).
 
 * CloudWatch Alarms (configured in our terraform code)
+  * The [alarms for Celery workers](https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/logging-alerts/main.tf) are pretty much identical to those in Elastalert. We currently have both because (at the time) we didn't trust all logs were making it to Logit, yet the Logit alerts have more context than CloudWatch.
+
 * Slack
   * Functional tests.
   * PagerDuty alerts.
