@@ -149,7 +149,7 @@ cf rename notify-db-backup notify-db
 # skip this command or run it later if you're not sure, or want to keep it for some reason like debugging.
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
 
-for app in $APPS; do cf bind-service $app notify-db; done 
+for app in $APPS; do cf bind-service $app; done 
 
 # make each app pick up the new DB binding
 for app in $APPS; do cf restart $app notify-db; done 
