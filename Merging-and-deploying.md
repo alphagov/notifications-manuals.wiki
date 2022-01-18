@@ -159,6 +159,10 @@ Sometimes we want to deploy a prototype version of the Admin app for user testin
 
 Before deploying to Production, you should ask someone to review your branch to check for any security concerns - the code doesn't need to be perfect, but neither should it be insecure. Then [request access to Production](https://github.com/alphagov/notifications-manuals/wiki/Production-access).
 
+Make sure assets are loaded from the prototype app by changing `ASSET_PATH` in each environment to `/static`. For example on preview:
+- before: `ASSET_PATH = 'https://static.notify.works/'`
+- after: `ASSET_PATH = '/static/'`
+
 To deploy:
 
 ```
