@@ -14,6 +14,8 @@ Make a pivotal 'joiners ticket' with a task list for each of the steps below so 
 
 You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Becca, Leo and David are able to add them to each relevant group.
 
+Some Google Groups are automatically accessible if the person belongs to the "notify" group. For example, [GOV.UK Notify Support (Zendesk)](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/gov-uk-notify-support) and [GOV.UK Notify DVLA](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/notify-dvla).
+
 ## Google Drive
 
 Add them to [our shared GOV.UK Notify folder](https://drive.google.com/drive/folders/0B4LzWFFIubCTZVJLUjdWckswc00). Click on the folder name, then "Share", and then start typing their email.
