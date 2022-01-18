@@ -153,6 +153,18 @@ You should make some requests to the staging API. Look at the Grafana [Apps dash
 
 After your experiment, remember to delete your canary app because otherwise it will not be running the up to date code from the deployment pipeline.
 
+## Deploy the `-prototype` version of the Admin app
+
+Sometimes we want to deploy a prototype version of the Admin app for user testing. This app is generally deployed from a branch but has all the same access to the API app, so we need to be mindful of the risks.
+
+Before deploying to Production, you should ask someone to review your branch to check for any security concerns - the code doesn't need to be perfect, but neither should it be insecure. Then [request access to Production](https://github.com/alphagov/notifications-manuals/wiki/Production-access).
+
+To deploy:
+
+```
+make <preview/staging/production> cf-deploy-prototype
+``` 
+
 # Configuration
 
 You can use the `fly` CLI to see and modify pipelines for the Notify team.
