@@ -138,21 +138,17 @@ Refer to the instructions for enabling the stubs, but use `cf unset-env` instead
 
 ```sh
 # get a list of all apps using the DB
-APPS=($(cf service notify-db | grep '^notify' | cut -d ' ' -f 1))
+IFS=$'\n' APPS=($(cf service notify-db | grep '^notify' | cut -d ' ' -f 1))
 
 # detach all the apps from the DB (they will stop working)
 for app in $APPS; do cf unbind-service $app notify-db; done
 
-cf rename notify-db notify-db-extra-large-and-expensive-please-delete-me
-cf rename notify-db-backup notify-db
-
-# skip this command or run it later if you're not sure, or want to keep it for some reason like debugging.
-cf delete-service notify-db-extra-large-and-expensive-please-delete-me
-
-for app in $APPS; do cf bind-service $app; done 
+cf rename-service notify-db notify-db-extra-large-and-expensive-please-delete-me
+cf rename-service notify-db-backup notify-db
 
 # make each app pick up the new DB binding
-for app in $APPS; do cf restart $app notify-db; done 
+for app in $APPS; do cf bind-service $app notify-db; done 
+for app in $APPS; do cf restage $app; done 
 
 # you may want to skip this until you've verified everything still works
 cf delete-service notify-db-extra-large-and-expensive-please-delete-me
