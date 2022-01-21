@@ -138,7 +138,7 @@ Refer to the instructions for enabling the stubs, but use `cf unset-env` instead
 
 ```sh
 # get a list of all apps using the DB
-APPS=cf service notify-db | grep '^notify' | cut -d ' ' -f 1
+APPS=($(cf service notify-db | grep '^notify' | cut -d ' ' -f 1))
 
 # detach all the apps from the DB (they will stop working)
 for app in $APPS; do cf unbind-service $app notify-db; done
