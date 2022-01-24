@@ -1,6 +1,6 @@
 ## Two Eye (2i) process
 
-**The GDS cyber team will be alerted every time there is production access.**
+**The GDS cyber team will be alerted every time there is Production access, or Staging access in some cases.**
 
 All actions should be approved by a second team member to make sure they are genuine. See the [2i process](#triggering-the-2i-process) section below. Each approval counts for a _single_ action - if you need to e.g. SSH onto a machine multiple times, you will need to go through the process again.
 
@@ -10,7 +10,11 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 
 ### When the alert will fire
 
-- if you assume a role into one of the production AWS accounts with an admin role, for example `gds aws notify-prod-admin -l` or `gds aws cell-broadcast-prod-admin -- terraform plan`
+- if you assume a role into one of the Production AWS accounts with an admin role, for example:
+  - `gds aws notify-prod-admin -l` or 
+  - `gds aws cell-broadcast-prod-admin -- terraform plan`
+- if you assume a role into the Staging broadcasts with an admin role, for example:
+  - `gds aws cell-broadcast-prod-admin -- terraform plan`
 - if you ssh into a production PaaS app, for example `cf ssh notify-api`
 - if you go into the production DB with a edit role, for example `cf conduit notify-db -- psql`
 - on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
