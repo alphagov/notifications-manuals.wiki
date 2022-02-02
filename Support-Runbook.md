@@ -23,6 +23,7 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 * [Search events table](#search-events-table)
 * [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
+* [Issues with sending zip files to DVLA via SFTP](Issues-with-sending-zip-files-to-DVLA-via-SFTP)
 
 ## Emergency Alerts runbook
 
@@ -545,3 +546,24 @@ WHERE id = 'that-organisation-uuid';
 ### Things to note:
 - `agreement_signed_by_id` can be left blank - it is only needed when the agreement is being accepted by someone using the admin app
 - check which agreement version this is for
+
+# Issues with sending zip files to DVLA via SFTP
+The letter life cycle is complicated and has many moving parts. When there is an issue with sending the files to DVLA there are a few things to consider and the actions you take will depend on what state everything is in. Here we will talk about when the `notify-ftp` app stops consuming tasks from the `liveprocess-ftp-tasks` queue.
+
+You've been alerted that DVLA has not received all the files or there is a corrupt file. Things to check:
+- look for errors, you may find a connection error from the FTP app
+- are there old tasks on the `liveprocess-ftp-tasks` queue?
+- did `collate-letter-pdfs-to-be-sent` nightly task complete? You may want to look for `Calling task zip-and-send-letter-pdfs for` in the logs and see how many zip and send tasks have been created.
+
+If you find that there are tasks on the `liveprocess-ftp-tasks` queue, this indicates that the notfiy-ftp app is "stuck", it's likely that something has prevented the task from finishing.
+- Has the `collate-letter-pdfs-to-be-sent` task run more than once since `notify-ftp` stopped consuming tasks from the queue?
+  If yes:
+  - purge the `liveprocess-ftp-tasks` queue
+  - run `collate-letter-pdfs-to-be-sent` task
+  - scale up the notify-ftp app
+  - investigate what happened with `notify-ftp` app, you can ssh to the old instance of notify-ftp.
+
+
+
+
+
