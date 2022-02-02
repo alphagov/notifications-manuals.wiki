@@ -23,7 +23,7 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 * [Search events table](#search-events-table)
 * [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
-* [Issues with sending zip files to DVLA via SFTP](Issues-with-sending-zip-files-to-DVLA-via-SFTP)
+* [Issues with sending zip files to DVLA via SFTP](#issues-with-sending-zip-files-to-dvla-via-sftp)
 
 ## Emergency Alerts runbook
 
