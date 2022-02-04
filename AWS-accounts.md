@@ -44,9 +44,7 @@ notify-tools is one of the environments Notify uses. We all need additional acco
 
 ### What's it for?
 
-This account has the AWS credentials that you:
-- save in your `~/.aws/credentials` file that is used for most of the apps
-- use when you're running locally to connect to ses/sqs/s3
+This account has the AWS credentials that your local apps will use when you're running locally to connect to ses/sqs/s3
 
 ## How to set up local development
 
@@ -54,16 +52,6 @@ This account has the AWS credentials that you:
 * Apply the terraform change to notify-tools (https://github.com/alphagov/notifications-aws/blob/master/terraform/README.md)
 * Log in to your main notify tools account (`gds aws notify-tools-admin -l`), navigate to iam, then users
 * Find your new local development user
-* Create an access key and save it to `~/.aws/credentials` as follows
-
-  ```ini
-  [default]
-  aws_access_key_id=...
-  aws_secret_access_key=...
-  ```
-
-If you don't wish to save your access keys in plain text on your local drive, instead, you can do the following steps instead of that last bullet point.:
-
 * Create an access key as above and save it to your local aws-vault secure keychain using `aws-vault add local-dev`
 * update your `~/.aws/config` file to tell AWS what value to retrieve from the aws-vault store as follows.
   ```ini
@@ -71,3 +59,18 @@ If you don't wish to save your access keys in plain text on your local drive, in
   credential_process = aws-vault exec --no-session --json local-dev
   ```
 * add `export AWS_PROFILE=local-dev` to your environment.sh file.
+
+
+***
+
+If you have trouble with the above steps, then you can try storing the key in plain text. This isn't recommended for security reasons. Follow the steps below:
+<details>
+  <summary>Click to expand!</summary>
+Create an access key as above, but instead of storing it in your local secure keychain, you can save it in plaintext in the `~/.aws/credentials` file as follows
+
+  ```ini
+  [default]
+  aws_access_key_id=...
+  aws_secret_access_key=...
+  ```
+</details>
