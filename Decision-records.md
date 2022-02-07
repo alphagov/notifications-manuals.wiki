@@ -2,6 +2,18 @@ This page is a record of some of the decisions we've made.
 
 **We also have [separate documents for individual decisions](https://drive.google.com/drive/folders/1wC-MeiROY6Wtw4HwwDAYzPAdpaju9bQF)**. If a decision is long and complex or there are lots of aspects to discuss, a separate document may be more appropriate. Otherwise, document the key points here.
 
+## Continue to use the AWS SES global suppression list rather than the account level suppression list - 7/2/2022
+
+AWS SES have introduced a new [account level suppression list](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html)  to replace the use of the [global suppression list](https://docs.aws.amazon.com/ses/latest/dg/sending-email-global-suppression-list.html). For the moment, we will continue to use the global suppression list and not opt in for the account level suppression list. 
+
+Email addresses that go on the global suppression list will be removed within 14 days. We can not remove email addresses sooner ourselves anymore which is a problem for the few cases we get of emails incorrectly being placed on the global suppression list. We get one or two support tickets a month for users not getting our emails because they don't expect to be on the global suppression list. 
+
+We are cautious of using the account level suppression list as we will not get any automatic removal after 14 days and are worried that this may require more support and us having a process for dealing with any email that ends up the account level suppression list (correctly or incorrectly). We don't currently have a realistic idea of how many users are on the global suppression list when they shouldn't be.
+
+For the moment, we will tolerate the impact to users that we are not able to remove them from the global suppression list ourselves and ask them to wait a few days before trying again.
+
+We may want to revisit this decision in the future when we are able to give it more thought and investigation.
+
 ## Use Cronitor to monitor daily tasks - 7/12/2021
 
 Note: this is retrospective documentation of a past decision. More details can be found in [this discussion PR](https://github.com/alphagov/notifications-api/pull/3380). 
