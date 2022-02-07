@@ -1,13 +1,15 @@
 ## Concourse
 
-Our apps are all deployed and our smoketests are run through our own self-managed concourse instance. 
+All our apps are deployed and our smoketests run through our own self-managed concourse instance. 
 
-This can be found at https://concourse.notify.tools/
-
-
+This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
 
-## Making changes to our concourse pipelines
+## Logging in to Concourse
+
+Concourse authentication is handled via Github - depending on what teams you're a member of on github, you'll have different permissions on concourse. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf#L1-L20) for which teams get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/master/terraform/deployments/concourse/site.tf#L58-L64).
+
+## Making changes to Notify's concourse pipelines
 
 Please see the concourse pipelines and associated readme over at https://github.com/alphagov/notifications-aws/tree/master/concourse for information on how to make changes to pipelines
 
@@ -15,24 +17,39 @@ Please see the concourse pipelines and associated readme over at https://github.
 
 You can view metrics around our concourse CPU usage, worker count, etc at https://grafana.monitoring.concourse.notify.tools/. Sign in via your github account.
 
-
 ## Making changes to our concourse instance
 
 Our concourse instance is defined in two terraform repositories. They're split for legacy reasons.
-Once changes are merged to either of these repos, concourse will automatically deploy the terraform and restart itself. You can view the progress on concourse via the ["deploy" pipeline](https://concourse.notify.tools/teams/main/pipelines/deploy). This will take 20 mins or so and may interrupt running jobs as the worker instances scale, but is otherwise zero-downtime.
-Concourse runs within the `notify-deploy` AWS environment.
+Once changes are merged to either of these repos, concourse will automatically deploy the terraform and restart itself. You can view the progress on concourse via the ["deploy" pipeline](https://concourse.notify.tools/teams/main/pipelines/deploy). This will take 20 mins or so and may interrupt running jobs as the worker instances rotate, but is otherwise zero-downtime.
+
+Concourse runs within the `notify-deploy` AWS environment, and the role can be assumed using the gds cli by senior developers.
 
 ### [notifications-concourse-deployment](https://github.com/alphagov/notifications-concourse-deployment)
 
-This repo defines the variables that you might expect to change for a given team's concourse, such as the definition of the info pipeline for the notify team, how many AWS instances concourse has (and of what instance type), which github teams have permission to view/edit the pipelines, the GDS IP addresses to allow access from and other similar variables.
+This repo defines some of the variables that you might expect to change, such as the definition of the info pipeline, how many AWS instances concourse has (and of what instance type), which github teams have permission to view/edit the pipelines, the GDS IP addresses to allow access from and other similar variables.
 
 This repo also contains instructions for how we created the concourse from scratch and thoughts from Reliability Engineering on how to manage it.
 
 ### [notifications-concourse](https://github.com/alphagov/notifications-concourse)
 
-This larger repo contains terraform that defines how concourse is hosted and how it interacts with itself e.g. ec2 instances, security groups, route53 DNS records, IAM roles, etc.
+This repo contains terraform that defines how concourse is hosted and how it interacts with itself e.g. ec2 instances, security groups, route53 DNS records, IAM roles, etc.
 
 ## Troubleshooting
+
+### If a concourse deploy gets stuck
+
+When applying terraform changes, concourse sometimes gets into a race condition where it kills the concourse workers but doesn't actually rotate the EC2 instances.
+
+This might manifest as tasks not running because there are no available workers.
+
+In this case, the best suggestion is to get a senior developer to log in to the AWS console (`gds aws notify-deploy-admin -l`) and manually start an instance refresh on the autoscaling groups.
+
+If this becomes an issue more commonly, GOV.UK Pay have implemented some changes to make the pipeline more robust that we might want to look in to:
+
+* https://github.com/alphagov/pay-concourse/pull/48, https://github.com/alphagov/pay-concourse/pull/49
+* https://github.com/alphagov/pay-concourse/pull/50, https://github.com/alphagov/pay-concourse/pull/51, https://github.com/alphagov/pay-concourse/pull/52
+* https://github.com/alphagov/pay-concourse/pull/53
+
 
 ### If a worker gets stuck
 
@@ -43,3 +60,5 @@ You can restart all the notify workers here:
 That job requires a notify worker to function - if it doesn't work, a notify admin (leo, david, becca) can restart from the "main" pipeline:
 
 > https://concourse.notify.tools/teams/main/pipelines/roll-instances/jobs/roll-notify-concourse-workers/
+
+If _that_ doesn't work then a notify admin can log into AWS (`gds aws notify-deploy-admin -l`) and manually refreshing the instances in the ec2 autoscaling groups.
