@@ -11,6 +11,9 @@ You can search the A to Z by:
 ### abbreviations and acronyms
 See the GOV.UK style guide for [abbreviations and acronyms](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#abbreviations-and-acronyms).
 
+### account
+How a user signs in to Notify. An account is tied to an email address. An account is not the same thing as a service.
+
 ### active voice 
 Use the active rather than passive voice. Try to communicate one idea per sentence. The average sentence length should be between 15 and 20 words. ‘You need to’ is usually more appropriate than ‘you must’.
 
