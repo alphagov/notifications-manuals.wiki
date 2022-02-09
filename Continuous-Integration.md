@@ -11,6 +11,24 @@ Concourse authentication is handled via Github - depending on what teams you're 
 
 ## Making changes to Notify's concourse pipelines
 
+### Adding new secrets
+
+Some resources and pipelines within concourse need access to secrets. Concourse has its own secrets management using AWS SSM - they can be referenced in resources by using the `((dobule-bracket syntax))`. For example, to reference the github private key needed for concourse to access our private repos we can refer to it as follows:
+
+```yaml
+  - name: credentials
+    type: git
+    source:
+      private_key: |
+        ((govuk-notify-ci-github-ssh-key))
+      uri: git@github.com:alphagov/notifications-credentials.git
+```
+
+Secrets are pulled automatically from our credentials via a specific concourse pipeline. They're available to all pipelines within the notify team.
+New credentials can be added by updating the dictionary at https://github.com/alphagov/notifications-aws/blob/master/concourse/concourse-secrets-pipeline.yml.j2
+
+### Modifying the pipelines themselves
+
 Please see the concourse pipelines and associated readme over at https://github.com/alphagov/notifications-aws/tree/master/concourse for information on how to make changes to pipelines
 
 ## Monitoring our concourse instance
