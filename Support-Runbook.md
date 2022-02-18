@@ -6,6 +6,7 @@
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
+* [Deal with FTP server not having sent the letters over to DVLA](deal-with-FTP-server-not-having-sent-the-letters-over-to-DVLA)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
@@ -182,6 +183,36 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
+
+## Deal with FTP server not having sent the letters over to DVLA
+
+If you find that our FTP server did not send the letters over to DVLA, do the following:
+
+1. Assess what happened: it’s good to do that before we restart the app, because we might want to SSH onto the broken instance.
+2. If the collate task has run twice (for example after the weekend or we already re-run it for other reasons), purge the Celery queues responsible for letter sending - you don’t want to send duplicate letters by running the tasks twice.
+To do this:
+* Assume AWS admin role on production
+* Go to Console -> SQS -> liveprocess-ftp-tasks, and click the `Purge` button
+Here is the URL to get there: https://eu-west-1.console.aws.amazon.com/sqs/v2/home?region=eu-west-1#/queues/https%3A%2F%2Fsqs.eu-west-1.amazonaws.com%2F888450439860%2Fliveprocess-ftp-tasks
+
+3. Redeploy notify-ftp (through Concourse)
+4. Decide whether to resend letters or wait until the next day’s collate task. Questions to ask:
+* did 1st class letters got sent before the app failed?
+* What is the time of day?
+It is worth it to resend in the morning, but maybe not in the afternoon. Late in the afternoon it could even interfere with the regular task at 5:30PM
+5. See if letters were sent over successfully. You can do it by checking if those notification changed status from `created` to `sending`. You can use this query:
+
+```
+SELECT count(id),  date(created_at) sent_at, notification_status
+  FROM notifications
+ WHERE notification_type = 'letter'
+   AND key_type='normal'
+GROUP BY date(created_at), notification_status
+ORDER BY 2;
+
+```
+
+
 
 ## Updating letters or other notifications to either technical-failure or permanent-failure
 
