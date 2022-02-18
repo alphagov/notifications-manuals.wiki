@@ -13,7 +13,8 @@
 * [Update provider priority](#Update-provider-priority)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
-* [Query redis](#query-redis)
+* [Query Redis](#query-redis)
+* [Deal with Redis outages](#deal-with-redis-outages)
 * [Insert reply-to email address](#insert-reply-to-email-address)
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
@@ -338,7 +339,7 @@ The easiest way to get a terminal on one of our EC2 instances is to login to the
 
 Note that by default you'll be dropped in a `sh` shell, so usually your first command should be `sudo bash`.
 
-## Query redis
+## Query Redis
 
 To query redis, you need to do it from one of the admin instances:
 
@@ -353,6 +354,28 @@ Then you can query keys
 ```
 redis_store.redis_store.keys('user-*')
 ```
+
+## Deal with Redis outages
+
+Notify doesn’t need Redis to run:
+
+- Rate limits are lifted while Redis is offline.
+- Queries go direct to the DB (may be slower).
+
+However, the data in Redis may be stale when it comes back:
+
+- Use [the platform admin page](https://www.notifications.service.gov.uk/platform-admin/clear-cache) to clear the whole cache.
+- Assess the impact and decide if it's an incident.
+
+To assess the impact, look for logs of the form "Redis error performing delete on". A deletion happens when the original record is being changed; the cache is then repopulated with "set" the next time the record is queried.
+
+For each failed deletion, you will need to figure out where the data for the key is used. The impact is likely to be superficial in most cases - limited to showing inaccurate data in the UI. Some stale data may affect behaviour e.g.
+
+- `service-????...` e.g. a change to the service name, which can appear in text messages.
+
+- `user-????...` e.g. adding or removing a permission would get reverted as Redis returns.
+
+We should avoid processing support tickets while Redis is down, as this will increase the set of possible impacts e.g. a service may revert to trial mode if we made it live during the outage. This runbook was written following a 5 second outage.
 
 ## Insert reply-to email address 
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
