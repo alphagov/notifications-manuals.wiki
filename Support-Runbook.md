@@ -402,9 +402,7 @@ To assess the impact, look for logs of the form "Redis error performing delete o
 
 For each failed deletion, you will need to figure out where the data for the key is used. The impact is likely to be superficial in most cases - limited to showing inaccurate data in the UI. Some stale data may affect behaviour e.g.
 
-- `service-????...` e.g. a change to the service name, which can appear in text messages.
-
-- `user-????...` e.g. adding or removing a permission would get reverted as Redis returns.
+- TODO
 
 We should avoid processing support tickets while Redis is down, as this will increase the set of possible impacts e.g. a service may revert to trial mode if we made it live during the outage. This runbook was written following a 5 second outage.
 
