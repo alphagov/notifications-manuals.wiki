@@ -13,7 +13,7 @@ Concourse authentication is handled via Github - depending on what teams you're 
 
 ### Adding new secrets
 
-Some resources and pipelines within concourse need access to secrets. Concourse has its own secrets management using AWS SSM - they can be referenced in resources by using the `((dobule-bracket syntax))`. For example, to reference the github private key needed for concourse to access our private repos we can refer to it as follows:
+Some resources and pipelines within concourse need access to secrets. Concourse has its own secrets management using AWS SSM (under the notify-deploy account) - they can be referenced in resources by using the `((double-bracket syntax))`. For example, to reference the github private key needed for concourse to access our private repos we can refer to it as follows:
 
 ```yaml
   - name: credentials
@@ -25,6 +25,7 @@ Some resources and pipelines within concourse need access to secrets. Concourse 
 ```
 
 Secrets are pulled automatically from our credentials via a specific concourse pipeline. They're available to all pipelines within the notify team.
+
 New credentials can be added by updating the dictionary at https://github.com/alphagov/notifications-aws/blob/master/concourse/concourse-secrets-pipeline.yml.j2
 
 ### Modifying the pipelines themselves
@@ -64,9 +65,9 @@ In this case, the best suggestion is to get a senior developer to log in to the 
 
 If this becomes an issue more commonly, GOV.UK Pay have implemented some changes to make the pipeline more robust that we might want to look in to:
 
-* https://github.com/alphagov/pay-concourse/pull/48, https://github.com/alphagov/pay-concourse/pull/49
-* https://github.com/alphagov/pay-concourse/pull/50, https://github.com/alphagov/pay-concourse/pull/51, https://github.com/alphagov/pay-concourse/pull/52
-* https://github.com/alphagov/pay-concourse/pull/53
+* [pull/48](https://github.com/alphagov/pay-concourse/pull/48), [pull/49](https://github.com/alphagov/pay-concourse/pull/49)
+* [pull/50](https://github.com/alphagov/pay-concourse/pull/50), [pull/51](https://github.com/alphagov/pay-concourse/pull/51), [pull/52](https://github.com/alphagov/pay-concourse/pull/52)
+* [pull/53](https://github.com/alphagov/pay-concourse/pull/53)
 
 
 ### If a worker gets stuck
@@ -79,4 +80,4 @@ That job requires a notify worker to function - if it doesn't work, a notify adm
 
 > https://concourse.notify.tools/teams/main/pipelines/roll-instances/jobs/roll-notify-concourse-workers/
 
-If _that_ doesn't work then a notify admin can log into AWS (`gds aws notify-deploy-admin -l`) and manually refreshing the instances in the ec2 autoscaling groups.
+If _that_ doesn't work then a notify admin can log into AWS from the vpn (`gds aws notify-deploy-admin -l`) and manually initiate an instance refresh for the worker instances in the ec2 autoscaling groups.
