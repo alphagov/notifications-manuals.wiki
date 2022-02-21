@@ -43,6 +43,10 @@ Once changes are merged to either of these repos, concourse will automatically d
 
 Concourse runs within the `notify-deploy` AWS environment, and the role can be assumed using the gds cli by senior developers.
 
+### Updating the concourse version
+
+Concourse will update itself to the latest version if you unpin the resource here: https://concourse.notify.tools/teams/main/pipelines/deploy/resources/concourse-release (Only notify admins can view and edit this pin)
+
 ### [notifications-concourse-deployment](https://github.com/alphagov/notifications-concourse-deployment)
 
 This repo defines some of the variables that you might expect to change, such as the definition of the info pipeline, how many AWS instances concourse has (and of what instance type), which github teams have permission to view/edit the pipelines, the GDS IP addresses to allow access from and other similar variables.
