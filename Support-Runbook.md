@@ -6,7 +6,7 @@
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
-* [Deal with FTP server not having sent the letters over to DVLA](deal-with-FTP-server-not-having-sent-the-letters-over-to-DVLA)
+* [Deal with FTP server not having sent the letters over to DVLA](#deal-with-FTP-server-not-having-sent-the-letters-over-to-DVLA)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
