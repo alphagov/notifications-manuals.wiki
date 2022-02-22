@@ -6,7 +6,7 @@
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
-* [Deal with FTP server not having sent the letters over to DVLA](#deal-with-FTP-server-not-having-sent-the-letters-over-to-DVLA)
+* [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-FTP-Celery-app-not-having-sent-the-letters-over-to-DVLA)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
@@ -183,7 +183,7 @@ collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
 
-## Deal with FTP server not having sent the letters over to DVLA
+## Deal with FTP Celery app not having sent the letters over to DVLA
 
 The letter life cycle is complicated and has many moving parts. When there is an issue with sending the files to DVLA there are a few things to consider and the actions you take will depend on what state everything is in. Here we will talk about when the `notify-ftp` app stops consuming tasks from the `liveprocess-ftp-tasks` queue.
 
