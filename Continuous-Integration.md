@@ -61,18 +61,21 @@ This repo contains terraform that defines how concourse is hosted and how it int
 
 ### If a concourse deploy gets stuck
 
-When applying terraform changes, concourse sometimes gets into a race condition where it kills the concourse workers but doesn't actually rotate the EC2 instances.
+When applying terraform changes, concourse sometimes gets into a race condition e.g.
 
-This might manifest as tasks not running because there are no available workers.
+```
+no workers satisfying: resource type 'git', version: '2.3'
+```
 
-In this case, the best suggestion is to get a senior developer to log in to the AWS console (`gds aws notify-deploy-admin -l`) and manually start an instance refresh on the autoscaling groups.
+We think this is because all the existing workers have been killed as part of the deployment. It's worth waiting a few minutes to see if new workers become available - try manually starting a new run of the job.
+
+Otherwise, rotating the EC2 workers may have failed. Get a senior developer to log in to the AWS console (`gds aws notify-deploy-admin -l`) and manually start an instance refresh on the autoscaling groups.
 
 If this becomes an issue more commonly, GOV.UK Pay have implemented some changes to make the pipeline more robust that we might want to look in to:
 
 * [pull/48](https://github.com/alphagov/pay-concourse/pull/48), [pull/49](https://github.com/alphagov/pay-concourse/pull/49)
 * [pull/50](https://github.com/alphagov/pay-concourse/pull/50), [pull/51](https://github.com/alphagov/pay-concourse/pull/51), [pull/52](https://github.com/alphagov/pay-concourse/pull/52)
 * [pull/53](https://github.com/alphagov/pay-concourse/pull/53)
-
 
 ### If a worker gets stuck
 
