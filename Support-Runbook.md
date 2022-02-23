@@ -395,8 +395,8 @@ redis_store.redis_store.keys('user-*')
 
 Notify doesn’t need Redis to run:
 
-- Rate limits are lifted while Redis is offline.
-- Queries go direct to the DB (may be slower).
+- [Rate limits are lifted while Redis is offline](https://github.com/alphagov/notifications-utils/blob/76742931b0de6b0c2653d59fe0bfc319019b1113/notifications_utils/clients/redis/redis_client.py#L109).
+- [Queries go direct to the DB (may be slower)](https://github.com/alphagov/notifications-utils/blob/76742931b0de6b0c2653d59fe0bfc319019b1113/notifications_utils/clients/redis/__init__.py#L57).
 
 However, the data in Redis may be stale when it comes back:
 
@@ -405,9 +405,13 @@ However, the data in Redis may be stale when it comes back:
 
 To assess the impact, look for logs of the form "Redis error performing delete on". A deletion happens when the original record is being changed; the cache is then repopulated with "set" the next time the record is queried.
 
-For each failed deletion, you will need to figure out where the data for the key is used. The impact is likely to be superficial in most cases - limited to showing inaccurate data in the UI. Some stale data may affect behaviour e.g.
+For each failed deletion, you will need to figure out where the data for the key is used e.g.
 
-- TODO
+- [`template` keys will affect preview but not actual outgoing messages](https://github.com/alphagov/notifications-admin/pull/4162#issuecomment-1048941578).
+
+- `service` keys should only affect preview of the service SMS prefix.
+
+- `broadcast` keys will also only affect preview of broadcast messages.
 
 We should avoid processing support tickets while Redis is down, as this will increase the set of possible impacts e.g. a service may revert to trial mode if we made it live during the outage. This runbook was written following a 5 second outage.
 
