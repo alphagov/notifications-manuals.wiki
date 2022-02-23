@@ -413,7 +413,7 @@ For each failed deletion, you will need to figure out where the data for the key
 
 - `broadcast` keys will also only affect preview of broadcast messages.
 
-We should avoid processing support tickets while Redis is down, as this will increase the set of possible impacts e.g. a service may revert to trial mode if we made it live during the outage. This runbook was written following a 5 second outage.
+We should avoid processing support tickets while Redis is down, as this will increase the impact e.g. a service will superficially revert to trial mode if it's made live during the outage. This runbook was written following a 5 second outage.
 
 ## Insert reply-to email address 
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
