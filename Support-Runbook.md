@@ -393,17 +393,19 @@ redis_store.redis_store.keys('user-*')
 
 ## Deal with Redis outages
 
-Notify doesn’t need Redis to run:
+When Redis is down, you do not need to do anything. This is because Notify doesn't need redis to run:
 
 - [Rate limits are lifted while Redis is offline](https://github.com/alphagov/notifications-utils/blob/76742931b0de6b0c2653d59fe0bfc319019b1113/notifications_utils/clients/redis/redis_client.py#L109).
 - [Queries go direct to the DB (may be slower)](https://github.com/alphagov/notifications-utils/blob/76742931b0de6b0c2653d59fe0bfc319019b1113/notifications_utils/clients/redis/__init__.py#L57).
 
-However, the data in Redis may be stale when it comes back:
+Avoid processing support tickets while Redis is down, as this will increase the impact when it comes back.
+
+Data in Redis may be stale when it comes back:
 
 - Use [the platform admin page](https://www.notifications.service.gov.uk/platform-admin/clear-cache) to clear the whole cache.
 - Assess the impact and decide if it's an incident.
 
-To assess the impact, look for logs of the form "Redis error performing delete on". A deletion happens when the original record is being changed; the cache is then repopulated with "set" the next time the record is queried.
+To assess the impact, look for logs of the form ["Redis error performing delete on"](https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/app/kibana#/discover?_g=(refreshInterval:(display:Off,pause:!f,value:0),time:(from:now-4h,mode:quick,to:now))&_a=(columns:!(message,access.response_code),index:'logstash-*',interval:auto,query:(query_string:(query:'%22Redis%20error%20performing%20delete%20on%22')),sort:!('@timestamp',desc))). A deletion happens when the original record is being changed; the cache is then repopulated with "set" the next time the record is queried.
 
 For each failed deletion, you will need to figure out where the data for the key is used e.g.
 
@@ -413,7 +415,7 @@ For each failed deletion, you will need to figure out where the data for the key
 
 - `broadcast` keys will also only affect preview of broadcast messages.
 
-We should avoid processing support tickets while Redis is down, as this will increase the impact e.g. a service will superficially revert to trial mode if it's made live during the outage. This runbook was written following a 5 second outage.
+This runbook was written following a 5 second outage.
 
 ## Insert reply-to email address 
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
