@@ -407,7 +407,7 @@ To assess the impact, look for logs of the form "Redis error performing delete o
 
 For each failed deletion, you will need to figure out where the data for the key is used e.g.
 
-- [`template` keys will affect preview but not actual outgoing messages](https://github.com/alphagov/notifications-admin/pull/4162#issuecomment-1048941578).
+- **[`template` keys will affect outgoing messages sent via the API](https://github.com/alphagov/notifications-admin/pull/4162#issuecomment-1048941578).**
 
 - `service` keys should only affect preview of the service SMS prefix.
 
