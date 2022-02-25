@@ -400,7 +400,7 @@ When Redis is down, you do not need to do anything. This is because Notify doesn
 
 Avoid processing support tickets while Redis is down, as this will increase the impact when it comes back.
 
-Data in Redis may be stale when it comes back:
+Data in Redis may be stale when it comes back. You need to:
 
 - Use [the platform admin page](https://www.notifications.service.gov.uk/platform-admin/clear-cache) to clear the whole cache.
 - Assess the impact and decide if it's an incident.
