@@ -110,7 +110,7 @@ Note, it is possible for the letter not to be in the scan bucket but to have a s
 
 ## Deal with Letters still in sending
 
-We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6f9c1164017cdfc7a221c81678382bc/app/celery/nightly_tasks.py#L184) that runs at 15:30 and creates a Zendesk ticket if there are letters that haven't been sent from several days ago. 
+We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6f9c1164017cdfc7a221c81678382bc/app/celery/nightly_tasks.py#L184) that runs at 17:00 and creates a Zendesk ticket if there are letters that haven't been sent from several days ago. 
 
 The ticket CCs a Google Group which will automatically notify DVLA about this. Any public replies we make on the ticket will also go to the group. Any replies from DVLA will appear as internal notes on the ticket and the replier will be added to the CC list.
 
