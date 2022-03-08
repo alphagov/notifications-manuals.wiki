@@ -151,7 +151,7 @@ You don't need to be added to our Twilio account. We use a shared account for it
 
 ## Browserstack (optional)
 
-GDS has a [browserstack](https://www.browserstack.com/) account for cross browser testing. Talk to Tom on the team, or in the frontend channel if he's not around, to get added to it.
+GDS has a [browserstack](https://www.browserstack.com/) account for cross browser testing. Talk to Tom on the team, or ask in the frontend channel if he's not around, to get added to it.
 
 ...
 
