@@ -167,6 +167,4 @@ You may want to sign commits globally, for all repos:
 git config --global commit.gpgsign true
 ```
 
-It can get a bit annoying to enter the passphrase every 5 minutes, which is the `default-cache-ttl` for the GPG key. You can edit this in `~/.gnupg/gpg-agent.conf`. Note that you'll need to run `gpgconf --reload gpg-agent` to apply the change.
-
-**The behaviour is different if you use a Yubikey**. If you store your GPG key on a Yubikey, then it controls the caching. You only need to enter your PIN when the card is inserted, or if the card receives another command (e.g. from an authenticator app).
+**If you store your GPG key on a Yubikey, you will only need to enter your PIN once to sign a commit, unless: you remove the card, or the card receives another command (e.g. from an authenticator app).**
