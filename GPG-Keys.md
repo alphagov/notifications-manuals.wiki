@@ -115,7 +115,7 @@ You may want to sign commits globally, for all repos:
 git config --global commit.gpgsign true
 ```
 
-**If you store your GPG key on a Yubikey, you will only need to enter your PIN once to sign a commit, unless: you remove the card, or the card receives another command (e.g. from an authenticator app).**
+If you store your GPG key on a Yubikey, you will only need to enter your PIN once to sign a commit, unless: you remove the card, or the card receives another command (e.g. from an authenticator app).
 
 # Create a new key pair
 
