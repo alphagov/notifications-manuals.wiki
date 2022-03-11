@@ -51,7 +51,7 @@ standard-resolver
 Edit ~/.gnupg/gpg-agent.conf` like this:
 
 ```
-# has no effect for yubikeys
+# not needed if using a yubikey
 default-cache-ttl 600
 ```
 
