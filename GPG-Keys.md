@@ -20,69 +20,14 @@ brew install gnupg
 
 ## Setup a GPG key pair
 
-### Create a new key
+Two options for new keys:
 
-<details>
-<summary>Use your Yubikey (recommended)</summary>
-First you should change the default PIN for the OpenPGP applet on the Yubikey:
+👉 [Use your Yubikey (recommend)](#use-your-yubikey-recommended)
+👉 [Create a key pair on your Mac](#create-a-key-pair-on-your-mac)
 
-```
-gpg --edit-card
-
-gpg/card> admin # expose admin commands / admin mode
-gpg/card> passwd # change the PIN (default is 123456) and the admin PIN (default is 12345678)
-```
-
-If the applet is set to generate keys of 2048 bits (check the `key attributes` field when you run `gpg --edit-card`), change it to 4096:
-
-```
-gpg --edit-card
-
-# follow the instructions for each key
-# set kind to RSA
-# set keysize to 4096
-gpg/card> key-attr
-```
-
-Now generate a new key pair on on the Yubikey:
-
-```
-gpg --edit-card
-
-gpg/card> admin # expose admin commands
-
-# follow the instructions
-# set keysize to 4096
-# set expiry to 0 (never)
-gpg/card> generate
-```
-
-When prompted, get the revocation key and store this somewhere safe (not on your Mac).
-</details>
-
-<details>
-<summary>Create a key pair on your Mac</summary>
-Run the following:
-
-```
-# follow the instructions
-# don't make a backup
-# set keysize to 4096
-# set expiry to 0 (never)
-gpg --full-gen-key
-```
-
-This will only generate a master key (`SC`) and an encryption subkey (`E`). If you like, you can generate a separate signing subkey (`S`) using the `gpg --edit-key` command. However, there's little point in doing this, because:
-
-- You can't move it to your Yubikey, as we need to use the "Signature" slot for the master key (see below). This is one reason why it's better to use a Yubikey in the first instance, since the master key can then be stored separately.
-
-- All the GPG keys are stored together anyway (on your Mac or Yubikey), and it's easy to change them if we need to. (In more security-conscious setups, you would typically store your master key offline in a safe, or something like that.)
-</details>
-
-### Use an existing key
+You may also want to:
 
 👉 [Switch to using a Yubikey](https://developers.yubico.com/PGP/Importing_keys.html) (migrate **both** the master **and** encryption keys)
-
 👉 Use your Yubikey on a new Mac
 
 ## Configure GPG tools
@@ -104,6 +49,7 @@ standard-resolver
 Edit ~/.gnupg/gpg-agent.conf` like this:
 
 ```
+# has no effect for yubikeys
 default-cache-ttl 600
 ```
 
@@ -168,3 +114,64 @@ git config --global commit.gpgsign true
 ```
 
 **If you store your GPG key on a Yubikey, you will only need to enter your PIN once to sign a commit, unless: you remove the card, or the card receives another command (e.g. from an authenticator app).**
+
+# Create a new key pair
+
+## Use your Yubikey (recommended)
+
+First you should change the default PIN for the OpenPGP applet on the Yubikey:
+
+```
+gpg --edit-card
+
+gpg/card> admin # expose admin commands / admin mode
+gpg/card> passwd # change the PIN (default is 123456) and the admin PIN (default is 12345678)
+```
+
+If the applet is set to generate keys of 2048 bits (check the `key attributes` field when you run `gpg --edit-card`), change it to 4096:
+
+```
+gpg --edit-card
+
+# follow the instructions for each key
+# set kind to RSA
+# set keysize to 4096
+gpg/card> key-attr
+```
+
+Now generate a new key pair on on the Yubikey:
+
+```
+gpg --edit-card
+
+gpg/card> admin # expose admin commands
+
+# follow the instructions
+# set keysize to 4096
+# set expiry to 0 (never)
+gpg/card> generate
+```
+
+When prompted, get the revocation key and store this somewhere safe (not on your Mac).
+
+👉 [Back to getting started](#getting-started)
+
+## Create a key pair on your Mac
+
+Run the following:
+
+```
+# follow the instructions
+# don't make a backup
+# set keysize to 4096
+# set expiry to 0 (never)
+gpg --full-gen-key
+```
+
+This will only generate a master key (`SC`) and an encryption subkey (`E`). If you like, you can generate a separate signing subkey (`S`) using the `gpg --edit-key` command. However, there's little point in doing this, because:
+
+- You can't move it to your Yubikey, as we need to use the "Signature" slot for the master key (see below). This is one reason why it's better to use a Yubikey in the first instance, since the master key can then be stored separately.
+
+- All the GPG keys are stored together anyway (on your Mac or Yubikey), and it's easy to change them if we need to. (In more security-conscious setups, you would typically store your master key offline in a safe, or something like that.)
+
+👉 [Back to getting started](#getting-started)
