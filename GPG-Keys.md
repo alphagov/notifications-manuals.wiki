@@ -30,7 +30,7 @@ You may also want to:
 
 👉 [Switch to using a Yubikey](https://developers.yubico.com/PGP/Importing_keys.html) (migrate **both** the master **and** encryption keys)
 
-👉 Use your Yubikey on a new Mac
+👉 [Use your Yubikey on a new Mac](#use-your-yubikey-on-a-new-mac)
 
 ## Configure GPG tools
 
@@ -158,7 +158,7 @@ When prompted, get the revocation key and store this somewhere safe (not on your
 
 👉 [Back to getting started](#getting-started)
 
-## Create a key pair on your Mac
+## Setup a GPG key pair
 
 Run the following:
 
@@ -177,3 +177,25 @@ This will only generate a master key (`SC`) and an encryption subkey (`E`). If y
 - All the GPG keys are stored together anyway (on your Mac or Yubikey), and it's easy to change them if we need to. (In more security-conscious setups, you would typically store your master key offline in a safe, or something like that.)
 
 👉 [Back to getting started](#getting-started)
+
+## Use your Yubikey on a new Mac
+
+This may not work straight away:
+
+```
+error: gpg failed to sign the data
+fatal: failed to write commit object
+
+# returns nothing (no keys in your keychain)
+gpg -K
+```
+
+Make GPG aware of the key pair:
+
+```
+# quit straightaway, or...
+gpg --edit-card
+
+# try to decrypt something
+notify-pass ...
+```
