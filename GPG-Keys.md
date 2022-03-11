@@ -23,11 +23,13 @@ brew install gnupg
 Two options for new keys:
 
 👉 [Use your Yubikey (recommend)](#use-your-yubikey-recommended)
+
 👉 [Create a key pair on your Mac](#create-a-key-pair-on-your-mac)
 
 You may also want to:
 
 👉 [Switch to using a Yubikey](https://developers.yubico.com/PGP/Importing_keys.html) (migrate **both** the master **and** encryption keys)
+
 👉 Use your Yubikey on a new Mac
 
 ## Configure GPG tools
