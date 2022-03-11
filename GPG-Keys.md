@@ -20,10 +20,10 @@ brew install gnupg
 
 ## Setup a GPG key pair
 
-Several choices for this:
+### Create a new key
 
 <details>
-<summary><b>Use your Yubikey (recommended)</b></summary>
+<summary>Use your Yubikey (recommended)</summary>
 First you should change the default PIN for the OpenPGP applet on the Yubikey:
 
 ```
@@ -61,7 +61,7 @@ When prompted, get the revocation key and store this somewhere safe (not on your
 </details>
 
 <details>
-<summary><b>Create a key pair on your Mac</b></summary>
+<summary>Create a key pair on your Mac</summary>
 Run the following:
 
 ```
@@ -79,7 +79,7 @@ This will only generate a master key (`SC`) and an encryption subkey (`E`). If y
 - All the GPG keys are stored together anyway (on your Mac or Yubikey), and it's easy to change them if we need to. (In more security-conscious setups, you would typically store your master key offline in a safe, or something like that.)
 </details>
 
-You may also want to:
+### Use an existing key
 
 👉 [Switch to using a Yubikey](https://developers.yubico.com/PGP/Importing_keys.html) (migrate **both** the master **and** encryption keys)
 
