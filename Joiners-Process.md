@@ -50,19 +50,11 @@ Depending on their role, they may also need to be added to `notify-infra-deploye
 
 This can be done by David, Becca and Leo.
 
-## Commit signing
+## GPG keys
 
-If the user is expected to contribute to certain repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra), they will need to start signing their commits with a GPG key.
+Make sure they create and upload a GPG key following the instructions at https://github.com/alphagov/notifications-credentials/blob/master/README.md. 
 
-See [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys) for instructions on generating new GPG keys. Once they have generated their key, they will need to [add it to their GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-gpg-key-to-your-github-account), using the following commands to export the public key:
-
-```
-# get the key fingerprint
-gpg -K
-
-# print the public key
-gpg --armor --export <fingerprint>
-```
+If the user is expected to contribute to certain repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra), they will need to [start signing their commits with a GPG key](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys#setup-commit-signing).
 
 ## VPN
 
@@ -112,12 +104,6 @@ Ask Becca, David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https:/
 Non-developers shouldn't need this.
 
 Ask David to do it. They should sign in by typing their email, not using the google SSO option.
-
-## Credentials
-
-Make sure they create and upload a GPG key following the instructions at https://github.com/alphagov/notifications-credentials/blob/master/README.md. 
-
-Then get their GPG ID (by asking them to run `gpg -K`) and add to https://github.com/alphagov/notifications-credentials/blob/master/.gpg-id.
 
 ## Zendesk
 
