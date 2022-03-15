@@ -1,29 +1,40 @@
-* [Emergency alerts runbook](#Emergency-alerts-runbook)
+# Contents
+
+#### Updating services/orgs
 * [Changing service rate limits](#Changing-service-rate-limits)
-* [Rerun a task in production](#Rerun-a-task-in-production)
+* [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
+* [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
+* [Fixing a service that can't validate reply-to email address](#fixing-a-service-that-cant-validate-reply-to-email-address)
+
+#### Letters
+* [Upload returned letters](#Upload-returned-letters)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
 * [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-FTP-Celery-app-not-having-sent-the-letters-over-to-DVLA)
+* [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
+
+#### Requests for stats
+* [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
+* [Requests for historical delivery records](#requests-for-historical-delivery-records)
+* [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
+
+#### Infra related stuff (AWS, Redis, PaaS, etc)
 * [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
-* [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
-* [Update provider priority](#Update-provider-priority)
-* [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
-* [Insert reply-to email address](#insert-reply-to-email-address)
-* [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
-* [Requests for historical delivery records](#requests-for-historical-delivery-records)
-* [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
+
+#### Other
+* [Emergency alerts runbook](#Emergency-alerts-runbook)
+* [Rerun a task in production](#Rerun-a-task-in-production)
+* [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
+* [Update provider priority](#Update-provider-priority)
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
-* [Upload returned letters](#Upload-returned-letters)
-* [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 * [Search events table](#search-events-table)
-* [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
 
 ## Emergency Alerts runbook
 
@@ -403,7 +414,7 @@ For each failed deletion, you will need to figure out where the data for the key
 
 This runbook was written following a 5 second outage.
 
-## Insert reply-to email address 
+## Fixing a service that can't validate reply-to email address
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
 
 ## Provider 5xx vs 2xx stats
