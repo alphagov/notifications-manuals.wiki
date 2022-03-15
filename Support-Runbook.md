@@ -95,19 +95,6 @@ SET notification_status = 'delivered', updated_at=now()
 where id = ?
 ```
 
-## Deal with letter pending virus scan for 90 minutes
-
-1. Get the reference for the notification from the zendesk ticket
-2. Log into AWS and look in the `production-letters-scan` to check that the file is in there. You are looking for the file which contains the reference from the previous step in the name
-3. Copy the filename for the notification from the file in S3.
-4. Rerun the scan file task. Follow the instructions to [Rerun a task in production](#Rerun-a-task-in-production) with the following task. **Change the filename before you paste into the shell**, as it will likely run without you having to press "Enter")
-```
-from app import notify_celery
-notify_celery.send_task(name='scan-file', kwargs={'filename': letter_filename}, queue='antivirus-tasks')
-```
-
-Note, it is possible for the letter not to be in the scan bucket but to have a status of `pending-virus-check`. We keep letters in that status while they are sanitised by template preview, so you may need to check the logs to see where the letter "got stuck" and to run a different task.
-
 ## Deal with Letters still in sending
 
 We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6f9c1164017cdfc7a221c81678382bc/app/celery/nightly_tasks.py#L184) that runs at 17:00 and creates a Zendesk ticket if there are letters that haven't been sent from several days ago. 
