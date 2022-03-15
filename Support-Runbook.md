@@ -2,7 +2,6 @@
 * [Changing service rate limits](#Changing-service-rate-limits)
 * [Rerun a task in production](#Rerun-a-task-in-production)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
-* [Deal with letter pending virus scan for 90 minutes](#Deal-with-letter-pending-virus-scan-for-90-minutes)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
