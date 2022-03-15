@@ -52,13 +52,13 @@ This account has the AWS credentials that your local apps will use when you're r
 * Apply the terraform change to notify-tools (https://github.com/alphagov/notifications-aws/blob/master/terraform/README.md)
 * Log in to your main notify tools account (`gds aws notify-tools-admin -l`), navigate to iam, then users
 * Find your new local development user
-* Create an access key as above and save it to your local aws-vault secure keychain using `aws-vault add local-dev`
+* Create an access key as above and save it to your local aws-vault secure keychain using `aws-vault add local-dev-creds`
 * update your `~/.aws/config` file to tell AWS what value to retrieve from the aws-vault store as follows.
   ```ini
-  [profile local-dev]
-  credential_process = aws-vault exec --no-session --json local-dev
+  [profile local-dev-profile]
+  credential_process = aws-vault exec --no-session --json local-dev-creds
   ```
-* add `export AWS_PROFILE=local-dev` to your environment.sh file.
+* add `export AWS_PROFILE=local-dev-profile` to your environment.sh file.
 
 
 ***
