@@ -33,6 +33,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 * [Disaster recovery](Disaster-recovery)
 * [Dependencies](Dependencies)
 * [DVLA & Letters](DVLA-&-Letters)
+* [AWS Accounts](AWS-Accounts)
 
 ## Joiners and leavers
 
