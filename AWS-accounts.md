@@ -2,23 +2,24 @@
 
 This is a guide to the AWS accounts Notify uses and what they are for.
 
-## GDS Users
+## Getting started
 
-gds-users is the main account for all GDS AWS users.
+### Create a gds-users account
 
-### How do I get one?
+👉 [Request a gds-users account from Reliability Engineering](https://gds-request-an-aws-account.cloudapps.digital/).
 
-It's operated by Reliability Engineering. You will need to ask them to create an account for you here: https://gds-request-an-aws-account.cloudapps.digital/. Once created and set up, you'll also need to make sure your name is added to notify's infrastructure here: https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/main/modules/iam/variables.tf#L21-L47.
+`gds-users` is the main account for all GDS AWS users. This user can assume any role (typically admin or readonly) on any of our AWS accounts. 
 
-### What's it for?
+### Get access to Notify infra
 
-You should use this whenever you're working in the web interface.
+Add the new account to our infra repos:
 
-### What is my GDS Users user name?
+- https://github.com/alphagov/notifications-aws/pull/869 (just the Terraform changes)
+- https://github.com/alphagov/notifications-broadcasts-infra/pull/108
 
-Your gds-users user name will match your GDS email address. This user can assume any role (typically admin or readonly) on any of our AWS accounts. 
+Get someone to apply the Terraform changes.
 
-### GDS CLI
+### Install and test the GDS CLI
 
 The `gds-cli` tool is recommended to easily switch between environments/roles. 
 
@@ -41,19 +42,12 @@ You can also use GDS CLI to run local commands like Terraform and the AWS CLI, i
 ```sh
 gds aws notify-tools-admin -- terraform plan
 gds aws notify-tools-admin -- aws s3 ls
+```
 
-## Notify Tools
+### Set up local development
 
-notify-tools is one of the environments Notify uses. We all need additional accounts on this, because gds-users access keys don't work well with local development for a variety of reasons, including that they expire very quickly.
+`notify-tools` is the environment your local apps will use when you're running locally to connect to SES/SQS/S3. [You have a distinct user in this environment](https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/local-development/variables.tf) because normal, temporary access keys don't work well with local development.
 
-### What's it for?
-
-This account has the AWS credentials that your local apps will use when you're running locally to connect to ses/sqs/s3
-
-### How to set up local development
-
-* [Create a new user](https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/local-development/variables.tf)
-* [Apply the terraform change to notify-tools](https://github.com/alphagov/notifications-aws/blob/master/terraform/README.md)
 * Log in to your main Notify tools account: `gds aws notify-tools-admin -l`
 * Navigate to **IAM**, then **Users**
 * Find your new local development user.
@@ -64,4 +58,5 @@ This account has the AWS credentials that your local apps will use when you're r
   aws_access_key_id=...
   aws_secret_access_key=...
   ```
+
 * Test it works by running `aws configure get aws_access_key_id`
