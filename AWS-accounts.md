@@ -32,9 +32,11 @@ Once it's set up locally, you can use it to open a new tab logged in to your cho
 
 <details>
 <summary>Manually switch rules in AWS Web Console</summary>
+
 Alternatively, you can sign in to gds-users at https://gds-users.signin.aws.amazon.com/console, and then go to the switch role screen https://signin.aws.amazon.com/switchrole, with:
 - account being the environment you want to connect to (eg `notify-tools`, `notify-production`) 
 - role being either `admin` or `readonly`
+
 </details>
 
 You can also use GDS CLI to run local commands like Terraform and the AWS CLI, in the context of a particular account:
