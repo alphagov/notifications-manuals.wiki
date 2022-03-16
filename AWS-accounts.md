@@ -18,25 +18,29 @@ You should use this whenever you're working in the web interface.
 
 Your gds-users user name will match your GDS email address. This user can assume any role (typically admin or readonly) on any of our AWS accounts. 
 
-### How to access the web console
+### GDS CLI
 
-The `gds-cli` tool is recommended to easily switch between environments/roles. See https://github.com/alphagov/gds-cli for installation. Once it's set up locally, you can use it to open a new tab logged in to your chosen aws environment. For example:
+The `gds-cli` tool is recommended to easily switch between environments/roles. 
 
-- `gds aws notify-tools-admin -l` will log in to the tools aws account with full admin privileges
-- `gds aws notify-prod -l` will log in to production, with only read privileges so can't accidentally delete stuff
+👉 See https://github.com/alphagov/gds-cli for installation. 
 
+Once it's set up locally, you can use it to open a new tab logged in to your chosen aws environment. For example:
+
+- `gds aws notify-tools-admin -l` will log in to the tools account
+- `gds aws notify-prod -l` will log in to production (read only)
+
+<details>
+<summary>Manually switch rules in AWS Web Console</summary>
 Alternatively, you can sign in to gds-users at https://gds-users.signin.aws.amazon.com/console, and then go to the switch role screen https://signin.aws.amazon.com/switchrole, with:
 - account being the environment you want to connect to (eg `notify-tools`, `notify-production`) 
 - role being either `admin` or `readonly`
+</details>
 
-### How to log in to aws to perform actions from the command line (eg terraform, `aws cli`)
+You can also use GDS CLI to run local commands like Terraform and the AWS CLI, in the context of a particular account:
 
-Install `gds-cli` (see above), and then you can set environment variables by invoking:
 ```sh
-eval $(gds aws notify-tools-admin -e)
-```
-
-See `gds aws --help` for a full list of accounts. Note that the production account is shortened to `notify-prod`
+gds aws notify-tools-admin -- terraform plan
+gds aws notify-tools-admin -- aws s3 ls
 
 ## Notify Tools
 
