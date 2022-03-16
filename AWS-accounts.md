@@ -40,37 +40,24 @@ See `gds aws --help` for a full list of accounts. Note that the production accou
 
 ## Notify Tools
 
-notify-tools is one of the environments Notify uses. We all need additional accounts on this, because gds-users access keys don't work well with local development for a variety of reasons, including that they expire very quickly and don't work well with celery 3.
+notify-tools is one of the environments Notify uses. We all need additional accounts on this, because gds-users access keys don't work well with local development for a variety of reasons, including that they expire very quickly.
 
 ### What's it for?
 
 This account has the AWS credentials that your local apps will use when you're running locally to connect to ses/sqs/s3
 
-## How to set up local development
+### How to set up local development
 
-* Create a user at https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/local-development/variables.tf
-* Apply the terraform change to notify-tools (https://github.com/alphagov/notifications-aws/blob/master/terraform/README.md)
-* Log in to your main notify tools account (`gds aws notify-tools-admin -l`), navigate to iam, then users
-* Find your new local development user
-* Create an access key as above and save it to your local aws-vault secure keychain using `aws-vault add local-dev-creds`
-* update your `~/.aws/config` file to tell AWS what value to retrieve from the aws-vault store as follows.
-  ```ini
-  [profile local-dev-profile]
-  credential_process = aws-vault exec --no-session --json local-dev-creds
-  ```
-* add `export AWS_PROFILE=local-dev-profile` to your environment.sh file.
-
-
-***
-
-If you have trouble with the above steps, then you can try storing the key in plain text. This isn't recommended for security reasons. Follow the steps below:
-<details>
-  <summary>Click to expand!</summary>
-Create an access key as above, but instead of storing it in your local secure keychain, you can save it in plaintext in the `~/.aws/credentials` file as follows
+* [Create a new user](https://github.com/alphagov/notifications-aws/blob/master/terraform/modules/local-development/variables.tf)
+* [Apply the terraform change to notify-tools](https://github.com/alphagov/notifications-aws/blob/master/terraform/README.md)
+* Log in to your main Notify tools account: `gds aws notify-tools-admin -l`
+* Navigate to **IAM**, then **Users**
+* Find your new local development user.
+* Create an access key as above and save it to `~/.aws/credentials`
 
   ```ini
   [default]
   aws_access_key_id=...
   aws_secret_access_key=...
   ```
-</details>
+* Test it works by running `aws configure get aws_access_key_id`
