@@ -2,6 +2,20 @@ This page is a record of some of the decisions we've made.
 
 **We also have [separate documents for individual decisions](https://drive.google.com/drive/folders/1wC-MeiROY6Wtw4HwwDAYzPAdpaju9bQF)**. If a decision is long and complex or there are lots of aspects to discuss, a separate document may be more appropriate. Otherwise, document the key points here.
 
+## Trial a new dependency management process - 17/3/2022
+
+Based on Leo's spike into both bots (PyUp and Dependabot), the discussions with the team, and on Pay's current workflow,following decisions have been made:
+
+1. We will continue using Pyup for Python-related dependencies, and we will use Dependabot for the rest, including Node packages and Terraform. There will be a card to make sure all repos are consistent on this. 
+
+2. We will clear out the backlog of dependency updates to have a clean slate.
+
+3. For three months, we will trial a dependency management system similar to what GOV.UK Pay has: we will try to update all dependencies as soon as the bots tell us about the updates. This will be handled by the person on support and treated like any other support tickets - that is if the person on support is too busy to merge and deploy the PRs, they should ask other team members for help. After three months, if it turns out to be too full-on, we can iterate and decide to do something else. If we can handle it like Pay does, that puts us in a good position where our dependency stack is up-to-date as we go. If this trials proves to be overwhelming, we can cut it short.
+
+For Docker images and API clients, we maintain the current processes. That is we use the “latest” tag for the former, and keep dependencies unpinned where we can for the latter.
+
+
+
 ## Continue to use the AWS SES global suppression list rather than the account level suppression list - 7/2/2022
 
 AWS SES have introduced a new [account level suppression list](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html)  to replace the use of the [global suppression list](https://docs.aws.amazon.com/ses/latest/dg/sending-email-global-suppression-list.html). For the moment, we will continue to use the global suppression list and not opt in for the account level suppression list. 
