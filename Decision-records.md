@@ -4,7 +4,7 @@ This page is a record of some of the decisions we've made.
 
 ## Trial a new dependency management process - 17/3/2022
 
-Based on Leo's spike into both bots (PyUp and Dependabot), the discussions with the team, and on Pay's current workflow,following decisions have been made:
+Based on spike into dependency managing bots (PyUp and Dependabot), the discussions with the team, and on Pay's current workflow,following decisions have been made:
 
 1. We will continue using Pyup for Python-related dependencies, and we will use Dependabot for the rest, including Node packages and Terraform. There will be a card to make sure all repos are consistent on this. 
 
