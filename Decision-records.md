@@ -14,6 +14,8 @@ Based on spike into dependency managing bots (PyUp and Dependabot), the discussi
 
 For Docker images and API clients, we maintain the current processes. That is we use the “latest” tag for the former, and keep dependencies unpinned where we can for the latter.
 
+More info and links in [here](https://docs.google.com/document/d/1DO6nFV9E7Qr94_NnUfYsMKFrKTvcjn0ESjjDHodfQUk/edit?usp=sharing)
+
 
 
 ## Continue to use the AWS SES global suppression list rather than the account level suppression list - 7/2/2022
