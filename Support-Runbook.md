@@ -311,12 +311,17 @@ comm -3 acks zips | xargs -I {} aws s3 cp s3://production-letters-pdf/2022-03-19
 **Set those letters to created in the database.**
 
 ```sql
-update notifications set notification_status = 'created' where reference in (
+update notifications set 
+  notification_status = 'created',
+  sent_by = null,
+  sent_at = null,
+  updated_at = now()
+where reference in (
   <paste refs in here>
 );
 ```
 
-Use `cat refs > pbcopy` to copy the whole file contents.
+Use `cat refs | pbcopy` to copy the whole file contents.
 
 **Send the letters again in new ZIP files**
 
