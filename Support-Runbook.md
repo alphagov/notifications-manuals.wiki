@@ -6,6 +6,7 @@
 * [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Fixing a service that can't validate reply-to email address](#fixing-a-service-that-cant-validate-reply-to-email-address)
+* [Deleting (or "archiving") a service](#deleting-a-service)
 
 #### Letters
 * [Upload returned letters](#Upload-returned-letters)
@@ -445,6 +446,19 @@ This runbook was written following a 5 second outage.
 
 ## Fixing a service that can't validate reply-to email address
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
+
+## Deleting a service
+
+This is called "archiving" in the codebase, as we never fully delete a service. Instead, we:
+
+- Revoke all its API keys.
+- Archive all it's templates.
+- Update the name (and sender email) to "_archive..."
+- Set the service as "inactive".
+
+Setting the service as inactive has lots of implications e.g. jobs will stop processing for it. 
+
+We should avoid deleting live services with a bill in case we need to look at the service pages to investigate a billing issue. Instead, just suggest the service admins wind down the service themselves e.g. revoke API keys, remove excess team members.
 
 ## Provider 5xx vs 2xx stats
 
