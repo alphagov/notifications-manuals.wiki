@@ -288,15 +288,22 @@ We get this error if DVLA does not respond with acknowledgment files for every z
 
 To check:
 
-* Log into production S3
-* Check the `notifications.service.gov.uk-ftp` bucket, add a filter prefix of `NOTIFY.YYYY-MM-DD` with yesterday's date in to filter for zip files sent that day, and count how many have been sent
-* Check the `production-letters-pdf` bucket, in the `YYYY-MM-DD/zips_sent/` folder, and count how many files are present in that folder.
-  - If the two counts match, the zip files did send properly and no further work needs to be done.
-  - If the two counts are different, you'll need to email DVLA and ask what happened, and possibly re-send those letters, which may involve:
-    + Extracting the names of all the letters out of the affected txt files in the zips_sent folder (ie: those files that didn't get sent)
-    + Setting those letters to created in the database
-    + Let those letters go out in the next evening's batch, or re-triggering the collate task to re-send them if we need to do so promptly.
-    + Update this manual to note exactly what you did.
+```
+gds aws notify-prod -- aws s3 ls s3://production-letters-pdf/2022-03-19/zips_sent/ | awk '{print $4}' | sed -e 's/.ZIP.TXT//' | sort > zips
+
+gds aws notify-prod -- aws s3 ls s3://notifications.service.gov.uk-ftp/root/dispatch/NOTIFY.2022-03-19 | awk '{print $4}' | sed -e 's/.ACK.TXT//' | sort > acks
+
+comm -3 acks zips
+```
+
+If this returns no differences then there's nothing more to do. Otherwise, email DVLA with a list of the missing file prefixes (returned by the above command).
+
+If DVLA can't account for the missing ACK files, we'll need to resend the ZIPs:
+
+- Extract the names of all the letters out of the affected txt files in the zips_sent folder (ie: those files that didn't get sent).
+- Set those letters to created in the database
+- Let those letters go out in the next evening's batch, or re-trigger the collate task to re-send them if we need to do so promptly.
+- Update this manual to note exactly what you did.
 
 ## Log into the DB as a particular postgres user
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
