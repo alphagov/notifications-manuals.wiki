@@ -58,9 +58,9 @@ When you are on support, spend some time making sure that our dependencies are s
 ### How to process a dependency update PR:
 1. Skim through the changelog for the dependency to see if there are any things that could obviously affect us
 2. Lock down any sub-dependencies
-a) Python: Check out the branch, run `make-freeze-requirements` and commit the resulting requirements.txt, and fix any errors returned by the Concourse build.
-b) Node: the Dependabot commit already includes all the changes to package.json and package-lock.json needed to update sub-dependencies
-c) Terraform: likely Dependabot does it for us, similarly to Node
+* Python: Check out the branch, run `make-freeze-requirements` and commit the resulting requirements.txt, and fix any errors returned by the Concourse build.
+* Node: the Dependabot commit already includes all the changes to package.json and package-lock.json needed to update sub-dependencies
+* Terraform: likely Dependabot does it for us, similarly to Node
 3. If tests are passing and no obvious issues, merge and deploy the PR
 4. If you find some issues, if you have time, try to fix them, if you are busy, either ask the team for help or write up and prioritise a Pivotal ticket for that update.
 
