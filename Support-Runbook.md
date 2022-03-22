@@ -449,16 +449,9 @@ Sometimes the service is having trouble getting the reply-to email address to va
 
 ## Deleting a service
 
-This is called "archiving" in the codebase, as we never fully delete a service. Instead, we:
+It's OK to delete a live service as long as they are within their free allowance.
 
-- Revoke all its API keys.
-- Archive all it's templates.
-- Update the name (and sender email) to "_archive..."
-- Set the service as "inactive".
-
-Setting the service as inactive has lots of implications e.g. jobs will stop processing for it. 
-
-We should avoid deleting live services with a bill in case we need to look at the service pages to investigate a billing issue. Instead, just suggest the service admins wind down the service themselves e.g. revoke API keys, remove excess team members.
+We never fully delete a service and allow users to delete a trial service themselves. The main concern with deleting a live service is billing. Deleting a service will rename it, archive its templates and prevent the team members from being able to access it. None of this is a major issue for billing, unless there's an issue we need to chase where it would be helpful to have the service intact.
 
 ## Provider 5xx vs 2xx stats
 
