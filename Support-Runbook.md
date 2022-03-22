@@ -449,9 +449,11 @@ Sometimes the service is having trouble getting the reply-to email address to va
 
 ## Deleting a service
 
-It's OK to delete a live service as long as they are within their free allowance.
+- The main concern with deleting a live service is billing. It's OK to delete a live service as long as they are within their free allowance. 
 
-We never fully delete a service and allow users to delete a trial service themselves. The main concern with deleting a live service is billing. Deleting a service will rename it, archive its templates and prevent the team members from being able to access it. None of this is a major issue for billing, unless there's an issue we need to chase where it would be helpful to have the service intact.
+- We allow users to delete a trial service themselves. For a live service, make sure the person making the request is an admin for it.
+
+We never fully delete a service. Deleting a service will rename it, archive its templates and prevent the team members from being able to access it. None of this is a major issue for billing, unless there's an issue we need to chase where it would be helpful to have the service intact.
 
 ## Provider 5xx vs 2xx stats
 
