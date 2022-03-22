@@ -1,7 +1,12 @@
 # Contents
 
 #### Daily tech-support tasks
-* [Handle any security vulnerabilities and dependency updates](handle-any-security-vulnerabilities-and-dependency-updates)
+* [Handle any security vulnerabilities and dependency updates](#handle-any-security-vulnerabilities-and-dependency-updates)
+* Help users who raised technical support tickets in Zendesk
+* Check x-gov Slack and try to answer questions that users ask in there
+* Keep an eye out for errors, performance issues etc.
+* Help other team members when they need technical support, for example with an SQL query
+
 
 #### Updating services/orgs
 * [Changing service rate limits](#Changing-service-rate-limits)
@@ -42,6 +47,8 @@
 
 
 ## Handle any security vulnerabilities and dependency updates
+
+[this is not a daily support task *yet*, we need to clean up and prepare for it, so we start with a clean slate]
 
 When you are on support, spend some time making sure that our dependencies are secure and up to date:
 
