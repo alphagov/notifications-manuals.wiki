@@ -84,14 +84,14 @@ Terraform needs secrets for some resources it manages e.g.
 - [Logit ingest URLs](https://github.com/alphagov/notifications-aws/blob/b13b71bc5af182b64be1e9d09090ae4c69de9626/terraform/notify-production/main.tf#L38)
 - [Concourse SSH key](https://github.com/alphagov/notifications-aws/blob/b7a4b76c062a59bde32871e41327364fef2157b1/terraform/modules/packer/main.tf#L18) (for creating AMIs)
 
-The [new Pass provider](https://github.com/mecodia/terraform-provider-pass) is not backwards compatible: [we now need to set a `PASSWORD_STORE_DIR` environment variable](https://github.com/alphagov/notifications-broadcasts-infra/pull/390/files#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5) when running any Terraform that uses the provider. We suspect the new provider won't be maintained - the author has disabled GitHub issues.
+The [new Pass provider](https://github.com/mecodia/terraform-provider-pass) is not backwards compatible: [we now need to remember to set a `PASSWORD_STORE_DIR` environment variable](https://github.com/alphagov/notifications-broadcasts-infra/pull/390/files#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5) when running any Terraform that uses the provider. We also suspect the new provider won't be maintained - the author has disabled GitHub issues.
 
-Seeing these issues prompted us to consider alternatives:
+Given these problems, we investigated some alternatives:
 
 - Use AWS Secrets Manager to store secrets in each environment. This [works](https://github.com/alphagov/notifications-broadcasts-infra/pull/388) but leads to some small duplication of secrets between environments; storing secrets in multiple locations also makes it harder to search for secrets globally if we need to change them.
 
-- Sync Pass secrets with AWS Secrets Manager in each environment. [We have to do this for Concourse itself](https://github.com/alphagov/notifications-aws/blob/d927c3c2892af7934992327d0a76e41707d703c9/concourse/concourse-secrets-pipeline.yml.j2), but the link is invisible and the extra infra required to achieve it is excessive when it's still possible to use Pass directly in Terraform.
+- Sync Pass secrets with AWS Secrets Manager in each environment. [We have to do this for Concourse itself](https://github.com/alphagov/notifications-aws/blob/d927c3c2892af7934992327d0a76e41707d703c9/concourse/concourse-secrets-pipeline.yml.j2), but the link is invisible and the extra infra required to achieve it is excessive when it's still possible to use Pass directly for our Terraform use case.
 
-- Don't copy / paste secrets in the first place. [This is possible between AWS resources](https://github.com/alphagov/notifications-cbc-proxy/blob/main/src/main.py#L74-L76) but not for external systems like PagerDuty. This also wouldn't work for PaaS, although GOV.UK Pay did attempt to at least use a managed service for credentials (TODO link).
+- Don't copy / paste secrets in the first place. [This is possible between AWS resources](https://github.com/alphagov/notifications-cbc-proxy/blob/main/src/main.py#L74-L76) but not for external systems like PagerDuty. This approach also doesn't scale to PaaS apps, although GOV.UK Pay did attempt to at least use a managed service for credentials (TODO link).
 
-Short version: as far as we know, there's no good solution to this.
+Short version: as far as we know, there's no good solution to managing the variety of application secrets we have.
