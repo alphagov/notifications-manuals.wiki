@@ -84,7 +84,7 @@ Terraform needs secrets for some resources it manages e.g.
 - [Logit ingest URLs](https://github.com/alphagov/notifications-aws/blob/b13b71bc5af182b64be1e9d09090ae4c69de9626/terraform/notify-production/main.tf#L38)
 - [Concourse SSH key](https://github.com/alphagov/notifications-aws/blob/b7a4b76c062a59bde32871e41327364fef2157b1/terraform/modules/packer/main.tf#L18) (for creating AMIs)
 
-The new provider is not backwards compatible: we now need to set a `PASSWORD_STORE_DIR` environment variable when running Terraform that makes use of it. We suspect the new provider won't be maintained - the author has disabled GitHub issues.
+The [new Pass provider](https://github.com/mecodia/terraform-provider-pass) is not backwards compatible: we now need to set a `PASSWORD_STORE_DIR` environment variable when running Terraform that makes use of it. We suspect the new provider won't be maintained - the author has disabled GitHub issues.
 
 Seeing these issues prompted us to consider alternatives:
 
