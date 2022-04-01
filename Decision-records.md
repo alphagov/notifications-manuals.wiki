@@ -92,6 +92,8 @@ Given these problems, we investigated some alternatives:
 
 - Sync Pass secrets with AWS Secrets Manager in each environment. [We have to do this for Concourse itself](https://github.com/alphagov/notifications-aws/blob/d927c3c2892af7934992327d0a76e41707d703c9/concourse/concourse-secrets-pipeline.yml.j2), but the link is invisible and the extra infra required to achieve it is excessive when it's still possible to use Pass directly for our Terraform use case.
 
+- Use a single AWS Secrets Manager accessible from all environments. This isn't compatible with the current - totally locked down - security model we have for broadcasts infra and would require equivalent controls. We would also have to namespace secrets where they differ by environment.
+
 - Don't copy / paste secrets in the first place. [This is possible between AWS resources](https://github.com/alphagov/notifications-cbc-proxy/blob/main/src/main.py#L74-L76) but not for external systems like PagerDuty. This approach also doesn't scale to PaaS apps, although GOV.UK Pay did attempt to at least use a managed service for credentials (TODO link).
 
 Short version: as far as we know, there's no good solution to managing the variety of application secrets we have.
