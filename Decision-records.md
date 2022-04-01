@@ -88,7 +88,7 @@ The new provider is not backwards compatible: we now need to set a `PASSWORD_STO
 
 Seeing these issues prompted us to consider alternatives:
 
-- Use AWS Secrets Manager to store secrets in each environment. This [works](https://github.com/alphagov/notifications-broadcasts-infra/pull/388) but leads to some small duplication of secrets between environments; storing secrets in multiple locations it harder to search for secrets globally if we need to change them.
+- Use AWS Secrets Manager to store secrets in each environment. This [works](https://github.com/alphagov/notifications-broadcasts-infra/pull/388) but leads to some small duplication of secrets between environments; storing secrets in multiple locations also makes it harder to search for secrets globally if we need to change them.
 
 - Sync Pass secrets with AWS Secrets Manager in each environment. [We have to do this for Concourse itself](https://github.com/alphagov/notifications-aws/blob/d927c3c2892af7934992327d0a76e41707d703c9/concourse/concourse-secrets-pipeline.yml.j2), but the link is invisible and the extra infra required to achieve it is excessive when it's still possible to use Pass directly in Terraform.
 
