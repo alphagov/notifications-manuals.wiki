@@ -94,6 +94,6 @@ Given these problems, we investigated some alternatives:
 
 - Use a single AWS Secrets Manager accessible from all environments. This isn't compatible with the current - totally locked down - security model we have for broadcasts infra and would require equivalent controls. We would also have to namespace secrets where they differ by environment.
 
-- Don't copy / paste secrets in the first place. [This is possible between AWS resources](https://github.com/alphagov/notifications-cbc-proxy/blob/main/src/main.py#L74-L76) but not for external systems like PagerDuty. This approach also doesn't scale to PaaS apps, although GOV.UK Pay did attempt to at least use a managed service for credentials (TODO link).
+- Don't copy / paste secrets in the first place. [This is possible between AWS resources](https://github.com/alphagov/notifications-cbc-proxy/blob/main/src/main.py#L74-L76) but not for external systems like PagerDuty. This approach also doesn't scale to PaaS apps, although PaaS may in future at least introduce a managed service for credentials.
 
 Short version: as far as we know, there's no good solution to managing the variety of application secrets we have.
