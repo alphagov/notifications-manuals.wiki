@@ -488,13 +488,20 @@ Deleting a service doesn't actually affect billing: deleting a service will rena
 
 ## Provider 5xx vs 2xx stats
 
-We need to fetch quarterly stats on our SMS provider's HTTP status responses. You'll need to log in to AWS, then head to Cloudwatch > Logs > Insights: https://eu-west-1.console.aws.amazon.com/cloudwatch/home?region=eu-west-1#logsV2:logs-insights
+We need to fetch quarterly stats on our SMS provider's HTTP status responses. 
 
-From here you can load up the query by clicking on the queries tab on the right and choosing "SMS provider http response status counts". Set the date range to the desired range and click run.
+You'll need to log in to AWS, then head to [Cloudwatch > Logs > Insights](https://eu-west-1.console.aws.amazon.com/cloudwatch/home?region=eu-west-1#logsV2:logs-insights). From here you can load up the query by clicking on the queries tab on the right:
 
-Note: Cloudwatch Insights will time out after 15 minutes so may not get a full picture, but should hopefully be enough of a random spread to get a good idea. If you want exact figures you'll need to run the query month by month (or some other smaller length of time) and then sum them.
+- For data before 01/04/22, choose "SMS provider http response status counts". 
+- For data [after 01/04/22](https://github.com/alphagov/notifications-api/pull/3493#discussion_r836602643), choose "SMS provider request success and failure".
 
-You'll then need to work out a percentage for each provider value by dividing `(num successes / (num successes + num failures)) * 100`. Note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
+Set the date range to the desired range and click run.
+
+Note: Cloudwatch Insights will time out after 15 minutes so may not be able to retrieve a whole quarter's worth of data. If you want exact figures you'll need to run the query month by month (or some other smaller length of time) and then sum them.
+
+You'll then need to work out a percentage for each provider value by dividing `(num successes / (num successes + num failures)) * 100`. 
+
+For data before 01/04/22, note that MMG can fail and still return 200, so you'll need to make sure you're including that in the number of failures.
 
 ## Requests for historical delivery records
 
