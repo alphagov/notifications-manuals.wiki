@@ -7,13 +7,13 @@
 brew install node
 ```
 
-[NPM](npmjs.org) is Node's package management tool. `n` is a tool for managing different versions of Node.
+[NPM](npmjs.org) is Node's package management tool. `nvm` is a tool for managing different versions of NodeJS. Follow [the guidance on nvm's github repository](https://github.com/nvm-sh/nvm#installing-and-updating) to install it.
 
-The following installs `n` and installs the version of Node specified in `package.json` `engines` property. This will also install the NPM version packaged with that version of Node.
+Once installed, run the following to switch to the version of NodeJS for this project. If you don't
+have that version, it should tell you how to install it.
 
 ```shell
-npm install -g n
-n auto
+nvm use
 ```
 
 ### Installing NPM packages
@@ -34,11 +34,11 @@ If there is any discrepancy in dependency versions between `package.json` and `p
 
 ## Updating the project Node version
 
-Edit the respective `node` version specified in the `engines` property in the `package.json` file.
+Edit the respective `node` version specified in the `.nvmrc` file.
 
-Run `n auto` to install the new Node version.
+Run `nvm install` to install the new Node version.
 
-The version specified in `engines` is also used to select the Node version used in CI builds:
+The version specified in the `.nvmrc` file is also used to select the Node version used in CI builds:
 
  - Creating a PR with an updated version will build the PR using that version
  - Merging a version change will build and deploy the frontend assets using the new version
