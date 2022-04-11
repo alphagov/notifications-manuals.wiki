@@ -3,11 +3,18 @@ When someone leaves you should reverse the [joiners process](joiners-process) st
 
 ### Extra details for removing access to AWS account
 Remove user from:
-* notifications-aws/terraform/modules/main/modules/iam/users.tf
-* notifications-aws/terraform/notify-staging/main.tf
-* notifications-aws/terraform/notify-production/main.tf
-* notifications-aws/scripts/add_paas_users.sh
-* notifications-aws/ansible/inventory/group_vars/all/main.yml
+
+### notifications-aws repo
+
+* terraform/modules/local-development/iam.tf
+* terraform/modules/local-development/variables.tf
+* terraform/modules/main/modules/iam/variables.tf
+
+### notifications-broadcasts-infra repo
+
+* terraform/deployments/preview/account/site.tf
+* terraform/deployments/staging/account/site.tf
+* terraform/deployments/production/account/site.tf
 
 Run AMI builds from concourse, https://cd.gds-reliability.engineering/teams/notify/pipelines/ami
 
