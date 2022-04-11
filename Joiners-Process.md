@@ -12,7 +12,7 @@ Make a pivotal 'joiners ticket' with a task list for each of the steps below so 
 
 ## Google groups
 
-You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Becca, Leo and David are able to add them to each relevant group.
+You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Leo and David are able to add them to each relevant group.
 
 Some Google Groups are automatically accessible if the person belongs to the "notify" group. For example, [GOV.UK Notify Support (Zendesk)](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/gov-uk-notify-support) and [GOV.UK Notify DVLA](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/notify-dvla).
 
@@ -38,7 +38,7 @@ They need to get a Yubikey to use as an hardware token. Instructions on how to g
 
 Even those not contributing code will need a Github account.
 
-You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). David and Becca are on this list.
+You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). David is on this list.
 
 You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
 
@@ -48,7 +48,7 @@ You'll then need to add them to all relevant [Notify github teams](https://githu
 
 Depending on their role, they may also need to be added to `notify-infra-deployers`. This enables them to edit deployment pipelines and merge PRs on certain restricted repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra).
 
-This can be done by David, Becca and Leo.
+This can be done by David and Leo.
 
 ## GPG keys
 
@@ -62,7 +62,7 @@ The new user will have to set up their VPN. https://sites.google.com/a/digital.c
 
 ## PaaS access
 
-Ask David, Becca or Leo to add the user account. They'll need to go to https://admin.cloud.service.gov.uk/organisations/55b1eb7d-e4c5-4359-9466-dd3ca5b0e457/users and add the user from there.
+Ask David or Leo to add the user account. They'll need to go to https://admin.cloud.service.gov.uk/organisations/55b1eb7d-e4c5-4359-9466-dd3ca5b0e457/users and add the user from there.
 
 When they have accepted their invitation, they need to log in to https://www.cloud.service.gov.uk/ and activate Google Single Sign On so they have to use their Google account which uses MFA.
 
@@ -97,7 +97,7 @@ You may want to do this for them on Preview and Staging as well.
 
 ## Pivotal
 
-Ask Becca, David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
+Ask David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
 
 ## Logit
 
@@ -123,7 +123,7 @@ We have limited seats (currently 10) on our StatusPage. Historically, we use Sta
 
 ## Google Analytics (optional)
 
-If they are interested, they can be added to Google Analytics at https://analytics.google.com/analytics/web/#/a72121642w113561044p162795857/admin/suiteusermanagement/property. Several team members (Chris, David, Becca, Andy, Katie M currently) are able to add people. 
+If they are interested, they can be added to Google Analytics at https://analytics.google.com/analytics/web/#/a72121642w113561044p162795857/admin/suiteusermanagement/property. Several team members (Chris, David, Andy, Katie M currently) are able to add people. 
 
 ## Splunk (optional)
 
