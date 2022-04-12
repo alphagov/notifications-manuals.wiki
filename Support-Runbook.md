@@ -4,7 +4,7 @@
 * [Handle any security vulnerabilities and dependency updates](#handle-any-security-vulnerabilities-and-dependency-updates)
 * Help users who raised technical support tickets in Zendesk
 * Check x-gov Slack and try to answer questions that users ask in there
-* Keep an eye out for errors, performance issues etc.
+* [Keep an eye out for errors, performance issues etc](https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/app/kibana#/discover?_g=(refreshInterval:(display:Off,pause:!f,value:0),time:(from:now-12h,mode:quick,to:now))&_a=(columns:!(message),index:'logstash-*',interval:auto,query:(query_string:(query:'levelname:ERROR%20OR%20access.response_code:%5B500%20TO%20599%5D')),sort:!('@timestamp',desc))).
 * Help other team members when they need technical support, for example with an SQL query
 
 
