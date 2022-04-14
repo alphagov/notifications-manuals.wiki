@@ -8,7 +8,8 @@ Yubikeys must be used
 - by all Notify team members for Google MFA
 
 Yubikeys can optionally be used
-- **for GPG keys (see [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys))**
+- for GPG keys (see [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys))
+- for generating most OTPs (`ykman oath accounts add <account name> <secret>` and `ykman oath accounts code <account name>`)
 
 ## How to use
 - Do not share your yubikey with anyone
