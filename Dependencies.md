@@ -20,7 +20,7 @@ Currently we do this as-and-when. We should prioritise dependencies with securit
 
 ## Security updates
 
-We have pa weekly job that audits Production packages for security vulnerabilities](https://github.com/alphagov/notifications-aws/pull/1096):
+We have [a weekly job that audits Production packages for security vulnerabilities](https://github.com/alphagov/notifications-aws/pull/1096):
 
 - Check the output in Concourse to see which packages have vulnerabilities. 
 - Make a PR to update affected packages to a patched version.
