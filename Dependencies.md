@@ -23,7 +23,7 @@ Currently we do this as-and-when. We should prioritise dependencies with securit
 We have [a weekly job that audits Production packages for security vulnerabilities](https://github.com/alphagov/notifications-aws/pull/1096):
 
 - Check the output in Concourse to see which packages have vulnerabilities. 
-- Make a PR to update affected packages to a patched version.
+- Make a PR to update affected packages to their patched versions.
 
 If the packages are listed in `package.json`, update the versions there and then run `npm install` to update the lockfile. For sub-dependencies, there's unfortunately no easy way to tell NPM to "update just this package and anything that conflicts with it":
 
@@ -33,3 +33,19 @@ If the packages are listed in `package.json`, update the versions there and then
 ## General updates
 
 Currently we do this as-and-when. We should prioritise dependencies with security vulnerabilities.
+
+# Docker images
+
+## Security updates
+
+We have [a weekly job that audits Production Docker images for vulnerable packages](https://github.com/alphagov/notifications-aws/pull/1102):
+
+- Check the output in Concourse to see which packages have vulnerabilities. 
+- Make a PR to pin the packages to their patched versions in the Dockerfile.
+
+Sometimes the package won't be listed in the Dockerfile, which means it's a sub-dependency:
+
+- Try running the master build job in Concourse to install the latest packages.
+  - This is unlikely to help for Antivirus, which gets rebuilt every day automatically.
+- If this doesn't work, you will need to investigate how the package was installed.
+  - e.g. you may need to bump a pinned package to get the latest sub-dependencies.
