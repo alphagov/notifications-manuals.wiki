@@ -1,4 +1,6 @@
-# `requirements*` files
+👉 [Decision document about how we manage dependencies](https://docs.google.com/document/d/1DO6nFV9E7Qr94_NnUfYsMKFrKTvcjn0ESjjDHodfQUk/edit#heading=h.ywl49jdyadbq)
+
+# Python packages
 
 Each Python app should have:
 
@@ -10,6 +12,24 @@ Each Python app should have:
 
 Note: for Dockerised apps, you'll need to do `./scripts/run_with_docker.sh make freeze-requirements` instead.
 
-# Updating dependencies
+## General updates
+
+Currently we do this as-and-when. We should prioritise dependencies with security vulnerabilities.
+
+# NPM packages
+
+## Security updates
+
+We have pa weekly job that audits Production packages for security vulnerabilities](https://github.com/alphagov/notifications-aws/pull/1096):
+
+- Check the output in Concourse to see which packages have vulnerabilities. 
+- Make a PR to update affected packages to a patched version.
+
+If the packages are listed in `package.json`, update the versions there and then run `npm install` to update the lockfile. For sub-dependencies, there's unfortunately no easy way to tell NPM to "update just this package and anything that conflicts with it":
+
+- Try updating just the affected packages in `package-lock.json` and then run `npm ci` to see if there are any conflicts.
+- If you see conflicts with other packages, it's usually safe to just run a dumb `npm install`, which will update everything.
+
+## General updates
 
 Currently we do this as-and-when. We should prioritise dependencies with security vulnerabilities.
