@@ -174,7 +174,7 @@ select
 
 ## International SMS sent by country
 
-```
+```sql
 select c.country_name, count(*)
 from (select
 normalised_to,
