@@ -433,18 +433,13 @@ Note that by default you'll be dropped in a `sh` shell, so usually your first co
 
 ## Query Redis
 
-To query redis, you need to do it from one of the admin instances:
+This is just [a standard PaaS command](https://docs.cloud.service.gov.uk/deploying_services/redis/#install-and-configure-conduit):
 
 ```
-cf ssh notify-api
-/tmp/lifecycle/shell
-flask shell
-from app import redis_store
-```
+cf conduit notify-redis -- redis-cli
 
-Then you can query keys
-```
-redis_store.redis_store.keys('user-*')
+# example command to test connection
+keys *
 ```
 
 ## Deal with Redis outages
