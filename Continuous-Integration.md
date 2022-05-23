@@ -39,7 +39,7 @@ You can view metrics around our concourse CPU usage, worker count, etc at https:
 ## Making changes to our concourse instance
 
 Our concourse instance is defined in two terraform repositories. They're split for legacy reasons.
-Once changes are merged to either of these repos, concourse will automatically deploy the terraform and restart itself. You can view the progress on concourse via the ["deploy" pipeline](https://concourse.notify.tools/teams/main/pipelines/deploy). This will take 20 mins or so and may interrupt running jobs as the worker instances rotate, but is otherwise zero-downtime.
+Once changes are merged to either of these repos, you will need to trigger the deploy from concourse via the ["deploy" pipeline](https://concourse.notify.tools/teams/main/pipelines/deploy). This will take 20 mins or so and may interrupt running jobs as the worker instances rotate, but is otherwise zero-downtime.
 
 Concourse runs within the `notify-deploy` AWS environment, and the role can be assumed using the gds cli by senior developers.
 
