@@ -7,7 +7,7 @@ select
   users.created_at,
   logged_in_at,
   sum(case when services.restricted = true then 1 else 0 end) as num_trial_services,
-  sum(case when services.restricted = true then 0 else 1 end) as num_live_services,
+  sum(case when services.restricted = false then 1 else 0 end) as num_live_services,
   string_agg(distinct organisation.name, ', ') as org_names,
   string_agg(distinct organisation.organisation_type, ', ') as org_types
 from users
