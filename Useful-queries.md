@@ -8,8 +8,7 @@ select
   logged_in_at,
   sum(case when services.restricted = true then 1 else 0 end) as num_trial_services,
   sum(case when services.restricted = false then 1 else 0 end) as num_live_services,
-  string_agg(distinct organisation.name, ', ') as org_names,
-  string_agg(distinct organisation.organisation_type, ', ') as org_types
+  string_agg(distinct (organisation.name || ' -- ' || organisation.organisation_type), '|') as org_name_types
 from users
 left outer join user_to_service on user_to_service.user_id = users.id
 left outer join services on user_to_service.service_id = services.id
@@ -18,7 +17,7 @@ where (services.active is null or services.active = true)
 and (services.count_as_live is null or services.count_as_live = true)
 and users.state = 'active'
 and users.platform_admin = false
-group by 1,2,3,4;
+group by 1,2,3,4
 ```
 
 # List of users with `manage_settings` or `manage_api_keys` permissions
