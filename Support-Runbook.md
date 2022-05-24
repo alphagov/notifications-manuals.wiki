@@ -596,22 +596,30 @@ Every ~fortnight Caley needs single number summaries for two values:
 
 For this we need to get the X% of requests successfully processed.
 
-You'll need to log in to production AWS (read-only access, no security notification needed) (`gds aws notify-prod -l`). Go to the Cloudwatch 
-Logs insights page, and make sure you're on the region "eu-west-1".
+You'll need to log in to production AWS (read-only access, no security notification needed) (`gds aws notify-prod -l`).
 
-Then run the following insight query for the date range requested, against the log group `paas-api-nginx-access`.
+Head to the saved queries in Athena https://eu-west-1.console.aws.amazon.com/athena/home?region=eu-west-1#/query-editor/saved-queries
 
-Attention: please note that for queries encompassing long time periods (like many months) the query will time out at some point. If it does, just use the data that it managed to gather.
+> Every session, you'll need to click the View settings button in the "Before you run your first query" blue box. Then click manage on the next page and copy the following s3 URL into the box and hit save.
+>```
+>s3://aws-athena-query-results-888450439860-eu-west-1
+>```
+
+Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date, and click run to get the percentage of successful HTTP requests to Notify API.
+
+##### Old nginx logs
+
+Until we 100% migrate off of nginx we'll also need to gather stats from the cloudwatch logs insights. Go to logs insights, to saved queries on the right hand side, and select `nginx_notify_api_availability_stats`.
+
+Make sure you select the correct dates for the financial year to date, then run the query. When it finishes or times out after 15 minutes, you'll need to sum up all the values across all statuses, sum up the 499 and 5xx statuses, then add those to the results from the athena query for cloudfront logs, and re-calculate the percentage.
+
+NB: Once we've migrated off NGINX completely, we can grab the final 5xx and total counts and hard-code them in to the athena query to avoid repeating this step all year.
 
 ```
-fields status
-| filter request like /\/v2\/notifications/
-| stats count(*) as status_count by status
+(1 - (nginx_sum_5xx_count + cloudfront_sum_5xx_count) / (nginx_total + cloudfront_total) ) * 100
 ```
 
-You'll then need to sum up all the 2xx, 3xx, 4xx results (except 499!) vs 499, 500, 502, 503 or 504, to find the percentage of failed requests. (`100 * sum_good_requests / (sum_good_requests + sum_bad_requests)`).
-
-##### Processing Performance
+#### Processing Performance
 
 For this we need to retrieve Y% of messages being sent within 10 seconds of request
 
