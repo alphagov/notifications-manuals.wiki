@@ -8,7 +8,7 @@ select
   logged_in_at,
   sum(case when services.restricted = true then 1 else 0 end) as num_trial_services,
   sum(case when services.restricted = false then 1 else 0 end) as num_live_services,
-  string_agg(distinct (organisation.name || ' -- ' || organisation.organisation_type), '|') as org_name_types
+  string_agg(distinct (organisation.name || '--' || organisation.organisation_type), '|') as org_name_types
 from users
 left outer join user_to_service on user_to_service.user_id = users.id
 left outer join services on user_to_service.service_id = services.id
