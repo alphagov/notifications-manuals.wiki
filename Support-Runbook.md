@@ -44,7 +44,7 @@
 * [Update provider priority](#Update-provider-priority)
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
 * [Search events table](#search-events-table)
-
+* [Retry: inbound_sms/callback has retried the max number of times for service](#retry-inbound_smscallback-has-retried-the-max-number-of-times-for-service)
 
 ## Handle any security vulnerabilities and dependency updates
 
@@ -686,7 +686,10 @@ WHERE id = 'that-organisation-uuid';
 - `agreement_signed_by_id` can be left blank - it is only needed when the agreement is being accepted by someone using the admin app
 - check which agreement version this is for
 
+## Retry: inbound_sms/callback has retried the max number of times for service
 
+We often get these logs in Kibana.
 
+It's OK to ignore them as ultimately it's the service's responsibility to monitor their own systems (but we know many services don't do this). If you have time you can contact the services affected and ask them to look into it.
 
-
+Note: we recognise that these logs create noise that makes other, genuine errors harder to see. In future we would like to iterate how we handle callback and inbound SMS failures.
