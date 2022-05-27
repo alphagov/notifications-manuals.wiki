@@ -245,7 +245,6 @@ ORDER BY 2;
 
 ```
 
-
 ## Updating letters or other notifications to either technical-failure or permanent-failure
 
 We no longer manually set letters to `technical-failure`. 
@@ -293,24 +292,6 @@ and bst_date = 'date-letter-was-sent';
 ```
 
 If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
-
-4. **Check if you need to manually regenerate the row in `ft_billing`**
-
-You can skip this step is you deleted a row in the previous step. There's nothing more to do. Otherwise...
-
-We automatically recompute all the rows in `ft_billing` for the last 4 days every day around midnight. This means that if the notification was created in the previous 3 days, then the row in `ft_billing` will automatically get updated when the nightly task runs (make sure to take BST into account if the letter is created around 23:00 in the summer).
-
-Otherwise, you will need to re-run the billing task manually. **However**, first you need to make sure all the notifications for that day are in the same table: if the notification exceeds the retention period, then you will need to wait a day for it to be archived into the `notifications_history` table with all the others for that day.
-
-To re-run the billing task for a particular day:
-
-```bash
-cf ssh notify-delivery-worker-reporting
-/tmp/lifecycle/shell # source the environment
-flask shell
-from app.celery.reporting_tasks import create_nightly_billing_for_day
-create_nightly_billing_for_day.apply_async(kwargs={"process_day": "2020-10-15"}, queue="reporting-tasks")
-``` 
 
 ## Letter ack file does not contain all zip files sent
 
