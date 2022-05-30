@@ -23,6 +23,9 @@ Visit your [Google account settings](https://myaccount.google.com/signinoptions/
 
 When you use your Google account to log in to the GDS VPN, when prompted you will need to choose 'Get a one-time security code' as the pop up does not support your Yubikey by default.
 
+<img width="386" alt="image" src="https://user-images.githubusercontent.com/7228605/170997100-bec21f15-e284-45c0-b887-318349d28514.png">
+
+
 
 ## Set up Github MFA
 
