@@ -16,10 +16,6 @@ You can find a list of our google groups by searching for 'notify' on https://gr
 
 Some Google Groups are automatically accessible if the person belongs to the "notify" group. For example, [GOV.UK Notify Support (Zendesk)](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/gov-uk-notify-support) and [GOV.UK Notify DVLA](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/notify-dvla).
 
-## Google Drive
-
-Add them to [our shared GOV.UK Notify folder](https://drive.google.com/drive/folders/0B4LzWFFIubCTZVJLUjdWckswc00). Click on the folder name, then "Share", and then start typing their email.
-
 ## Slack channels
 
 Add the new joiner to Notify slack channels, and the x-gov slack channel. It may also be useful for them to join the Unboxed Slack channel. If so, you will need to ask someone from Unboxed to invite them.
