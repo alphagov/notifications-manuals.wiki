@@ -49,7 +49,7 @@ Concourse will update itself to the latest version if you unpin the resource her
 
 ### [notifications-concourse-deployment](https://github.com/alphagov/notifications-concourse-deployment)
 
-This repo defines some of the variables that you might expect to change, such as the definition of the info pipeline, how many AWS instances concourse has (and of what instance type), which github teams have permission to view/edit the pipelines, the GDS IP addresses to allow access from and other similar variables.
+This repo defines some of the variables that you might expect to change, such as the definition of the info pipeline, how many AWS instances concourse has (and of what instance type), which github users have permission to view/edit the pipelines, the GDS IP addresses to allow access from and other similar variables.
 
 This repo also contains instructions for how we created the concourse from scratch and thoughts from Reliability Engineering on how to manage it.
 
