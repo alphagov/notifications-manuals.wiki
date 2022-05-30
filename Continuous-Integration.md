@@ -7,7 +7,7 @@ This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
 ## Logging in to Concourse
 
-Concourse authentication is handled via Github - depending on what teams you're a member of on github, you'll have different permissions on concourse. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf#L1-L20) for which teams get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/master/terraform/deployments/concourse/site.tf#L58-L64).
+Concourse authentication is handled via Github. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf#L1-L20) for which users get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf#L58-L64).
 
 ## Making changes to Notify's concourse pipelines
 
