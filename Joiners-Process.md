@@ -36,10 +36,10 @@ Even those not contributing code will need a Github account.
 
 You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). David is on this list.
 
-You'll then need to add them to all relevant [Notify github teams](https://github.com/orgs/alphagov/teams?query=notify):
+You'll then need to add them to their relevant [Notify github team](https://github.com/orgs/alphagov/teams?query=notify):
 
 - `notify` - if they should contribute code (including, eg, content on our web pages)
-- `notify-wiki-editors` - if they should not contribute code but should be able to edit the team wiki
+- `notify-wiki-editors` - if they should not contribute code
 
 ## Concourse access
 
