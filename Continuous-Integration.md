@@ -7,7 +7,7 @@ This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
 ## Logging in to Concourse
 
-Concourse authentication is handled via Github. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf#L1-L20) for which users get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf#L58-L64).
+Concourse authentication is handled via Github. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf) for which users get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf#L58).
 
 ## Making changes to Notify's concourse pipelines
 
@@ -69,7 +69,7 @@ no workers satisfying: resource type 'git', version: '2.3'
 
 We think this is because all the existing workers have been killed as part of the deployment. It's worth waiting a few minutes to see if new workers become available - try manually starting a new run of the job.
 
-Otherwise, rotating the EC2 workers may have failed. Get a senior developer to log in to the AWS console (`gds aws notify-deploy-admin -l`) and manually start an instance refresh on the autoscaling groups.
+Otherwise, rotating the EC2 workers may have failed. Devs can log in to the AWS console (`gds aws notify-deploy-admin -l`) and manually start an instance refresh on the autoscaling groups.
 
 If this becomes an issue more commonly, GOV.UK Pay have implemented some changes to make the pipeline more robust that we might want to look in to:
 
@@ -83,8 +83,8 @@ You can restart all the notify workers here:
 
 > https://concourse.notify.tools/teams/notify/pipelines/info/jobs/start-worker-refresh/
 
-That job requires a notify worker to function - if it doesn't work, a notify admin (leo, david, becca) can restart from the "main" pipeline:
+That job requires a notify worker to function - if it doesn't work, you can restart from the "main" pipeline:
 
 > https://concourse.notify.tools/teams/main/pipelines/roll-instances/jobs/roll-notify-concourse-workers/
 
-If _that_ doesn't work then a notify admin can log into AWS from the vpn (`gds aws notify-deploy-admin -l`) and manually initiate an instance refresh for the worker instances in the ec2 autoscaling groups.
+If _that_ doesn't work then devs can log into AWS from the vpn (`gds aws notify-deploy-admin -l`) and manually initiate an instance refresh for the worker instances in the ec2 autoscaling groups.
