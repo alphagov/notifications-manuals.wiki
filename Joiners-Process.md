@@ -44,15 +44,12 @@ You'll then need to add them to all relevant [Notify github teams](https://githu
 
 - `notify` - if they should contribute code (including, eg, content on our web pages)
 - `notify-wiki-editors` - if they should not contribute code but should be able to edit the team wiki
-- `notify-deployers` - if they should deploy code
-
-Depending on their role, they may also need to be added to `notify-infra-deployers`. This enables them to edit deployment pipelines and merge PRs on certain restricted repos, such as [notifications-broadcasts-infra](https://github.com/alphagov/notifications-broadcasts-infra).
-
-This can be done by David and Leo.
 
 ## Concourse access
 
-- Once they've been added to the alphagov org, their github username will also need to be added to the appropriate group in [the notifications-concourse-deployment repo](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf). 
+Once they've been added to the alphagov org, their github username will also need to be added to the appropriate groups in the notifications-concourse-deployment repo:
+- https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf
+- https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf
 
 ## GPG keys
 
