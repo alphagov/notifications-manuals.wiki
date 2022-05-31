@@ -22,7 +22,6 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
   - `cf env`
   - `cf push`
   - some other things we should never be doing manually, like altering droplets.
-- if you add a user to any notify github team
 
 ### Triggering the 2i process
 
