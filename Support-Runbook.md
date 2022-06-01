@@ -557,17 +557,8 @@ TBC but we should put in place a list of credentials that need to be rotated eve
 ## Upload returned letters
 
 On the first of every month we get a list of letter file names that have been returned. We need to upload that list using [returned letters page](https://www.notifications.service.gov.uk/platform-admin/returned-letters).
-The list of letters is now too long to copy in one go, we get SQS error that the message is too big. If you save the XLS file as CSV, then split the file with 2000 rows in each file. 
 
-```bash
-split -l 2000 returned-letters.csv
-``` 
-
-You can then copy each contents easily using
-
-```bash
-pbcopy < filename
-```
+[API will process the references in batches on 5K](https://github.com/alphagov/notifications-api/blob/6495b192a60a2a1757391770d69b518c2a5584c6/app/letters/rest.py#L13). You can check [Kibana](https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/app/kibana#/discover?_g=(refreshInterval:(display:Off,pause:!f,value:0),time:(from:now-4h,mode:quick,to:now))&_a=(columns:!(message,access.response_code),index:'logstash-*',interval:auto,query:(query_string:(query:'%22process-returned-letters-list%22%20AND%20took')),sort:!('@timestamp',desc))) to see if all the tasks processed as expected.
 
 ## Performance/Availability Stats Summary
 
