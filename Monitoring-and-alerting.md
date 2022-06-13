@@ -51,6 +51,12 @@ Database metrics are collected by running the [paas-postgres-exporter](https://g
 
 For some of our Flask applications we have added the [gds-metrics-python](https://github.com/alphagov/gds_metrics_python) library. This exposes flask level metrics for our python apps at a /metrics endpoint on the application. It is also easy to add our own custom application level metrics using this. Applications that use the gds-metrics-python library will need to be configured as "internal apps" in the [notifications-cf-monitoring](https://github.com/alphagov/notifications-cf-monitoring/blob/master/deployment/input.tf) repo so their metrics are scraped by Prometheus.
 
+#### Redis metrics provided by GOV.UK PaaS
+
+We use the Redis backing service provided by GOV.UK PaaS. Metrics for this service are provided by GOV.UK PaaS using a Prometheus-compatible endpoint. [Full documentation](/alphagov/paas-prometheus-endpoints/tree/main/src/redis).
+
+The Prometheus data source is configured as an external service in the [notifications-cf-monitoring](/alphagov/notifications-cf-monitoring/blob/master/deployment/input.tf#L30) repo.
+
 ### Data Source: StatsD
 
 Celery workers can't expose a `/metrics` endpoint to Prometheus, since they have no web frontend. Instead, we have a StatsD server (`notify-statsd-exporter`), which acts as an intermediary. 
