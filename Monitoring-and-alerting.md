@@ -15,15 +15,19 @@ We use the following alerting systems:
 * Zendesk tickets
   * Automated tickets from checks in the API app.
   * Automated tickets generated from Cyber Security team's splunk (see [Production Access](https://github.com/alphagov/notifications-manuals/wiki/Production-access) for more information)
-  * Prometheus alerts sent through AlertManager (configured [in a Reliability Engineering repo](https://github.com/alphagov/prometheus-aws-configuration-beta/blob/master/terraform/modules/prom-ec2/alerts-config/alerts/notify-alerts.yml)).
+  * Prometheus alerts sent through AlertManager (configured via [Grafana Alerting](https://grafana-notify.cloudapps.digital/alerting/list)).
 
 ## Monitoring
 
-Reliability Engineering provide Grafana for us to use at https://grafana-paas.cloudapps.digital/. 
+We run a Grafana instance to visualise our metrics: https://grafana-notify.cloudapps.digital/. 
 
-We have a couple of folders that contain dashboards for Notify. 
+We have various dashboards for monitoring application system health, individual applications and other services (such as Redis & PostgreSQL).
 
 Our main datasources are Prometheus and AWS CloudWatch. We also have StatsD, which feeds in to Prometheus.
+
+Our [Prometheus and Grafana deployment](/alphagov/notifications-cf-monitoring) runs on GOV.UK PaaS.
+
+Prometheus is configured to store metrics using InfluxDB, provided by GOV.UK PaaS. Metric data stored in InfluxDB has a 4-week retention period.
 
 ### Data Source: AWS CloudWatch
 
@@ -31,21 +35,21 @@ Non-PaaS services in AWS automatically export their metrics to AWS Cloudwatch. T
 
 ### Data Source: Prometheus
 
-Reliability Engineering provide Prometheus for us to use at https://prom-1.monitoring.gds-reliability.engineering/. Most of the time you won't need to interact with this as instead you will use Grafana for visualising our metrics.
+We host our own Prometheus instance running on GOB.UKL PaaS. This can be accessed at: https://prometheus-notify.cloudapps.digital/. Most of the time you won't need to interact with this as instead you will use Grafana for visualising our metrics.
 
 #### PaaS level metrics for our apps and services provided by the `paas-prometheus-exporter`
 
-Platform metrics for apps and services are provided by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). We only deploy one of these, called the `notify-metric-exporter`, as it provides metrics from all PaaS spaces. This has been done manually and this infrastructure is not yet managed in code.
+Platform metrics for apps and services are provided by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). We only deploy one of these, called the `paas-prometheus-exporter-notify` to the `monitoring` space, as it provides metrics from all PaaS spaces. This is configured and deployed via the [notifications-cf-monitoring](alphagov/notifications-cf-monitoring/tree/master/paas_prometheus_exporter).
 
-The paas-prometheus-exporter gives us metrics such as CPU, memory, disk space, requests counts and request times for our applications. It also provides database metrics such as CPU, DB connections and IO for our databases. **For any exporter or application that we wish to have it's metrics scraped then you need to bind that app to the `notify-prometheus` service in PaaS**: `cf bind-service <app> notify-prometheus`.
+The paas-prometheus-exporter gives us metrics such as CPU, memory, disk space, requests counts and request times for our applications. It also provides database metrics such as CPU, DB connections and IO for our databases.
 
 #### Database level metrics provided by the `prometheus-postgres-exporter`
 
-Database metrics are collected by running the [paas-postgres-exporter](https://github.com/alphagov/notifications-aws/tree/master/paas). This is a wrapper around https://github.com/wrouesnel/postgres_exporter. It exposes metrics for our databases. There is now a lot of duplication between the metrics provided by this and the database metrics provided by the paas-prometheus-exporter so we may be able to retire this in the future.
+Database metrics are collected by running the [paas-postgres-exporter](https://github.com/alphagov/notifications-aws/tree/master/paas). This is a wrapper around https://github.com/wrouesnel/postgres_exporter. It exposes metrics for our databases sourced directly from PostgreSQL.
 
 #### Application level metrics provided by adding `gds-metrics-python` to our flask apps
 
-For some of our Flask applications we have added the [gds-metrics-python](https://github.com/alphagov/gds_metrics_python) library. This exposes flask level metrics for our python apps at a /metrics endpoint on the application. It is also easy to add our own custom application level metrics using this. Applications that use the gds-metrics-python library will need to be bound to the `gds-prometheus` service so their metrics are scraped by Prometheus.
+For some of our Flask applications we have added the [gds-metrics-python](https://github.com/alphagov/gds_metrics_python) library. This exposes flask level metrics for our python apps at a /metrics endpoint on the application. It is also easy to add our own custom application level metrics using this. Applications that use the gds-metrics-python library will need to be configured as "internal apps" in the [notifications-cf-monitoring](https://github.com/alphagov/notifications-cf-monitoring/blob/master/deployment/input.tf) repo so their metrics are scraped by Prometheus.
 
 ### Data Source: StatsD
 
