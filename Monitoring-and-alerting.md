@@ -39,7 +39,7 @@ We host our own Prometheus instance running on GOB.UKL PaaS. This can be accesse
 
 #### PaaS level metrics for our apps and services provided by the `paas-prometheus-exporter`
 
-Platform metrics for apps and services are provided by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). We only deploy one of these, called the `paas-prometheus-exporter-notify` to the `monitoring` space, as it provides metrics from all PaaS spaces. This is configured and deployed via the [notifications-cf-monitoring](alphagov/notifications-cf-monitoring/tree/master/paas_prometheus_exporter).
+Platform metrics for apps and services are provided by deploying the [paas-prometheus-exporter](https://github.com/alphagov/paas-prometheus-exporter). We only deploy one of these, called the `paas-prometheus-exporter-notify` to the `monitoring` space, as it provides metrics from all PaaS spaces. This is configured and deployed via the [notifications-cf-monitoring](/alphagov/notifications-cf-monitoring/tree/master/paas_prometheus_exporter) repo.
 
 The paas-prometheus-exporter gives us metrics such as CPU, memory, disk space, requests counts and request times for our applications. It also provides database metrics such as CPU, DB connections and IO for our databases.
 
