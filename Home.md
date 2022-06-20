@@ -20,7 +20,6 @@
 ## Developer resources
 
 * [API Client libraries](API-Client-libraries)
-* [AWS Accounts](AWS-Accounts)
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
