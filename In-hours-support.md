@@ -1,4 +1,4 @@
-# In-hours support
+# In hours support
 
 Core support hours are from 10AM to 5PM.
 
@@ -36,12 +36,3 @@ Core support hours are from 10AM to 5PM.
 ## At the end of the day
 
 - Nothing, go home!
-
-# Out-of-hours support
-
-This is currently provided by Unboxed, for PagerDuty alerts only:
-
-- on weekends; and 
-- before 09:30AM and after 05:30PM on weekdays.
-
-Unboxed have a separate Slack workspace, as well as access to GDS Slack.
