@@ -11,7 +11,6 @@
 * [Production access](Production-access)
 * [Logging](Logging)
 * [Monitoring and Alerting](Monitoring-and-alerting)
-* [Emergency alerts support runbooks](Emergency-alerts-support-runbooks)
 
 ## Incident response
 * [What to do during an incident](What-to-do-during-an-incident)
@@ -40,6 +39,9 @@
 * [AWS Accounts](aws-accounts)
 * [Yubikeys](Yubikeys)
 * [GPG Keys](GPG-Keys)
+
+## Emergency alerts
+* [Emergency alerts support runbooks](Emergency-alerts-support-runbooks)
 
 ## Team
 
