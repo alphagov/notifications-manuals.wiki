@@ -11,7 +11,6 @@
 * [Production access](Production-access)
 * [Logging](Logging)
 * [Monitoring and Alerting](Monitoring-and-alerting)
-
 * [Emergency alerts support runbooks](Emergency-alerts-support-runbooks)
 
 ## Incident response
