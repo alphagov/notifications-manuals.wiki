@@ -10,7 +10,7 @@
 * [Useful database queries](Useful-queries)
 * [Production access](Production-access)
 * [Logging](Logging)
-* [Monitoring and Alerting](Monitoring-and-alerting)
+
 
 ## Incident response
 * [What to do during an incident](What-to-do-during-an-incident)
@@ -33,6 +33,7 @@
 * [Load testing](Load-testing)
 * [Manual testing resources](Manual-testing-resources)
 * [Merging and deploying](Merging-and-deploying)
+* [Monitoring and Alerting](Monitoring-and-alerting)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Rotating secrets](Rotating-secrets)
 
