@@ -8,7 +8,7 @@ A list of useful documents and files for the GOV.UK Notify team.
 ## Technical Support
 
 * [Support runbook](Support-Runbook)
-* [Support rota](https://docs.google.com/spreadsheets/d/1hKhLGXzBCtSoDlo1NLmnmR6A_-pGOHob1msLmdKXFjQ)
+* [Support rota](https://docs.google.com/spreadsheets/d/1tHF2OV_2IDFoPRsNDboGp0-RjYClS1LrBxbcdmn_nbw/edit#gid=1955753263)
 * [What to do on support](What-to-do-on-support)
 * [What to do during an incident](What-to-do-during-an-incident)
 * [Useful database queries](Useful-queries)
