@@ -6,7 +6,7 @@
 * [How to use Zendesk](How-to-use-Zendesk)
 * [Support rota](https://docs.google.com/spreadsheets/d/1tHF2OV_2IDFoPRsNDboGp0-RjYClS1LrBxbcdmn_nbw/edit#gid=1955753263)
 * [Support runbook](Support-Runbook)
-* [What to do on in hours support](In-hours-support)
+* [What to do during support](In-hours-support)
 * [Useful database queries](Useful-queries)
 * [Production access](Production-access)
 * [Logging](Logging)
