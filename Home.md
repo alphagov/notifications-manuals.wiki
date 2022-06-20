@@ -19,20 +19,20 @@
 
 ## Developer resources
 
-* [Getting started](Getting-Started)
-* [Architecture diagrams](Architecture-diagrams)
-* [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
-* [Merging and deploying](Merging-and-deploying)
-* [JavaScript and analytics](JavaScript-documentation)
-* [Rotating secrets](Rotating-secrets)
-* [Manual testing resources](Manual-testing-resources)
 * [API Client libraries](API-Client-libraries)
-* [Email template documentation](Email-template-documentation)
-* [Load testing](Load-testing)
-* [Dependencies](Dependencies)
-* [DVLA & Letters](DVLA-&-Letters)
 * [AWS Accounts](AWS-Accounts)
+* [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
+* [DVLA & Letters](DVLA-&-Letters)
+* [Dependencies](Dependencies)
+* [Email template documentation](Email-template-documentation)
+* [Getting started](Getting-Started)
+* [JavaScript and analytics](JavaScript-documentation)
+* [Load testing](Load-testing)
+* [Manual testing resources](Manual-testing-resources)
+* [Merging and deploying](Merging-and-deploying)
+* [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
+* [Rotating secrets](Rotating-secrets)
 
 ## Joiners and leavers
 
