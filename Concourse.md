@@ -1,4 +1,4 @@
-## Concourse
+This documentation is for running and maintaining Concourse. If you want to deploy a change to production you should see the guidance on [merging and deploying](Merging-and-deploying)
 
 All our apps are deployed and our smoketests run through our own self-managed concourse instance. 
 
