@@ -1,5 +1,3 @@
-# In hours support
-
 Core support hours are from 10AM to 5PM.
 
 - It's OK if you start / leave a bit earlier or later. 
