@@ -1,22 +1,21 @@
 # GOV.UK Notify team manual
-A list of useful documents and files for the GOV.UK Notify team.
 
-## Notify Support
+## User Support
 
-* [Overview of Notify Support](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview)
-
-## Technical Support
-
-* [Support runbook](Support-Runbook)
+* Frequently asked questions from users and responses(https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit#heading=h.ylfqtgvc0jay)
+* [How to use Zendesk](How-to-use-Zendesk)
 * [Support rota](https://docs.google.com/spreadsheets/d/1tHF2OV_2IDFoPRsNDboGp0-RjYClS1LrBxbcdmn_nbw/edit#gid=1955753263)
+* [Support runbook](Support-Runbook)
 * [What to do on in hours support](In-hours-support)
-* [What to do during an incident](What-to-do-during-an-incident)
 * [Useful database queries](Useful-queries)
 * [Production access](Production-access)
 * [Logging](Logging)
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [Continuous Integration](Continuous-Integration)
 * [Emergency alerts support runbooks](Emergency-alerts-support-runbooks)
+
+## Incident response
+* [What to do during an incident](What-to-do-during-an-incident)
 
 ## Developer resources
 
