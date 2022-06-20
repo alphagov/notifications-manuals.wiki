@@ -1,11 +1,3 @@
-# Notify Support Compendium
-
-Information relating to Notify Support can be found in the [Notify Support Compendium](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/).
-
-This includes our internal guidance and current Zendesk macros.
-
-# Overview
-
 A Zendesk ticket is created when a user:
 
 - Submits our [support form](https://www.notifications.service.gov.uk/support)
@@ -19,7 +11,7 @@ Product and delivery managers prioritise all other queries.
 
 We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
 
-# Rules of thumb
+## Rules of thumb
 
 Since multiple people are working on the same pile of tickets, it helps if we can all do a few things to make it clear who's working on what. These are a few suggestions you can try to bear in mind:
 
