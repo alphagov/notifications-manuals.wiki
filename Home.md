@@ -2,7 +2,7 @@
 
 ## User Support
 
-* Frequently asked questions from users and responses(https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit#heading=h.ylfqtgvc0jay)
+* [Frequently asked questions from users and responses](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit#heading=h.ylfqtgvc0jay)
 * [How to use Zendesk](How-to-use-Zendesk)
 * [Support rota](https://docs.google.com/spreadsheets/d/1tHF2OV_2IDFoPRsNDboGp0-RjYClS1LrBxbcdmn_nbw/edit#gid=1955753263)
 * [Support runbook](Support-Runbook)
