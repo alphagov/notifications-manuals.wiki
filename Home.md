@@ -16,6 +16,7 @@
 
 ## Incident response
 * [What to do during an incident](What-to-do-during-an-incident)
+* [Disaster recovery](Disaster-recovery)
 
 ## Developer resources
 
@@ -29,7 +30,6 @@
 * [API Client libraries](API-Client-libraries)
 * [Email template documentation](Email-template-documentation)
 * [Load testing](Load-testing)
-* [Disaster recovery](Disaster-recovery)
 * [Dependencies](Dependencies)
 * [DVLA & Letters](DVLA-&-Letters)
 * [AWS Accounts](AWS-Accounts)
