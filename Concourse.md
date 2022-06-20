@@ -1,3 +1,37 @@
+
+
+## Working with secrets
+
+Concourse has a GPG key for access to our [credentials repo](https://github.com/alphagov/notifications-credentials) from within bash scripts run by tasks. However, some resources need credentials or other secrets, and these can't be grabbed from the repo directly. Concourse has its own secure store (using AWS SSM), that can be referenced by calling the variable names within `((double-brackets))`. You can view and modify these secrets via the [info pipeline](https://cd.gds-reliability.engineering/teams/notify/pipelines/info/jobs/show-available-pipeline-variables/builds/41.1).
+
+Start a new build of the job, and hijack the container with the following command.
+
+```
+fly hijack -t notify -u <URL of your build> sh
+```
+
+To view the names of each key, you can use the following command:
+
+```sh
+aws ssm get-parameters-by-path --path /cd/concourse/pipelines/notify/ --region eu-west-2 | jq -c ".Parameters[] | .Name"
+```
+
+To view the value of a single key, you can use the following command:
+
+```sh
+aws ssm get-parameter --name /cd/concourse/pipelines/notify/MY-KEY-NAME --region eu-west-2 --with-decryption
+```
+
+The info pipeline user has permission for the following actions as defined in the [aws reference docs](https://docs.aws.amazon.com/cli/latest/reference/ssm/index.html).
+
+* get-parameter
+* get-parameters
+* get-parameters-by-path
+* delete-parameter
+* put-parameter
+
+
+
 This documentation is for running and maintaining Concourse. If you want to deploy a change to production you should see the guidance on [merging and deploying](Merging-and-deploying)
 
 All our apps are deployed and our smoketests run through our own self-managed concourse instance. 
@@ -5,32 +39,36 @@ All our apps are deployed and our smoketests run through our own self-managed co
 This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
 
-## Logging in to Concourse
+## User authentication
 
-Concourse authentication is handled via Github. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf) for which users get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf#L58).
+Authentication is handled via Github. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf) for which users get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf#L58).
 
 ## Making changes to Notify's concourse pipelines
 
-### Adding new secrets
+### Using fly
 
-Some resources and pipelines within concourse need access to secrets. Concourse has its own secrets management using AWS SSM (under the notify-deploy account) - they can be referenced in resources by using the `((double-bracket syntax))`. For example, to reference the github private key needed for concourse to access our private repos we can refer to it as follows:
+You can use the `fly` CLI to see and modify pipelines for the Notify team.
 
-```yaml
-  - name: credentials
-    type: git
-    source:
-      private_key: |
-        ((govuk-notify-ci-github-ssh-key))
-      uri: git@github.com:alphagov/notifications-credentials.git
+```
+brew install fly
+
+fly login -c https://https://concourse.notify.tools/ -n notify -t notify
 ```
 
-Secrets are pulled automatically from our credentials via a specific concourse pipeline. They're available to all pipelines within the notify team.
+### Working with secrets
 
-New credentials can be added by updating the dictionary at https://github.com/alphagov/notifications-aws/blob/master/concourse/concourse-secrets-pipeline.yml.j2
+When Concourse needs access to secrets it gets them in two ways.
 
-### Modifying the pipelines themselves
+1. Concourse will access our [credentials repo](https://github.com/alphagov/notifications-credentials) and retrieve secrets from it. This is generally used as part of a pipeline task.
 
-Please see the concourse pipelines and associated readme over at https://github.com/alphagov/notifications-aws/tree/master/concourse for information on how to make changes to pipelines
+2. Concourse will access secrets that we have stored in AWS SSM. This is generally used as part of resource configuration because we are unable to get secrets from our credentials repo whilst not in a task
+
+Secrets then be referenced in resources by using the `((double-bracket syntax))`.
+```
+
+To put secrets from our credentials repo into AWS SSM for use outside of tasks, we have a [concourse-secrets pipeline](https://concourse.notify.tools/teams/notify/pipelines/concourse-secrets). This is configured in https://github.com/alphagov/notifications-aws/blob/master/concourse/concourse-secrets-pipeline.yml.j2.
+
+Some secrets are separately put into AWS SSM as part of the creation of Concourse, for example names of S3 buckets that are created for pipelines to put files into. Secrets created in this way start with `readonly`.
 
 ## Monitoring our concourse instance
 
