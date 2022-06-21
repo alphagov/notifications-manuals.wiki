@@ -13,7 +13,7 @@
 ## Incident response
 * [What to do during an incident](What-to-do-during-an-incident)
 * [How to update Statuspage](not-yet-implemented)
-* [How to view and query our logs](not-yet-implemented)
+* [How to view and query our logs](how-to-view-and-query-our-logs)
 * [How to view our monitoring graphs](not-yet-implemented)
 * [How to merge and deploy a change](not-yet-implemented)
 * [How to access production](Production-access)
