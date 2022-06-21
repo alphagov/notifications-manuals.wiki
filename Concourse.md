@@ -18,7 +18,7 @@ You can use the `fly` CLI to see and modify pipelines for the Notify team.
 ```
 brew install fly
 
-fly login -c https://https://concourse.notify.tools/ -n notify -t notify
+fly login -c https://concourse.notify.tools/ -n notify -t notify
 ```
 
 ### Working with secrets
