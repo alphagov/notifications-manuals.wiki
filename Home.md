@@ -6,10 +6,8 @@
 * [Frequently asked questions from users and responses](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit#heading=h.ylfqtgvc0jay)
 * [How to use Zendesk](How-to-use-Zendesk)
 * [Support rota](https://docs.google.com/spreadsheets/d/1tHF2OV_2IDFoPRsNDboGp0-RjYClS1LrBxbcdmn_nbw/edit#gid=1955753263)
-* [Support runbook](Support-Runbook)
+* [Support runbook with common support tasks for developers](Support-Runbook)
 * [Useful database queries](Useful-queries)
-* [Production access](Production-access)
-* [Logging](Logging)
 
 
 ## Incident response
@@ -18,7 +16,7 @@
 * [How to view and query our logs](not-yet-implemented)
 * [How to view our monitoring graphs](not-yet-implemented)
 * [How to merge and deploy a change](not-yet-implemented)
-* [How to access production](not-yet-implemented)
+* [How to access production](Production-access)
 * [Disaster recovery](Disaster-recovery)
 
 ## Developer resources
@@ -32,6 +30,7 @@
 * [Getting started](Getting-Started)
 * [JavaScript and analytics](JavaScript-documentation)
 * [Load testing](Load-testing)
+* [Logging](Logging)
 * [Manual testing resources](Manual-testing-resources)
 * [Merging and deploying](Merging-and-deploying)
 * [Monitoring and Alerting](Monitoring-and-alerting)
