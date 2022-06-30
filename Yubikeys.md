@@ -3,9 +3,10 @@ Ask in the Notify slack channel for the latest advice. Historically these have b
 
 ## When to use
 Yubikeys must be used
+- by all team members to access Notify
 - by developers for AWS MFA
 - by developers for Github MFA
-- by all Notify team members for Google MFA
+- by developers for Google MFA
 
 Yubikeys can optionally be used
 - for GPG keys (see [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys))
