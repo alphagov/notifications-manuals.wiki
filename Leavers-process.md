@@ -11,7 +11,9 @@ Some accounts are handled centrally to GDS, and if they're moving teams they may
 
 [Revoke your GPG key](https://superuser.com/questions/1526283/how-to-revoke-a-gpg-key-and-upload-in-gpg-server). 
 
-This stops anyone using it to  e.g. encrypt credentials or sign commits.
+From a practical perspective, this helps signal to others that the key should no longer be used.
+
+From a security perspective, this prevents verification of any future commits signed with the key.
 
 ## Extra details for removing access to AWS account
 Remove user from:
