@@ -7,8 +7,13 @@ Some accounts are handled centrally to GDS, and if they're moving teams they may
 * Zendesk
 * gds-users AWS
 
+## Extra details for developers with GPG keys
 
-### Extra details for removing access to AWS account
+[Revoke your GPG key](https://superuser.com/questions/1526283/how-to-revoke-a-gpg-key-and-upload-in-gpg-server). 
+
+This stops anyone using it to  e.g. encrypt credentials or sign commits.
+
+## Extra details for removing access to AWS account
 Remove user from:
 
 ### notifications-aws repo
