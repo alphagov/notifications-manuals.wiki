@@ -10,7 +10,7 @@
 * [Useful database queries](Useful-queries)
 
 
-## Incident response
+## Incident response and debugging
 * [What to do during an incident](What-to-do-during-an-incident)
 * [How to update Statuspage](How-to-use-statuspage)
 * [How to view and query our logs](how-to-view-and-query-our-logs)
