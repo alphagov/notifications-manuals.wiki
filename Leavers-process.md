@@ -7,6 +7,18 @@ Some accounts are handled centrally to GDS, and if they're moving teams they may
 * Zendesk
 * gds-users AWS
 
+## Extra details for developers with Yubikeys
+
+You can prevent further use of the Yubikey with the following commands:
+
+```
+# reset e.g. WebAuthn credentials
+ykman fido reset
+
+# reset one time passcode credentials
+ykman oath reset 
+```
+
 ## Extra details for developers with GPG keys
 
 [Revoke your GPG key](https://superuser.com/questions/1526283/how-to-revoke-a-gpg-key-and-upload-in-gpg-server). 
