@@ -6,6 +6,6 @@ Because we don't have enough seats in our StatusPage account, you may need to us
 
 ```
 notify-pass credentials/statuspage/username
- notify-pass credentials/statuspage/password
+notify-pass credentials/statuspage/password
 ```
 
