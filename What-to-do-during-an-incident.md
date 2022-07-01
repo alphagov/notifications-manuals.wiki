@@ -1,9 +1,3 @@
-## How to search for error logs in Kibana
-
-```
-levelname:ERROR OR access.response_code:[500 TO 599]
-```
-
 ## Security incidents
 
 You should follow the normal procedure below but you should also inform the Cyber Security team as per the [guidance on the GDS wiki](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/we-are-gds/delivery-and-support/technology-operations/cyber-security/how-to-report-a-cyber-security-incident).
