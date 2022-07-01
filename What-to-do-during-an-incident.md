@@ -26,7 +26,7 @@ It's better to assume something is an incident and start documenting it early.
 
 4. Comms lead to update Statuspage if necessary.
 
-   - See [guidance for how to use StatusPage](How-to-use-statuspage) 
+   - [Guidance for how to use StatusPage](How-to-use-statuspage) 
 
 5. Once the incident investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident. You should assume the readers have minimal knowledge of Notify so make sure in your email you are clear about what the user impact is in plain english. Comms to our users should take priority over comms to GDS stakeholders.
 
