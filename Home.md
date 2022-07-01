@@ -14,7 +14,7 @@
 * [What to do during an incident](What-to-do-during-an-incident)
 * [How to update Statuspage](How-to-use-statuspage)
 * [How to view and query our logs](how-to-view-and-query-our-logs)
-* [How to view our monitoring graphs](not-yet-implemented)
+* [How to view our monitoring graphs](how-to-access-grafana)
 * [How to merge and deploy a change](not-yet-implemented)
 * [How to access production](Production-access)
 * [How to raise a support ticket with our providers](Provider-contact-details)
