@@ -9,3 +9,9 @@ notify-pass credentials/statuspage/username
 notify-pass credentials/statuspage/password
 ```
 
+## What to write
+
+We like to include a link to our support form at the bottom of updates:
+
+```If you have any questions or feedback for us, please use our support form at https://www.notifications.service.gov.uk/support.```
+
