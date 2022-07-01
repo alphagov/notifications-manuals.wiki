@@ -8,7 +8,13 @@ We have three logging systems:
 
 This is our preferred way to search logs for PaaS apps, since it's easier to search across all logs or a subset of them. You may need to switch to CloudWatch if you need logs over a longer period (more than 14 days), or if you want to do additional stats processing.
 
-### How to use it
+### How to search for error logs
+
+```
+levelname:ERROR OR access.response_code:[500 TO 599]
+```
+
+### How to use it more generally
 
 By default, all searches do a partial, case-insensitive match:
 
