@@ -75,7 +75,7 @@ Grafana may be accessed here: https://grafana-notify.cloudapps.digital/
 
 Instructions found in the [AWS accounts section of this team manual](aws-accounts)
 
-## Platform admin
+## GOV.UK Notify services and platform admin
 
 Invite them to the "GOV.UK Notify" service in each environment, they don't need any permissions. Accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
 
