@@ -48,7 +48,9 @@ This is a non complete list of different severity incidents that might happen.
 | P2          | Letter sending is unavailable                          | 30 minutes          | 
 | P2          | Delivery receipts are unavailable                      | 30 minutes          | 
 | P2          | Service callbacks are unavailable                      | 30 minutes          | 
-| P2          | Inbound text messages are unavailable                  | 30 minutes          | 
+| P2          | Inbound text messages are unavailable                  | 30 minutes          |
+| P2          | Sending documents by email is unavailable              | 30 minutes          | 
+| P2          | Downloading documents sent by email is unavailable     | 30 minutes          | 
 | P2          | Severe delays to text message or email sending         | 30 minutes          | 
 | P3          | Severe delays to letter sending                        | Next working day    |
 | P3          | Other minor degraded service                           | Next working day    | 
