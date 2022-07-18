@@ -339,6 +339,9 @@ Use `cat refs | pbcopy` to copy the whole file contents.
 You can let the letters go out in the next evening's batch, or re-trigger the collate task to re-send them if we need to do so promptly.
 
 ## Log into the DB as a particular postgres user
+
+This is not our standard way to [access our database](https://github.com/alphagov/notifications-manuals/wiki/Production-access#database-access) and should only be used for special debugging when you need to see specific queries being run by one of our applications.
+
 Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
 
 Use the host string to run:
