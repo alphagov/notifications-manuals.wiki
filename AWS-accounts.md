@@ -16,6 +16,7 @@ Add the new account to our infra repos:
 
 - https://github.com/alphagov/notifications-aws/pull/869 (just the Terraform changes)
 - https://github.com/alphagov/notifications-broadcasts-infra/pull/108
+- https://github.com/alphagov/tech-ops-private/blob/master/reliability-engineering/terraform/deployments/notify-deploy/account/site.tf (we are looking to move this into our concourse repos for consistency)
 
 Get someone to apply the Terraform changes.
 
