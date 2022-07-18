@@ -36,6 +36,24 @@ It's better to assume something is an incident and start documenting it early.
 
 After the incident, the incident lead should schedule a meeting to review the report.
 
+## Priority incidents
+
+This is a non complete list of different priority incidents that might happen.
+
+| Severity    | Description                                            | Response time       |
+| ----------- | ------------------------------------------------------ | ------------------- |
+| P1          | API is unavailable                                     | 30 minutes          | 
+| P1          | www.notifications.service.gov.uk is unavailable        | 30 minutes          | 
+| P1          | Text message or email sending is unavailable           | 30 minutes          | 
+| P2          | Letter sending is unavailable                          | 30 minutes          | 
+| P2          | Delivery receipts are unavailable                      | 30 minutes          | 
+| P2          | Service callbacks are unavailable                      | 30 minutes          | 
+| P2          | Inbound text messages are unavailable                  | 30 minutes          | 
+| P2          | Severe delays to text message or email sending         | 30 minutes          | 
+| P3          | Severe delays to letter sending                        | Next working day    |
+| P3          | Other minor degraded service                           | Next working day    | 
+
+
 ## Guidance and links
 
 - [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
