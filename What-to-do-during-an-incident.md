@@ -40,7 +40,7 @@ After the incident, the incident lead should schedule a meeting to review the re
 
 This is a non complete list of different severity incidents that might happen.
 
-| Severity    | Description                                                 | Response time       |
+| Severity    | Description                                                 | Response time (how long it takes us to get to our laptops and start investigating)        |
 | ----------- | ----------------------------------------------------------- | ------------------- |
 | P1          | API is unavailable                                          | 30 minutes          | 
 | P1          | www.notifications.service.gov.uk is unavailable             | 30 minutes          | 
