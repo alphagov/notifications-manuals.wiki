@@ -36,9 +36,9 @@ It's better to assume something is an incident and start documenting it early.
 
 After the incident, the incident lead should schedule a meeting to review the report.
 
-## Priority incidents
+## Severity of incidents
 
-This is a non complete list of different priority incidents that might happen.
+This is a non complete list of different severity incidents that might happen.
 
 | Severity    | Description                                            | Response time       |
 | ----------- | ------------------------------------------------------ | ------------------- |
