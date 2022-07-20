@@ -580,7 +580,7 @@ Head to the saved queries in Athena https://eu-west-1.console.aws.amazon.com/ath
 >s3://aws-athena-query-results-888450439860-eu-west-1
 >```
 
-Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date, and click run to get the percentage of successful HTTP requests to Notify API.
+Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date in the query matches the start of this financial year, and click run to get the percentage of successful HTTP requests to Notify API.
 
 ##### Old nginx logs
 
