@@ -604,7 +604,7 @@ log in to the production notify-db
 SELECT
 sum(messages_within_10_secs)::float / sum(messages_total)::float * 100.0
 FROM ft_processing_time 
-WHERE bst_date >= '2021-04-01';
+WHERE bst_date >= '2022-04-01';
 ```
 
 # Search events table
