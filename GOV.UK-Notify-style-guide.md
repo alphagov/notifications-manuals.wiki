@@ -12,6 +12,6 @@ If you have a question, speak to a content designer.
 
 ## Inclusive language
 
-GOV.UK has published guidance on [words to use and avoid when writing about disability](https://www.gov.uk/government/publications/inclusive-communication/inclusive-language-words-to-use-and-avoid-when-writing-about-disability).
+GOV.UK has guidance about [words to use and avoid when writing about disability](https://www.gov.uk/government/publications/inclusive-communication/inclusive-language-words-to-use-and-avoid-when-writing-about-disability).
 
 Members of GDS have compiled a [glossary of inclusive terms](https://docs.google.com/document/d/1rBtUJOdC1qWVk4WRUzhQNcEbs5VFn3oJcYiuz5bQvYM/edit?usp=sharing).
