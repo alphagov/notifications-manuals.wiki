@@ -38,7 +38,7 @@ After the incident, the incident lead should schedule a meeting to review the re
 
 ## Escalate to someone senior for help
 
-If you are struggling to resolve the incident and want to call in some support then you can use our [team contact details](https://docs.google.com/document/d/1wAsziAa8YYojyE0HZvPWpcwiJumLkRLZ_2At4A7Uq-U/edit).
+If you are struggling to resolve the incident and want to call in some support then you can use our [team contact details](https://docs.google.com/document/d/1wAsziAa8YYojyE0HZvPWpcwiJumLkRLZ_2At4A7Uq-U/edit). It is better to escalate and find out you didn't need it in the end then not to escalate at all.
 
 ## Severity of incidents
 
