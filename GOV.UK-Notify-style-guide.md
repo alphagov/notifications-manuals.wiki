@@ -9,3 +9,7 @@ These patterns have been designed for user-facing content on https://www.notific
 These may be the best solutions generally, but they may not suit every piece of content.
 
 If you have a question, speak to a content designer.
+
+## Other useful resources
+
+GDS has compiled a [glossary of inclusive terms](https://docs.google.com/document/d/1rBtUJOdC1qWVk4WRUzhQNcEbs5VFn3oJcYiuz5bQvYM/edit?usp=sharing).
