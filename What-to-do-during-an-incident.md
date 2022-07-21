@@ -36,6 +36,10 @@ It's better to assume something is an incident and start documenting it early.
 
 After the incident, the incident lead should schedule a meeting to review the report.
 
+## Escalate to someone senior for help
+
+If you are struggling to resolve the incident and want to call in some support then you can use our [team contact details](https://docs.google.com/document/d/1wAsziAa8YYojyE0HZvPWpcwiJumLkRLZ_2At4A7Uq-U/edit).
+
 ## Severity of incidents
 
 This is a non complete list of different severity incidents that might happen.
