@@ -18,6 +18,7 @@
 
 #### Letters
 * [Upload returned letters](#Upload-returned-letters)
+* [Find zip file names for a given list of references](#find-zip-file-names-for-a-given-list-of-references)
 * [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
@@ -119,6 +120,27 @@ Possible reasons for the failures include:
 - The service has out-of-date phone records for their users. In this case we should check they're aware of the failures, and use another contact method to update their records.
 
 You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service from your normal work email to explain the problem and suggest a next step. Send the email to at least two of the admins for the service in question.
+
+## Find zip file names for a given list of references
+
+Sometimes DVLA may ask us for the list of file names that a group of references were sent in. Here's how you can find them. This assumes you have a list of references (one per line, no quotes) in a file called references.txt
+
+```sh
+eval $(gds aws notify-prod -e)
+
+# download all files sent that day
+mkdir zips_sent
+aws s3 cp "s3://production-letters-pdf/2022-07-11/zips_sent/" zips_sent  --recursive
+
+# list the names of the files that contain those references 
+cat references.txt | grep -f - -r -l
+
+# to count the number of references in those files (ie: to see if the entire file has gone missing on DVLA's end or just partially)
+cat references.txt | grep -f - -r -l zips_sent | xargs cat | jq -c ".[]" | wc -l
+
+# you can search for the full filenames (without ".TXT") in kibana to see if we sent them okay
+open https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/goto/94c80613ce4a8a108bd80fb44cd68e48
+```
 
 ## Deal with letter manually printed by postal provider
 Sometimes we get an email from our postal provider to say they had to manually print a letter. This can be because they have included font small than 6pt for example. If they have manually printed the letter will will not get a delivery receipt for the letter.
