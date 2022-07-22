@@ -4,7 +4,7 @@
 
 1. Check if there are any outstanding deployments for the app.
 2. Post about it in `#govuk-notify` e.g. ":mouse: admin".
-3. Merge the branch and monitor the [apps pipeline](https://cd.gds-reliability.engineering/teams/notify/pipelines/apps) in Concourse.
+3. Merge the branch and monitor the [apps pipeline](https://concourse.notify.tools/teams/notify/pipelines/apps) in Concourse.
    - **You need to be on the VPN to access Concourse**.
 4. Wait for the new version to deploy to the Preview environment.
 5. Do any additional manual testing you need to do in Preview.
