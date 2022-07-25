@@ -30,7 +30,6 @@ When Concourse needs access to secrets it gets them in two ways.
 2. Concourse will access secrets that we have stored in AWS SSM. This is generally used as part of resource configuration because we are unable to get secrets from our credentials repo whilst not in a task
 
 Secrets then be referenced in resources by using the `((double-bracket syntax))`.
-```
 
 To put secrets from our credentials repo into AWS SSM for use outside of tasks, we have a [concourse-secrets pipeline](https://concourse.notify.tools/teams/notify/pipelines/concourse-secrets). This is configured in https://github.com/alphagov/notifications-aws/blob/master/concourse/concourse-secrets-pipeline.yml.j2.
 
