@@ -377,11 +377,11 @@ gds aws notify-prod -- aws s3 cp "s3://production-letters-pdf/<SENDING DATE OF A
 # -r: recursively search the zips_sent_files subdirectory
 # -l: --files-with-matches
 cat missing_references.txt | grep -f - -r -l zips_sent_files
-
-That outputs the list of zip filenames that contained those references. You might want to 
 ```
-
-`jq -c ".[]" | cut -c 20-35 | wc -l`
+That outputs the list of zip filenames that contained those references. You might want to get all the references out of those files to see if they match the missing ones - you can use some of the "Letter ack file does not contain all zips sent" command above to get those.
+```sh
+cat missing_references.txt | grep -f - -r -l zips_sent_files | xargs cat | jq '.[]' | cut -d '.' -f 2
+```
 
 ## Log into the DB as a particular postgres user
 
