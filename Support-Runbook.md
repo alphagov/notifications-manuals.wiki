@@ -130,7 +130,7 @@ eval $(gds aws notify-prod -e)
 
 # download all files sent that day
 mkdir zips_sent
-aws s3 cp "s3://production-letters-pdf/<DATE OF AFFECTED LETTERS>/zips_sent/" zips_sent  --recursive
+aws s3 cp "s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/" zips_sent  --recursive
 
 # list the names of the files that contain those references 
 cat references.txt | grep -f - -r -l
@@ -322,9 +322,9 @@ We get this error if DVLA does not respond with acknowledgment files for every z
 To check:
 
 ```bash
-gds aws notify-prod -- aws s3 ls s3://production-letters-pdf/<DATE OF AFFECTED LETTERS>/zips_sent/ | awk '{print $4}' | sed -e 's/.ZIP.TXT//' | sort > zips
+gds aws notify-prod -- aws s3 ls s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/ | awk '{print $4}' | sed -e 's/.ZIP.TXT//' | sort > zips
 
-gds aws notify-prod -- aws s3 ls s3://notifications.service.gov.uk-ftp/root/dispatch/NOTIFY.<DATE OF AFFECTED LETTERS> | awk '{print $4}' | sed -e 's/.ACK.TXT//' | sort > acks
+gds aws notify-prod -- aws s3 ls s3://notifications.service.gov.uk-ftp/root/dispatch/NOTIFY.<DATE OF AFFECTED LETTERS (YYYY-MM-DD)> | awk '{print $4}' | sed -e 's/.ACK.TXT//' | sort > acks
 
 comm -3 acks zips
 ```
@@ -338,7 +338,7 @@ If this returns no differences then there's nothing more to do. Otherwise, email
 gds aws notify-prod -e
 
 # parse and concatenate all letters references
-comm -3 acks zips | xargs -I {} aws s3 cp s3://production-letters-pdf/<DATE OF AFFECTED LETTERS>/zips_sent/{}.ZIP.TXT - | jq '.[]' | cut -d '.' -f 2 > refs
+comm -3 acks zips | xargs -I {} aws s3 cp s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/{}.ZIP.TXT - | jq '.[]' | cut -d '.' -f 2 > refs
 ```
 
 **Set those letters to created in the database.**
