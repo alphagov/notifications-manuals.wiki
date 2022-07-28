@@ -215,7 +215,7 @@ You can use this query to find all the notifications still in created but should
 ```psql
 SELECT count(*)
  FROM notifications
-WHERE created_at <= '<SOME DATE> 16:30'
+WHERE created_at <= '<SOME DATE YYYY-MM-DD> 16:30'
   AND notification_status = 'created'
   AND notification_type = 'letter';
 ```
@@ -310,7 +310,7 @@ Query the row in `ft_billing` associated with the notification that failed:
 ```psql
 select * from ft_billing
 where service_id = 'id-of-service'
-and bst_date = 'date-letter-was-sent';
+and bst_date = '<SOME DATE (YYYY-MM-DD)>';
 ```
 
 If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
