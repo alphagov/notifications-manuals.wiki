@@ -26,6 +26,7 @@
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
+* [Find the name of the zip file for a given letter reference](#find-the-name-of-the-zip-file-for-a-given-letter-reference
 
 #### Requests for stats
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
@@ -205,7 +206,9 @@ GROUP BY date(sent_at), notification_status
 ORDER BY 2;
 ```
 
-3. Make a public reply in the Zendesk ticket (so DVLA know) and submit it as solved.
+3. If DVLA need zip file names, 
+
+4. Make a public reply in the Zendesk ticket (so DVLA know) and submit it as solved.
 
 ## Deal with Letters still in created
 We have an alert that runs at 07:00 every morning Monday to Fridays.
@@ -335,7 +338,7 @@ If this returns no differences then there's nothing more to do. Otherwise, email
 
 ```bash
 # run the three export commands returned by this
-gds aws notify-prod -e
+eval $(gds aws notify-prod -e)
 
 # parse and concatenate all letters references
 comm -3 acks zips | xargs -I {} aws s3 cp s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/{}.ZIP.TXT - | jq '.[]' | cut -d '.' -f 2 > refs
@@ -359,6 +362,26 @@ Use `cat refs | pbcopy` to copy the whole file contents.
 **Send the letters again in new ZIP files**
 
 You can let the letters go out in the next evening's batch, or re-trigger the collate task to re-send them if we need to do so promptly.
+
+## Find the name of the zip file for a given letter reference
+
+If a group of notifications can't be found by DVLA, they may ask for the filenames of the zips they were sent in.
+
+```sh
+# download all the zips_sent confirmation files to local folder
+mkdir zips_sent_files
+gds aws notify-prod -- aws s3 cp "s3://production-letters-pdf/<SENDING DATE OF AFFECTED LETTER (YYYY-MM-DD)>/zips_sent/" zips_sent_files  --recursive
+
+# given a new-line separated list of references (no quotes, no header row):
+# -f: read patterns to find from file
+# -r: recursively search the zips_sent_files subdirectory
+# -l: --files-with-matches
+cat missing_references.txt | grep -f - -r -l zips_sent_files
+
+That outputs the list of zip filenames that contained those references. You might want to 
+```
+
+`jq -c ".[]" | cut -c 20-35 | wc -l`
 
 ## Log into the DB as a particular postgres user
 
@@ -486,6 +509,7 @@ We allow users to delete a trial service themselves. The main concern with delet
 - Otherwise, advise the service team to just stop using it. They should keep at least two admin team members in case we need to contact them.
 
 Deleting a service doesn't actually affect billing: deleting a service will rename it, archive its templates and prevent the team members from being able to access it. However, if there's a problem with the bill for a service, we want the service to be "intact" in case we need to refer to it.
+
 
 ## Provider 5xx vs 2xx stats
 
