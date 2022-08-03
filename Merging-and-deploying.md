@@ -178,4 +178,4 @@ Specifically, if either their `Dockerfile` or their `requirements.txt` files cha
 The locks are just files in this repo: https://github.com/alphagov/notifications-concourse-locks/.
 When a job acquires a lock, concourse just moves the file from the `unclaimed` to the `claimed` directory. This means that any other job wanting to claim a lock, will not be able to, because the `unclaimed` directory is empty.
 
-If a lock is not released for whatever reason (i.e. a job failed) then you can manually checkout the repo, move the file to the `unclaimed` directory, push and trigger the job again.
+If a lock is not released for whatever reason (i.e. a job failed) then you can manually checkout the repo, move the file to the `unclaimed` directory, push and trigger the job again. (example [commit](https://github.com/alphagov/notifications-concourse-locks/commit/56592015859a75dcbf10b861d7c64aaeb6580158))
