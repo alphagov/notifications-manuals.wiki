@@ -168,3 +168,14 @@ To deploy:
 ```
 make <preview/staging/production> cf-deploy-prototype
 ``` 
+
+## Dealing with concourse locks for `template-preview` and `antivirus`
+
+The docker apps `template-preview` and `antivirus` make use of a locking mechanism when they're building.
+
+Specifically, if either their `Dockerfile` or their `requirements.txt` files change, they will trigger the `build-template-preview-base` or `build-antivirus-base` jobs to build the base image. This job will acquire and hold a lock which will prevent the master build job from being completed.
+
+The locks are just files in this repo: https://github.com/alphagov/notifications-concourse-locks/.
+When a job acquires a lock, concourse just moves the file from the `unclaimed` to the `claimed` directory. This means that any other job wanting to claim a lock, will not be able to, because the `unclaimed` directory is empty.
+
+If a lock is not released for whatever reason (i.e. a job failed) then you can manually checkout the repo, move the file to the `unclaimed` directory, push and trigger the job again.
