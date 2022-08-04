@@ -47,6 +47,7 @@
 * [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
 * [Search events table](#search-events-table)
 * [Retry: inbound_sms/callback has retried the max number of times for service](#retry-inbound_smscallback-has-retried-the-max-number-of-times-for-service)
+* [Fixing known functional tests failures](#fixing-known-functional-tests-failures)
 
 ## Handle any security vulnerabilities and dependency updates
 
