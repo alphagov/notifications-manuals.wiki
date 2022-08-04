@@ -714,3 +714,17 @@ We often get these logs in Kibana.
 It's OK to ignore them as ultimately it's the service's responsibility to monitor their own systems (but we know many services don't do this). If you have time you can contact the services affected and ask them to look into it.
 
 Note: we recognise that these logs create noise that makes other, genuine errors harder to see. In future we would like to iterate how we handle callback and inbound SMS failures.
+
+## Fixing known functional tests failures
+
+When functional tests fail, the take a screenshot of the last page they saw and caused the failure and upload them to s3 in a `put functional-tests-screenshots` step, where you can also get a URL to it.
+
+### The email has not been validated recently
+
+If the test failed because the test user logged in with an email that has not been recently validated, the solution is to bump that user's `email_access_validated_at` field to a more recent date, or to the future. For example:
+
+```sql
+UPDATE users 
+    SET email_access_validated_at = '2025-05-05 12:10:00' 
+    WHERE email_address = 'notify-tests-preview+broadcast1@digital.cabinet-office.gov.uk'
+```
