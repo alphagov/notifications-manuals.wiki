@@ -26,7 +26,9 @@ When you use your Google account to log in to the GDS VPN, when prompted you wil
 
 <img width="386" alt="image" src="https://user-images.githubusercontent.com/7228605/170997100-bec21f15-e284-45c0-b887-318349d28514.png">
 
+Choosing this option will tell you to get a code from another device but this is misleading. You can instead just visit https://g.co/sc from your browser to get the code. 
 
+<img width="1000" alt="Pasted Graphic" src="https://user-images.githubusercontent.com/7228605/183876059-1181e9d1-d9a9-44f5-9302-c02abe4e40c2.png">
 
 ## Set up Github MFA
 
