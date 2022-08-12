@@ -18,7 +18,7 @@ Core support hours are from 10AM to 5PM.
   - #govuk-notify-incident channel
 
 - Monitor Zendesk for any new or updated technical tickets.
-  - We have [guidance for how we process Zendesk tickets](https://github.com/alphagov/notifications-manuals/wiki/Support-process-overview).
+  - We have [guidance for how we process Zendesk tickets](https://github.com/alphagov/notifications-manuals/wiki/How-to-use-Zendesk).
 
 - Monitor emails to notify-support@
   - Messages from Logit with `*-critical` in the subject.
