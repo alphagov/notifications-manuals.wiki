@@ -46,13 +46,15 @@ When you setup a new virtualenv, you may need to install it separately ([adapted
 brew install curl openssl@1.1
 
 PYCURL_SSL_LIBRARY="openssl" \
-LDFLAGS="-L/usr/local/opt/curl/lib" \
-CPPFLAGS="-I/usr/local/opt/curl/include" \
-pip install --ignore-installed pycurl==<VERSION_IN_REQUIREMENTS_TXT> --global-option="--with-openssl" --global-option="--openssl-dir=/usr/local/opt/openssl@1.1"
+LDFLAGS="-L/opt/homebrew/opt/openssl@1.1/lib" \
+CPPFLAGS="-I/opt/homebrew/opt/openssl@1.1/include" \
+pip install --ignore-installed pycurl==<VERSION_IN_REQUIREMENTS_TXT> --global-option="--with-openssl" --global-option="--openssl-dir=/opt/homebrew/opt/openssl@1.1"
 
 # check if it works - should not error
 python -c "import pycurl; print(pycurl.version)"
 ```
+
+On older macbooks/brew versions/something, the openssl path may be different. You can check it with `brew info openssl@1.1`. In a previous version of this wiki page it was `/usr/local/opt/curl/lib` - so try substituting that in if the above doesn't work.
 
 # Working with Notify
 
