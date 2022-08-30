@@ -2,6 +2,8 @@
 
 ...
 
+## What to do
+
 ### Not receiving their text message MFA to log into Notify
 
 TBC
