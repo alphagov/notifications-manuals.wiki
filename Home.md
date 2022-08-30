@@ -12,6 +12,7 @@
 
 ## Incident response and debugging
 * [What to do during an incident](What-to-do-during-an-incident)
+* [Incidents raised through Zendesk tickets](Incidents-raised-through-Zendesk-tickets)
 * [How to update Statuspage](How-to-use-statuspage)
 * [How to view and query our logs](how-to-view-and-query-our-logs)
 * [How to view our monitoring graphs](how-to-access-grafana)
