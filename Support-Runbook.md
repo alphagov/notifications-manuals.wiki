@@ -165,11 +165,20 @@ We have [an alert](https://github.com/alphagov/notifications-api/blob/cdb43fbaf6
 
 The ticket CCs a Google Group which will automatically notify DVLA about this. Any public replies we make on the ticket will also go to the group. Any replies from DVLA will appear as internal notes on the ticket and the replier will be added to the CC list.
 
-1. Wait for DVLA to reply on the ticket and confirm the issue is resolved. 
+1. Check if the receipts have arrived since the ticket was created. If they have, go to the last step 
 
-   - If they haven't replied by the next day then chase them with a public reply to the ticket.
+    ```psql
+    SELECT count(id),  date(sent_at) sent_at, notification_status
+       FROM notifications
+    WHERE notification_type = 'letter'
+        AND key_type='normal'
+    GROUP BY date(sent_at), notification_status
+    ORDER BY 2;
+    ```
 
-   - Sometimes it may be necessary to attach a CSV to the ticket with a list of affected letters.
+2. If the receipts have not arrived, send a public reply to the ticket asking DVLA for an update on the missing receipts. 
+
+    If DVLA are still having trouble identifying the letters that are still in sending then you could attach a CSV with a list of affected letters:
 
    ```
    SELECT service_id, postage, template_id, array_agg(reference) as references
@@ -182,32 +191,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
    GROUP BY service_id, postage, template_id
    ```
 
-   - In the past we've worked with DVLA to separate malformed letters for specific services.
-
-   ```
-   select date(sent_at), organisation.name, postage, count(*) from notifications
-   inner join services on notifications.service_id = services.id
-   inner join organisation on services.organisation_id = organisation.id
-   where notification_type = 'letter'
-   and key_type = 'normal'
-   and notification_status = 'sending'
-   and notifications.sent_at between localtimestamp - interval '14 days' and localtimestamp - interval '2 days'
-   group by organisation.name, date(sent_at), postage
-   order by date(sent_at) asc;
-   ```
-
-2. Once DVLA have confirmed that they have sent missing delivery receipts, double-check it in the DB:
-
-```psql
-SELECT count(id),  date(sent_at) sent_at, notification_status
-  FROM notifications
- WHERE notification_type = 'letter'
-   AND key_type='normal'
-GROUP BY date(sent_at), notification_status
-ORDER BY 2;
-```
-
-3. If DVLA need zip file names, 
+3. Once DVLA have confirmed that they have sent missing delivery receipts, double-check it in the DB using the query above.
 
 4. Make a public reply in the Zendesk ticket (so DVLA know) and submit it as solved.
 
