@@ -559,6 +559,14 @@ where
 
 When a service no longer wishes to receive text messages we need run some updates in the database and determine if it's okay to reuse the inbound number for another service. The only time it's okay to release the inbound number is if the service is in trial mode and the inbound number has never been used. You can check `inbound_sms` and `inbound_sms_history` to see if any messages for the service have been received. 
 
+### Let the user know of the impact
+
+Ask the user again to confirm that they actually want to do it and highlight the impact that it will have with something like:
+ 
+> Just to highlight that turning off receiving text messages for your service will mean that any of your users who send a text message to that number will not get an error and may not realise that you have not received it.
+> 
+> Please could you confirm that you'd like us to go ahead with turning off receiving text messages for your service?
+
 #### Queries to update the service to remove the ability to receive text messages and release the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
 
 ```psql
