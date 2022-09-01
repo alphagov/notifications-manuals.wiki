@@ -25,8 +25,10 @@
 * [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-FTP-Celery-app-not-having-sent-the-letters-over-to-DVLA)
 * [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
+* [Cancelling letters for a service](#cancelling-letters-for-a-service)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
-* [Find the name of the zip file for a given letter reference](#find-the-name-of-the-zip-file-for-a-given-letter-reference
+* [Find the name of the zip file for a given letter reference](#find-the-name-of-the-zip-file-for-a-given-letter-reference)
+
 
 #### Requests for stats
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
@@ -302,6 +304,33 @@ and bst_date = '<SOME DATE (YYYY-MM-DD)>';
 ```
 
 If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
+
+
+## Cancelling letters for a service
+
+If a service sent a batch of letters by CSV, they should be able to cancel that job by themselves. But if they sent the letters by API, there
+is no easy way to cancel a large number of letters in the Notify interface, except one by one. In that case, we can help the service user cancel the letters by running following queries:
+
+1. Check if you get the scope right, based on number of letters the user told you to cancel:
+
+```sql
+SELECT count(*) FROM notifications
+WHERE notification_status = 'created'
+AND service_id = '04cca2c6-3352-4da9-8c64-8782d7e47bf6'
+AND notification_type = 'letter'
+AND created_at BETWEEN '<start datetime>' AND '<end datetime>';
+```
+
+2. If scope is right, cancel the letters (you will need to make a security notification for this query):
+
+```sql
+UPDATE notifications
+SET notification_status = 'cancelled', updated_at = now()
+WHERE notification_status = 'created'
+AND service_id = '04cca2c6-3352-4da9-8c64-8782d7e47bf6'
+AND notification_type = 'letter'
+AND created_at BETWEEN '<start datetime>' AND '<end datetime>';;
+```
 
 ## Letter ack file does not contain all zip files sent
 
