@@ -321,6 +321,8 @@ AND notification_type = 'letter'
 AND created_at BETWEEN '<start datetime>' AND '<end datetime>';
 ```
 
+Only letters in `created` status can be cancelled, and only before the 5:30PM cut-off (unless they were created after the cut-off). 
+
 2. If scope is right, cancel the letters (you will need to make a security notification for this query):
 
 ```sql
