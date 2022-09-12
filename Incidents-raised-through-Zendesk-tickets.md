@@ -8,6 +8,11 @@ If they say it is an emergency, this will activate a Pagerduty P1 incident.
 
 ## What to do
 
+
+### Percentage of notifications are marked as 'failed'
+
+TBC
+
 ### Not receiving their text message MFA to log into Notify
 
 TBC
