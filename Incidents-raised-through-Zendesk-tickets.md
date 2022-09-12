@@ -11,7 +11,9 @@ If they say it is an emergency, this will activate a Pagerduty P1 incident.
 
 ### Percentage of notifications are marked as 'failed'
 
-TBC
+If a user reports that some of their messages have been marked as 'failed' then this is not an emergency, even if it is a high percentage like  20%. We always expect between 1 - 10% of messages sent by Notify to go into failed. This is because users sometimes have their phones off, network issues, email addresses no longer existing, incorrect phone numbers. 
+
+You should tell the user that we have reviewed their support ticket and having some of your messages marked as failed is common behaviour and not something we respond to out of hours.
 
 ### Not receiving their text message MFA to log into Notify
 
@@ -19,11 +21,20 @@ TBC
 
 ### They need access to a service to send notifications
 
-TBC
+They may say that they need access to a service to send notifications but unfortunately the person on the team is away or on holiday. Unfortunately this is not an emergency.
+
+You can tell them that unfortunately we are unable to help during out of hours with this but we will be able to help on the next working day.
 
 ### Receive an error when uploading a CSV of recipient details
 
-TBC
+Sometimes a user tries to upload a CSV of notifications and receives a 5xx error or error page telling them to contact Notify. For some reason we are struggling to process their uploaded file or it is taking too long to process.
+
+These things may fix their issue
+
+- If it is an excel file they are uploading, ask the user to export it as a .csv file and upload that instead
+- If the file is very very big and contains more than 50,000 rows, ask them to split it into smaller CSV files of say 10,000 or 20,000 rows
+- Ensure there are no extra columns or rows in the spreadsheet that they don't need
+- Copy the data out of the spreadsheet into another spreadsheet and try that
 
 ### Cancel something they have sent
 
