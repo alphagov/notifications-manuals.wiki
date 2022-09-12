@@ -10,7 +10,9 @@ If they say it is an emergency, this will activate a Pagerduty P1 incident.
 
 ### Not receiving their text message MFA to log into Notify
 
-TBC
+Ask them to turn their phone off and on and try again.
+
+If that doesn't work then find their user using https://www.notifications.service.gov.uk/find-users-by-email. Then click on 'change authentication for this user' and change it to email and ask them to try logging in again and this time they will get an email link instead.
 
 ### Receive an error when uploading a CSV of recipient details
 
