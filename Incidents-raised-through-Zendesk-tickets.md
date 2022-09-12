@@ -12,12 +12,6 @@ If they say it is an emergency, this will activate a Pagerduty P1 incident.
 
 TBC
 
-### They need access to a service to send notifications (not an emergency)
-
-They may say that they need access to a service to send notifications but unfortunately the person on the team is away or on holiday. Unfortunately this is not an emergency.
-
-You can tell them that unfortunately we are unable to help during out of hours with this but we will be able to help on the next working day.
-
 ### Receive an error when uploading a CSV of recipient details
 
 Sometimes a user tries to upload a CSV of notifications and receives a 5xx error or error page telling them to contact Notify. For some reason we are struggling to process their uploaded file or it is taking too long to process.
@@ -28,6 +22,12 @@ These things may fix their issue
 - If the file is very very big and contains more than 50,000 rows, ask them to split it into smaller CSV files of say 10,000 or 20,000 rows
 - Ensure there are no extra columns or rows in the spreadsheet that they don't need
 - Copy the data out of the spreadsheet into another spreadsheet and try that
+
+### They need access to a service to send notifications (not an emergency)
+
+They may say that they need access to a service to send notifications but unfortunately the person on the team is away or on holiday. Unfortunately this is not an emergency.
+
+You can tell them that unfortunately we are unable to help during out of hours with this but we will be able to help on the next working day.
 
 ### Percentage of notifications are marked as 'failed' (not an emergency)
 
