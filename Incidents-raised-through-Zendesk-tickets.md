@@ -2,7 +2,7 @@
 
 Users can always submit support tickets from our [support page](https://www.notifications.service.gov.uk/support). Out of our working hours they have the option to say the ticket is an emergency. 
 
-<img width="300" alt="image" src="https://user-images.githubusercontent.com/7228605/187492575-f95f8980-d053-46d1-a2d8-cee2309a9497.png">
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/7228605/187492575-f95f8980-d053-46d1-a2d8-cee2309a9497.png">
 
 If they say it is an emergency, this will activate a Pagerduty P1 incident. 
 
