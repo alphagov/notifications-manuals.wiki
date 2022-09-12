@@ -38,4 +38,8 @@ These things may fix their issue
 
 ### Cancel something they have sent
 
-TBC
+Emails and text messages can not be cancelled once they have clicked sending.
+
+A user can cancel a letter before 5:30pm by going to the individual letter in Notify and clicking the link to 'Cancel sending this letter'. 
+
+If a user has a lot of letters to cancel (they likely generated them using the API), unfortunately we do not have a great solution for this. We have a runbook entry for how to cancel them by going into the database but we suggest against doing this during out of hours support. If it is in the daytime, you can send a text message to a team member to escalate and see if they might be willing to help on their weekend and work through the runbook entry with you.
