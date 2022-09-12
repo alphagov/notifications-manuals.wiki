@@ -35,7 +35,7 @@ You can tell them that unfortunately we are unable to help during out of hours w
 
 If a user reports that some of their messages have been marked as 'failed' then this is not an emergency, even if it is a high percentage like  20%. We always expect between 1 - 10% of messages sent by Notify to go into failed. This is because users sometimes have their phones off, network issues, email addresses no longer existing, incorrect phone numbers. 
 
-You should tell the user that we have reviewed their support ticket and having some of your messages marked as failed is common behaviour and not something we respond to out of hours.
+You should tell the user that we have reviewed their support ticket and having some of your messages marked as failed is common behaviour and not something we are able to respond to out of hours. You can tell them that we will follow up with them the next working day to help answer any questions.
 
 ### Cancel something they have sent (not an emergency)
 
