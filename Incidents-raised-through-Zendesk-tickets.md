@@ -8,18 +8,11 @@ If they say it is an emergency, this will activate a Pagerduty P1 incident.
 
 ## What to do
 
-
-### Percentage of notifications are marked as 'failed'
-
-If a user reports that some of their messages have been marked as 'failed' then this is not an emergency, even if it is a high percentage like  20%. We always expect between 1 - 10% of messages sent by Notify to go into failed. This is because users sometimes have their phones off, network issues, email addresses no longer existing, incorrect phone numbers. 
-
-You should tell the user that we have reviewed their support ticket and having some of your messages marked as failed is common behaviour and not something we respond to out of hours.
-
 ### Not receiving their text message MFA to log into Notify
 
 TBC
 
-### They need access to a service to send notifications
+### They need access to a service to send notifications (not an emergency)
 
 They may say that they need access to a service to send notifications but unfortunately the person on the team is away or on holiday. Unfortunately this is not an emergency.
 
@@ -36,7 +29,13 @@ These things may fix their issue
 - Ensure there are no extra columns or rows in the spreadsheet that they don't need
 - Copy the data out of the spreadsheet into another spreadsheet and try that
 
-### Cancel something they have sent
+### Percentage of notifications are marked as 'failed' (not an emergency)
+
+If a user reports that some of their messages have been marked as 'failed' then this is not an emergency, even if it is a high percentage like  20%. We always expect between 1 - 10% of messages sent by Notify to go into failed. This is because users sometimes have their phones off, network issues, email addresses no longer existing, incorrect phone numbers. 
+
+You should tell the user that we have reviewed their support ticket and having some of your messages marked as failed is common behaviour and not something we respond to out of hours.
+
+### Cancel something they have sent (not an emergency)
 
 Emails and text messages can not be cancelled once they have clicked sending.
 
