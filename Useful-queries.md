@@ -1,3 +1,29 @@
+# Delete old broadcast messages
+```sql
+
+\set messages_to_keep '7 days'
+
+DELETE FROM broadcast_provider_message_number WHERE broadcast_provider_message_id IN (
+    SELECT id FROM broadcast_provider_message WHERE broadcast_event_id IN (
+        SELECT id FROM broadcast_event WHERE broadcast_message_id IN (
+            SELECT id FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep'
+        )
+    )
+);
+
+DELETE FROM broadcast_provider_message WHERE broadcast_event_id IN (
+    SELECT id FROM broadcast_event WHERE broadcast_message_id IN (
+        SELECT id FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep'
+    )
+);
+
+DELETE FROM broadcast_event WHERE broadcast_message_id IN (
+    SELECT id FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep'
+);
+
+DELETE FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep';
+```
+
 # List of potential users to send satisfaction survey to 2022
 
 ```sql
