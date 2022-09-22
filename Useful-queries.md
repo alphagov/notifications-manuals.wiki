@@ -1,4 +1,9 @@
 # Delete old broadcast messages
+
+As part of our functional tests suite we create and send broadcasts messages on preview and check that they appear correctly in `/alerts`. The accumulation of such test broadcast messages can slow down our functional tests to the point they fail due to timeouts. 
+
+Use these queries to delete old broadcasts messages (notice the cache clearing in the end)
+
 ```sql
 
 \set messages_to_keep '7 days'
@@ -23,6 +28,9 @@ DELETE FROM broadcast_event WHERE broadcast_message_id IN (
 
 DELETE FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep';
 ```
+
+Clear the broadcast cache from platform admin: https://www.notify.works/platform-admin/clear-cache
+
 
 # List of potential users to send satisfaction survey to 2022
 
