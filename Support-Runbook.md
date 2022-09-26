@@ -752,3 +752,9 @@ UPDATE users
     SET email_access_validated_at = '2025-05-05 12:10:00' 
     WHERE email_address = 'notify-tests-preview+broadcast1@digital.cabinet-office.gov.uk'
 ```
+
+## 429s on document-download-api
+
+If we get 429s from the document-download-api it indicates that someone is trying to confirm their email address too many times - probably more than any normal user would. This might suggest ongoing malicious behaviour and should be investigated. Check Kibana to see which URL is being rate-limited and investigate the user-agent/other indicators of where the traffic is coming from. Consider IP blocking that user temporarily, or removing the document if there are indications it's been compromised.
+
+If traffic looks legit, discuss with devs/product around either removing this alert/support entry or increasing the rate limit.
