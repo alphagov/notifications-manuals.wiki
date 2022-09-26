@@ -24,7 +24,7 @@ They should also go to 'Edit profile' and set their display name in x-gov slack 
 
 ## Trello
 
-We have a team workspace for Trello. Any team member should be able to invite you at https://trello.com/gds_govuk_notify/members
+We have a team workspace for Trello. Any team member should be able to invite you at https://trello.com/govuk_notify/members
 
 ## Yubikey
 
