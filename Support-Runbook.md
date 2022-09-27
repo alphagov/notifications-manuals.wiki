@@ -271,7 +271,7 @@ Letters that fail to print will still be overridden as `delivered`:
 >
 > Only time we don't respond within a response file is if the original data fails in Composition (pre-print).
 
-If the letter is still in `sending`, create a Zendesk ticket / reminder:
+If the letter is still in `sending`, check with DVLA if they would send a delivery receipt for it or now. If not, proceed to update letter status. If we are still waiting for a delivery receipt, create a Zendesk ticket / reminder:
 
 - Set yourself as the requester.
 - Assign "3rd Line--Notify Support".
