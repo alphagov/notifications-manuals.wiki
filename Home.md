@@ -33,6 +33,7 @@
 * [JavaScript and analytics](JavaScript-documentation)
 * [Load testing](Load-testing)
 * [Logging](Logging)
+* [PaaS migration](PaaS-migration)
 * [Manual testing resources](Manual-testing-resources)
 * [Merging and deploying](Merging-and-deploying)
 * [Monitoring and Alerting](Monitoring-and-alerting)
