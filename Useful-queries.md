@@ -559,7 +559,7 @@ fast_delivery AS (
     JOIN
         organisation ON organisation.id = services.organisation_id
     WHERE
-        organisation.id = '7d3fc48a-3c87-44ad-9f59-8e76e863c5b5'  /* Department for Work and Pensions */
+        organisation.id = 'UUID'
         AND notifications.created_at > NOW()::date - interval '7 days'
         AND notifications.notification_type = 'sms'
         AND notifications.key_type = 'normal'
@@ -579,7 +579,7 @@ mid_delivery AS (
     JOIN
         organisation ON organisation.id = services.organisation_id
     WHERE
-        organisation.id = '7d3fc48a-3c87-44ad-9f59-8e76e863c5b5'  /* Department for Work and Pensions */
+        organisation.id = 'UUID'
         AND notifications.created_at > NOW()::date - interval '7 days'
         AND notifications.notification_type = 'sms'
         AND notifications.key_type = 'normal'
@@ -600,7 +600,7 @@ slow_delivery AS (
     JOIN
         organisation ON organisation.id = services.organisation_id
     WHERE
-        organisation.id = '7d3fc48a-3c87-44ad-9f59-8e76e863c5b5'  /* Department for Work and Pensions */
+        organisation.id = 'UUID'
         AND notifications.created_at > NOW()::date - interval '7 days'
         AND notifications.notification_type = 'sms'
         AND notifications.key_type = 'normal'
