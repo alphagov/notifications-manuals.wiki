@@ -541,3 +541,81 @@ order by 1;
 
 Data for this query was taken from https://github.com/datasets/country-codes/blob/master/data/country-codes.csv
 and then manually edited into https://docs.google.com/spreadsheets/d/1kAVLoFbnxDJOkg2YsaJeKCMm0rjAA4YLnfLFaz1dIwA/edit#gid=1095522260 to give just the data needed to generate the query.
+
+# For an organisation, show % delivery for SMS by bucket: <1 minute, 1-10 minutes, >10 minutes
+
+Should be easily adaptable to run for a specific service, for a different notification type, or for different buckets.
+
+```sql
+WITH
+fast_delivery AS (
+    SELECT
+        CONCAT(DATE(notifications.created_at), ' (', TO_CHAR(notifications.created_at, 'Day'), ')') AS created_at_date,
+        COUNT(*) AS fast_delivery_count
+    FROM
+        notifications
+    JOIN
+        services ON notifications.service_id = services.id
+    JOIN
+        organisation ON organisation.id = services.organisation_id
+    WHERE
+        organisation.id = '7d3fc48a-3c87-44ad-9f59-8e76e863c5b5'  /* Department for Work and Pensions */
+        AND notifications.created_at > NOW()::date - interval '7 days'
+        AND notifications.notification_type = 'sms'
+        AND notifications.key_type = 'normal'
+        AND notifications.notification_status = 'delivered'
+        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) < 60
+    GROUP BY created_at_date
+    ORDER BY created_at_date
+),
+mid_delivery AS (
+    SELECT
+        CONCAT(DATE(notifications.created_at), ' (', TO_CHAR(notifications.created_at, 'Day'), ')') AS created_at_date,
+        COUNT(*) AS mid_delivery_count
+    FROM
+        notifications
+    JOIN
+        services ON notifications.service_id = services.id
+    JOIN
+        organisation ON organisation.id = services.organisation_id
+    WHERE
+        organisation.id = '7d3fc48a-3c87-44ad-9f59-8e76e863c5b5'  /* Department for Work and Pensions */
+        AND notifications.created_at > NOW()::date - interval '7 days'
+        AND notifications.notification_type = 'sms'
+        AND notifications.key_type = 'normal'
+        AND notifications.notification_status = 'delivered'
+        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) >= 60
+        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) <= 600
+    GROUP BY created_at_date
+    ORDER BY created_at_date
+),
+slow_delivery AS (
+    SELECT
+        CONCAT(DATE(notifications.created_at), ' (', TO_CHAR(notifications.created_at, 'Day'), ')') AS created_at_date,
+        COUNT(*) AS slow_delivery_count
+    FROM
+        notifications
+    JOIN
+        services ON notifications.service_id = services.id
+    JOIN
+        organisation ON organisation.id = services.organisation_id
+    WHERE
+        organisation.id = '7d3fc48a-3c87-44ad-9f59-8e76e863c5b5'  /* Department for Work and Pensions */
+        AND notifications.created_at > NOW()::date - interval '7 days'
+        AND notifications.notification_type = 'sms'
+        AND notifications.key_type = 'normal'
+        AND notifications.notification_status = 'delivered'
+        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) > 600
+    GROUP BY created_at_date
+    ORDER BY created_at_date
+)
+SELECT
+    fast_delivery.created_at_date AS created_at_date,
+    ROUND(((fast_delivery.fast_delivery_count::float * 100) / (fast_delivery.fast_delivery_count + mid_delivery.mid_delivery_count + slow_delivery.slow_delivery_count))::numeric, 2) AS "% delivered in <1 minute",
+    ROUND(((mid_delivery.mid_delivery_count::float * 100) / (fast_delivery.fast_delivery_count + mid_delivery.mid_delivery_count + slow_delivery.slow_delivery_count))::numeric, 2) AS "% delivered in 1 - 10 minutes",
+    ROUND(((slow_delivery.slow_delivery_count::float * 100) / (fast_delivery.fast_delivery_count + mid_delivery.mid_delivery_count + slow_delivery.slow_delivery_count))::numeric, 2) AS "% delivered in >10 minutes"
+FROM
+    fast_delivery
+JOIN mid_delivery on mid_delivery.created_at_date = fast_delivery.created_at_date
+JOIN slow_delivery on slow_delivery.created_at_date = fast_delivery.created_at_date;
+```
