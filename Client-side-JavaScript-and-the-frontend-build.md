@@ -1,4 +1,4 @@
-# Developing Frontend Apps
+# Generating static assets - the frontend build
 
 ## Getting Started
 
