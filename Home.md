@@ -30,7 +30,7 @@
 * [Dependencies](Dependencies)
 * [Email template documentation](Email-template-documentation)
 * [Getting started](Getting-Started)
-* [JavaScript and analytics](JavaScript-documentation)
+* [Client-side JavaScript and the frontend build](Client-side-JavaScript-and-the-frontend-build)
 * [Load testing](Load-testing)
 * [Logging](Logging)
 * [PaaS migration](PaaS-migration)
