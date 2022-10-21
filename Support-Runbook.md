@@ -348,7 +348,7 @@ gds aws notify-prod -- aws s3 ls s3://notifications.service.gov.uk-ftp/root/disp
 comm -3 acks zips
 ```
 
-If this returns no differences then there's nothing more to do. Otherwise, email DVLA with a list of the missing file prefixes (returned by the above command). If DVLA can't account for the missing ACK files, we'll need to resend the ZIPs.
+If this returns no differences then there's nothing more to do. Otherwise, [Email DVLA](https://github.com/alphagov/notifications-manuals/wiki/Provider-contact-details#dvla) with a list of the missing file prefixes (returned by the above command). If DVLA can't account for the missing ACK files, we'll need to resend the ZIPs.
 
 **Start by extracting references for all the affected letters.**
 
