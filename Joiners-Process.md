@@ -94,6 +94,12 @@ You may want to do this for them on Preview and Staging as well.
 
 Ask David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
 
+## Dockerhub
+
+If developers want to run Docker Desktop locally they need a Dockerhub account. We should give their dockerhub handle to Lee Porte who will add it to the GDS Dockerhub organisation.
+
+Developers can either use their personal dockerhub account or they can set up a new one (suggested name is firstnamelastnamegds).
+
 ## Logit
 
 Non-developers shouldn't need this.
