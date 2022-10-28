@@ -1,8 +1,14 @@
-## Security incidents
+## Security incidents and data breaches
 
-You should follow the normal procedure below but you should also inform the Cyber Security team as per the [guidance on the GDS wiki](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/we-are-gds/delivery-and-support/technology-operations/cyber-security/how-to-report-a-cyber-security-incident).
+You should follow the normal process below but you also need to follow the [GDS guidance](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-gds/security/cabinet-office-security-breach-policy) and specifically:
 
-You may also need to involve GDS Information Assurance and GDS Privacy teams.
+1. If the incident is related to cyber security then you should [report this to the Cyber Security team](https://sites.google.com/cabinetoffice.gov.uk/cybersecurity/report-an-incident).
+
+2. If the incident involves a data breach should be reported to the GDS Privacy team at gds-privacy-office@digital.cabinet-office.gov.uk and the Cabinet Office Data Protection Officer at dpo@cabinetoffice.gov.uk.
+
+You may need to do just one of these or you may need to do both depending on the incident.
+
+We also suggest you include the GDS Information Assurance team (gds-information-assurance@digital.cabinet-office.gov.uk) in either situation.
 
 ## Normal incidents
 
