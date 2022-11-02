@@ -14,7 +14,7 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
   - `gds aws notify-prod-admin -l` or 
   - `gds aws cell-broadcast-prod-admin -- terraform plan`
 - if you assume a role into the Staging broadcasts with an admin role, for example:
-  - `gds aws cell-broadcast-prod-admin -- terraform plan`
+  - `gds aws cell-broadcast-staging-admin -- terraform plan`
 - if you ssh into a production PaaS app, for example `cf ssh notify-api`
 - if you go into the production DB with a edit role, for example `cf conduit notify-db -- psql`
 - on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
