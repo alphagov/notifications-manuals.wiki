@@ -23,7 +23,7 @@ When there’s an incident, we need to tell our users:
 * what (if anything) they need to do
 * when they can expect an update
 
-## How to write
+### How to write
 
 Write in [plain English](https://www.gov.uk/guidance/content-design/writing-for-gov-uk#plain-english). Do not use formal, technical or long words when easy or short ones will do.
 
@@ -39,7 +39,7 @@ For date and time ranges, use ‘to’ instead of a dash or slash in date ranges
 
 Use ‘for example’ instead of eg.
 
-## Incident name
+### Incident name
 
 The incident name should describe the problem as simply as possible. 
 
@@ -89,7 +89,7 @@ Finally, tell the user when we will provide more information:
 
 * We will update you by midday.
 
-## Sign off
+### Sign off
 We should try to save our apologies for when an incident is resolved. Or, if it’s a big incident, apologise during later updates when the impact becomes clearer.
 
 For the first message about a new incident, say: 
