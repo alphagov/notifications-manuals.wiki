@@ -60,7 +60,7 @@ Example names for our [most severe incidents](https://github.com/alphagov/notifi
 * Text messages are delayed
 * Letters are delayed
 
-###Message
+### Message body
 
 The first line of the message body should provide additional information about the issue.
 
