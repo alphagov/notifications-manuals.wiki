@@ -1,5 +1,5 @@
-* #[How to write incident comms](#how-to-write)
-* #[Incident name](#incident-name)
+* [How to write incident comms](#how-to-write)
+* [Incident name](#incident-name)
 
 
 When there’s an incident, we need to tell our users:
