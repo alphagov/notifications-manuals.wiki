@@ -1,4 +1,7 @@
-##[How to write incident comms](#how-to-write)
+[##How to write incident comms](#how-to-write)
+[##Incident name](#incident-name)
+
+
 When there’s an incident, we need to tell our users:
 * what has happened
 * what the likely impact is
