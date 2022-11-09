@@ -2,9 +2,10 @@
 * [Guidance for writing incident communications](#guidance-for-writing-incident-communications)
 * [When to send notifications](#when-to-send-notifications)
 
-Our status page is found at https://status.notifications.service.gov.uk/.
 
 ## Log in
+
+Our status page is found at https://status.notifications.service.gov.uk/.
 
 To log in use https://manage.statuspage.io/login. 
 
