@@ -58,7 +58,7 @@ For example:
 
 If we know that Notify is operating correctly and that the issue is with one of the third parties we depend on, we can say:
 
-	* Notify itself is working as normal.
+* Notify itself is working as normal.
 
 The next line of the message body should tell users what, if anything, they need to do.
 
