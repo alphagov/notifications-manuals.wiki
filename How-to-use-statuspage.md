@@ -23,7 +23,7 @@ When there’s an incident, we need to tell our users:
 * what (if anything) they need to do
 * when they can expect an update
 
-## How to write incident comms
+## How to write
 
 Write in [plain English](https://www.gov.uk/guidance/content-design/writing-for-gov-uk#plain-english). Do not use formal, technical or long words when easy or short ones will do.
 
