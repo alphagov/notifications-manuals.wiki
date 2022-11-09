@@ -76,6 +76,7 @@ We should try to save our apologies for when an incident is resolved. Or, if itâ
 For the first message about a new incident, say: 
 
 Thank you for your patience
+
 The GOV.UK Notify team
 
 In later updates we can say:
