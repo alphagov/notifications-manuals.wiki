@@ -1,5 +1,6 @@
 * [How to write incident comms](#how-to-write)
 * [Incident name](#incident-name)
+* [Sign off](#sign-off)
 
 
 When there’s an incident, we need to tell our users:
