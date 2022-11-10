@@ -78,7 +78,7 @@ Then describe the impact on the user, for example:
 
 If we already know that Notify is operating correctly and that the issue is with one of the third parties we depend on, we can say:
 
-^ Notify itself is working as normal.
+> Notify itself is working as normal.
 
 Next tell users what, if anything, they need to do.
 
@@ -88,7 +88,7 @@ For example:
 
 Finally, tell the user when we will provide more information:
 
-^ We will update you by midday.
+> We will update you by midday.
 
 ### Sign off
 We should try to save our apologies for when an incident is resolved. Or, if it’s a big incident, apologise during later updates when the impact becomes clearer.
