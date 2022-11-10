@@ -36,6 +36,10 @@ Do not use contractions like can’t and don’t, especially when giving instruc
 See the GOV.UK style guide for [contractions](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#contractions).
 
 ## D
+### dates
+Dates should be written in the format Wednesday 30 June 2022. Do not add suffixes to dates (st, nd, rd, th).
+For date ranges, use ‘to’ instead of a dash or slash. For example, from Monday 7 to Wednesday 9 November.
+
 ### dispatch or despatch
 Both are correct. We use dispatch for consistency.
 
