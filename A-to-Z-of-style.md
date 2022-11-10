@@ -123,7 +123,9 @@ Text messages, never texts or SMS.
 
 ### times
 Use 9am, midday, 4:30pm. Do not use the 24h clock, or any other time format.
+
 For time ranges, use ‘to’ instead of a dash or slash. For example, 9am to 10am. Between 9am and 10am is fine too.
+
 For more information, see the GOV.UK style guide for [times](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#times).
 
 ## U
