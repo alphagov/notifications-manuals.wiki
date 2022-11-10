@@ -63,7 +63,7 @@ Example names for our [most severe incidents](https://github.com/alphagov/notifi
 
 ### Message body
 
-The first line of the message body should provide additional information about the issue.
+When you report a new incident, use the first line of the message body to provide additional information about the issue.
 
 For example:
 
@@ -71,18 +71,16 @@ For example:
 * Our print provider is not able to print and post letters.
 * Vodafone has an outage of their systems.
 
-The second line of the message body should describe the impact on the user.
-
-For example:
+Then describe the impact on the user, for example:
 
 * Our text messages are usually delivered in under 1 minute. We currently have an average delivery time of almost 10 minutes.
 * There may be a delay in text messages sent to or from Vodafone users.
 
-If we know that Notify is operating correctly and that the issue is with one of the third parties we depend on, we can say:
+If we already know that Notify is operating correctly and that the issue is with one of the third parties we depend on, we can say:
 
 * Notify itself is working as normal.
 
-The next line of the message body should tell users what, if anything, they need to do.
+Next tell users what, if anything, they need to do.
 
 For example:
 * You will need to try sending your messages again.
@@ -97,13 +95,13 @@ We should try to save our apologies for when an incident is resolved. Or, if itâ
 
 For the first message about a new incident, say: 
 
-Thank you for your patience
-
-The GOV.UK Notify team
+> Thank you for your patience
+> 
+> The GOV.UK Notify team
 
 In later updates we can say:
 
-Sorry for the inconvenience to you and your users.
+> Sorry for the inconvenience to you and your users.
 
 ## When to send notifications
 
