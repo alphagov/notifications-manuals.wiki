@@ -30,6 +30,8 @@ Write in [plain English](https://www.gov.uk/guidance/content-design/writing-for-
 
 Try to communicate one idea per sentence. The average sentence length should be between 15 and 20 words.
 
+Follow the [GOV.UK Notify style guide](https://github.com/alphagov/notifications-manuals/wiki/A-to-Z-of-style)
+
 Avoid negative contractions like can’t, don’t or won’t – use cannot, do not or will not instead.
 
 Dates should be written in the format Wednesday 30 June 2022. Do not add suffixes to dates (st, nd, rd, th).
