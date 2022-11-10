@@ -30,17 +30,11 @@ Write in [plain English](https://www.gov.uk/guidance/content-design/writing-for-
 
 Try to communicate one idea per sentence. The average sentence length should be between 15 and 20 words.
 
-Avoid negative contractions like can’t, don’t or won’t – use cannot, do not or will not instead.
+Follow the [GOV.UK Notify style guide](https://github.com/alphagov/notifications-manuals/wiki/A-to-Z-of-style) - especially when it comes to:
 
-Dates should be written in the format Wednesday 30 June 2022. Do not add suffixes to dates (st, nd, rd, th).
-
-Format times according to the [GOV.UK style guide](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#times), for example: 11am, midday, 4:30pm.
-
-For date and time ranges, use ‘to’ instead of a dash or slash in date ranges. For example, from 11:30am to 2:30pm, or from Monday 7 to Wednesday 9 November.
-
-Use ‘for example’ instead of eg.
-
-Follow the [GOV.UK Notify style guide](https://github.com/alphagov/notifications-manuals/wiki/A-to-Z-of-style).
+* [contractions](https://github.com/alphagov/notifications-manuals/wiki/A-to-Z-of-style#contractions)
+* [dates](https://github.com/alphagov/notifications-manuals/wiki/A-to-Z-of-style#dates)
+* [times](https://github.com/alphagov/notifications-manuals/wiki/A-to-Z-of-style#times)
 
 ### Incident name
 
