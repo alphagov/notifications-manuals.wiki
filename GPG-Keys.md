@@ -23,7 +23,7 @@ brew install gnupg
 Add the following to your `~/.zshrc`:
 
 ```
-reload your terminal after adding
+# reload your terminal after adding
 export GPG_TTY=$(tty)
 ```
 
