@@ -11,11 +11,11 @@ Developers must Yubikeys for
 
 If you are going to have your yubikey plugged into your laptop all the time, you must have it set up so that it requires a physical tap to authenticate
 
-- [Google](#Set-up-Google-MFA)
-- [AWS](#Set-up-AWS-MFA)
-- [Github](#Set-up-Github-MFA)
-- [GPG (optional)](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys)
-- [Other one time passcodes (optional)](#Set-up-OTP)
+- [Google MFA set up](#Set-up-Google-MFA)
+- [AWS MFA set up](#Set-up-AWS-MFA)
+- [Github MFA set up](#Set-up-Github-MFA)
+- [GPG set up(optional)](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys)
+- [Other one time passcode set up (optional)](#Set-up-OTP)
 
 ## Getting, replacing and returning a Yubikey
 - [Getting a yubikey](#Getting-a-yubikey)
