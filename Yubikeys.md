@@ -12,6 +12,8 @@ Yubikeys can optionally be used
 - [Google](#Set-up-Google-MFA)
 - [AWS](#Set-up-AWS-MFA)
 - [Github](#Set-up-Github-MFA)
+- [GPG (optional)](#Set-up-GPG)
+- [Other one time passcodes (optional)](#Set-up-OTP)
 
 ## Getting, replacing and returning a Yubikey
 - [Getting a yubikey](#Getting-a-yubikey)
