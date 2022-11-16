@@ -1,12 +1,10 @@
+## When to use your Yubikey
+
 Yubikeys must be used
 - by all team members to access Notify
 - by developers for AWS MFA
 - by developers for Github MFA
 - by developers for Google MFA
-
-Yubikeys can optionally be used
-- for GPG keys (see [here](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys))
-- for generating most OTPs (`ykman oath accounts add <account name> <secret>` and `ykman oath accounts code <account name>`)
 
 ## How to set up your Yubikey
 - [Google](#Set-up-Google-MFA)
@@ -83,6 +81,9 @@ Then test it by running
 ```
 gds aws notify-tools -l
 ```
+
+## Set up OTP
+`ykman oath accounts add <account name> <secret>` and `ykman oath accounts code <account name>`
 
 ## Getting a yubikey
 We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL from Amazon and expense them in SOP. Either the person who needs the key can buy it themselves or someone on their behalf.
