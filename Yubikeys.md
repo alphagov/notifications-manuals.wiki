@@ -1,5 +1,3 @@
-## When you need to use a Yubikey
-
 Yubikeys must be used
 - by all team members to access Notify
 - by developers for AWS MFA
@@ -15,7 +13,7 @@ Yubikeys can optionally be used
 - [AWS](#Set-up-AWS-MFA)
 - [Github](#Set-up-Github-MFA)
 
-# Getting, replacing and returning a Yubikey
+## Getting, replacing and returning a Yubikey
 - [Getting a yubikey](#Getting-a-yubikey)
 - [Replacing a lost or broken yubikey](#Replacing-a-lost-or-broken-yubikey)
 - [Returning a yubikey](#Returning-a-yubikey)
