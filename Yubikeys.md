@@ -1,5 +1,5 @@
-[Getting a yubikey](#Getting a yubikey)
-[Returning a yubikey](#Returning Yubikey)
+[Getting a yubikey](#Getting-a-yubikey)
+[Returning a yubikey](#Returning-a-yubikey)
 
 ## Getting a yubikey
 We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL from Amazon and expense them in SOP. Either the person who needs the key can buy it themselves or someone on their behalf.
