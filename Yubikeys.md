@@ -7,7 +7,7 @@ Developers must Yubikeys for
 - Github MFA
 - Google MFA
 
-## How to set up your Yubikey
+## Set up
 
 If you are going to have your yubikey plugged into your laptop all the time, you must have it set up so that it requires a physical tap to authenticate
 
