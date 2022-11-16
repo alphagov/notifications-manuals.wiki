@@ -1,12 +1,16 @@
 ## When to use your Yubikey
 
-Yubikeys must be used
-- by all team members to access Notify
-- by developers for AWS MFA
-- by developers for Github MFA
-- by developers for Google MFA
+All team members must use their Yubikey to log into Notify. The exception to this is if you are using your Managed laptop as your MFA device.
+
+Developers must Yubikeys for
+- AWS MFA
+- Github MFA
+- Google MFA
 
 ## How to set up your Yubikey
+
+If you are going to have your yubikey plugged into your laptop all the time, you must have it set up so that it requires a physical tap to authenticate
+
 - [Google](#Set-up-Google-MFA)
 - [AWS](#Set-up-AWS-MFA)
 - [Github](#Set-up-Github-MFA)
@@ -18,9 +22,6 @@ Yubikeys must be used
 - [Replacing a lost or broken yubikey](#Replacing-a-lost-or-broken-yubikey)
 - [Returning a yubikey](#Returning-a-yubikey)
 
-## How to use
-- Do not share your yubikey with anyone
-- If you are going to have your yubikey plugged into your laptop all the time, you must have it set up so that it requires a physical tap to authenticate
 
 ## Set up Google MFA
 
