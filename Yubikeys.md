@@ -1,6 +1,6 @@
 ## When to use your Yubikey
 
-All team members must use their Yubikey to log into Notify. The exception to this is if you are using your Managed laptop as your MFA device.
+All team members should either use their Yubikey or their GDS Managed mac as their MFA for logging into Notify. 
 
 Developers must Yubikeys for
 - AWS MFA
