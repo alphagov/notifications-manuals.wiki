@@ -1,3 +1,6 @@
+[Getting a yubikey](#Getting a yubikey)
+[Returning a yubikey](#Returning Yubikey)
+
 ## Getting a yubikey
 We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL from Amazon and expense them in SOP. Either the person who needs the key can buy it themselves or someone on their behalf.
 
@@ -94,6 +97,6 @@ gds aws notify-tools -l
 - For AWS access you will need to ask Reliability Engineering to reset your MFA
 - For Google access you may need to ask IT to help you reset your MFA if you do not have a sufficient fall back method
 
-## Returning Yubikeys if you leave the team
+## Returning a Yubikey
 
 We would like Yubikeys to be returned to the team if you leave so they can be factory reset and given out to other team members
