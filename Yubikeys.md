@@ -12,16 +12,13 @@ Yubikeys can optionally be used
 - [Google](#Set-up-Google-MFA)
 - [AWS](#Set-up-AWS-MFA)
 - [Github](#Set-up-Github-MFA)
-- [GPG (optional)](#Set-up-GPG)
+- [GPG (optional)](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys)
 - [Other one time passcodes (optional)](#Set-up-OTP)
 
 ## Getting, replacing and returning a Yubikey
 - [Getting a yubikey](#Getting-a-yubikey)
 - [Replacing a lost or broken yubikey](#Replacing-a-lost-or-broken-yubikey)
 - [Returning a yubikey](#Returning-a-yubikey)
-
-## Getting a yubikey
-We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL from Amazon and expense them in SOP. Either the person who needs the key can buy it themselves or someone on their behalf.
 
 ## How to use
 - Do not share your yubikey with anyone
@@ -86,6 +83,10 @@ Then test it by running
 ```
 gds aws notify-tools -l
 ```
+
+## Getting a yubikey
+We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL from Amazon and expense them in SOP. Either the person who needs the key can buy it themselves or someone on their behalf.
+
 
 ## Replacing a lost or broken yubikey
 
