@@ -1,4 +1,11 @@
+## How to set up your Yubikey
+- [Google](#Set-up-Google-MFA)
+- [AWS](#Set-up-AWS-MFA)
+- [Github](#Set-up-Github-MFA)
+
+#
 - [Getting a yubikey](#Getting-a-yubikey)
+- [Replacing a lost or broken yubikey](#Replacing-a-lost-or-broken-yubikey)
 - [Returning a yubikey](#Returning-a-yubikey)
 
 ## Getting a yubikey
@@ -79,7 +86,7 @@ Then test it by running
 gds aws notify-tools -l
 ```
 
-## Replacing a lost/broken yubikey
+## Replacing a lost or broken yubikey
 
 ### Notify access
 
