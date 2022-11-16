@@ -1,5 +1,5 @@
 ## Getting a yubikey
-Ask in the Notify slack channel for the latest advice. Historically these have been purchased from Amazon and expensed. It may take a couple of days to get hold of one.
+We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL from Amazon and expense them in SOP. Either the person who needs the key can buy it themselves or someone on their behalf.
 
 ## When to use
 Yubikeys must be used
