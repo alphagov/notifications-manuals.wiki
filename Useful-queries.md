@@ -7,7 +7,8 @@ select
     services.volume_email as go_live_expected_email_count,
     services.go_live_at as service_go_live_date,
     count(*) as notifications_sent_without_reply_to_in_last_7_days
-from notifications
+from
+    notifications
 left join services on
     services.id = notifications.service_id
     and services.research_mode is false
