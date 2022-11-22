@@ -1,22 +1,25 @@
 # Find services sending emails without a reply to email address
 
-```
+```sql
 select
-services.id as service_id,
-services.name,
-services.volume_email as go_live_expected_email_count,
-services.go_live_at as service_go_live_date,
-count(*) as notifications_sent_without_reply_to_in_last_7_days
+    services.id as service_id,
+    services.name,
+    services.volume_email as go_live_expected_email_count,
+    services.go_live_at as service_go_live_date,
+    count(*) as notifications_sent_without_reply_to_in_last_7_days
 from notifications
-left join services
-on services.id = notifications.service_id
-and services.research_mode is false
-and services.restricted is false
-where notifications.notification_type = 'email'
-and notifications.reply_to_text is null
-and services.id not in (select distinct(service_id) from service_email_reply_to)
-group by services.id
-order by 5 desc;
+left join services on
+    services.id = notifications.service_id
+    and services.research_mode is false
+    and services.restricted is false
+where
+    notifications.notification_type = 'email'
+    and notifications.reply_to_text is null
+    and services.id not in (select distinct(service_id) from service_email_reply_to)
+group by
+    services.id
+order by
+    5 desc;
 ```
 
 # Delete old broadcast messages
