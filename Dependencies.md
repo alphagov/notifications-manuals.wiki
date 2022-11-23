@@ -18,6 +18,8 @@ Currently we do this as-and-when. We should prioritise dependencies with securit
 
 # NPM packages
 
+We use specific version numbers, not semantic version ranges so, when installing new versions of packages, use [the --save-exact flag](https://docs.npmjs.com/cli/v8/commands/npm-install#save-exact).
+
 ## Security updates
 
 We have [a weekly job that audits Production packages for security vulnerabilities](https://github.com/alphagov/notifications-aws/pull/1096):
