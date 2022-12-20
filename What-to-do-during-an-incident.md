@@ -46,11 +46,11 @@ After the incident, the incident lead should schedule a meeting to review the re
 
 If you are struggling to resolve the incident and want to call in some support then you can use our [team contact details](https://docs.google.com/document/d/1wAsziAa8YYojyE0HZvPWpcwiJumLkRLZ_2At4A7Uq-U/edit). It is better to escalate and find out you didn't need it in the end then not to escalate at all.
 
-If you need a senior civil servant (someone in Digital Service Platforms senior management team) to help with a P1 incident there is a [Senior Civil Servant (SCS)](https://governmentdigitalservice.pagerduty.com/schedules#PE6NQ9Z) pagerduty rota. You can read more about [what they would be expecting if called](https://docs.google.com/document/d/1rjUGnNMz-MXyh4zbA86lK8-gWW9ynThoDJlSupCKnr0/edit) and [add the rota to your calendar](webcal://governmentdigitalservice.pagerduty.com/private/04c9e6c90a7b06a1743e4cef8d3361f9d454b27787e5cb1a740994d5693eb144/feed/PE6NQ9Z) to see who's on call at present.
+If you need a Senior Civil Servant (someone in Digital Service Platforms senior management team) to help with a P1 incident there is a [Senior Civil Servant (SCS)](https://governmentdigitalservice.pagerduty.com/schedules#PE6NQ9Z) pagerduty rota. You can read more about [what they would be expecting if called](https://docs.google.com/document/d/1rjUGnNMz-MXyh4zbA86lK8-gWW9ynThoDJlSupCKnr0/edit).
 
 - In [PagerDuty](https://governmentdigitalservice.pagerduty.com/), select "New Incident"
 - Enter "GOV.UK Notify" in the "Impacted Service" field
-- Assign to "DSP SCS escalation"
+- Assign to "DSP SCS escalation" (or GaaP SCS escalation if you can't find the DSP one)
 - Fill in other fields as needed, and select "Create Incident"
 
 ## Severity of incidents
