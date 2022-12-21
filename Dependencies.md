@@ -50,11 +50,11 @@ Sometimes the package won't be listed in the Dockerfile, which means it's a sub-
 - Try running the master build job in Concourse to install the latest packages. If the scan is reporting OS-level vulnerabilities, you will probably need to build the base image and then the application image before re-running the vulnerability scan.
   - antivirus:
     - base: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-antivirus-base/
-    - application: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-antivirus-master/
-    - vulnerability scan: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/image-scan-antivirus-master/
+    - application: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-antivirus-main/
+    - vulnerability scan: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/image-scan-antivirus-main/
   - template-preview:
     - base: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-template-preview-base/
-    - application: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-template-preview-master
-    - vulnerability scan: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/image-scan-template-preview-master/
+    - application: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-template-preview-main
+    - vulnerability scan: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/image-scan-template-preview-main/
 - If this doesn't work, you will need to investigate how the package was installed.
   - e.g. you may need to bump a pinned package to get the latest sub-dependencies.
