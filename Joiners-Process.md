@@ -6,6 +6,10 @@ These steps need to be done after the new starter has a gov email address. Not a
 
 Make a pivotal 'joiners ticket' with a task list for each of the steps below so you don't forget anything and it's clear to the rest of the team what has been completed and what has not.
 
+## Security clearance
+
+You should get confirmation that they held Security Check (SC) level security clearance and add this and its expiry to https://docs.google.com/spreadsheets/d/1LZLgPiWLmVpu0SNbnpri20PEiPkQYrMbnTkC5o9i9dU/edit#gid=0
+
 ## Google groups
 
 You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Leo and David are able to add them to each relevant group.
@@ -92,7 +96,7 @@ You may want to do this for them on Preview and Staging as well.
 
 ## Pivotal
 
-Ask David, Leo, Chris Hill-Scott, Pete or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
+Ask David, Leo, Chris or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
 
 ## Dockerhub
 
