@@ -48,6 +48,18 @@ Suggested apps / workers to deploy with stubs turned on:
 - `notify-delivery-worker-sender`
 - `notify-delivery-worker-retry-tasks`
 
+```
+cf set-env notify-delivery-worker-sender FIRETEXT_URL https://notify-sms-provider-stub-staging.apps.internal:8080/firetext
+cf set-env notify-delivery-worker-sender MMG_URL https://notify-sms-provider-stub-staging.apps.internal:8080/mmg
+cf set-env notify-delivery-worker-sender SES_STUB_URL https://notify-email-provider-stub-staging.cloudapps.digital/ses
+cf restage notify-delivery-worker-sender
+
+cf set-env notify-delivery-worker-retry-tasks FIRETEXT_URL https://notify-sms-provider-stub-staging.apps.internal:8080/firetext
+cf set-env notify-delivery-worker-retry-tasks MMG_URL https://notify-sms-provider-stub-staging.apps.internal:8080/mmg
+cf set-env notify-delivery-worker-retry-tasks SES_STUB_URL https://notify-email-provider-stub-staging.cloudapps.digital/ses
+cf restage notify-delivery-worker-retry-tasks
+```
+
 **WARNING:** in the past we've had problems with `-canary` workers being present and actually sending messages. You should check for any unexpected apps / workers by doing `cf service notify-db` and seeing what's bound to the DB.
 
 For small load tests - as in 100 requests per second - you'll typically need to scale the email stub e.g.
