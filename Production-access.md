@@ -10,11 +10,10 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 
 ### When the alert will fire
 
-- if you assume a role into one of the Production AWS accounts with an admin role, for example:
-  - `gds aws notify-prod-admin -l` or 
-  - `gds aws cell-broadcast-prod-admin -- terraform plan`
-- if you assume a role into the Staging broadcasts with an admin role, for example:
-  - `gds aws cell-broadcast-staging-admin -- terraform plan`
+- if you assume an admin role into the Production AWS account, for example:
+  - `gds aws notify-prod-admin -l`
+- if you assume an admin role into the Deploy AWS account, for example:
+  - `gds aws notify-deploy-admin -- terraform plan`
 - if you ssh into a production PaaS app, for example `cf ssh notify-api`
 - if you go into the production DB with a edit role, for example `cf conduit notify-db -- psql`
 - on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
