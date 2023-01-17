@@ -74,7 +74,8 @@ For larger load tests - as in 800 requests per second - you'll need to scale eve
 cf scale notify-email-provider-stub -i 10
 ```
 
-**Note**: Consider sending some manual notifications after these stubs are enabled and make sure that they are receiving calls from Notify (i.e. there isn't a misconfiguration that is causing notifications to be sent to the real providers). This can be done manually through the Notify web interface and tailing the provider logs (eg `cf logs notify-sms-provider-stub`)
+#### Verify the stubs are working
+Consider sending some manual notifications after these stubs are enabled and make sure that they are receiving calls from Notify (i.e. there isn't a misconfiguration that is causing notifications to be sent to the real providers). This can be done manually through the Notify web interface and tailing the provider logs (eg `cf logs notify-sms-provider-stub`)
 
 ### Logit stacks
 
