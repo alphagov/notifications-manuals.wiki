@@ -159,6 +159,9 @@ cf unset-env notify-delivery-worker-retry-tasks FIRETEXT_URL
 cf unset-env notify-delivery-worker-retry-tasks MMG_URL
 cf unset-env notify-delivery-worker-retry-tasks SES_STUB_URL
 cf restage notify-delivery-worker-retry-tasks
+
+cf scale notify-email-provider-stub -i 0
+cf scale notify-sms-provider-stub -i 0
 ```
 
 ### Database size
