@@ -146,6 +146,18 @@ from (
 
 Refer to the instructions for enabling the stubs, but use `cf unset-env` instead of `cf set-env`.
 
+```
+cf unset-env notify-delivery-worker-sender FIRETEXT_URL
+cf unset-env notify-delivery-worker-sender MMG_URL
+cf unset-env notify-delivery-worker-sender SES_STUB_URL
+cf restage notify-delivery-worker-sender
+
+cf unset-env notify-delivery-worker-retry-tasks FIRETEXT_URL
+cf unset-env notify-delivery-worker-retry-tasks MMG_URL
+cf unset-env notify-delivery-worker-retry-tasks SES_STUB_URL
+cf restage notify-delivery-worker-retry-tasks
+```
+
 ### Database size
 
 ```sh
