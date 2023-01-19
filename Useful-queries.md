@@ -644,3 +644,40 @@ FROM
 JOIN mid_delivery on mid_delivery.created_at_date = fast_delivery.created_at_date
 JOIN slow_delivery on slow_delivery.created_at_date = fast_delivery.created_at_date;
 ```
+
+# For a service, show the # of text messages currently sending, grouped into buckets
+
+```sql
+SELECT SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 60 THEN 1
+               ELSE 0 END) AS under_1_minute,
+       SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 60 AND
+                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 600 THEN 1
+               ELSE 0 END) AS under_10_minutes,
+       SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 600 AND
+                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 3600 THEN 1
+               ELSE 0 END) AS under_1_hour,
+       SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 3600 AND
+                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 14400 THEN 1
+               ELSE 0 END) AS under_4_hours,
+       SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 1400 AND
+                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 43200 THEN 1
+               ELSE 0 END) AS under_12_hours,
+       SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 43200 AND
+                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 86400 THEN 1
+               ELSE 0 END) AS under_24_hours,
+       SUM(CASE
+               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 86400 THEN 1
+               ELSE 0 END) AS over_24_hours
+FROM notifications
+WHERE notifications.service_id = 'UUID'
+  AND notifications.created_at > NOW()::date - interval '7 days'
+  AND notifications.notification_type = 'sms'
+  AND notifications.key_type = 'normal'
+  AND notifications.notification_status IN ('sending', 'pending');
+```
