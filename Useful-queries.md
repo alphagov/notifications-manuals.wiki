@@ -654,23 +654,23 @@ SELECT SUM(CASE
        SUM(CASE
                WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 60 AND
                     (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 600 THEN 1
-               ELSE 0 END) AS under_10_minutes,
+               ELSE 0 END) AS between_1_minute_and_10_minutes,
        SUM(CASE
                WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 600 AND
                     (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 3600 THEN 1
-               ELSE 0 END) AS under_1_hour,
+               ELSE 0 END) AS between_10_minutes_and_1_hour,
        SUM(CASE
                WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 3600 AND
                     (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 14400 THEN 1
-               ELSE 0 END) AS under_4_hours,
+               ELSE 0 END) AS between_1_hour_and_4_hours,
        SUM(CASE
                WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 1400 AND
                     (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 43200 THEN 1
-               ELSE 0 END) AS under_12_hours,
+               ELSE 0 END) AS between_4_hours_and_12_hours,
        SUM(CASE
                WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 43200 AND
                     (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 86400 THEN 1
-               ELSE 0 END) AS under_24_hours,
+               ELSE 0 END) AS between_12_hours_and_24_hours,
        SUM(CASE
                WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 86400 THEN 1
                ELSE 0 END) AS over_24_hours
