@@ -4,7 +4,7 @@ To do it, you will need to:
 
 ```
 git checkout <prototype-branch-name>
-make watch-frontend
+make watch-frontend  # makes sure environment variables are set up
 make production cf-deploy-prototype  # remember to have latest credentials repo version before you run this
 ```
 
