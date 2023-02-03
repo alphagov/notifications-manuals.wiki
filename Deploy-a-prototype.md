@@ -8,4 +8,4 @@ make watch-frontend
 make production cf-deploy-prototype
 ```
 
-Remember to also send out a security notification to #cyber-security-notifications Slack channel. To do it, go to the channel, click plus sign in the bottom left corner, and then "Action notification". Fill in the details and get the designer or another developer on the team to accept.
+Remember to also send out a security notification to `#cyber-security-notifications` Slack channel. To do it, go to the channel, click plus sign in the bottom left corner, and then "Action notification". Fill in the details and get the designer or another developer on the team to accept.
