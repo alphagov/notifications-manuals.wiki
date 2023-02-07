@@ -1,6 +1,6 @@
 Sometimes we need to deploy a prototype to production so it can be used during User Research sessions.
 
-To do it, you will need to:
+To do it, you will need to go to the notifications-admin repo and then:
 
 ```
 git checkout <prototype-branch-name>
