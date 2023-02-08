@@ -5,7 +5,7 @@ General resources:
 
 # FTP vs API
 
-Currently we send letters to DVLA via FTP and receive responses the same way. Ideally we would use an API instead. DVLA have confirmed an API exists that could meet our needs, but there may be security barriers to overcome.
+Currently we send letters to DVLA via FTP and receive responses the same way. We are migrating to use DVLA’s new API.
 
 See email chain: "Question about processing time"
 
