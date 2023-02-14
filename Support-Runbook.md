@@ -174,6 +174,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
        FROM notifications
     WHERE notification_type = 'letter'
         AND key_type='normal'
+        AND sent_at >= date(now()) - interval '7 days'
     GROUP BY date(sent_at), notification_status
     ORDER BY 2;
     ```
