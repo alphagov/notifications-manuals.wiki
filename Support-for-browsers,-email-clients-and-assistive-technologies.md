@@ -1,0 +1,23 @@
+# Support for browsers, email clients and assistive technologies
+
+## Browsers
+
+We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022) and IE11.
+
+### Rules of the game
+
+This should be reassessed every 3 months, based on data from the last 6 months from our Google Analytics account.
+
+Specific versions of browsers can be removed from those supported if less than 2% of visits use them. We should give at least 6 months past first observing this drop before dropping support for any major browser or version. This is currently the situation with IE11, which has now dropped to 0.6% of all sessions.
+
+Note: document download's web interface is entirely made of GOV.UK Design System components and styles so actual supports the browsers they do.
+
+## Support for email clients
+
+We don't gather any data on the email clients our users use to view emails from Notify so this needs researching.
+
+In the meantime, we check in all the email clients on emailonacid.com (our testing solution) and prioritise by data from the various reports. For example: [https://www.litmus.com/email-client-market-share/](https://www.litmus.com/email-client-market-share/)
+
+### Rules of the game
+
+Until we do some proper research, we should review the email clients we support, and their priority, every 3 months or whenever new data on usage becomes available.
