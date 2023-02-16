@@ -21,3 +21,7 @@ In the meantime, we check in all the email clients on emailonacid.com (our testi
 ### Rules of the game
 
 Until we do some proper research, we should review the email clients we support, and their priority, every 3 months or whenever new data on usage becomes available.
+
+## Support for assistive technologies
+
+We support the same [assisitve technologies specified by the service manual](https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies#which-assistive-technologies-to-test-with).
