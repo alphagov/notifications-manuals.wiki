@@ -48,3 +48,6 @@ Ensure that an [LTS Node version](https://nodejs.org/en/about/releases/) is spec
 # More JavaScript documentation
 - [Analytics on the admin app](Analytics-on-the-Admin-app)
 - [GOVUK Modules pattern](GOVUK-Modules-pattern)
+
+# Other resources
+- [Support for browsers, email clients and assistive technologies](https://github.com/alphagov/notifications-manuals/wiki/Support-for-browsers,-email-clients-and-assistive-technologies)
