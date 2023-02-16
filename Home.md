@@ -31,7 +31,7 @@
 * [Deploy a prototype](Deploy-a-prototype)
 * [Email template documentation](Email-template-documentation)
 * [Getting started](Getting-Started)
-* [Client-side JavaScript and the frontend build](Client-side-JavaScript-and-the-frontend-build)
+* [Frontend code](Client-side-JavaScript-and-the-frontend-build)
 * [Load testing](Load-testing)
 * [Logging](Logging)
 * [PaaS migration](PaaS-migration)
