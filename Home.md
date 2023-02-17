@@ -31,7 +31,7 @@
 * [Deploy a prototype](Deploy-a-prototype)
 * [Email template documentation](Email-template-documentation)
 * [Getting started](Getting-Started)
-* [Generating static assets the frontend build](Generating-static-assets---the-frontend-build)
+* [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
 * [Client-side JavaScript](Client-side-JavaScript)
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-testing)
