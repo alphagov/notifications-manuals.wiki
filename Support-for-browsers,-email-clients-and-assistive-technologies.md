@@ -26,6 +26,6 @@ Until we do some proper research, we should review the email clients we support,
 
 We support the same [assisitve technologies specified by the service manual](https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies#which-assistive-technologies-to-test-with) when testing everything on this page.
 
-Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies.
+Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies. Tom has access if you need to use it.
 
 One of the laptops that used to be part of the empathy lab has Outlook installed on it so we use that to test emails with assistive technologies, along with the assistive technologies built into our phones (ie. talkback on Android).
