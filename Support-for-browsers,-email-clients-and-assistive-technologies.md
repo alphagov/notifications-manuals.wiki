@@ -2,7 +2,7 @@
 
 ## Browsers
 
-We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022) and IE11.
+We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022) and IE11. Tom uses [https://www.browserstack.com](https://www.browserstack.com) for this so talk to him if you need to use it.
 
 ### Rules of the game
 
@@ -25,3 +25,7 @@ Until we do some proper research, we should review the email clients we support,
 ## Support for assistive technologies
 
 We support the same [assisitve technologies specified by the service manual](https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies#which-assistive-technologies-to-test-with) when testing everything on this page.
+
+Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies.
+
+One of the laptops that used to be part of the empathy lab has Outlook installed on it so we use that to test emails with assistive technologies, along with the assistive technologies built into our phones (ie. talkback on Android).
