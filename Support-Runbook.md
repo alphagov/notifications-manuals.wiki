@@ -11,7 +11,7 @@
 #### Updating services/orgs
 * [Changing service rate limits](#Changing-service-rate-limits)
 * [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
-* [Request to remove ability to receive text messages for a service](#Request-to-remove-ability-to-receive-text-messages-for-a-service)
+* [Request to remove ability to receive inbound text messages for a service](#Request-to-remove-ability-to-receive-inbound-text-messages-for-a-service)
 * [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Fixing a service that can't validate reply-to email address](#fixing-a-service-that-cant-validate-reply-to-email-address)
 * [Deleting (or "archiving") a service](#deleting-a-service)
@@ -571,11 +571,11 @@ where
   client_reference in ('<ref_1>')                                                                                                                                                       
 ```
 
-## Request to remove ability to receive text messages for a service
+## Request to remove ability to receive inbound text messages for a service
 
 When a service no longer wishes to receive text messages we need run some updates in the database and determine if it's okay to reuse the inbound number for another service. The only time it's okay to release the inbound number is if the service is in trial mode and the inbound number has never been used. You can check `inbound_sms` and `inbound_sms_history` to see if any messages for the service have been received. 
 
-The service will need to have at least 1 more text message sender set up for their service for us to turn off receiving text messages.
+The service will need to have at least 1 more text message sender set up for their service for us to turn off receiving text messages. If there is not a suitable alternative already in place, add a text message sender called 'GOVUK', which is the standard default.
 
 ### Let the user know of the impact
 
