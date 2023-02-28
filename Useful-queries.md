@@ -567,117 +567,41 @@ order by 1;
 Data for this query was taken from https://github.com/datasets/country-codes/blob/master/data/country-codes.csv
 and then manually edited into https://docs.google.com/spreadsheets/d/1kAVLoFbnxDJOkg2YsaJeKCMm0rjAA4YLnfLFaz1dIwA/edit#gid=1095522260 to give just the data needed to generate the query.
 
-# For an organisation, show % delivery for SMS, by day for 7 days, by buckets (<1 minute, 1-10 minutes, >10 minutes)
+# For an organisation, show % delivery for SMS, by day for the previous month, by buckets
 
 Should be easily adaptable to run for a specific service, for a different notification type, or for different buckets.
 
 ```sql
-WITH
-fast_delivery AS (
+WITH notif_timings AS (
     SELECT
-        CONCAT(DATE(notifications.created_at), ' (', TO_CHAR(notifications.created_at, 'Day'), ')') AS created_at_date,
-        COUNT(*) AS fast_delivery_count
-    FROM
-        notifications
-    JOIN
-        services ON notifications.service_id = services.id
-    JOIN
-        organisation ON organisation.id = services.organisation_id
+        n.created_at::date AS "created_date",
+        EXTRACT(EPOCH FROM n.updated_at) - EXTRACT(EPOCH FROM n.created_at) AS "duration"
+    FROM notification_history AS n
     WHERE
-        organisation.id = 'UUID'
-        AND notifications.created_at > NOW()::date - interval '7 days'
-        AND notifications.notification_type = 'sms'
-        AND notifications.key_type = 'normal'
-        AND notifications.notification_status = 'delivered'
-        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) < 60
-    GROUP BY created_at_date
-    ORDER BY created_at_date
-),
-mid_delivery AS (
-    SELECT
-        CONCAT(DATE(notifications.created_at), ' (', TO_CHAR(notifications.created_at, 'Day'), ')') AS created_at_date,
-        COUNT(*) AS mid_delivery_count
-    FROM
-        notifications
-    JOIN
-        services ON notifications.service_id = services.id
-    JOIN
-        organisation ON organisation.id = services.organisation_id
-    WHERE
-        organisation.id = 'UUID'
-        AND notifications.created_at > NOW()::date - interval '7 days'
-        AND notifications.notification_type = 'sms'
-        AND notifications.key_type = 'normal'
-        AND notifications.notification_status = 'delivered'
-        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) >= 60
-        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) <= 600
-    GROUP BY created_at_date
-    ORDER BY created_at_date
-),
-slow_delivery AS (
-    SELECT
-        CONCAT(DATE(notifications.created_at), ' (', TO_CHAR(notifications.created_at, 'Day'), ')') AS created_at_date,
-        COUNT(*) AS slow_delivery_count
-    FROM
-        notifications
-    JOIN
-        services ON notifications.service_id = services.id
-    JOIN
-        organisation ON organisation.id = services.organisation_id
-    WHERE
-        organisation.id = 'UUID'
-        AND notifications.created_at > NOW()::date - interval '7 days'
-        AND notifications.notification_type = 'sms'
-        AND notifications.key_type = 'normal'
-        AND notifications.notification_status = 'delivered'
-        AND (EXTRACT(EPOCH FROM notifications.updated_at) - EXTRACT(EPOCH FROM notifications.created_at)) > 600
-    GROUP BY created_at_date
-    ORDER BY created_at_date
+        service_id = 'SERVICE-ID-HERE'
+        AND key_type = 'normal'
+        AND notification_type = 'sms'
+        AND n.created_at >= date_trunc('month', date_trunc('month', NOW())::date - interval '1 day')::date  /* First day of last month */
+        AND n.created_at < date_trunc('month', NOW())::date  /* First day of this month */
+        AND notification_status = 'delivered'
 )
 SELECT
-    fast_delivery.created_at_date AS created_at_date,
-    ROUND(((fast_delivery.fast_delivery_count::float * 100) / (fast_delivery.fast_delivery_count + mid_delivery.mid_delivery_count + slow_delivery.slow_delivery_count))::numeric, 2) AS "% delivered in <1 minute",
-    ROUND(((mid_delivery.mid_delivery_count::float * 100) / (fast_delivery.fast_delivery_count + mid_delivery.mid_delivery_count + slow_delivery.slow_delivery_count))::numeric, 2) AS "% delivered in 1 - 10 minutes",
-    ROUND(((slow_delivery.slow_delivery_count::float * 100) / (fast_delivery.fast_delivery_count + mid_delivery.mid_delivery_count + slow_delivery.slow_delivery_count))::numeric, 2) AS "% delivered in >10 minutes"
-FROM
-    fast_delivery
-JOIN mid_delivery on mid_delivery.created_at_date = fast_delivery.created_at_date
-JOIN slow_delivery on slow_delivery.created_at_date = fast_delivery.created_at_date;
-```
-
-# For a service, show the # of text messages currently sending, grouped into buckets
-
-```sql
-SELECT SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 60 THEN 1
-               ELSE 0 END) AS under_1_minute,
-       SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 60 AND
-                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 600 THEN 1
-               ELSE 0 END) AS between_1_minute_and_10_minutes,
-       SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 600 AND
-                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 3600 THEN 1
-               ELSE 0 END) AS between_10_minutes_and_1_hour,
-       SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 3600 AND
-                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 14400 THEN 1
-               ELSE 0 END) AS between_1_hour_and_4_hours,
-       SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 1400 AND
-                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 43200 THEN 1
-               ELSE 0 END) AS between_4_hours_and_12_hours,
-       SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 43200 AND
-                    (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) < 86400 THEN 1
-               ELSE 0 END) AS between_12_hours_and_24_hours,
-       SUM(CASE
-               WHEN (EXTRACT(EPOCH FROM CURRENT_TIMESTAMP) - EXTRACT(EPOCH FROM notifications.updated_at)) >= 86400 THEN 1
-               ELSE 0 END) AS over_24_hours
-FROM notifications
-WHERE notifications.service_id = 'UUID'
-  AND notifications.created_at > NOW()::date - interval '7 days'
-  AND notifications.notification_type = 'sms'
-  AND notifications.key_type = 'normal'
-  AND notifications.notification_status IN ('sending', 'pending');
+    created_date,
+    TRIM(TO_CHAR(created_date, 'Day')) AS "created_weekday",
+    COUNT(*) FILTER(WHERE duration < 60) AS "< 60 seconds (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration < 60)) / COUNT(*)::float * 100)::numeric, 2) AS "< 60 seconds (%)",
+    COUNT(*) FILTER(WHERE duration >= 60 AND duration < 300) AS "1 - 5 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 60 AND duration < 300)) / COUNT(*)::float * 100)::numeric, 2) AS "1 - 5 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 300 AND duration < 600) AS "5 - 10 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 300 AND duration < 600)) / COUNT(*)::float * 100)::numeric, 2) AS "5 - 10 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 600 AND duration < 1800) AS "10 - 30 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 600 AND duration < 1800)) / COUNT(*)::float * 100)::numeric, 2) AS "10 - 30 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 1800 AND duration < 3600) AS "30 - 60 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 1800 AND duration < 3600)) / COUNT(*)::float * 100)::numeric, 2) AS "30 - 60 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 3600 AND duration < 86400) AS "1 - 24 hours (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 3600 AND duration < 86400)) / COUNT(*)::float * 100)::numeric, 2) AS "1 - 24 hours (%)",
+    COUNT(*) FILTER(WHERE duration >= 86400) AS ">24 hours (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 86400)) / COUNT(*)::float * 100)::numeric, 2) AS ">24 hours (%)"
+FROM notif_timings
+GROUP BY created_date
 ```
