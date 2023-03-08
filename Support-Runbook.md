@@ -761,3 +761,7 @@ UPDATE users
 If we get 429s from the document-download-api it indicates that someone is trying to confirm their email address too many times - probably more than any normal user would. This might suggest ongoing malicious behaviour and should be investigated. Check Kibana to see which URL is being rate-limited and investigate the user-agent/other indicators of where the traffic is coming from. Consider IP blocking that user temporarily, or removing the document if there are indications it's been compromised.
 
 If traffic looks legit, discuss with devs/product around either removing this alert/support entry or increasing the rate limit.
+
+## Blocking access to document-download files
+
+If a service needs to block access to a file they've sent out to users, our short-term process is to add a rule for each ARN to the bucket policy here: https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/document-download/s3.tf.
