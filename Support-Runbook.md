@@ -769,3 +769,16 @@ If traffic looks legit, discuss with devs/product around either removing this al
 ## Blocking access to document-download files
 
 If a service needs to block access to a file they've sent out to users, our short-term process is to add a rule for each ARN to the bucket policy here: https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/document-download/s3.tf.
+
+The URL for a file on document-download-frontend looks like this:
+
+https://documents.service.gov.uk/d/<SERVICE_UUID_AS_BASE64>/DOCUMENT_UUID_AS_BASE64>?key=ENCRYPTION_KEY
+
+To turn the base64 representation back into the UUID so that you can look the object up in S3/build the ARN to block, do the following in a Python shell:
+
+```python
+from notifications_utils.base64_uuid import base64_to_uuid
+
+print('service uuid:', base64_to_uuid('SERVICE_UUID_AS_BASE64'))
+print('document uuid:', base64_to_uuid('DOCUMENT_UUID_AS_BASE64'))
+```
