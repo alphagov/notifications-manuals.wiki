@@ -42,7 +42,7 @@
 * [Deal with Redis outages](#deal-with-redis-outages)
 
 #### Document download
-* [429s on document-download-api](429s-on-document-download-api)
+* [429s on document-download-api](#429s-on-document-download-api)
 * [Blocking access to document-download files](#blocking-access-to-document-download-files)
 
 #### Other
