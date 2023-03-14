@@ -768,9 +768,9 @@ If traffic looks legit, discuss with devs/product around either removing this al
 
 ## Blocking access to document-download files
 
-If a service needs to block access to a file they've sent out to users, our short-term process is to add a rule for each ARN to the bucket policy here: https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/document-download/s3.tf.
+If a service needs to block access to a file they've sent out to users, we can add a `blocked` S3 Object Tag to the file with a value of `true`.
 
-The URL for a file on document-download-frontend looks like this:
+If you only have a URL for the affected files, you will need to turn the base64-encoded-uuids back into real UUIDs in order to find the object in S3. The URL for a file on document-download-frontend looks like this:
 
 https://documents.service.gov.uk/d/<SERVICE_UUID_AS_BASE64>/DOCUMENT_UUID_AS_BASE64>?key=ENCRYPTION_KEY
 
@@ -782,3 +782,7 @@ from notifications_utils.base64_uuid import base64_to_uuid
 print('service uuid:', base64_to_uuid('SERVICE_UUID_AS_BASE64'))
 print('document uuid:', base64_to_uuid('DOCUMENT_UUID_AS_BASE64'))
 ```
+
+If there's only a few files, log into the AWS console with `gds aws notify-prod-admin -l` (**remember to log a cyber security notification**), navigate to the S3 bucket and find the object, scroll down to tags and click 'Edit', then add a new tag with key `blocked` and value `true`. Save.
+
+The file will be immediately unavailable for download. The document-download-frontend pages may take up to 30 minutes to reflect the file is actually no longer available for download due to caching.
