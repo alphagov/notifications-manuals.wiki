@@ -315,6 +315,20 @@ select
  order by 3, 1;
 ```
 
+## Count of live services/organisations sending at least one message that week/month
+```sql
+select
+    date_trunc('month', ftns.bst_date) :: date as dt, -- change this if you want weekly, daily, etc
+    count(distinct s.organisation_id) as count -- change this to `count(distinct s.id)` if you want service counts
+from
+    ft_notification_status ftns
+    join services s on ftns.service_id = s.id
+where
+    s.count_as_live
+    and not s.restricted
+group by 1 order by 1
+```
+
 ## International SMS sent by country
 
 ```sql
