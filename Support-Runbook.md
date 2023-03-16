@@ -54,6 +54,7 @@
 * [Search events table](#search-events-table)
 * [Retry: inbound_sms/callback has retried the max number of times for service](#retry-inbound_smscallback-has-retried-the-max-number-of-times-for-service)
 * [Fixing known functional tests failures](#fixing-known-functional-tests-failures)
+* [Uploading new crown and non-crown agreements](#uploading-new-crown-and-non-crown-agreements)
 
 ## Handle any security vulnerabilities and dependency updates
 
@@ -786,3 +787,18 @@ print('document uuid:', base64_to_uuid('DOCUMENT_UUID_AS_BASE64'))
 If there's only a few files, log into the AWS console with `gds aws notify-prod-admin -l` (**remember to log a cyber security notification**), navigate to the S3 bucket and find the object, scroll down to tags and click 'Edit', then add a new tag with key `blocked` and value `true`. Save.
 
 The file will be immediately unavailable for download. The document-download-frontend pages may take up to 30 minutes to reflect the file is actually no longer available for download due to caching.
+
+## Uploading new crown and non-crown agreements
+
+You will need to have admin access to AWS to do upload new copies of the agreements so make sure you have someone else to do [the two eye process for production access](Production-access) with.
+
+Get the new copies of the document and check they are:
+- the right versions
+- dated correctly
+
+For confidence, you might want to upload them to preview first (so the notify.works-mou bucket) and check https://www.notify.works/agreement/crown.pdf and https://www.notify.works/agreement/non-crown.pdf.
+
+When you're ready:
+1. sign into the production AWS console
+2. upload both copies of the agreement to the `notifications.service.gov.uk-mou` bucket
+3. check https://www.notifications.service.gov.uk/agreement/crown.pdf and https://www.notifications.service.gov.uk/agreement/non-crown.pdf to make sure they download the expected agreements
