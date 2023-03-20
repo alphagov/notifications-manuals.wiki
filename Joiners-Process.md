@@ -2,6 +2,9 @@
 
 These steps need to be done after the new starter has a gov email address. Not all of these steps are relevant to all roles, so consider whether each one is needed.
 
+## Invite to the GOV.UK Notify new starter board
+https://trello.com/b/ANXKSnEI/make-a-copy-govuk-new-starter-board
+
 ## Create Pivotal ticket to track these tasks
 
 Make a pivotal 'joiners ticket' with a task list for each of the steps below so you don't forget anything and it's clear to the rest of the team what has been completed and what has not.
