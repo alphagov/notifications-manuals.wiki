@@ -13,6 +13,7 @@ You will need the following (on a Mac):
 - [Homebrew](https://brew.sh/) to manage packages
 - `pyenv` to manage Python versions (`brew install pyenv`)
 - [Docker](https://docs.docker.com/docker-for-mac/install/) for repos with fiddly dependencies
+- [Postgres](https://postgresapp.com/) for database management 
 - [gds-cli](https://github.com/alphagov/gds-cli) to check your AWS access
 - [cf-cli]( https://github.com/cloudfoundry/cli/blob/master/doc/installation-instructions/installation-instructions-v7.md#installers-and-compressed-binaries) for interacting with cloudfoundry
 
@@ -24,6 +25,19 @@ You'll need to check the README for each repo to see if it has any other specifi
 ## Docker
 
 You should [change your Docker settings](https://docs.docker.com/docker-for-mac/#resources) so it has a generous proportion of system resources available to it, in case it needs them. Our suggestion is to give it 6 CPUs, 12GB RAM, 3GB swap.
+
+### Postgres
+
+Install [Postgres.app](http://postgresapp.com/).
+
+Currently the API works with PostgreSQL 11. After installation, open the Postgres app, open the sidebar, and update or replace the default server with a compatible version.
+
+**Note:** you may need to add the following directory to your PATH in order to bootstrap the app.
+
+```
+export PATH=${PATH}:/Applications/Postgres.app/Contents/Versions/11/bin/
+```
+
 
 ## Virtualenv
 
