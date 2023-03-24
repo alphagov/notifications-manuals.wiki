@@ -26,7 +26,7 @@ You'll need to check the README for each repo to see if it has any other specifi
 
 You should [change your Docker settings](https://docs.docker.com/docker-for-mac/#resources) so it has a generous proportion of system resources available to it, in case it needs them. Our suggestion is to give it 6 CPUs, 12GB RAM, 3GB swap.
 
-### Postgres
+## Postgres
 
 Install [Postgres.app](http://postgresapp.com/).
 
