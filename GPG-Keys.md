@@ -74,7 +74,13 @@ After you create your keys, make sure you upload the public key to a remote key 
 gpg -K
 
 # upload your public key
-gpg --send-keys <fingerprint>
+gpg --keyserver keyserver.ubuntu.com --send-keys <fingerprint>
+
+## Check your key is uploaded correctly.
+Go to https://keyserver.ubuntu.com/
+Enter your KEY id and hit "search Key"
+It should show your newly uploaded key
+
 ```
 
 <details>
@@ -162,12 +168,17 @@ When prompted, get the revocation key and store this somewhere safe (not on your
 
 Run the following:
 
+
 ```
-# follow the instructions
-# don't make a backup
-# set keysize to 4096
-# set expiry to 0 (never)
 gpg --full-gen-key
+1. Choose (9) ECC (sign and encrypt) *default*
+2. Choose (1) Curve 25519 *default*
+3. Choose 0 = key does not expire
+4. Enter your full Name
+5. Enter your email address
+6. Hit 'O' for OK
+7. Enter a password of your choice twice (must contain a number)
+
 ```
 
 This will only generate a master key (`SC`) and an encryption subkey (`E`). If you like, you can generate a separate signing subkey (`S`) using the `gpg --edit-key` command. However, there's little point in doing this, because:
