@@ -211,4 +211,13 @@ gpg --edit-card
 notify-pass ...
 ```
 
+Created the gpg keypair but do not yet have an yubikey ?
+```
+gds-cli config ask-for-mfa
+```
+Obs: See other options by running:
+```
+gds-cli config help
+```
+
 👉 [Back to getting started](#getting-started)
