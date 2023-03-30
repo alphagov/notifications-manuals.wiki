@@ -33,9 +33,9 @@ Install [Postgres.app](http://postgresapp.com/).
 Currently the API works with PostgreSQL 11. After installation, open the Postgres app, open the sidebar, and update or replace the default server with a compatible version.
 
 **Note:** you may need to add the following directory to your PATH in order to bootstrap the app.
-
+If you want to have an specific version, then adjust the command, substituting 'latest' by the desired version
 ```
-export PATH=${PATH}:/Applications/Postgres.app/Contents/Versions/11/bin/
+export PATH=${PATH}:/Applications/Postgres.app/Contents/Versions/latest/bin/
 ```
 
 
