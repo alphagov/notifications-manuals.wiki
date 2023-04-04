@@ -42,6 +42,7 @@
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Rotating secrets](Rotating-secrets)
+* [Running commands inside ECS containers](Running-commands-inside-ECS-containers)
 
 ## Joiners and leavers
 
