@@ -23,6 +23,7 @@
 
 ## Developer resources
 
+* [Notify Knowledge Sharing](Notify-Knowledge-Sharing)
 * [API Client libraries](API-Client-libraries)
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
@@ -36,7 +37,6 @@
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-testing)
 * [Logging](Logging)
-* [Notify Knowledge Sharing](Notify-Knowledge-Sharing)
 * [Manual testing resources](Manual-testing-resources)
 * [Merging and deploying](Merging-and-deploying)
 * [Monitoring and Alerting](Monitoring-and-alerting)
