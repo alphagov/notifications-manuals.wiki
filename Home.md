@@ -36,7 +36,7 @@
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-testing)
 * [Logging](Logging)
-* [PaaS migration](PaaS-migration)
+* [Notify Knowledge Sharing](Notify-Knowledge-Sharing)
 * [Manual testing resources](Manual-testing-resources)
 * [Merging and deploying](Merging-and-deploying)
 * [Monitoring and Alerting](Monitoring-and-alerting)
