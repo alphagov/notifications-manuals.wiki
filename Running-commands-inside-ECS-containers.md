@@ -34,6 +34,8 @@ If you cannot get connected a good first step is to analyse if the setup in your
 
 ### 1. Verify if ECS Exec is enabled on an ECS task
 There is a useful tool called [Amazon ECS Exec Checker](https://github.com/aws-containers/amazon-ecs-exec-checker) that allows you to check and validate if your ECS service/task is already able to run ECS Exec
+
+
 <img width="584" alt="Screenshot 2023-04-03 at 17 37 03" src="https://user-images.githubusercontent.com/6034131/229763439-aca0855b-8877-49b7-bd45-a338e8c44d9e.png">
 
 
