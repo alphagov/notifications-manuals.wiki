@@ -52,7 +52,7 @@ Suggested apps / workers to deploy with stubs turned on:
 cf set-env notify-delivery-worker-sender FIRETEXT_URL http://notify-sms-provider-stub-staging.apps.internal:8080/firetext
 cf set-env notify-delivery-worker-sender MMG_URL http://notify-sms-provider-stub-staging.apps.internal:8080/mmg
 cf set-env notify-delivery-worker-sender SES_STUB_URL https://notify-email-provider-stub-staging.cloudapps.digital/ses
-cf restage notify-delivery-worker-sender
+cf restart notify-delivery-worker-sender
 
 cf set-env notify-delivery-worker-retry-tasks FIRETEXT_URL http://notify-sms-provider-stub-staging.apps.internal:8080/firetext
 cf set-env notify-delivery-worker-retry-tasks MMG_URL http://notify-sms-provider-stub-staging.apps.internal:8080/mmg
@@ -154,12 +154,12 @@ Refer to the instructions for enabling the stubs, but use `cf unset-env` instead
 cf unset-env notify-delivery-worker-sender FIRETEXT_URL
 cf unset-env notify-delivery-worker-sender MMG_URL
 cf unset-env notify-delivery-worker-sender SES_STUB_URL
-cf restage notify-delivery-worker-sender
+cf restart notify-delivery-worker-sender
 
 cf unset-env notify-delivery-worker-retry-tasks FIRETEXT_URL
 cf unset-env notify-delivery-worker-retry-tasks MMG_URL
 cf unset-env notify-delivery-worker-retry-tasks SES_STUB_URL
-cf restage notify-delivery-worker-retry-tasks
+cf restart notify-delivery-worker-retry-tasks
 
 cf scale notify-email-provider-stub -i 0
 cf scale notify-sms-provider-stub -i 0
