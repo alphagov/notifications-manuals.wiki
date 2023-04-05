@@ -1,6 +1,7 @@
 * [Log in](#log-in)
 * [Guidance for writing incident communications](#guidance-for-writing-incident-communications)
 * [When to send notifications](#when-to-send-notifications)
+* [How to update Statuspage during industrial action](https://github.com/alphagov/notifications-manuals/wiki/How-to-update-statuspage-during-industrial-action)
 
 
 ## Log in
