@@ -23,7 +23,7 @@
 
 ## Developer resources
 
-* [Notify Knowledge Sharing](Notify-Knowledge-Sharing)
+* [Notify infrastructure Paas-AWS migration](Notify-infrastructure-paas-aws-migration)
 * [API Client libraries](API-Client-libraries)
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
