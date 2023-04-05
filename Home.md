@@ -14,6 +14,7 @@
 * [What to do during an incident](What-to-do-during-an-incident)
 * [Incidents raised through Zendesk tickets](Incidents-raised-through-Zendesk-tickets)
 * [How to update Statuspage](How-to-use-statuspage)
+* [How to update Statuspage during industrial action](https://github.com/alphagov/notifications-manuals/wiki/How-to-update-statuspage-during-industrial-action)
 * [How to view and query our logs](how-to-view-and-query-our-logs)
 * [How to view our monitoring graphs](how-to-access-grafana)
 * [How to merge and deploy a change](Merging-and-deploying)
