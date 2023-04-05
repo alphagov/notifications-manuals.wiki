@@ -1,4 +1,4 @@
-# Welcome to the Notify infrastructure paas-aws migration page.
+### Welcome to the Notify infrastructure paas-aws migration page.
 ## Please fell free to add a topic that might help your fellow Notify team member.
 
 Add a sub page under this main page and use this page a content page
