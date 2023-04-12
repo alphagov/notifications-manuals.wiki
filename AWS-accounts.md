@@ -14,9 +14,9 @@ This is a guide to the AWS accounts Notify uses and what they are for.
 
 Add the new account to our infra repos:
 
-- https://github.com/alphagov/notifications-aws/pull/869 (just the Terraform changes)
+- https://github.com/alphagov/notifications-aws/pull/1398 
 - https://github.com/alphagov/notifications-broadcasts-infra/pull/108
-- https://github.com/alphagov/notifications-aws/pull/1169 (the commit that adds more users)
+
 
 Get someone to apply the Terraform changes.
 
