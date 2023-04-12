@@ -14,7 +14,7 @@ This is a guide to the AWS accounts Notify uses and what they are for.
 
 Add the new account to our infra repos:
 
-- https://github.com/alphagov/notifications-aws/pull/1398 
+- https://github.com/alphagov/notifications-aws/pull/1398 - This PR doesn't add to Prod, SC clearance is needed for Prod access.
 - https://github.com/alphagov/notifications-broadcasts-infra/pull/108
 
 
