@@ -149,6 +149,10 @@ GDS has a [browserstack](https://www.browserstack.com/) account for cross browse
 
 ...
 
+## MyNCSC (optional)
+
+Not everyone needs this but to get access we need to request it from the Cabinet Office Digital team
+
 ## Let new developer know everything is set up for them
 
 Make sure they know everything is set up and they know how to and have checked that they can access each of the above. This is also a good time to talk them through how we work as a team (the Tech Lead may also do this). 
