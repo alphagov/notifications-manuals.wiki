@@ -9,18 +9,29 @@ https://eu-west-1.console.aws.amazon.com/ecs/v2/clusters/notify/services?region=
 ## Running commands inside containers
 Sometimes it is necessary/desired to go into a running container for debugging purpose.
 
-To run commands directly inside a container, it must be configured to accept such connections.
-
-you can connect to your container by running the following command:
-
+you can connect to your container by accessing the script on this folder:
 ```
-gds aws <aws-environment> \
--- aws ecs execute-command \
---cluster <cluster-name> \
---task <task-id> \
---container <container-name> \
---interactive \
---command "/bin/sh"
+https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecsexec.sh
+```
+
+Instructions:
+```
+ECS exec into Ecs Containers
+
+If you need to troubleshoot a container from within it
+
+Run this script to connect directly to an ecs service container.
+
+Requires the service name of the service you want to connect to (like api, antivirus, admin, etc)
+
+run the command '''gds aws $env -- ./ecsexec.sh''' being on the same path as the script
+
+#example:
+   gds aws notify-preview-admin -- ./ecsexec.sh 
+
+Enter the service name, press Enter  and use you Yubikey.
+
+you should be directed to your container on /home/vcap/app#
 ```
 
 Hopefully you will get connected to the container
@@ -32,13 +43,7 @@ Hopefully you will get connected to the container
 ## Troubleshooting
 If you cannot get connected a good first step is to analyse if the setup in your machine and the container is done
 
-### 1. Verify if ECS Exec is enabled on an ECS task
-There is a useful tool called [Amazon ECS Exec Checker](https://github.com/aws-containers/amazon-ecs-exec-checker) that allows you to check and validate if your ECS service/task is already able to run ECS Exec
-
-
-<img width="584" alt="Screenshot 2023-04-03 at 17 37 03" src="https://user-images.githubusercontent.com/6034131/229763439-aca0855b-8877-49b7-bd45-a338e8c44d9e.png">
-
-
+### 1. Verify if you have awscli
 
 ### 2. Check you have session manager plugin installed
 ```
