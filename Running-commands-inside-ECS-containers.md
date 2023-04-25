@@ -15,7 +15,7 @@ https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecsexec
 ```
 
 Instructions:
-```
+
 ECS exec into Ecs Containers
 
 If you need to troubleshoot a container from within it
@@ -24,20 +24,18 @@ Run this script to connect directly to an ecs service container.
 
 Requires the service name of the service you want to connect to (like api, antivirus, admin, etc)
 
-run the command '''gds aws $env -- ./ecsexec.sh''' being on the same path as the script
+run the command gds aws $env -- ./ecsexec.sh being on the same path as the script
 
 #example:
+```
    gds aws notify-preview-admin -- ./ecsexec.sh 
-
+```
 Enter the service name, press Enter  and use you Yubikey.
 
 you should be directed to your container on /home/vcap/app#
-```
 
-Hopefully you will get connected to the container
+You will get connected to the container
 
-
-<img width="639" alt="Screenshot 2023-04-04 at 11 21 23" src="https://user-images.githubusercontent.com/6034131/229762979-1730bac6-6cf2-4d57-9af7-b7aad34416c8.png">
 
 
 ## Troubleshooting
