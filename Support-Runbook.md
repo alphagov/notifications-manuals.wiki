@@ -297,20 +297,9 @@ UPDATE notifications
  WHERE id = 'id-of-letter';
 ```
 
-3. **Check if you need to manually delete from the `ft_billing` table**
+3. **Rebuild `ft_billing` data for that service and day**
 
-The task to compute rows in `ft_billing` will only create or update rows. It won't delete a row or update it to represent "£0.00" if it was only associated with one notification (the one that failed, which is no longer billable).
-
-Query the row in `ft_billing` associated with the notification that failed:
-
-```psql
-select * from ft_billing
-where service_id = 'id-of-service'
-and bst_date = '<SOME DATE (YYYY-MM-DD)>';
-```
-
-If the value of `notifications_sent` is 1 then you need to manually delete the row. If you see multiple rows then you'll need to pay attention to the `postage`, `international` and `template_id` fields to isolate the relevant one.
-
+Run `flask command rebuild-ft-billing-for-day --service-id <SERVICE_ID> --day YYYY-MM-DD`. This will delete that service's ft_billing data for that day and recalculate it in full.
 
 ## Cancelling letters for a service
 
