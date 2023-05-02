@@ -9,18 +9,14 @@ https://eu-west-1.console.aws.amazon.com/ecs/v2/clusters/notify/services?region=
 ## Running commands inside containers
 Sometimes it is necessary/desired to go into a running container for debugging purpose.
 
-you can connect to your container by accessing the script on this folder:
-```
-https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecsexec.sh
-```
+you can connect to your container by accessing the script:
 
-Instructions:
+[ecsexec.sh](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecsexec.sh)
 
-ECS exec into Ecs Containers
 
 If you need to troubleshoot a container from within it
 
-Run this script to connect directly to an ecs service container.
+Run the script to connect directly to an ecs service container from your laptop.
 
 Requires the service name of the service you want to connect to (like api, antivirus, admin, etc)
 
