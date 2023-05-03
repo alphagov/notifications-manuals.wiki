@@ -16,6 +16,21 @@ When we've run load tests in the past against staging, we've ended up using lots
 
 To put staging in an isolation segment, you should request this from the PaaS team - type "paas support" in a new email to find the address to create a Zendesk ticket. It usually takes about a day to do and requires redeploying all the staging apps. It also costs us more money to run in an isolation segment, so after we are done, we should ask to have the isolation segment removed and return to using the normal PaaS host machines.
 
+### Scale down Sentry tracing
+
+We sometimes have Sentry request tracing enabled in Staging to inspect the performance of endpoints. This can often be set to trace 100% of all requests. If we leave this enabled when running a load test we will be at risk of using up a lot of our monthly allowances. Consider disabling Sentry error reporting/request tracing during the load test.
+
+```
+cf set-env notify-api SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-api SENTRY_TRACES_SAMPLE_RATE 0.0
+
+cf set-env notify-delivery-worker-sender SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-delivery-worker-sender SENTRY_TRACES_SAMPLE_RATE 0.0
+
+cf set-env notify-delivery-worker-retry-tasks SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-delivery-worker-retry-tasks SENTRY_TRACES_SAMPLE_RATE 0.0
+```
+
 ### Autoscaling apps
 
 We often have more instances on standby in Production ([example](https://github.com/alphagov/notifications-paas-autoscaler/blob/d3ad19456151157e3bbe4f7a2ccee340d3e3e640/Makefile#L114)), which helps avoid bursts of errors while the autoscaler catches up. In [notifications-paas-autoscaler/Makefile](https://github.com/alphagov/notifications-paas-autoscaler/blob/master/Makefile), copy the settings from the production recipe to the staging. Take care to ensure that `CF_SPACE` and `SQS_QUEUE_PREFIX` remain unchanged. Run `make staging cf-deploy` to apply the change temporarily.
