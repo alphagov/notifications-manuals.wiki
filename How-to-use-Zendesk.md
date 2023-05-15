@@ -10,7 +10,7 @@ Tickets should be triaged shortly after they come in, and at least within 30 min
 - deciding whether the ticket needs to be handled by a developer
 - deciding whether the ticket requires an urgent response
 
-If a ticket needs to be handled by a developer, set 'Notify responder' to 'Technical'; otherwise, set it to 'Non-technical'.
+If a ticket needs to be handled by a developer, set 'Notify responder' to 'Technical'; otherwise, set it to 'Non-technical' or 'Billing' as appropriate.
 If a ticket requires urgent response, get the relevant support person to start working on it as soon as practicable.
 
 The developer on support prioritises technical issues and questions.
