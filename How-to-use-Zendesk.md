@@ -5,8 +5,15 @@ A Zendesk ticket is created when a user:
 
 We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385).
 
-The developer on support prioritises technical issues and questions.
+Tickets should be triaged shortly after they come in, and at least within 30 minutes so that we know we have a view over any urgent enquiries. Triage should be done by whoever sees the ticket first - either the technical or non-technical support person. Triage essentially consists of two things:
 
+- deciding whether the ticket needs to be handled by a developer
+- deciding whether the ticket requires an urgent response
+
+If a ticket needs to be handled by a developer, set 'Notify responder' to 'Technical'; otherwise, set it to 'Non-technical'.
+If a ticket requires urgent response, get the relevant support person to start working on it as soon as practicable.
+
+The developer on support prioritises technical issues and questions.
 Product and delivery managers prioritise all other queries.
 
 We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
