@@ -13,6 +13,10 @@ Make a pivotal 'joiners ticket' with a task list for each of the steps below so 
 
 You should get confirmation that they held Security Check (SC) level security clearance and add this and its expiry to https://docs.google.com/spreadsheets/d/1LZLgPiWLmVpu0SNbnpri20PEiPkQYrMbnTkC5o9i9dU/edit#gid=0
 
+If a new joiner already has SC clearance with another government department then either they, or their line manager, needs to apply to get the clearance transferred to the Cabinet Office.
+
+To request the transfer this [form](https://docs.google.com/document/d/1AF0ZKpH2gSjGH_NkiZnURCIylSsOJq0f/edit#heading=h.7tthybytgfzp) needs to be completed and sent to [gds-contracting@digital.cabinet-office.gov.uk](mailto:gds-contracting@digital.cabinet-office.gov.uk)
+
 ## Google groups
 
 You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Leo and David are able to add them to each relevant group.
