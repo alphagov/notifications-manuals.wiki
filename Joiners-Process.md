@@ -113,6 +113,12 @@ Non-developers shouldn't need this.
 
 Ask David to do it. They should sign in by typing their email, not using the google SSO option.
 
+## Sentry
+
+Non-developers shouldn't need this.
+
+Ask David to invite them. They should ideally register by clicking the the 'Log in with Google' button. 
+
 ## Zendesk
 
 Add new joiner to Zendesk. Create a Zendesk ticket with your request and assign to 2nd/3rd Line Zendesk Administration.
