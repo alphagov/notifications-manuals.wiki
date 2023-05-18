@@ -5,5 +5,5 @@
 3. Use the script to connect to the database in the appropriate environment: 
 
 ```bash 
-gds aws notify-preview-admin -- db-connect.sh notifydb
+gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
 ```
