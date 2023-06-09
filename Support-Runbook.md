@@ -227,7 +227,7 @@ from datetime import datetime
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 from notifications_utils.timezones import convert_bst_to_utc
 print_run_deadline_utc = convert_bst_to_utc(datetime(<year>, <month>, <day>, 17, 30, 0)).isoformat()
-collate_letter_pdfs_to_be_sent.apply_async(kwawrgs={"print_run_deadline_utc_str": print_run_deadline_utc}, queue="periodic-tasks")
+collate_letter_pdfs_to_be_sent.apply_async(kwargs={"print_run_deadline_utc_str": print_run_deadline_utc}, queue="periodic-tasks")
 ```
 
 Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
