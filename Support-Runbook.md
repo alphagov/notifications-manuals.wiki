@@ -226,6 +226,9 @@ flask shell
 from datetime import datetime
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 from notifications_utils.timezones import convert_bst_to_utc
+
+# year/month/day should be the day from which letters are still sending
+# if you're here from a morning support ticket, then it's likely yesterday.
 print_run_deadline_utc = convert_bst_to_utc(datetime(<year>, <month>, <day>, 17, 30, 0)).isoformat()
 collate_letter_pdfs_to_be_sent.apply_async(kwargs={"print_run_deadline_utc_str": print_run_deadline_utc}, queue="periodic-tasks")
 ```
