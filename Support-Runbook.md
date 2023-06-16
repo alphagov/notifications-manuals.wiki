@@ -55,6 +55,7 @@
 * [Retry: inbound_sms/callback has retried the max number of times for service](#retry-inbound_smscallback-has-retried-the-max-number-of-times-for-service)
 * [Fixing known functional tests failures](#fixing-known-functional-tests-failures)
 * [Uploading new crown and non-crown agreements](#uploading-new-crown-and-non-crown-agreements)
+* [Get data for an email that contains a bullet point list of services](#get-data-for-an-email-that-contains-a-bullet-point-list-of-services)
 
 ## Handle any security vulnerabilities and dependency updates
 
@@ -798,3 +799,64 @@ When you're ready:
 1. sign into the production AWS console
 2. upload both copies of the agreement to the `notifications.service.gov.uk-mou` bucket
 3. check https://www.notifications.service.gov.uk/agreement/crown.pdf and https://www.notifications.service.gov.uk/agreement/non-crown.pdf to make sure they download the expected agreements
+
+## Get data for an email that contains a bullet point list of services
+
+Sometimes you want to send an email that says
+
+```
+You are part of the following services:
+
+* service 1
+* service 2
+* service 3
+```
+
+where the number of services may change for every user.
+
+The best way to do this is to create a template like
+
+```
+You are part of the following services:
+
+((service_name))
+```
+
+and provide it a CSV of data in the following format
+
+```
+email_address, service_name, service_name, service_name
+email@email.com, service 1, service 2, service, 3
+email2@email.com, service 4,,
+```
+
+To get data from our database in that format is a two step process.
+
+Firstly, get your data so that you have a new row for every service that a user belongs to, for example
+
+```
+select users.email_address, services.name
+from users
+join user_to_service on users.id = user_to_service.user_id
+join services on user_to_service.service_id = services.id
+where services.active = True
+and users.state = 'active'
+order by 1, 2;
+```
+
+returns something like
+
+```
+email_address, name
+email@email.com, service1 
+email@email.com, service2
+email@email.com, service3
+email2@email.com, service 4  
+```
+
+Secondly, put the data into Google Sheets. You can then transpose the data in a new sheet using:
+
+* Set cell B1 to `=UNIQUE((rawdata!A2:A1000))`
+* Set cell B2 to `=TRANSPOSE(QUERY(rawdata!$A$2:$B$1000, "select B where A='"&A2&"'"))`
+
+This will put it into the final format for you to upload to Notify.
