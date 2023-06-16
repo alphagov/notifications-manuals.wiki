@@ -673,8 +673,11 @@ email@email.com, service1
 email@email.com, service2
 email@email.com, service3
 email2@email.com, service 4  
+```
 
-Secondly, put the data into Google Sheets. You can then transpose the data using:
+Secondly, put the data into Google Sheets. You can then transpose the data in a new sheet using:
 
 * Set cell B1 to `=UNIQUE((rawdata!A2:A1000))`
 * Set cell B2 to `=TRANSPOSE(QUERY(rawdata!$A$2:$B$1000, "select B where A='"&A2&"'"))`
+
+This will put it into the final format for you to upload to Notify.
