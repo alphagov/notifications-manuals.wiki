@@ -661,7 +661,6 @@ join user_to_service on users.id = user_to_service.user_id
 join services on user_to_service.service_id = services.id
 where services.active = True
 and users.state = 'active'
-group by 1, 2
 order by 1, 2;
 ```
 
