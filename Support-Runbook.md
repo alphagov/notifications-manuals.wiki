@@ -416,7 +416,7 @@ This will ssh to one of the notify-api instances, open a tunnel and expose the d
 
 In another window connect psql to localhost on 15432:
 
-```psql -h localhost -U <username> -p 15432 <name>```
+```psql -h localhost -U <db username> -p 15432 <db name>```
 
 ## Add new inbound SMS numbers
 
