@@ -38,8 +38,7 @@ It's better to assume something is an incident and start documenting it early.
 
 5. Once the incident investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident. You should assume the readers have minimal knowledge of Notify so make sure in your email you are clear about what the user impact is in plain english. Comms to our users should take priority over comms to GDS stakeholders.
 
-   - Send details of the incident to the dsp-incidents@digital.cabinet-office.gov.uk and the gds-technical-incidents@digital.cabinet-office.gov.uk groups. 
-   - Send details of the incident to notify-support@ for reference.
+   - Send details of the incident to the dsp-incidents@digital.cabinet-office.gov.uk and the gds-technical-incidents@digital.cabinet-office.gov.uk groups, and CC notify-support@ email address for reference.
    - Optional: post in #incident if it would help other parts of GDS to know about it.
 
 After the incident, the incident lead should schedule a meeting to review the report.
