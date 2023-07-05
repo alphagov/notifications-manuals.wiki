@@ -332,7 +332,14 @@ group by 1 order by 1
 ## International SMS sent by country
 
 ```sql
-select c.country_name, count(*)
+select
+    c.country_name,
+    count(*) as num_notifications_sent,
+    sum(CASE WHEN notification_status = 'delivered' THEN 1 ELSE 0 END) as num_notifications_delivered,
+    sum(CASE WHEN notification_status = 'sent' THEN 1 ELSE 0 END) as num_notifications_sent,
+    sum(CASE WHEN notification_status = 'temporary-failure' THEN 1 ELSE 0 END) as num_notifications_temp_failure,
+    sum(CASE WHEN notification_status = 'permanent-failure' THEN 1 ELSE 0 END) as num_notifications_perm_failure,
+    (sum(CASE WHEN notification_status = 'temporary-failure' THEN 1 ELSE 0 END) + sum(CASE WHEN notification_status = 'permanent-failure' THEN 1 ELSE 0 END))/nullif(sum(1), 0)::float * 100 as failure_percentage
 from (select
 normalised_to,
 CASE
@@ -571,7 +578,7 @@ CASE
     WHEN substr(normalised_to, 1, 1) = '7' THEN 'Russian Federation and Kazakhstan'
     WHEN substr(normalised_to, 1, 1) = '1' THEN 'United States of America, Canada, Puerto Rico'
     ELSE 'Unknown'
-END as country_name
+END as country_name, notification_status
 from notifications 
 where notification_type = 'sms' and key_type = 'normal' and international is true) as c
 group by 1
