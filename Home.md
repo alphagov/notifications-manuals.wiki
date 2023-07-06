@@ -1,5 +1,7 @@
 # GOV.UK Notify team manual
 
+Search this wiki using [Github wiki search](https://github.com/search?type=wikis&q=repo%3Aalphagov%2Fnotifications-manuals+type-your-search-here)
+
 ## User Support
 
 * [What to do on support](In-hours-support)
