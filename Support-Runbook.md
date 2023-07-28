@@ -36,7 +36,7 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 
 #### Infra related stuff (AWS, Redis, PaaS, etc)
-* [Log into the DB as a particular postgres user](#log-into-the-db-as-a-particular-postgres-user)
+* [Log into the DB as the admin/root postgres user](#log-into-the-db-as-the-adminroot-postgres-user)
 * [SSH into one of our EC2 instances](#ssh-into-one-of-our-ec2-instances)
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
