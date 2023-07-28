@@ -402,7 +402,7 @@ That outputs the list of zip filenames that contained those references. You migh
 cat missing_references.txt | grep -f - -r -l zips_sent_files | xargs cat | jq '.[]' | cut -d '.' -f 2
 ```
 
-## Log into the DB as a particular postgres user
+## Log into the DB as the admin/root postgres user
 
 This is not our standard way to [access our database](https://github.com/alphagov/notifications-manuals/wiki/Production-access#database-access) and should only be used for special debugging when you need to see specific queries being run by one of our applications.
 
