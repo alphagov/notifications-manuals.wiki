@@ -9,21 +9,21 @@
 
 
 #### Updating services/orgs
-* [Changing service rate limits](#Changing-service-rate-limits)
+* [Changing service rate limits](#changing-service-rate-limits)
 * [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
-* [Request to remove ability to receive inbound text messages for a service](#Request-to-remove-ability-to-receive-inbound-text-messages-for-a-service)
-* [Deal with services with high failure rates or sending sms to tv numbers](#Deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
+* [Request to remove ability to receive inbound text messages for a service](#request-to-remove-ability-to-receive-inbound-text-messages-for-a-service)
+* [Deal with services with high failure rates or sending sms to tv numbers](#deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Fixing a service that can't validate reply-to email address](#fixing-a-service-that-cant-validate-reply-to-email-address)
 * [Deleting (or "archiving") a service](#deleting-a-service)
 
 #### Letters
-* [Upload returned letters](#Upload-returned-letters)
+* [Upload returned letters](#upload-returned-letters)
 * [Find zip file names for a given list of references](#find-zip-file-names-for-a-given-list-of-references)
-* [Deal with letter manually printed by postal provider](#Deal-with-letter-manually-printed-by-postal-provider) 
+* [Deal with letter manually printed by postal provider](#deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
 * [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-FTP-Celery-app-not-having-sent-the-letters-over-to-DVLA)
-* [FTP upload failed resend notifications in technical failure](#FTP-upload-failed-resend-notifications-in-technical-failure)
+* [FTP upload failed resend notifications in technical failure](#ftp-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
 * [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
@@ -36,8 +36,8 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 
 #### Infra related stuff (AWS, Redis, PaaS, etc)
-* [Log into the DB as a particular postgres user](#Log-into-the-DB-as-a-particular-postgres-user)
-* [SSH into one of our EC2 instances](#SSH-into-one-of-our-EC2-instances)
+* [Log into the DB as a particular postgres user](#log-into-the-DB-as-a-particular-postgres-user)
+* [SSH into one of our EC2 instances](#ssh-into-one-of-our-EC2-instances)
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
 
@@ -46,11 +46,11 @@
 * [Blocking access to document-download files](#blocking-access-to-document-download-files)
 
 #### Other
-* [Emergency alerts runbook](#Emergency-alerts-runbook)
-* [Rerun a task in production](#Rerun-a-task-in-production)
-* [Add new inbound SMS numbers](#Add-new-inbound-SMS-numbers)
-* [Update provider priority](#Update-provider-priority)
-* [Rotate all yearly credentials](#Rotate-all-yearly-credentials)
+* [Emergency alerts runbook](#emergency-alerts-runbook)
+* [Rerun a task in production](#rerun-a-task-in-production)
+* [Add new inbound SMS numbers](#add-new-inbound-SMS-numbers)
+* [Update provider priority](#update-provider-priority)
+* [Rotate all yearly credentials](#rotate-all-yearly-credentials)
 * [Search events table](#search-events-table)
 * [Retry: inbound_sms/callback has retried the max number of times for service](#retry-inbound_smscallback-has-retried-the-max-number-of-times-for-service)
 * [Fixing known functional tests failures](#fixing-known-functional-tests-failures)
