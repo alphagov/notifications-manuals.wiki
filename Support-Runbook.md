@@ -22,7 +22,7 @@
 * [Deal with letter manually printed by postal provider](#deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-Letters-still-in-created)
-* [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-FTP-Celery-app-not-having-sent-the-letters-over-to-DVLA)
+* [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-ftp-celery-app-not-having-sent-the-letters-over-to-dvla)
 * [FTP upload failed resend notifications in technical failure](#ftp-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
@@ -36,8 +36,8 @@
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 
 #### Infra related stuff (AWS, Redis, PaaS, etc)
-* [Log into the DB as a particular postgres user](#log-into-the-DB-as-a-particular-postgres-user)
-* [SSH into one of our EC2 instances](#ssh-into-one-of-our-EC2-instances)
+* [Log into the DB as a particular postgres user](#log-into-the-db-as-a-particular-postgres-user)
+* [SSH into one of our EC2 instances](#ssh-into-one-of-our-ec2-instances)
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
 
@@ -48,7 +48,7 @@
 #### Other
 * [Emergency alerts runbook](#emergency-alerts-runbook)
 * [Rerun a task in production](#rerun-a-task-in-production)
-* [Add new inbound SMS numbers](#add-new-inbound-SMS-numbers)
+* [Add new inbound SMS numbers](#add-new-inbound-sms-numbers)
 * [Update provider priority](#update-provider-priority)
 * [Rotate all yearly credentials](#rotate-all-yearly-credentials)
 * [Search events table](#search-events-table)
