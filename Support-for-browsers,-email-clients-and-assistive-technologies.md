@@ -16,7 +16,9 @@ Note: document download's web interface is entirely made of GOV.UK Design System
 
 We don't gather any data on the email clients our users use to view emails from Notify so this needs researching.
 
-In the meantime, we check in all the email clients on emailonacid.com (our testing solution) and prioritise by data from the various reports. For example: [https://www.litmus.com/email-client-market-share/](https://www.litmus.com/email-client-market-share/)
+In the meantime, we check in all the email clients on emailonacid.com (our testing solution) and prioritise by data from the various reports. For example: [https://www.litmus.com/email-client-market-share/](https://www.litmus.com/email-client-market-share/).
+
+We have a copy of Outlook on the assistivelabs VM we use for testing with assistive technologies so we can test directly with it. Tom has access if you need to use it.
 
 ### Rules of the game
 
@@ -26,6 +28,8 @@ Until we do some proper research, we should review the email clients we support,
 
 We support the same [assisitve technologies specified by the service manual](https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies#which-assistive-technologies-to-test-with) when testing everything on this page.
 
-Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies. Tom has access if you need to use it.
+Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies except Dragon. The assistivelabs VM we use with JAWS (screen reader) and Zoomtext (screen magnifier + screen reader) on it also has Outlook installed along with another copy of NVDA (screen reader) so we can test emails with all of them. Tom has access if you need to use it.
 
-One of the laptops that used to be part of the empathy lab has Outlook installed on it so we use that to test emails with assistive technologies, along with the assistive technologies built into our phones (ie. talkback on Android).
+One of the laptops ('Fred') that used to be part of the empathy lab has both Outlook and Dragon installed on it so we use that to test emails with speech recognition software. Note that this does require a headset with a microphone to work properly.
+
+We also test with the assistive technologies built into our phones (ie. talkback on Android).
