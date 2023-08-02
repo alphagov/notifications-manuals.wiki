@@ -561,8 +561,7 @@ from (select CASE
                  END as country_name,
              notification_status
       from notifications
-      where service_id = '859e6b43-866f-4f5b-9415-940497428e4c'
-        and notification_type = 'sms'
+      where notification_type = 'sms'
         and key_type = 'normal'
         and international is true) as c
 group by 1
