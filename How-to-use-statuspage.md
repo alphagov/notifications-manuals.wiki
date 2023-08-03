@@ -93,6 +93,8 @@ In later updates we can say:
 
 > Sorry for the inconvenience to you and your users.
 
+We should only apologise if the incident was caused by us. If it was an unrelated/unavoidable third-party, for example a mobile network, then it does not make sense to apologise.
+
 ## When to send notifications
 
 Statuspage will send a notification to all subscribers of our statuspage by default every time you create or update an incident.
