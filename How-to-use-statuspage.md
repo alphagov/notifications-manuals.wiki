@@ -83,6 +83,8 @@ Finally, tell the user when we will provide more information:
 ### Sign off
 We should try to save our apologies for when an incident is resolved. Or, if it’s a big incident, apologise during later updates when the impact becomes clearer.
 
+If the incident was not caused by us (for example, mobile phone network issues) we do not need to apologise.
+
 For the first message about a new incident, say: 
 
 > Thank you for your patience.
@@ -92,8 +94,6 @@ For the first message about a new incident, say:
 In later updates we can say:
 
 > Sorry for the inconvenience to you and your users.
-
-We should only apologise if the incident was caused by us. If it was an unrelated/unavoidable third-party, for example a mobile network, then it does not make sense to apologise.
 
 ## When to send notifications
 
