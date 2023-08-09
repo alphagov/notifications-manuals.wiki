@@ -40,7 +40,7 @@ Slack channel admins may need to remove any posts and responses that:
 * have personal information that could identify an individual such as name, date of birth or contact information
 * could be deemed offensive or aggressive
 
-Admins should use their judgement on what posts to remove or edit. If in doubt, ask the team for help deciding.
+Admins should use their judgement on what posts to remove or edit. If in doubt, ask the team for help.
 
 Find further guidance on civil servants’ behaviour in the [Civil Service Code](https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code).
 
