@@ -1,6 +1,6 @@
 ## Team members
 Enter your Display name like this:
-> Saima Ghafoor - Gov.UK Notify
+> Saima Ghafoor - GOV.UK Notify
 
 Including ‘GOV.UK Notify’ tells other users which responses come from members of the team.
 
