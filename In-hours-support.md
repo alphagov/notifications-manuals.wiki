@@ -12,6 +12,7 @@ Core support hours are from 10AM to 5PM.
 
 - Monitor X Gov Slack and respond to technical questions.
   - You can optionally respond to non-technical questions, or @ someone else in the team.
+  - Find [guidance on how to run the X Gov Slack channel](https://github.com/alphagov/notifications-manuals/wiki/How-to-run-the-X-Gov-Slack-channel).
 
 - Monitor GDS Slack for any alerts.
   - #govuk-notify-release channel
