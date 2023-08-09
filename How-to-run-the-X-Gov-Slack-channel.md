@@ -9,9 +9,9 @@ To encourage users to engage with us, we should introduce who is on Slack each d
 For example:
 > Hi, Saima here to help today with any questions about GOV.UK Notify.
 
-If there’s more than one person on slack chat then both names should be included in the introductory message. The admin responsible for updating the #govuk-notify description should post the introductory message on the X Gov Slack channel. 
+If there’s more than one person on Slack then both names should be included in the introductory message. The admin responsible for updating the #govuk-notify description should post the introductory message on the X Gov Slack channel. 
 
-## Why we use Slack
+## What we use Slack for
 * [Replying to questions](#replying-to-questions)
 * [Push messages](#push-messages)
 * [Incident status updates](#incident-status-updates)
@@ -22,16 +22,16 @@ If a user asks a general question, we can let users know they can search for the
 We should also signpost users to the Notify website for answers where possible.
 
 ### Push messages
-We want users to know about new features so encourage posting about these in the channel.
+We should announce new features in the Slack channel.
 
-We could also post about:
+We can also post about:
 * newsletters
 * updates to the roadmap
 * good news stories (could get involvement/ engagement from the user community to share how notify has helped)
 * recruiting users for any research
 
 ### Incident status updates
-Post the [system status update](https://status.notifications.service.gov.uk/) messages in slack with a link to the page. Encourage users to subscribe to the system status update page for updates.
+Post the [system status update](https://status.notifications.service.gov.uk/) messages in Slack with a link to the page. Encourage users to subscribe to the system status update page for updates.
 
 ## Code of conduct
 Slack channel admins may need to remove any posts and responses that: 
@@ -40,7 +40,9 @@ Slack channel admins may need to remove any posts and responses that:
 * have personal information that could identify an individual such as name, date of birth or contact information
 * could be deemed offensive or aggressive
 
-Admins should use their judgement on what posts to remove or edit. Find further guidance on civil servants behaviour in the [Civil Service Code](https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code).
+Admins should use their judgement on what posts to remove or edit. If in doubt, ask the team for help deciding.
+
+Find further guidance on civil servants’ behaviour in the [Civil Service Code](https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code).
 
 The team code of conduct includes:
 
