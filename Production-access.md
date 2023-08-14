@@ -25,7 +25,9 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 ### Triggering the 2i process
 
 1. Before you do the action, go to the #cyber-security-notifications channel in Slack.
-2. Click on the 'Shortcuts' button which looks like a lightning bolt ⚡️, next to the message box.
+2. Click on the 'Shortcuts' button which looks like a blue owl
+![image](https://github.com/alphagov/notifications-manuals/assets/6034131/4cb0fe87-c911-403f-b969-45572edaaa93)
+, next to the message box.
 3. Click 'Action Notification'.
 4. Write a brief sentence for what are you doing:
    - **Connecting to Notify DB with write access** e.g. to update a record.
