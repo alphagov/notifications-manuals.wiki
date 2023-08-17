@@ -26,7 +26,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 
 ## Developer resources
 
-* [Notify infrastructure Paas-AWS migration](Notify-infrastructure-paas-aws-migration)
+* [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [API Client libraries](API-Client-libraries)
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
