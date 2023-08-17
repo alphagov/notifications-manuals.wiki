@@ -2,7 +2,7 @@ Sometimes it might be necessary to connect to REDIS via cli to troubleshoot.
 
 Connecting to redis involves the following steps:
 
-1. Go 'inside' the **admin** ecs container (please see [Running commands inside ECS containers](https://github.com/alphagov/notifications-manuals/wiki/Running-commands-inside-ECS-containers/_edit))
+1. Go 'inside' the **admin** ecs container (please see [Running commands inside ECS containers](https://github.com/alphagov/notifications-manuals/wiki/Running-commands-inside-ECS-containers))
 2. Type the following commands
 
 ```
