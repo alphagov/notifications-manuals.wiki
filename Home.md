@@ -24,9 +24,10 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [How to raise a support ticket with our providers](Provider-contact-details)
 * [Disaster recovery](Disaster-recovery)
 
-## Developer resources
-
+## Developer resources for new AWS infrastructure
 * [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
+
+## Developer resources
 * [API Client libraries](API-Client-libraries)
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
