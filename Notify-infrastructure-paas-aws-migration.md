@@ -3,10 +3,8 @@
 ## AWS
 
 * [Running commands inside ECS containers](Running-commands-inside-ECS-containers)
-
-## Datatabases
-
 * [Connecting to a database](Connecting-to-a-database)
+* [Connecting to redis](Connecting-to-REDIS)
 
 ## Query ECS logs
 
