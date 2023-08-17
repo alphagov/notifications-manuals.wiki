@@ -18,14 +18,12 @@ redis_client.redis_store.ping()
 (if you get a 'True', then it is ok to continue)
 
 
-You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html
-
-example:
-You can replace redis_client.redis_store.ping() with redis_client.redis_store.get(...) or redis_client.redis_store.delete(...) if you want to get or delete a key
+You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
 
 
-Note: These instructions are used to connect to redis running on NOTIFY.
-      These instructions and commands work from the admin container.
-      Up to 17/08/2023 the only environment that has the necessary REDIS_URL defined is preview.
-
+```
+redis_client.redis_store.keys("*")
+redis_client.redis_store.get("your-key-name")
+redis_client.redis_store.delete("your-key-name)
+```
 
