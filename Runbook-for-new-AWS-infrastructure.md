@@ -1,5 +1,3 @@
-### Welcome to the Notify infrastructure paas-aws migration page.
-
 ## AWS
 
 * [Running commands inside ECS containers](Running-commands-inside-ECS-containers)
