@@ -21,7 +21,7 @@
 * [Find zip file names for a given list of references](#find-zip-file-names-for-a-given-list-of-references)
 * [Deal with letter manually printed by postal provider](#deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
-* [Deal with Letters still in created](#deal-with-Letters-still-in-created)
+* [Deal with Letters still in created](#deal-with-letters-still-in-created)
 * [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-ftp-celery-app-not-having-sent-the-letters-over-to-dvla)
 * [FTP upload failed resend notifications in technical failure](#ftp-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
