@@ -56,6 +56,18 @@ DELETE FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_
 
 Clear the broadcast cache from platform admin: https://www.notify.works/platform-admin/clear-cache
 
+# Delete old preview functional test organisation users
+
+```
+delete from user_to_organisation uts using users u
+ where uts.user_id = u.id
+     and uts.organisation_id = '63b9557c-22ea-42ac-bcba-edaa50e3ae51'
+     and u.email_address ~* 'notify-tests-preview\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@digital.cabinet-office.gov.uk'
+     and u.created_at < (now() - interval '1 days');
+```
+
+Clear the organisation cache from platform admin: https://www.notify.works/platform-admin/clear-cache
+
 
 # List of potential users to send satisfaction survey to 2022
 
