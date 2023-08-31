@@ -56,6 +56,7 @@
 * [Fixing known functional tests failures](#fixing-known-functional-tests-failures)
 * [Uploading new crown and non-crown agreements](#uploading-new-crown-and-non-crown-agreements)
 * [Get data for an email that contains a bullet point list of services](#get-data-for-an-email-that-contains-a-bullet-point-list-of-services)
+* [Rotating local/tools DVLA API credentials](#rotating-localtools-dvla-api-credentials)
 
 ## Handle any security vulnerabilities and dependency updates
 
@@ -860,3 +861,17 @@ Secondly, put the data into Google Sheets. You can then transpose the data in a 
 * Set cell B2 to `=TRANSPOSE(QUERY(rawdata!$A$2:$B$1000, "select B where A='"&A2&"'"))`
 
 This will put it into the final format for you to upload to Notify.
+
+## Rotating local/tools DVLA API credentials
+
+We have a set of credentials for the DVLA API for letter printing that we use for our local accounts. These are made up of an API key and a password. The password needs to be rotated every 90 days and the API key every year.
+
+We will get an email from the DVLA API when the password is 2 weeks away from expiring. When that happens, a developer needs to open a local notify API shell and run:
+
+```
+from app import dvla_client
+dvla_client.rotate_password()
+dvla_client.rotate_api_key()
+```
+
+These tasks are automatically scheduled and run for our deployed environments, so those are self-healing.
