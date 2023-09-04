@@ -30,9 +30,10 @@ As part of our functional tests suite we create and send broadcasts messages on 
 Use these queries to delete old broadcasts messages (notice the cache clearing in the end)
 
 ```sql
-
 \set messages_to_keep '7 days'
+```
 
+```sql
 DELETE FROM broadcast_provider_message_number WHERE broadcast_provider_message_id IN (
     SELECT id FROM broadcast_provider_message WHERE broadcast_event_id IN (
         SELECT id FROM broadcast_event WHERE broadcast_message_id IN (
@@ -58,7 +59,7 @@ Clear the broadcast cache from platform admin: https://www.notify.works/platform
 
 # Delete old preview functional test organisation users
 
-```
+```sql
 delete from user_to_organisation uts using users u
  where uts.user_id = u.id
      and uts.organisation_id = '63b9557c-22ea-42ac-bcba-edaa50e3ae51'
