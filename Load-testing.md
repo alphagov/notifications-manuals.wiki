@@ -64,12 +64,12 @@ Suggested apps / workers to deploy with stubs turned on:
 - `notify-delivery-worker-retry-tasks`
 
 ```
-cf set-env notify-delivery-worker-sender FIRETEXT_URL http://notify-sms-provider-stub-staging.apps.internal:8080/firetext
+cf set-env notify-delivery-worker-sender FIRETEXT_URL https://notify-sms-provider-stub-staging.cloudapps.digital/firetext
 cf set-env notify-delivery-worker-sender MMG_URL http://notify-sms-provider-stub-staging.apps.internal:8080/mmg
 cf set-env notify-delivery-worker-sender SES_STUB_URL https://notify-email-provider-stub-staging.cloudapps.digital/ses
 cf restart notify-delivery-worker-sender
 
-cf set-env notify-delivery-worker-retry-tasks FIRETEXT_URL http://notify-sms-provider-stub-staging.apps.internal:8080/firetext
+cf set-env notify-delivery-worker-retry-tasks FIRETEXT_URL https://notify-sms-provider-stub-staging.cloudapps.digital/firetext
 cf set-env notify-delivery-worker-retry-tasks MMG_URL http://notify-sms-provider-stub-staging.apps.internal:8080/mmg
 cf set-env notify-delivery-worker-retry-tasks SES_STUB_URL https://notify-email-provider-stub-staging.cloudapps.digital/ses
 cf restart notify-delivery-worker-retry-tasks
