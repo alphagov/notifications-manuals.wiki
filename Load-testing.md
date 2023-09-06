@@ -212,6 +212,10 @@ Roll back the Logit stack size. It should be at the same size as preview, since 
 
 You might not be able to do this immediately if we've exceeded the log plan within the last month.
 
+# Historical load test information
+
+[December 2021](https://docs.google.com/document/d/1ButOgs8M-SNwsaqhrnzt0xaq21uQHzOki3w7qk7z_Nk/edit)
+
 # Future enhancement ideas:
 
 Better reflect callback activity by shaping the traffic to ses simulator to reflect real world patterns eg: 10 OK emails, 1 hard bounce, 1 out of office, ..... (defined in ./user-files/data/simulated_emails.csv)
