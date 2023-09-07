@@ -24,14 +24,17 @@ We sometimes have Sentry request tracing enabled in Staging to inspect the perfo
 cf set-env notify-api SENTRY_ENABLED 0
 cf set-env notify-api SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-api SENTRY_TRACES_SAMPLE_RATE 0.0
+cf restart notify-api
 
 cf set-env notify-delivery-worker-sender SENTRY_ENABLED 0
 cf set-env notify-delivery-worker-sender SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-delivery-worker-sender SENTRY_TRACES_SAMPLE_RATE 0.0
+cf restart notify-delivery-worker-sender
 
 cf set-env notify-delivery-worker-retry-tasks SENTRY_ENABLED 0
 cf set-env notify-delivery-worker-retry-tasks SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-delivery-worker-retry-tasks SENTRY_TRACES_SAMPLE_RATE 0.0
+cf restart notify-delivery-worker-retry-tasks
 ```
 
 ### Autoscaling apps
