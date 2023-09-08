@@ -103,6 +103,12 @@ Consider sending some manual notifications after these stubs are enabled and mak
 
 Because we will be sending many logs to Logit during these tests, you may need to upgrade the size of our logit stack for Staging whilst doing the load testing. Logit has a grace period of a few days for stacks exceeding their capacity, so you'll need to think about how many days you're intending to do load tests to decide if it's worth the effort.
 
+### Disable AWS WAF/Shield DDoS mitigation
+
+We have protection configured on CloudFront, which sits in front of our API, to automatically detect and mitigiate DoS/DDoS attacks. These can result in CloudFront returning 403s if there are sudden spikes in requests volumes. If you are running high-volume load tests (800+ requests/second) then you may want to disable this mitigation temporarily.
+
+In the `notifications-aws` repo, run `gds aws notify-staging-admin -- ./scripts/ddos_protection/ddos_protection.sh`, select the API CloudFront instance and choose 'Disable'.
+
 ## Actually running a load test
 
 ### Get access to the load test box
@@ -217,6 +223,10 @@ Just redeploy the autoscaler in Concourse.
 Roll back the Logit stack size. It should be at the same size as preview, since they both receive around the same amount of traffic.
 
 You might not be able to do this immediately if we've exceeded the log plan within the last month.
+
+### Re-enable AWS WAF/Shield DDoS Mitigation
+
+In the `notifications-aws` repo, run `gds aws notify-staging-admin -- ./scripts/ddos_protection/ddos_protection.sh`, select the API CloudFront instance and choose 'Enable'.
 
 # Historical load test information
 
