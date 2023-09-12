@@ -165,7 +165,7 @@ select
 from (
   select extract (epoch from (updated_at - created_at)) as time
   from notifications
-  where service_id='34b65592-b133-46d6-aa79-e8f9fa96cafd'
+  where service_id='1a9d1d3d-f13f-434c-a135-cc30daebf5dd'
   and created_at >= '2021-10-27 14:00' and created_at <= '2021-10-27 15:00'
   and notification_status='delivered'
 ) as subquery;
