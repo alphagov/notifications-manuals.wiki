@@ -21,17 +21,17 @@ To put staging in an isolation segment, you should request this from the PaaS te
 We sometimes have Sentry request tracing enabled in Staging to inspect the performance of endpoints. This can often be set to trace 100% of all requests. If we leave this enabled when running a load test we will be at risk of using up a lot of our monthly allowances. Consider disabling Sentry error reporting/request tracing during the load test.
 
 ```
-cf set-env notify-api SENTRY_ENABLED 0
+cf set-env notify-api SENTRY_ENABLED 1
 cf set-env notify-api SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-api SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-api
 
-cf set-env notify-delivery-worker-sender SENTRY_ENABLED 0
+cf set-env notify-delivery-worker-sender SENTRY_ENABLED 1
 cf set-env notify-delivery-worker-sender SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-delivery-worker-sender SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-delivery-worker-sender
 
-cf set-env notify-delivery-worker-retry-tasks SENTRY_ENABLED 0
+cf set-env notify-delivery-worker-retry-tasks SENTRY_ENABLED 1
 cf set-env notify-delivery-worker-retry-tasks SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-delivery-worker-retry-tasks SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-delivery-worker-retry-tasks
