@@ -407,9 +407,9 @@ cat missing_references.txt | grep -f - -r -l zips_sent_files | xargs cat | jq '.
 
 This is not our standard way to [access our database](https://github.com/alphagov/notifications-manuals/wiki/Production-access#database-access) and should only be used for special debugging when you need to see specific queries being run by one of our applications.
 
-For credentials for one of our PaaS apps, run `cf env <app name>` (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres username and password.
-
 If you want to go in as the root user, you will find the username and password in the credentials repo.
+
+If you want to go in as a specific user from one of our PaaS apps, run `cf env <app name>` (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres username and password.
 
 Then run:
 
