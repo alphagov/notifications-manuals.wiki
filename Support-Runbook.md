@@ -407,17 +407,15 @@ cat missing_references.txt | grep -f - -r -l zips_sent_files | xargs cat | jq '.
 
 This is not our standard way to [access our database](https://github.com/alphagov/notifications-manuals/wiki/Production-access#database-access) and should only be used for special debugging when you need to see specific queries being run by one of our applications.
 
-Run `cf env <app name>` to get the postgres host (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres host, name, username and password.
+For credentials for one of our PaaS apps, run `cf env <app name>` (for example `cf env notify-api`). In the VCAP_APPLICATION env var there will be the postgres username and password.
 
-Use the host string to run:
+If you want to go in as the root user, you will find the username and password in the credentials repo.
 
-```cf ssh  -L 15432:<db host>:5432 notify-api```
+Then run:
 
-This will ssh to one of the notify-api instances, open a tunnel and expose the db port on 15432.
+```cf conduit notify-db -- psql -U <<username of user>> -W```
 
-In another window connect psql to localhost on 15432:
-
-```psql -h localhost -U <db username> -p 15432 <db name>```
+You will then be prompted for the password
 
 ## Add new inbound SMS numbers
 
