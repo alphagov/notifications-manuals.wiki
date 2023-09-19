@@ -31,7 +31,7 @@ They should also go to 'Edit profile' and set their display name in x-gov slack 
 
 ## Trello
 
-We have a team workspace for Trello. Irina should be able to invite you at https://trello.com/w/gds_productandtechnology/members
+We have a team workspace for Trello. Irina should be able to invite you at https://trello.com/w/gds_platformsandservices/members
 
 ## Yubikey
 
