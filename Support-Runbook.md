@@ -201,6 +201,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
         record_daily_sorted_counts,
         update_letter_notifications_statuses,
     )
+    from app.config import QueueNames
 
     for filename in [
         "root/dispatch/Notify-12341234123412341234-rs.txt", ......
