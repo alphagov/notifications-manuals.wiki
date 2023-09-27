@@ -188,27 +188,29 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
 
 2. Check if all the tasks to process files have been completed.
 
-Search in kibana for "rs.txt", and make sure that there are equal amounts of the following three log lines
-```
-Received file from DVLA: root/dispatch/<filename>-rs.txt
-update_letter_notifications_statuses has started for filename root/dispatch/<filename>-rs.txt
-record_daily_sorted_counts has finished for filename root/dispatch/<filename>-rs.txt
-```
-If there aren't, you'll need to re-run those tasks.
+    Search in kibana for "rs.txt", and make sure that there are equal amounts of the following three log lines
+    ```
+    Received file from DVLA: root/dispatch/<filename>-rs.txt
+    update_letter_notifications_statuses has started for filename root/dispatch/<filename>-rs.txt
+    record_daily_sorted_counts has finished for filename root/dispatch/<filename>-rs.txt
+    ```
+    If there aren't, you'll need to re-run those tasks.
 
-```
-from app.celery.tasks import (
-    record_daily_sorted_counts,
-    update_letter_notifications_statuses,
-)
+    ```
+    from app.celery.tasks import (
+        record_daily_sorted_counts,
+        update_letter_notifications_statuses,
+    )
 
-for filename in [
-    "root/dispatch/Notify-12341234123412341234-rs.txt", ......
-]:
-    # these tasks are idempotent so can be run twice
-    record_daily_sorted_counts.apply_async([filename], queue=QueueNames.NOTIFY)
-    update_letter_notifications_statuses.apply_async([filename], queue=QueueNames.NOTIFY)
-```
+    for filename in [
+        "root/dispatch/Notify-12341234123412341234-rs.txt", ......
+    ]:
+        # these tasks are idempotent so can be run twice
+        record_daily_sorted_counts.apply_async([filename], queue=QueueNames.NOTIFY)
+        update_letter_notifications_statuses.apply_async([filename], queue=QueueNames.NOTIFY)
+    ```
+   
+    Check if everything has been updated to sending succesfully and then go to the last step
 
 3. If the receipts have not arrived, send a public reply to the ticket asking DVLA for an update on the missing receipts. 
 
