@@ -186,7 +186,31 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
     ORDER BY 2;
     ```
 
-2. If the receipts have not arrived, send a public reply to the ticket asking DVLA for an update on the missing receipts. 
+2. Check if all the tasks to process files have been completed.
+
+Search in kibana for "rs.txt", and make sure that there are equal amounts of the following three log lines
+```
+Received file from DVLA: root/dispatch/<filename>-rs.txt
+update_letter_notifications_statuses has started for filename root/dispatch/<filename>-rs.txt
+record_daily_sorted_counts has finished for filename root/dispatch/<filename>-rs.txt
+```
+If there aren't, you'll need to re-run those tasks.
+
+```
+from app.celery.tasks import (
+    record_daily_sorted_counts,
+    update_letter_notifications_statuses,
+)
+
+for filename in [
+    "root/dispatch/Notify-12341234123412341234-rs.txt", ......
+]:
+    # these tasks are idempotent so can be run twice
+    record_daily_sorted_counts.apply_async([filename], queue=QueueNames.NOTIFY)
+    update_letter_notifications_statuses.apply_async([filename], queue=QueueNames.NOTIFY)
+```
+
+3. If the receipts have not arrived, send a public reply to the ticket asking DVLA for an update on the missing receipts. 
 
     If DVLA are still having trouble identifying the letters that are still in sending then you could attach a CSV with a list of affected letters:
 
@@ -201,9 +225,9 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
    GROUP BY service_id, postage, template_id
    ```
 
-3. Once DVLA have confirmed that they have sent missing delivery receipts, double-check it in the DB using the query above.
+4. Once DVLA have confirmed that they have sent missing delivery receipts, double-check it in the DB using the query above.
 
-4. Make a public reply in the Zendesk ticket (so DVLA know) and submit it as solved.
+5. Make a public reply in the Zendesk ticket (so DVLA know) and submit it as solved.
 
 ## Deal with Letters still in created
 We have an alert that runs at 07:00 every morning Monday to Fridays.
