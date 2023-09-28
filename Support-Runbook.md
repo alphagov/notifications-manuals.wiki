@@ -15,6 +15,7 @@
 * [Deal with services with high failure rates or sending sms to tv numbers](#deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Fixing a service that can't validate reply-to email address](#fixing-a-service-that-cant-validate-reply-to-email-address)
 * [Deleting (or "archiving") a service](#deleting-a-service)
+* [Restoring (or "unarchiving") a service(#unarchiving-a-service)
 
 #### Letters
 * [Upload returned letters](#upload-returned-letters)
@@ -555,6 +556,45 @@ We allow users to delete a trial service themselves. The main concern with delet
 
 Deleting a service doesn't actually affect billing: deleting a service will rename it, archive its templates and prevent the team members from being able to access it. However, if there's a problem with the bill for a service, we want the service to be "intact" in case we need to refer to it.
 
+## Unarchiving a service
+
+We, in rare cases, may want to unarchive a service.
+
+It's normally easier if the user can just create a new service. But they may need old template content, etc. The script is a little nuanced to ensure that templates that were archived during the process are restored, but not those that were manually deleted previously.
+
+You'll need to run a cyber notification, cf ssh on to a production notify-api instance, run the following script, and then clear the users, services and templates cache via the platform admin
+
+```
+services_to_restore = [
+    ...
+]
+# the date of notify's bulk archiving process
+date_of_archive = datetime.date(2023, 5, 16)
+
+# ===================================================
+
+import datetime
+from app import db
+from app.models import Service
+
+for service_id in services_to_restore:
+    service = Service.query.get(service_id)
+    print(f'Restoring {service_id=} {service.name=}')
+    service.active = True
+    service.name = service.name.replace(f'_archived_{date_of_archive}_', '')
+    service.email_from = service.email_from.replace(f'_archived_{date_of_archive}_', '')
+    for api_key in service.api_keys:
+        if api_key.expiry_date.date() == date_of_archive:
+            print(f'Unexpiring {api_key.id=}')
+            api_key.expiry_date = None
+    for template in service.templates:
+        if template.archived and template.updated_at.date() == date_of_archive:
+            print(f'Unarchiving {template.id=}')
+            template.archived = False
+    print('===')
+db.session.commit()
+print('dont forget to clear the cache!')
+```
 
 ## Provider 5xx vs 2xx stats
 
