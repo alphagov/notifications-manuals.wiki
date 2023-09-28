@@ -564,7 +564,7 @@ It's normally easier if the user can just create a new service. But they may nee
 
 You'll need to run a cyber notification, cf ssh on to a production notify-api instance, run the following script, and then clear the users, services and templates cache via the platform admin
 
-```
+```python
 services_to_restore = [
     ...
 ]
