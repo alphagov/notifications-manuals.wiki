@@ -566,6 +566,7 @@ You'll need to run a cyber notification, cf ssh on to a production notify-api in
 
 ```python
 services_to_restore = [
+    '12341234-1234-1234-1234-123412341234',
     ...
 ]
 # the date of notify's bulk archiving process
