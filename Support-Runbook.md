@@ -15,7 +15,7 @@
 * [Deal with services with high failure rates or sending sms to tv numbers](#deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
 * [Fixing a service that can't validate reply-to email address](#fixing-a-service-that-cant-validate-reply-to-email-address)
 * [Deleting (or "archiving") a service](#deleting-a-service)
-* [Restoring (or "unarchiving") a service(#unarchiving-a-service)
+* [Restoring (or "unarchiving") a service](#unarchiving-a-service)
 
 #### Letters
 * [Upload returned letters](#upload-returned-letters)
