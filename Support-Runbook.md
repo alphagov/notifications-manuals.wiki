@@ -565,6 +565,10 @@ It's normally easier if the user can just create a new service. But they may nee
 You'll need to run a cyber notification, cf ssh on to a production notify-api instance, run the following script, and then clear the users, services and templates cache via the platform admin
 
 ```python
+import datetime
+from app import db
+from app.models import Service
+
 services_to_restore = [
     '12341234-1234-1234-1234-123412341234',
     ...
@@ -573,10 +577,6 @@ services_to_restore = [
 date_of_archive = datetime.date(2023, 5, 16)
 
 # ===================================================
-
-import datetime
-from app import db
-from app.models import Service
 
 for service_id in services_to_restore:
     service = Service.query.get(service_id)
