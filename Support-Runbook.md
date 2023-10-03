@@ -562,7 +562,7 @@ We, in rare cases, may want to unarchive a service.
 
 It's normally easier if the user can just create a new service. But they may need old template content, etc. The script is a little nuanced to ensure that templates that were archived during the process are restored, but not those that were manually deleted previously.
 
-You'll need to run a cyber notification, cf ssh on to a production notify-api instance, run the following script, and then clear the users, services and templates cache via the platform admin
+You'll need to run a cyber notification, cf ssh on to a production notify-api instance, run the following script from a `flask shell`, and then clear the users, services and templates cache via the platform admin
 
 ```python
 import datetime
