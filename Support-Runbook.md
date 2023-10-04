@@ -583,7 +583,7 @@ for service_id in services_to_restore:
     print(f'Restoring {service_id=} {service.name=}')
     service.active = True
     service.name = service.name.replace(f'_archived_{date_of_archive}_', '')
-    service.email_from = service.email_from.replace(f'_archived_{date_of_archive}_', '')
+    service.normalised_service_name = service.normalised_service_name.replace(f'_archived_{date_of_archive}_', '')
     for api_key in service.api_keys:
         if api_key.expiry_date.date() == date_of_archive:
             print(f'Unexpiring {api_key.id=}')
