@@ -35,19 +35,19 @@ cf restart notify-delivery-worker-retry-tasks
 
 # If you are running any letter generation/sending load tests, also consider turning Sentry off for template-preview and antivirus
 cf set-env notify-template-preview SENTRY_ERRORS_SAMPLE_RATE 0.0
-cf set-env notify-template-preview SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-template-preview SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-template-preview
 
 cf set-env notify-template-preview-celery SENTRY_ERRORS_SAMPLE_RATE 0.0
-cf set-env notify-template-preview-celery SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-template-preview-celery SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-template-preview-celery
 
 cf set-env notify-antivirus-api SENTRY_ERRORS_SAMPLE_RATE 0.0
-cf set-env notify-antivirus-api SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-antivirus-api SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-antivirus-api
 
 cf set-env notify-antivirus SENTRY_ERRORS_SAMPLE_RATE 0.0
-cf set-env notify-antivirus SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-antivirus SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-antivirus
 ```
 
