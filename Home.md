@@ -27,6 +27,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 ## Developer resources for new AWS infrastructure
 * [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [Postgres databases](Postgres-databases)
+* [How does monitoring work](How-does-monitoring-work)
 
 ## Developer resources
 * [API Client libraries](API-Client-libraries)
