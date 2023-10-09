@@ -30,7 +30,7 @@ You should [change your Docker settings](https://docs.docker.com/docker-for-mac/
 
 Install [Postgres.app](http://postgresapp.com/).
 
-Currently the API works with PostgreSQL 11. After installation, open the Postgres app, open the sidebar, and update or replace the default server with a compatible version.
+The API (on notify) works with PostgreSQL 15. After installation, open the Postgres app, open the sidebar, and update or replace the default server with a compatible version.
 
 **Note:** you may need to add the following directory to your PATH in order to bootstrap the app.
 If you want to have a specific version, then adjust the command, substituting 'latest' by the desired version
