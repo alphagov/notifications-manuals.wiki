@@ -628,8 +628,8 @@ GROUP BY created_date
 ```
 select date_trunc('minute', created_at), service_id, key_type, notification_type, count(*)
 from notifications
-where created_at >= now() - interval '15 minutes'
+where created_at >= date_trunc('minute', now()) - interval '15 minutes'
 group by 1, 2, 3, 4
 having count(*) > 1000
-order by 1, 3 desc
+order by 1, 3 desc;
 ```
