@@ -622,3 +622,14 @@ SELECT
 FROM notif_timings
 GROUP BY created_date
 ```
+
+# Find services which have sent >1000 notifications of a given type in the last 15 minutes
+
+```
+select date_trunc('minute', created_at), service_id, key_type, notification_type, count(*)
+from notifications
+where created_at >= now() - interval '15 minutes'
+group by 1, 2, 3, 4
+having count(*) > 1000
+order by 1, 3 desc
+```
