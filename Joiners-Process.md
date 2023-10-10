@@ -101,10 +101,6 @@ You will then need to clear the user Redis cache for this to take effect - https
 
 You may want to do this for them on Preview and Staging as well.
 
-## Pivotal
-
-Ask David, Leo, Chris or Caley to add them here: https://www.pivotaltracker.com/projects/1443052/memberships
-
 ## Dockerhub
 
 If developers want to run Docker Desktop locally they need a Dockerhub account. We should give their dockerhub handle to Lee Porte who will add it to the GDS Dockerhub organisation.
