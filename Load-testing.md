@@ -239,7 +239,7 @@ You might not be able to do this immediately if we've exceeded the log plan with
 
 ### Re-enable AWS WAF/Shield DDoS Mitigation
 
-In the `notifications-aws` repo, run `gds aws notify-staging-admin -- ./scripts/ddos_protection/ddos_protection.sh`, select the API CloudFront instance and choose 'Enable'.
+In the `notifications-aws` repo, run `gds aws notify-staging-admin -- ./scripts/ddos_protection/ddos_protection.sh`, select the API CloudFront instance and choose 'Enable' (Block).
 
 # Historical load test information
 
