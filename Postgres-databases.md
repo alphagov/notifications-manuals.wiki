@@ -1,5 +1,11 @@
 We run a Postgres 15 database using Amazon RDS.
 
+## Configuration
+
+Postgres is configured in [our Terraform code](https://github.com/alphagov/notifications-aws/blob/main/terraform/notify-production/new-migration-resources.tf).
+
+For Postgres users and extensions, these are configured using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup). This script is idempotent and is run by Concourse every time we deploy our Terraform code.
+
 ## Developer access
 ...
 
