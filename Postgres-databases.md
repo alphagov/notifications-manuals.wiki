@@ -5,7 +5,7 @@ We run a Postgres 15 database using Amazon RDS.
 
 ## Postgres users
 
-We have 4 different postgres users.
+We have 4 different Postgres users.
 
 AWS creates the root user for Postgres when it creates the database. 
 
