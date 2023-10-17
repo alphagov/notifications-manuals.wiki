@@ -21,10 +21,6 @@ We have 5 different Postgres users.
 
 Apart from the `notifydb` role, we create the rest ourselves using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup).
 
-## Postgres extensions
-
-We have a variety of Postgres extensions installed in our database. These are detailed in and have been installed by our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup).
-
 ## Backups
 ...
 
