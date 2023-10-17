@@ -9,6 +9,12 @@ For Postgres users and extensions, these are configured using our [DB setup scri
 ## Developer access
 ...
 
+## Logging
+...
+
+## Monitoring and alerting
+...
+
 ## Postgres users
 
 We have 5 different Postgres users.
