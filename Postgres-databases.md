@@ -5,11 +5,19 @@ We run a Postgres 15 database using Amazon RDS.
 
 ## Postgres users
 
-We have 4 different Postgres users.
+We have 5 different Postgres users.
 
-AWS creates the root user for Postgres when it creates the database. 
+- `readonly` - Can only read data, can't write it. This user should only be used by developers running manual queries
+- `write` - Can read and write. This user should only be used by developers running manual queries.
+- `app-username-here` - This is used by all our apps (including our db-migration app which runs our schema changes) and can read and write data. We may decided to split up our apps postgres users in the future to give them more granular permissions. Developers shouldn't need to use this user.
+- `notify_schema_owner` - You don't log in as this user, but when you log in as the `write` or `app-username-here` user you will automatically assume this role. This means that any schema changes done by the `write` or `app-username-here` user will all be owned by a single owner - `notify_schema_owner`. This avoids any problems with schema changes being owned by different Postgres users.
+- `notifydb` - AWS creates this user when it creates the database. This is the 'root' or 'admin' user. Developers can log in as this user if they need to, but should use the `write` user instead if possible.
 
-All the other roles we create ourselves using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup)
+Apart from the `notifydb` role, we create the rest ourselves using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup).
+
+## Postgres extensions
+
+We have a variety of Postgres extensions installed in our database. These are detailed in and have been installed by our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup).
 
 ## Backups
 ...
