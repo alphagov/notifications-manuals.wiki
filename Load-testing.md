@@ -132,7 +132,7 @@ In the `notifications-aws` repo, run `gds aws notify-staging-admin -- ./scripts/
 * Copy the public DNS name: `export LOAD_TEST_BOX="<DNS>"`
 * Alternatively run:
     ```sh
-    LOAD_TEST_BOX=$(gds aws notify-staging -- aws ec2 describe-instances --filters Name=tag:Name,Values="Load Test" | jq '.Reservations[].Instances[].PublicDnsName' -r)
+    LOAD_TEST_BOX=$(gds aws notify-staging -- aws ec2 describe-instances --filters Name=tag:Name,Values="Load Test" | jq '.Reservations[].Instances[].PublicDnsName' -r
     ```
 * Run the following in a local shell
     ```sh
