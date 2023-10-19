@@ -87,7 +87,7 @@ gds aws notify-tools -l
 `ykman oath accounts add <account name> <secret>` and `ykman oath accounts code <account name>`
 
 ## Getting a yubikey
-We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL. The yubikey is purchased by getting in contact with GDS Business Operations who will provide payment details for ordering a yubikey.
+We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Accounts/dp/B08DHL1YDL. The yubikey is purchased by getting in contact with GDS Business Operations who will provide payment details for ordering a yubikey. Ask Caley if you have any questions about the process.
 
 
 ## Replacing a lost or broken yubikey
