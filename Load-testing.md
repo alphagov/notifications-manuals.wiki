@@ -130,6 +130,10 @@ In the `notifications-aws` repo, run `gds aws notify-staging-admin -- ./scripts/
 * Log in to AWS staging `gds aws notify-staging -l`
 * Find the "Load test" instance in the EC2 dashboard
 * Copy the public DNS name: `export LOAD_TEST_BOX="<DNS>"`
+* Alternatively run:
+    ```sh
+    LOAD_TEST_BOX=$(gds aws notify-staging -- aws ec2 describe-instances --filters Name=tag:Name,Values="Load Test" | jq '.Reservations[].Instances[].PublicDnsName' -r)
+    ```
 * Run the following in a local shell
     ```sh
     notify-pass show credentials/staging/performance_tests_ssh_key > ~/.ssh/id_perf_tests
