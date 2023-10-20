@@ -19,6 +19,20 @@ Note: the term 'government identity' refers to logos from the [government identi
 The dimensions of logos vary. Their height will be set to either 27px, if the branding has text or 54px, if not. The width will adjust to keep the aspect-ratio (the default for HTML rendering). Note: the image resolution needs to be twice the size
 to look good on high resolution displays (so 54px for 27px or 108px for 54px).
 
+### Possible branding variations (for testing)
+
+When testing changes to the email template, it is important to be aware of all the possible variations because of the randomness of HTML rendering in some email clients and screen readers (ie. https://github.com/alphagov/notifications-utils/pull/1061).
+
+|Brand type (from web page)|variation|brand_type database field|sections of template used|
+|---|---|---|---|
+|GOV.UK|N/A|null|section with `if govuk_banner` shows, no others do|
+|GOV.UK and branding|branding below is logo without text|both|section with `if govuk_banner` shows along with section with `if brand_logo and not brand_banner`, `brand_alt_text` will be set|
+|GOV.UK and branding|branding below is logo with text|both|section with `if govuk_banner` shows, along with section with `if brand_logo and not brand_banner`, `brand_text` will be set|
+|Branding only|logo without text|org|section with `if brand_logo and not brand_banner` shows, `brand_alt_text` will be set|
+|Branding only|logo with text|org|section with `if brand_logo and not brand_banner` shows, `brand_text` will be set|
+|Branding banner|logo without text|org_banner|section with `if brand_banner` shows, `brand_alt_text will be set|
+|Branding banner|logo with text|org_banner|section with `if brand_banner` shows, `brand_text will be set|
+
 ## Accessibility hacks
 
 The following hacks have been added to make the template work with assistive technologies.
