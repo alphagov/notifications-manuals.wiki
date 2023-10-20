@@ -6,6 +6,8 @@ The jinja template can render emails with 1 of 4 different brands.
 
 ![The different brands the email template can use. They are: 1. GOV.UK only, 2. GOV.UK and your logo, 3. Your logo, Your logo on a colour](https://user-images.githubusercontent.com/87140/78019892-550d5c80-7348-11ea-913a-359096823607.png)
 
+Note: 2. is effectively brand 1 + brand 3.
+
 Email templates for services without an associated logo will use the first brand, GOV.UK, by default.
 
 Each of the other brands require certain attributes for the template to render them successfully.
