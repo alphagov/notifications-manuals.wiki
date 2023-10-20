@@ -29,8 +29,10 @@ When testing changes to the email template, it is important to be aware of all t
 |GOV.UK|N/A|null|section with `if govuk_banner` shows, no others do|
 |GOV.UK and branding|branding below is logo without text|both|section with `if govuk_banner` shows along with section with `if brand_logo and not brand_banner`, `brand_alt_text` will be set|
 |GOV.UK and branding|branding below is logo with text|both|section with `if govuk_banner` shows, along with section with `if brand_logo and not brand_banner`, `brand_text` will be set|
+|GOV.UK and branding|branding below is government branding|both|section with `if govuk_banner` shows along with section with `if brand_logo and not brand_banner`, `brand_text` will be set and `brand_colour` will be the colour line next to the logo|
 |Branding only|logo without text|org|section with `if brand_logo and not brand_banner` shows, `brand_alt_text` will be set|
 |Branding only|logo with text|org|section with `if brand_logo and not brand_banner` shows, `brand_text` will be set|
+|Branding only|government branding|org|section with `if brand_logo and not brand_banner` shows, `brand_text` will be set and `brand_colour` will be the colour line next to the logo|
 |Branding banner|logo without text|org_banner|section with `if brand_banner` shows, `brand_alt_text will be set|
 |Branding banner|logo with text|org_banner|section with `if brand_banner` shows, `brand_text will be set|
 
