@@ -12,7 +12,8 @@ Email templates for services without an associated logo will use the first brand
 
 Each of the other brands require certain attributes for the template to render them successfully.
 
-![Diagrams showing how each brand looks in emails. All are left-aligned. GOV.UK only just shows the crown on black, GOV.UK and your logo adds your logo underneath, your logo has your logo instead of the crown and on white with a bar of your brand colour to the left and your logo on a colour is the same but without the bar and on your brand colour](https://user-images.githubusercontent.com/87140/78020871-1d9faf80-734a-11ea-926e-f3d7f9029ed5.png)
+![Diagrams showing how each brand looks in emails. All are left-aligned. GOV.UK only just shows the crown on black, GOV.UK and your logo adds your logo underneath, your logo has your logo instead of the crown and on white with a bar of your brand colour to the left and your logo on a colour is the same but without the bar and on your brand colour](https://github.com/alphagov/notifications-utils/assets/87140/0771a84b-cddf-4049-95ae-790984fe8086)
+
 
 Note: the term 'government identity' refers to logos from the [government identity system (PDF, 4.2MB)](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/362346/hmg_identity_system_guidelines_2012.pdf).
 
