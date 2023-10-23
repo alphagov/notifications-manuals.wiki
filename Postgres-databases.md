@@ -6,8 +6,22 @@ The RDS instance itself is configured in [our Terraform code](https://github.com
 
 For Postgres users and extensions, these are configured using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup). This script is idempotent and is run by Concourse every time we deploy our Terraform code.
 
-## Developer access
-...
+## Connecting to a database
+
+1. Clone the [notifications-aws](https://github.com/alphagov/notifications-aws) repo
+2. Follow the install instructions [in the readme](https://github.com/alphagov/notifications-aws/blob/main/scripts/db-connect/README.md).
+3. Use the script to connect to the database in the appropriate environment with the appropriate role: 
+
+```
+# psql will connect you to the notifydb RDS instance with the readonly user
+gds aws notify-preview -- db-connect.sh notifydb -- psql
+
+# psql will connect you to the notifydb RDS instance with the write user
+gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
+
+# psql will connect you to the notifydb RDS instance with the admin user which has full rds privileges
+gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
+```
 
 ## Logging
 ...
