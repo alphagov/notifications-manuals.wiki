@@ -6,11 +6,11 @@
 
 ```
 # psql will connect you to the notifydb RDS instance with the readonly user
-gds aws notify-preview -- db-connect.sh notifydb
+gds aws notify-preview -- db-connect.sh notifydb -- psql
 
 # psql will connect you to the notifydb RDS instance with the write user
-gds aws notify-preview-admin -- db-connect.sh notifydb
+gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
 
 # psql will connect you to the notifydb RDS instance with the admin user which has full rds privileges
-gds aws notify-preview-admin -- db-connect.sh --role=admin notifydb
+gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
 ```
