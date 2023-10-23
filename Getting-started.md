@@ -6,6 +6,12 @@ Notify has been around since 2015 and has [quite a few repos](https://github.com
 
 # Development environment
 
+The generally-supported way of running Notify as a developer is now through the [notifications-local](https://github.com/alphagov/notifications-local) repository. This provides a `docker-compose` file and assorted helper scripts to assist with getting set up quickly and reliably.
+
+You should be able to use this to get bootstrapped quickly.
+
+As a tech team we expect this to be the supported way forward for most development. However, see below for how to set up most apps to run natively on your machine, which may be useful for advanced use or some edge cases.
+
 ## Packages
 
 You will need the following (on a Mac):
