@@ -10,7 +10,7 @@ The generally-supported way of running Notify as a developer is now through the 
 
 You should be able to use this to get bootstrapped quickly.
 
-As a tech team we expect this to be the supported way forward for most development. However, see below for how to set up most apps to run natively on your machine, which may be useful for advanced use or some edge cases.
+As a tech team we expect this to be the supported way forward for most development. However, see below for how to set up most apps to run natively on your machine, which may be useful for advanced use or some edge cases. Where this is required, please flag it within the tech team so that we can try to solve the use-case via the dockerised approach.
 
 ## Packages
 
