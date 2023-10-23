@@ -245,7 +245,6 @@ WHERE created_at <= '<SOME DATE YYYY-MM-DD> 16:30'
   AND notification_status = 'created'
   AND notification_type = 'letter';
 ```
-The created_at filter should use the right timestamp, 16:30 if we are in BST or 17:30 if we are not.
 
 ```bash
 cf ssh notify-delivery-worker-periodic
