@@ -33,6 +33,10 @@ cf set-env notify-delivery-worker-retry-tasks SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-delivery-worker-retry-tasks SENTRY_TRACES_SAMPLE_RATE 0.0
 cf restart notify-delivery-worker-retry-tasks
 
+cf set-env notify-delivery-worker-receipts SENTRY_ERRORS_SAMPLE_RATE 0.0
+cf set-env notify-delivery-worker-receipts SENTRY_TRACES_SAMPLE_RATE 0.0
+cf restart notify-delivery-worker-receipts
+
 # If you are running any letter generation/sending load tests, also consider turning Sentry off for template-preview and antivirus
 cf set-env notify-template-preview SENTRY_ERRORS_SAMPLE_RATE 0.0
 cf set-env notify-template-preview SENTRY_TRACES_SAMPLE_RATE 0.0
