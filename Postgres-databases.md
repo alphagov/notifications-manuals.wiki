@@ -23,6 +23,18 @@ gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
 gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
 ```
 
+## Postgres users
+
+We have 5 different Postgres users.
+
+- `readonly` - Can only read data, can't write it. This user should only be used by developers running manual queries
+- `write` - Can read and write. This user should only be used by developers running manual queries.
+- `app-username-here` - This is used by all our apps (including our db-migration app which runs our schema changes) and can read and write data. We may decided to split up our apps postgres users in the future to give them more granular permissions. Developers shouldn't need to use this user.
+- `notify_schema_owner` - You don't log in as this user, but when you log in as the `write` or `app-username-here` user you will automatically assume this role. This means that any schema changes done by the `write` or `app-username-here` user will all be owned by a single owner - `notify_schema_owner`. This avoids any problems with schema changes being owned by different Postgres users.
+- `notifydb` - AWS creates this user when it creates the database. This is the 'root' or 'admin' user. Developers can log in as this user if they need to, but should use the `write` user instead if possible.
+
+Apart from the `notifydb` role, we create the rest ourselves using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup).
+
 ## Logging
 
 Logs are found in AWS Cloudwatch, in the `/aws/rds/instance/notifydb/postgresql` log group. 
@@ -48,18 +60,6 @@ We have enabled Performance Insights, which is a performance tuning and monitori
 ## Alerting
 
 We have warning and critical level alerting for CPU, memory and database connections. Warning level alerts will be sent via email. Critical alerts will set off Pagerduty.
-
-## Postgres users
-
-We have 5 different Postgres users.
-
-- `readonly` - Can only read data, can't write it. This user should only be used by developers running manual queries
-- `write` - Can read and write. This user should only be used by developers running manual queries.
-- `app-username-here` - This is used by all our apps (including our db-migration app which runs our schema changes) and can read and write data. We may decided to split up our apps postgres users in the future to give them more granular permissions. Developers shouldn't need to use this user.
-- `notify_schema_owner` - You don't log in as this user, but when you log in as the `write` or `app-username-here` user you will automatically assume this role. This means that any schema changes done by the `write` or `app-username-here` user will all be owned by a single owner - `notify_schema_owner`. This avoids any problems with schema changes being owned by different Postgres users.
-- `notifydb` - AWS creates this user when it creates the database. This is the 'root' or 'admin' user. Developers can log in as this user if they need to, but should use the `write` user instead if possible.
-
-Apart from the `notifydb` role, we create the rest ourselves using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup).
 
 ## Backups
 ...
