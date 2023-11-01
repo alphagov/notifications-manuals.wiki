@@ -39,6 +39,8 @@ TODO: Document slow query logging
 
 ### RDS Performance Insights
 
+We have enabled Performance Insights, which is a performance tuning and monitoring feature that helps you quickly assess the load on a database. It can show you why the bottlenecks on our database and the queries that may be causing them.
+
 ## Postgres users
 
 We have 5 different Postgres users.
