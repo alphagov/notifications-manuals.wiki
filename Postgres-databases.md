@@ -31,7 +31,7 @@ You can query them by going to the log group and clicking 'Search all log stream
 
 The `general` postgres logs are logged.
 
-All queries run by the `readonly`, `write` and 'admin` user are logged.
+All queries run by the `readonly`, `write` and "admin" (the `notifydb` postgres) user are logged.
 
 TODO: Document slow query logging
 
