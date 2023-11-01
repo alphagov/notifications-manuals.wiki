@@ -6,6 +6,23 @@ Our Redis instance is configured in [our Terraform code](https://github.com/alph
 
 ## Connecting to Redis
 
+We don't offer a direct connection to Redis at the moment. Instead you need to SSH into the admin app and query it using it the redis python package.
+
+```
+cf ssh notify-admin
+/tmp/lifecycle/shell
+flask shell
+
+from app.extensions import redis_client
+```
+
+You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
+
+```
+redis_client.redis_store.keys("*")
+redis_client.redis_store.get("your-key-name")
+redis_client.redis_store.delete("your-key-name)
+```
 
 ## Logging
 ...
@@ -14,6 +31,7 @@ Our Redis instance is configured in [our Terraform code](https://github.com/alph
 ...
 
 ## Redis users
+...
 
 ## Backups
 ...
