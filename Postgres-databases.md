@@ -35,7 +35,7 @@ All queries run by the `readonly`, `write` and "admin" (the `notifydb` postgres)
 
 TODO: Document slow query logging
 
-## Monitoring and alerting
+## Monitoring
 
 ### RDS graphs
 
@@ -44,6 +44,10 @@ These are available in the [AWS RDS dashboard](https://grafana.notify.tools/d/b5
 ### RDS Performance Insights
 
 We have enabled Performance Insights, which is a performance tuning and monitoring feature that helps you quickly assess the load on a database. It can show you why the bottlenecks on our database and the queries that may be causing them.
+
+## Alerting
+
+...
 
 ## Postgres users
 
