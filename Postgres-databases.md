@@ -36,7 +36,8 @@ All queries run by the `readonly`, `write` and "admin" (the `notifydb` postgres)
 TODO: Document slow query logging
 
 ## Monitoring and alerting
-...
+
+### RDS Performance Insights
 
 ## Postgres users
 
