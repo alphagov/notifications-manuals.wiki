@@ -25,7 +25,9 @@ gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
 
 ## Logging
 
-Logs are found in AWS Cloudwatch, in the `/aws/rds/instance/notifydb/postgresql` log group.
+Logs are found in AWS Cloudwatch, in the `/aws/rds/instance/notifydb/postgresql` log group. 
+
+You can query them by going to the log group and clicking 'Search all log streams'. This is because there are 4 log streams because RDS writes logs in parallel.
 
 ## Monitoring and alerting
 ...
