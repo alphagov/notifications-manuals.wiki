@@ -25,7 +25,9 @@ redis_client.redis_store.delete("your-key-name)
 ```
 
 ## Logging
-...
+
+Logs are found in AWS Cloudwatch, in the `/aws/elasticache/notify-redis/engine-log` and `/aws/elasticache/notify-redis/slow-log` log groups.
+
 
 ## Monitoring and alerting
 ...
