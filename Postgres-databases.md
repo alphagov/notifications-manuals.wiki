@@ -8,9 +8,9 @@ For Postgres users and extensions, these are configured using our [DB setup scri
 
 ## Connecting to a database
 
-1. Clone the [notifications-aws](https://github.com/alphagov/notifications-aws) repo
-2. Follow the install instructions [in the readme](https://github.com/alphagov/notifications-aws/blob/main/scripts/db-connect/README.md).
-3. Use the script to connect to the database in the appropriate environment with the appropriate role: 
+To install the db-connect script, clone the [notifications-aws](https://github.com/alphagov/notifications-aws) repo and [follow the install instructions](https://github.com/alphagov/notifications-aws/blob/main/scripts/db-connect/README.md).
+
+You can then connect to the database with an appropriate role:
 
 ```
 # psql will connect you to the notifydb RDS instance with the readonly user
