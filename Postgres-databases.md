@@ -47,7 +47,7 @@ We have enabled Performance Insights, which is a performance tuning and monitori
 
 ## Alerting
 
-...
+We have warning and critical level alerting for CPU, memory and database connections. Warning level alerts will be sent via email. Critical alerts will set off Pagerduty.
 
 ## Postgres users
 
