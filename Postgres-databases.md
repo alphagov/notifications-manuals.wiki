@@ -29,6 +29,12 @@ Logs are found in AWS Cloudwatch, in the `/aws/rds/instance/notifydb/postgresql`
 
 You can query them by going to the log group and clicking 'Search all log streams'. This is because there are 4 log streams because RDS writes logs in parallel.
 
+The `general` postgres logs are logged.
+
+All queries run by the `readonly`, `write` and 'admin` user are logged.
+
+TODO: Document slow query logging
+
 ## Monitoring and alerting
 ...
 
