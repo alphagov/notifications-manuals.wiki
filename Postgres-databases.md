@@ -12,12 +12,24 @@ To install the db-connect script, clone the [notifications-aws](https://github.c
 
 You can then connect to the database with an appropriate role:
 
-```
-# psql will connect you to the notifydb RDS instance with the readonly user
-gds aws notify-preview -- db-connect.sh notifydb -- psql
 
-# psql will connect you to the notifydb RDS instance with the write user
+### Read only access
+
+Developers should use this role by default. You'll only be able to read data, not write it. The `readonly` user is assumed by using the `readonly` AWS role.
+
+```
+gds aws notify-preview -- db-connect.sh notifydb -- psql
+```
+
+### Write access
+
+Developers should only use this role if you need to write data. When doing so, you should follow our two eye process. The `write` user is assumed by using the `-admin` AWS role.
+
+```
 gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
+```
+
+
 
 # psql will connect you to the notifydb RDS instance with the admin user which has full rds privileges (you should only use this in emergencies and should try using the write user first)
 gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
