@@ -15,7 +15,7 @@ You can then connect to the database with an appropriate role:
 
 ### Read only access
 
-Developers should use this role by default. You'll only be able to read data, not write it. The `readonly` user is assumed by using the `readonly` AWS role.
+Developers should use this role by default. You'll only be able to read data, not write it. The postgres `readonly` user is automatically assumed by using the `readonly` AWS role.
 
 ```
 gds aws notify-preview -- db-connect.sh notifydb -- psql
@@ -23,15 +23,17 @@ gds aws notify-preview -- db-connect.sh notifydb -- psql
 
 ### Write access
 
-Developers should only use this role if you need to write data. When doing so, you should follow our two eye process. The `write` user is assumed by using the `-admin` AWS role.
+Developers should only use this role if you need to write data. When doing so, you should get any queries you run reviewed by another developer. The postgres `write` user is automatically assumed by using the `-admin` AWS role.
 
 ```
 gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
 ```
 
+### Admin access
 
+Developers should only use this role in emergencies, when no other role has sufficient permissions. An example would be for running a `vacuum` statement.
 
-# psql will connect you to the notifydb RDS instance with the admin user which has full rds privileges (you should only use this in emergencies and should try using the write user first)
+```
 gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
 ```
 
