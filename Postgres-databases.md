@@ -37,7 +37,7 @@ TODO: Document slow query logging
 
 ## Monitoring and alerting
 
-## RDS graphs
+### RDS graphs
 
 These are available in the [AWS RDS dashboard](https://grafana.notify.tools/d/b54581ff-13e9-42d5-ac48-00eb1128ba07/aws-rds?var-environment=888450439860) in Grafana. You can also see the full set of RDS metrics in the AWS console.
 
