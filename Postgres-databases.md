@@ -37,6 +37,10 @@ TODO: Document slow query logging
 
 ## Monitoring and alerting
 
+## RDS graphs
+
+These are available in the [AWS RDS dashboard](https://grafana.notify.tools/d/b54581ff-13e9-42d5-ac48-00eb1128ba07/aws-rds?var-environment=888450439860) in Grafana. You can also see the full set of RDS metrics in the AWS console.
+
 ### RDS Performance Insights
 
 We have enabled Performance Insights, which is a performance tuning and monitoring feature that helps you quickly assess the load on a database. It can show you why the bottlenecks on our database and the queries that may be causing them.
