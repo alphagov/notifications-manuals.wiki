@@ -1,10 +1,10 @@
 ## Two Eye (2i) process
 
-**The GDS cyber team will be alerted every time there is Production access, or Staging access in some cases.**
+**The GDS cyber team will be alerted every time there is Production access**
 
 All actions should be approved by a second team member to make sure they are genuine. See the [2i process](#triggering-the-2i-process) section below. Each approval counts for a _single_ action - if you need to e.g. SSH onto a machine multiple times, you will need to go through the process again.
 
-If Cyber get an alert, they'll check for a corresponding approval. If they can't see one, Cyber will contact us via Slack to make sure it's genuine. If the event is out of hours, they'll be woken up and then will in turn wake up Unboxed to check.
+If Cyber get an alert, they'll check for a corresponding approval. If they can't see one, Cyber will contact us via Slack to make sure it's genuine. If the event is out of hours, they'll be woken up and then will in turn wake up the person on Notify Pagerduty to check.
 
 If we need to add/remove alerting or tweak the configuration (for example, filter what apps alerts get fired on), we should email Gabriel Currie/Romina Ahmad from the Cyber Security team, and they'll look at the feasibility and schedule time to do the work on it.
 
