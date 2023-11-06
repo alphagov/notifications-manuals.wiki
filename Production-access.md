@@ -40,38 +40,7 @@ If it is an emergency and no other team member is around, for example out of hou
 
 ## Database access
 
-### Logging in
-
-Authentication is via your GOV.UK Platform as a Service (PaaS) account. Log in by running this command:
-
-```bash
-cf login -a api.cloud.service.gov.uk --sso -o govuk-notify -s preview
-```
-
-That command will give you access to the `preview` environment. Change to `staging` or `production` to access other environments.
-
-You should have single-sign-on set up on your PaaS account, so that you sign in via your digital.cabinet-office.gov.uk Google account.
-
-### Getting a PostgreSQL shell
-
-You will need the [pass-cf-conduit plugin](https://github.com/alphagov/paas-cf-conduit) to run the following.
-
-```bash
-cf conduit notify-db -c '{"read_only": true}' -- psql
-```
-
-This will give you a read-only shell, so you can’t accidentally delete or update data. You might want to make an alias in your `.bash_profile` for this.
-
-<details>
-<summary>Getting a shell with write access</summary>
-
-⚠️ You must pair with another developer before running this command on any environment.
-
-```bash
-cf conduit notify-db -- psql
-```
-
-</details>
+See https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases for information on how to connect
 
 ### Safety tips 
 
