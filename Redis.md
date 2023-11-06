@@ -1,4 +1,12 @@
-We run Redis using Amazon Elasticache. Redis is used predominantly as a caching layer.
+We run Redis using Amazon Elasticache.
+
+Redis is used predominantly as a caching layer. Our apps are able to query redis first for an item in the database, and only if it isn't there do they need to retrieve it from the database. If our apps do retrieve the item from the database, they will also add it to redis for future calls.
+
+Not everything in our database is stored in Redis. We store...
+
+We also use Redis for rate limting...
+
+You can purge data in Redis by...
 
 ## Configuration
 
