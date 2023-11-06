@@ -1,4 +1,4 @@
-We run Redis using Amazon Elasticache.
+We run Redis using Amazon Elasticache. Redis is used predominantly as a caching layer.
 
 ## Configuration
 
