@@ -76,5 +76,123 @@ We have enabled Performance Insights, which is a performance tuning and monitori
 We have warning and critical level alerting for CPU, memory and database connections. Warning level alerts will be sent via email. Critical alerts will set off Pagerduty.
 
 ## Backups
-...
+
+Notify backups are stored for *31 days*. All transaction logs are kept over this time, meaning that you can restore the database to any point in time between 31 days and 5 minutes ago.
+
+### Restoring a database
+
+To restore a database you need to create a new RDS instance from a snapshot. This can be done using the AWS console or via the terraform.
+
+To restore a database from the console you need to:
+
+1. Go to the RDS console
+2. Select the database you want to restore
+3. Click `Actions` -> `Restore to point in time`
+4. Select 'Latest restorable time' or the custom time you want to restore to
+5. Enter a new DB instance identifier
+6. Change Availability Zone to `No Preference`
+7. Review the rest of the settings to ensure they are the same as the original database
+8. Click `Restore DB Instance`
+
+To restore a database from terraform you need to:
+
+1. Go to the environment folder you want to restore. Open the `new-migration-resources.tf` file.
+2. Copy the module "rds" block and paste it just below.
+3. Add/Replace the following config to the new module
+
+```
+module "rds_restore" {
+  ...
+  db_identifier                = "notifydb-restore"
+  dedicated_kms_key            = false
+  external_kms_key             = module.rds.kms_id
+  apply_immediately            = true
+
+  restore_to_point_in_time = {
+    source_db_instance_identifier = "notifydb"
+    restore_time = "2023-10-02T10:00:00Z"
+  }
+}
+```
+
+Adjust the 'restore_time' to meet your needs. For the latest use `use_latest_restorable_time: true`.
+
+Ensure you allow access from the bastion by adjusting the allowed_services_sg_ids in the bastion module.
+
+```
+module "bastion" {
+  ...
+  allowed_services_sg_ids = [
+    ...
+    { "name" : "rds_restore", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+  ]
+}
+```
+
+
+4. Use the concourse pipelines or run terraform manually to deploy.
+
+### Get our applications to start using a restored database
+
+This step is optional and should only be used in the worst case, such as when there is serious data loss or corruption in the database. In most cases you should be able to use pg_dump to extract the data you need from the restored database to restore to the original database.
+
+Currently the application connects to the database via a CNAME. This means that we can change the CNAME to point to the new database and the application will automatically connect to the new database.
+
+However, be warned that changing the DNS will not disconnect any existing connections to the old database. You'll need to ensure that all connections to the old database are closed before switching over. This can be achieved by stopping the old database. If you choose to stop the application instead, you will need to wait for the DNS TTL before starting the application again.
+
+This can be updated via the aws console or via terraform.
+
+To update via the aws console:
+
+1. Go to the RDS console
+2. Select the database you want to move away from
+3. Click `Actions` follwed by `Stop temporaily` (This is to ensure no existing connections are open)
+4. Make a not of the database endpoint
+4. Go to the route53 console
+5. Select the hosted zone for the environment
+6. Select the `db` CNAME.
+7. Change the value to the new database endpoint
+8. The application will automatically connect to the new database, after the dns ttl has expired
+
+To update via terraform:
+
+1. Go to the environment folder you want to restore. Open the `new-migration-resources.tf` file.
+2. Update the module "rds_route53" and update the record to point to the new module.rds_restore.host. E.g.
+
+```
+module "rds_route53" {
+  ...
+  subdomain = "db"
+
+  records = [
+    { "name" : "notify", "host" : module.rds_restore.host, "weight" : 100 }
+  ]
+}
+```
+
+3. Update the output `security_group_ids` and refer to the new rds module. E.g.
+
+```
+output "security_group_ids" {
+  value = {
+    ...
+    "rds"                                     = module.rds_restore.db_security_group_id
+  }
+}
+```
+
+4. Run both the environment terraform and the application terraform, ideally via concourse.
+
+### Cleanup
+
+If you have made changes via the aws console. All changes will need to be imported into the terraform state. This can be done via tfmigrate or manually.
+
+### Deleting RDS instances
+
+To ensure our Disaster Recovery plan is effective, we have implemented a policy that restricts Admins from deleting RDS instances in the production account. This policy is in place to prevent accidental deletion of RDS instances by users, as well as to prevent compromised user accounts from deleting RDS instances. The policy is enforced at the top level AWS account, and you can find more information about it at the following link:
+
+https://github.com/alphagov/aws-billing-account/blob/master/account_terraform/service_control_policies.tf#L90
+
+If you need to delete an RDS instance, you will need to either have this service control policy removed to delete the RDS instance.
+
 
