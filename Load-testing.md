@@ -198,6 +198,8 @@ from (
 
 ## Rolling Back
 
+**🚨 Ensure all traffic has finished processing (including making sure any sender queues being empty) before rolling back! 🚨**
+
 ### Provider stubs
 
 Refer to the instructions for enabling the stubs, but use `cf unset-env` instead of `cf set-env`.
