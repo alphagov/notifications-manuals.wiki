@@ -492,13 +492,22 @@ Note that by default you'll be dropped in a `sh` shell, so usually your first co
 
 ## Query Redis
 
-This is just [a standard PaaS command](https://docs.cloud.service.gov.uk/deploying_services/redis/#install-and-configure-conduit):
+We don't offer a direct connection to Redis at the moment. Instead you need to SSH into the admin app and query it using it the redis python package.
 
 ```
-cf conduit notify-redis -- redis-cli
+cf ssh notify-admin
+/tmp/lifecycle/shell
+flask shell
 
-# example command to test connection
-keys *
+from app.extensions import redis_client
+```
+
+You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
+
+```
+redis_client.redis_store.keys("*")
+redis_client.redis_store.get("your-key-name")
+redis_client.redis_store.delete("your-key-name)
 ```
 
 ## Deal with Redis outages
