@@ -15,7 +15,7 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 - if you assume an admin role into the Deploy AWS account, for example:
   - `gds aws notify-deploy-admin -- terraform plan`
 - if you ssh into a production PaaS app, for example `cf ssh notify-api`
-- if you go into the production DB with a edit role, for example `gds aws notify-preview-admin -- db-connect.sh notifydb -- psql`
+- if you go into the production DB with a edit role, for example `gds aws notify-prod-admin -- db-connect.sh notifydb -- psql`
 - on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
   - `cf run-task`
   - `cf env`
