@@ -427,7 +427,7 @@ This is not our standard way to [access our database](https://github.com/alphago
 
 Run:
 
-```gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql```
+```gds aws notify-prod-admin -- db-connect.sh --role admin notifydb -- psql```
 
 ## Add new inbound SMS numbers
 
