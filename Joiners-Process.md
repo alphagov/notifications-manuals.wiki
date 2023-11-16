@@ -23,9 +23,23 @@ You can find a list of our google groups by searching for 'notify' on https://gr
 
 Some Google Groups are automatically accessible if the person belongs to the "notify" group. For example, [GOV.UK Notify Support (Zendesk)](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/gov-uk-notify-support) and [GOV.UK Notify DVLA](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/notify-dvla).
 
-## Slack channels
+## Slack
 
-Add the new joiner to Notify slack channels, and the x-gov slack channel.
+### User group
+
+The new joiner should be added to either the `@notify-features-team` or `@notify-infra-team`.
+
+On the left hand side of slack, go to "More" > "Your organisation" > "People" > "User groups". There you can search for the relevant group and add the new member.
+
+This should add them to a handful of key Notify slack channels automatically (team, incident, etc)
+
+### channels
+
+Invite the new joiner or ask them to join any slack channels they think are relevant. All notify channels are prefixed `#govuk-notify-...`
+
+### X-gov slack
+
+The new joiner should join the x-gov slack (https://ukgovernmentdigital.slack.com) and the x-gov #govuk-notify slack channel - https://ukgovernmentdigital.slack.com/archives/C0E1ADVPC
 
 They should also go to 'Edit profile' and set their display name in x-gov slack to be `Full name - GOV.UK Notify` to match all our other team members.
 
