@@ -1,8 +1,6 @@
-# Sentry
-
 We use Sentry to detect, triage and momnitor application errors. As part of the joining process, as a developer, you should be given access to our Sentry account: https://govuk-notify-gds.sentry.io/
 
-## PagerDuty alerts
+# PagerDuty alerts
 
 Some issues may be significant enough that we want to have PagerDuty report on them, which can in turn send a message to Slack or call a developer if the issue is severe enough.
 
