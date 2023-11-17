@@ -22,3 +22,5 @@ If you want a new issue to trigger a PagerDuty alert, then do the following:
   - IF: The issue is assigned to team <govuk-notify-pagerduty-x>
   - THEN: Send a notification to PagerDuty account GDS and service <appropriate pagerduty service>.
   - Set an appropriate name and assign the rule to the same sentry team.
+
+We should only need to set up the alert if we want to trigger PagerDuty from a new project (repo). If the alert already exists for the project, you should just be able to assign the issue to the appropriate `govuk-notify-pagerduty-x` team.
