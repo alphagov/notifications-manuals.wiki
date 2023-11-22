@@ -717,18 +717,6 @@ Head to the saved queries in Athena https://eu-west-1.console.aws.amazon.com/ath
 
 Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date in the query matches the start of this financial year, and click run to get the percentage of successful HTTP requests to Notify API.
 
-##### Old nginx logs
-
-Until we 100% migrate off of nginx we'll also need to gather stats from the cloudwatch logs insights. Go to logs insights, to saved queries on the right hand side, and select `nginx_notify_api_availability_stats`.
-
-Make sure you select the correct dates for the financial year to date, then run the query. When it finishes or times out after 15 minutes, you'll need to sum up all the values across all statuses, sum up the 499 and 5xx statuses, then add those to the results from the athena query for cloudfront logs, and re-calculate the percentage.
-
-NB: Once we've migrated off NGINX completely, we can grab the final 5xx and total counts and hard-code them in to the athena query to avoid repeating this step all year.
-
-```
-(1 - (nginx_sum_5xx_count + cloudfront_sum_5xx_count) / (nginx_total + cloudfront_total) ) * 100
-```
-
 #### Processing Performance
 
 For this we need to retrieve Y% of messages being sent within 10 seconds of request
