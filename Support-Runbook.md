@@ -232,7 +232,7 @@ You can use this query to find all the notifications still in created but should
 ```psql
 SELECT count(*)
  FROM notifications
-WHERE created_at <= '<SOME DATE YYYY-MM-DD> 16:30'
+WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
   AND notification_status = 'created'
   AND notification_type = 'letter';
 ```
