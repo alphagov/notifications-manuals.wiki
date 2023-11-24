@@ -12,10 +12,9 @@ This is a guide to the AWS accounts Notify uses and what they are for.
 
 ### Get access to Notify infra
 
-Add the new account to our infra repos:
+Add the new account to our infra repo:
 
 - https://github.com/alphagov/notifications-aws/pull/1398 - This PR doesn't add to Prod, SC clearance is needed for Prod access.
-- https://github.com/alphagov/notifications-broadcasts-infra/pull/108
 
 
 Get someone to apply the Terraform changes.
