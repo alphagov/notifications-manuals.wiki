@@ -7,7 +7,9 @@ https://trello.com/b/ANXKSnEI/make-a-copy-govuk-new-starter-board
 
 ## Create Trello ticket to track these tasks
 
-Make a trello 'joiners ticket' with a task list for each of the steps below so you don't forget anything and it's clear to the rest of the team what has been completed and what has not.
+Make a trello 'joiners ticket' from this template: https://trello.com/c/CGRUGe2B/575-onboarding-for-enter-name
+
+This is so you don't forget anything and it's clear to the rest of the team what has been completed and what has not.
 
 ## Security clearance
 
