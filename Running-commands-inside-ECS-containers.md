@@ -11,7 +11,7 @@ Sometimes it is necessary/desired to go into a running container for debugging p
 
 you can connect to your container by accessing the script:
 
-[ecsexec.sh](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecsexec.sh)
+[ecs-exec.sh](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecs-exec.sh)
 
 
 If you need to troubleshoot a container from within it
@@ -20,11 +20,11 @@ Run the script to connect directly to an ecs service container from your laptop.
 
 Requires the service name of the service you want to connect to (like api, antivirus, admin, etc)
 
-run the command gds aws $env -- ./ecsexec.sh being on the same path as the script
+run the command gds aws $env -- ./ecs-exec.sh being on the same path as the script
 
 #example:
 ```
-   gds aws notify-preview-admin -- ./ecsexec.sh 
+   gds aws notify-preview-admin -- ./ecs-exec.sh 
 ```
 Enter the service name, press Enter  and use you Yubikey.
 
