@@ -235,7 +235,9 @@ You should definitely run the task if:
 - the content of the letter sent is of high importance (ie. information the user needs to know as soon as possible) or time-based to a near date (ie. about an appointment in the next week)
 - you view the ticket early in the morning (Royal Mail can sometimes still deliver letters sent early enough along with the previous night's batch)
 
-It might not be worth running the task if the intent of the letter wouldn't be affected by a day's delay (ie. copies of documents sent for legal purposes or marketing letters).
+It might not be worth running the task if:
+- the intent of the letter wouldn't be affected by a day's delay (ie. copies of documents sent for legal purposes or marketing letters)
+- the impact to the service is low due to number of letters affected (ie. it's a large-volumne service sending a non-critical letter and only a few were still in created)
 
 You can use this query to find all the notifications still in created but should be in sending.
 ```psql
