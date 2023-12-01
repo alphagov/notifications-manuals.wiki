@@ -37,6 +37,8 @@ Clear the organisation cache from platform admin: https://www.notify.works/platf
 
 # Delete old preview functional test templates+folders
 
+SSH to `notify-api` in preview.
+
 ```python
 from app.models import Template, TemplateFolder
 from app import db
