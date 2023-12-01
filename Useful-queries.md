@@ -23,40 +23,6 @@ order by
     5 desc;
 ```
 
-# Delete old broadcast messages
-
-As part of our functional tests suite we create and send broadcasts messages on preview and check that they appear correctly in `/alerts`. The accumulation of such test broadcast messages can slow down our functional tests to the point they fail due to timeouts. 
-
-Use these queries to delete old broadcasts messages (notice the cache clearing in the end)
-
-```sql
-\set messages_to_keep '7 days'
-```
-
-```sql
-DELETE FROM broadcast_provider_message_number WHERE broadcast_provider_message_id IN (
-    SELECT id FROM broadcast_provider_message WHERE broadcast_event_id IN (
-        SELECT id FROM broadcast_event WHERE broadcast_message_id IN (
-            SELECT id FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep'
-        )
-    )
-);
-
-DELETE FROM broadcast_provider_message WHERE broadcast_event_id IN (
-    SELECT id FROM broadcast_event WHERE broadcast_message_id IN (
-        SELECT id FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep'
-    )
-);
-
-DELETE FROM broadcast_event WHERE broadcast_message_id IN (
-    SELECT id FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep'
-);
-
-DELETE FROM broadcast_message WHERE created_at < NOW() - INTERVAL :'messages_to_keep';
-```
-
-Clear the broadcast cache from platform admin: https://www.notify.works/platform-admin/clear-cache
-
 # Delete old preview functional test organisation users
 
 ```sql
@@ -68,6 +34,41 @@ delete from user_to_organisation uts using users u
 ```
 
 Clear the organisation cache from platform admin: https://www.notify.works/platform-admin/clear-cache
+
+# Delete old preview functional test templates+folders
+
+```python
+from app.models import Template, TemplateFolder
+from app import db
+
+for t in Template.query.filter_by(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name=='Untitled letter template', Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name.ilike('%sms with placeholders%'), Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name.ilike('%email with placeholders%'), Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name.ilike('%edit/delete%'), Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name.ilike('%test-parent-folder%'), Template.archived==False): t.archived = True
+for t in Template.query.filter(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name.ilike('%test-child-folder%'), Template.archived==False): t.archived = True
+for t in Template.query.filter(Template.service_id=='64f8dff2-913d-471f-8793-57b9087b6ef3', Template.name.ilike('%test-grandchild-folder%'), Template.archived==False): t.archived = True
+
+db.session.commit()
+db.session.begin()
+
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '64f8dff2-913d-471f-8793-57b9087b6ef3', TemplateFolder.name.ilike('test-grandchild-folder %')):
+    db.session.delete(tf)
+
+db.session.commit()
+db.session.begin()
+
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '64f8dff2-913d-471f-8793-57b9087b6ef3', TemplateFolder.name.ilike('test-child-folder %')):
+    db.session.delete(tf)
+
+db.session.commit()
+db.session.begin()
+
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '64f8dff2-913d-471f-8793-57b9087b6ef3', TemplateFolder.name.ilike('test-parent-folder %')):
+    db.session.delete(tf)
+
+db.session.commit()
+```
 
 
 # List of potential users to send satisfaction survey to 2022
