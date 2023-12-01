@@ -234,6 +234,7 @@ You should definitely run the task if:
 - it's Friday, so the delay users experience will be more than 1 day
 - the content of the letter sent is of high importance (ie. information the user needs to know as soon as possible) or time-based to a near date (ie. about an appointment in the next week)
 - you view the ticket early in the morning (Royal Mail can sometimes still deliver letters sent early enough along with the previous night's batch)
+- any of the letters have first-class postage
 
 It might not be worth running the task if:
 - the intent of the letter wouldn't be affected by a day's delay (ie. copies of documents sent for legal purposes or marketing letters)
