@@ -77,4 +77,4 @@ This is a non complete list of different severity incidents that might happen.
 
 ## Guidance and links
 
-- [How to manage technical incidents - GDS Way](https://gds-way.cloudapps.digital/standards/incident-management.html)
+- [How to manage technical incidents - GDS Way](https://gds-way.digital.cabinet-office.gov.uk/standards/incident-management.html)
