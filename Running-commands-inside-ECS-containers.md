@@ -20,7 +20,7 @@ Run the script to connect directly to an ecs service container from your laptop.
 
 Requires the service name of the service you want to connect to (like api, antivirus, admin, etc)
 
-run the command gds aws $env -- ./ecs-exec.sh being on the same path as the script
+In your terminal, go into notifications-aws repo, and into scripts/ecs-exec folder. From there, run the command gds aws $env -- ./ecs-exec.sh
 
 #example:
 ```
