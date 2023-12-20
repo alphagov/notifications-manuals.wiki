@@ -8,7 +8,7 @@ https://eu-west-1.console.aws.amazon.com/ecs/v2/clusters/notify/services?region=
 
 ## Connecting to a container in ECS
 
-You can connect to any container by cloning the notifications-aws repo, following the instructions in the [README](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/README.md#installation) and then running the [ecs-exec.sh](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/ecs-exec.sh) script.
+You can connect to any container by cloning the notifications-aws repo, following the instructions in the [README](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/README.md#installation) and then running the [ecs-exec.sh](https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec) script.
 
 ```
 gds-cli aws notify-preview-admin -- ecs-exec.sh
