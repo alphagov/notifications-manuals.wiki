@@ -41,6 +41,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Getting started](Getting-Started)
 * [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
 * [Client-side JavaScript](Client-side-JavaScript)
+* [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-testing)
 * [Logging](Logging)
