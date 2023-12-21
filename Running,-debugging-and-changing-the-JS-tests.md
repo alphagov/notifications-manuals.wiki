@@ -67,9 +67,11 @@ This is a quick version of this [guide to troubleshooting jest tests](https://je
 ## The structure of tests
 
 The basic structure of a JS test is:
-1. set up the environment the test needs to run by `require`ing helpers, setting globals and adding the HTML to the DOM your JS expects to find when it loads
-2. run your test
-3. tidy up
+1. mock or stub any parts of the browser environment the JS you're testing expects to be present, if not already in JSDOM or if you need to track calls to them
+2. add the HTML to the DOM that the JS you're testing expects to be in the page when it loads
+3. import any helpers used and set up any variables used globally
+4. run your test
+5. tidy up
 
 The following articles should help with the detail of that:
 - [how to organise your test file along with notes on scoping and order of execution](https://jestjs.io/docs/setup-teardown)
