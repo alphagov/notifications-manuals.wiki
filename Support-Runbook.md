@@ -180,13 +180,20 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
 
 2. Check if all the tasks to process files have been completed.
 
-    Search in kibana for "rs.txt", and make sure that there are equal amounts of the following three log lines
+    Search in kibana for "rs.txt", and make sure that there are equal amounts of the following 5 log lines
     ```
     Received file from DVLA: root/dispatch/<filename>-rs.txt
     update_letter_notifications_statuses has started for filename root/dispatch/<filename>-rs.txt
+    update_letter_notifications_statuses has finished for filename root/dispatch/<filename>-rs.txt
+    record_daily_sorted_counts has started for filename root/dispatch/<filename>-rs.txt
     record_daily_sorted_counts has finished for filename root/dispatch/<filename>-rs.txt
     ```
-    If there aren't, you'll need to re-run those tasks.
+
+    One way to tell is that if the number of log lines doesn't divide by 5, then we are missing something!
+
+    If we are missing a log line, you'll need to re-run those tasks.
+
+
 
     ```
     from app.celery.tasks import (
