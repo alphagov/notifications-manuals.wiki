@@ -26,7 +26,8 @@ The Lambda function reads the percentage value and refreshes it based on the int
 
 The percentage value is a float number between 0 and 100, where 0.1 represents 0.1% of the traffic. 
 
-Ensure your AWS Lambda function has the necessary permissions to read from the DynamoDB table. Troubleshooting 
+**Troubleshooting**
+Ensure your AWS Lambda function has the necessary permissions to read from the DynamoDB table.
 
 **Lambda Function Not Updating:**
 
