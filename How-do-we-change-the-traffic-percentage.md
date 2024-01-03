@@ -1,4 +1,4 @@
-Overview  
+# ## ### # Overview  
 The Lambda function checks the percentage value from the DynamoDB table and routes traffic accordingly. The Terraform scripts are used to set up the DynamoDB table and insert initial values.
 
 Initial Traffic Percentage Configuration:
