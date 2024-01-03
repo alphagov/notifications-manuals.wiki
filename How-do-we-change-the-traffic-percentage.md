@@ -12,9 +12,11 @@ Locate the aws_dynamodb_table_item resource named ecs_traffic_percentage in the 
 
 Update the item attribute, specifically the "Percentage" value. 
 Set it to the desired percentage (e.g., "0.5" for 0.5%). 
-Apply Changes with Terraform using concourse, you will need to run the notify-infra and also document-download-infra if you change these.
+Apply Changes with Terraform using concourse, you will need to run the notify-infra-pipeline.
 
-Terraform will update the DynamoDB item with the new percentage. Verify in AWS Console:
+Terraform will update the DynamoDB item with the new percentage. 
+
+Verify in AWS Console:
 
 Optionally, verify the update in the AWS DynamoDB console under the specified table. 
 
