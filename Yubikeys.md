@@ -95,13 +95,12 @@ We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Account
 ### Notify access
 
 1. Tell the team as soon as possible.
-2. Arrange a video call with the developer on support to confirm your identity.
-3. Developer on support will need to downgrade your Notify account from platform admin to regular user, and change your auth type to SMS.
-4. Get a new yubikey.
-5. Once you have your new yubikey, ask the developer on support to make you a platform admin again.
-6. Log in to Notify, set up your new key, revoke your old key and log out.
-7. Developer on support will need to set your auth type to webauthn.
-8. Log in to Notify using webauthn to check it all works correctly.
+1. Arrange a video call with the developer on support to confirm your identity.
+1. Developer on support will need to downgrade your Notify account from platform admin to regular user and remove the yubikey from your account (TODO: how best to remove yubikey? write query here once we've done this once).
+1. Get a new yubikey.
+1. Once you have your new yubikey, log in to Notify, set up your new key, revoke your old key and log out.
+1. Log in to Notify using webauthn to check it all works correctly.
+1. Ask the developer on support to log on to the database and make you a platform admin again.
 
 ### Other accounts
 
