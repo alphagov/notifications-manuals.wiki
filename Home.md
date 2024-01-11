@@ -60,9 +60,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Yubikeys](Yubikeys)
 * [GPG Keys](GPG-Keys)
 
-## Emergency alerts
-* [Emergency alerts support runbooks](Emergency-alerts-support-runbooks)
-
 ## Team
 
 * [Notify Team Calendar](Notify-Team-Calendar)
