@@ -1,5 +1,3 @@
-# Load tests (WIP ECS version)
-
 We primarily use gatling to run our performance tests. We have a repo here: https://github.com/alphagov/notifications-performance-tests.
 
 Normally, we run load tests on staging, from an EC2 instance (so that we know rates aren't limited by local laptop CPU/Memory/Network constraints) using live API keys. We sometimes send real messages, and sometimes we use provider stubs so that we don't have to pay or worry about deliverability stats.
