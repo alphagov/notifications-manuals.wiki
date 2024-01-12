@@ -27,16 +27,14 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 ### Triggering the 2i process
 
 1. Before you do the action, go to the #cyber-security-notifications channel in Slack.
-2. Click on the 'Shortcuts' button which looks like a blue owl
-![image](https://github.com/alphagov/notifications-manuals/assets/6034131/4cb0fe87-c911-403f-b969-45572edaaa93)
-, next to the message box.
-3. Click 'Action Notification'.
-4. Write a brief sentence for what are you doing:
+1. Click on the 'Workflows' folder at the top, and select 'Action Notification'
+1. Click 'Action Notification'.
+1. Write a brief sentence for what are you doing:
    - **Connecting to Notify DB with write access** e.g. to update a record.
-   - **SSHing onto <exact app name>** e.g. to run a manual task.
-   - **Assume Admin role in Notify / Broadcasts AWS** e.g. to run Terraform.
-5. Pick another team member to confirm the action is not unexpected.
-6. Once the the team member has confirmed your action, then do it!
+   - **SSHing onto <exact app name> on notify production paas space** e.g. to run a manual task.
+   - **Assume Admin role in Notify AWS** e.g. to run Terraform.
+1. Pick another team member to confirm the action is not unexpected.
+1. Once the the team member has confirmed your action you will get a notification from slackbot, then you can do the thing!
 
 If it is an emergency and no other team member is around, for example out of hours, then you should still do the above, picking someone and then doing the action even if they aren't able to approve. If ongoing access is required for an **incident**, ask for the approval to be "pinned" for up to a few hours in #cyber-security-help.
 
