@@ -593,7 +593,7 @@ order by 1;
 Data for this query was taken from https://github.com/datasets/country-codes/blob/master/data/country-codes.csv
 and then manually edited into https://docs.google.com/spreadsheets/d/1kAVLoFbnxDJOkg2YsaJeKCMm0rjAA4YLnfLFaz1dIwA/edit#gid=1095522260 to give just the data needed to generate the query.
 
-# For an organisation, show % delivery for SMS, by day for the previous month, by buckets
+# For an organisation, show % delivery times for SMS, by day for the previous month, by buckets
 
 Should be easily adaptable to run for a specific service, for a different notification type, or for different buckets.
 
