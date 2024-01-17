@@ -119,7 +119,7 @@ You may want to do this for them on Preview and Staging as well.
 
 ## Dockerhub
 
-If developers want to run Docker Desktop locally they need a Dockerhub account. We should give their dockerhub handle to Lee Porte who will add it to the GDS Dockerhub organisation.
+If developers want to run Docker Desktop locally they need a Dockerhub account. They will need adding to the GDS dockerhub organisation by David.
 
 Developers can either use their personal dockerhub account or they can set up a new one (suggested name is firstnamelastnamegds).
 
