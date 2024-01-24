@@ -58,7 +58,10 @@ npx jest --config tests/javascripts/jest.config.js tests/javascripts/errorBanner
 
 Because the tests run in a NodeJS process, you can use the NodeJS debugger to debug your tests, and the code they test, in Chrome devtools by following these steps:
 1. insert a `debugger;` statement in your code where you want a breakpoint
-2. run `node --inspect-brk node_modules/.bin/jest --runInBand --config tests/javascripts/[name of test with breakpoint in]`
+2. run 
+```bash
+node --inspect-brk node_modules/.bin/jest --runInBand --config tests/javascripts/jest.config.js tests/javascripts/[name of test with breakpoint in]
+```
 3. go to `chrome://inspect` in Chrome and click on the 'inspect' link below the path to open a new devtools window for debugging
 4. the debugger will stop at the first line of the Jest CLI script so press the 'play' button to advance to your first breakpoint
 
