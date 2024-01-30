@@ -56,6 +56,11 @@ Please note as of today you also are required to deploy all the applications aga
 
 https://concourse.notify.tools/teams/notify/pipelines/api/jobs/deploy-api-staging
 
+You will also need to deploy the latest stubs by running (You do not need to run these as part of the backout):
+
+https://concourse.notify.tools/teams/notify/pipelines/email-provider-stub/jobs/deploy-email-provider-stub-staging
+https://concourse.notify.tools/teams/notify/pipelines/sms-provider-stub/jobs/deploy-sms-provider-stub-staging
+
 #### Verify the stubs are working
 
 Consider sending some manual notifications after these stubs are enabled and make sure that they are receiving calls from Notify (i.e. there isn't a misconfiguration that is causing notifications to be sent to the real providers). This can be done manually through the Notify web interface and tailing the provider logs through the aws console.
