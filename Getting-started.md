@@ -3,6 +3,9 @@ Notify has been around since 2015 and has [quite a few repos](https://github.com
 - 👉 Take a look at the [architecture of Notify](https://github.com/alphagov/notifications-manuals/wiki/Architecture-diagrams).
 - 👉 Read a few of the past blogs, like [the first one](https://gds.blog.gov.uk/2015/08/26/gov-wheres-my-stuff/) and [more recent ones](https://gds.blog.gov.uk/category/gov-uk-notify/).
 - 👉 Try sending an email / SMS with [the preview site](https://www.notify.works/).
+- 👉 Watch a video of [how a text message is sent](https://drive.google.com/file/d/1DPhn5S7zuSb_rwnoxGNiRmV2_HuZ7ybx/view)
+
+
 
 # Development environment
 
