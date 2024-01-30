@@ -46,9 +46,9 @@ Suggested apps / workers to deploy with stubs turned on:
 - `notify-delivery-worker-retry-tasks`
 
 Update the following feature flag in the terraform tfvars file:
-```
+
 [stubs_enabled          = true](https://github.com/alphagov/notifications-aws/blob/d6ae58a5d62ae0709b1b44498e91d2af86d9039f/terraform/notify-apps/tfvars/staging.tfvars#L250C26-L250C31)
-```
+
 
 and deploy the terraform.
 
