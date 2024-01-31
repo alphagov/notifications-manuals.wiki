@@ -1,7 +1,7 @@
-Core support hours are from 10am to 5pm.
+Our working days are Monday to Friday, 9:30am to 5:30pm, excluding bank holidays.
 
-- It's OK if you start / leave a bit earlier or later. 
-- You're not expected to be there 100% of the time  e.g. you should have lunch!
+- It's OK if you start or leave a bit earlier or later. 
+- You're not expected to be there 100% of the time – you should stop for lunch!
 - Find someone to step in if you're going to be away for a while.
 
 ## At the start of the day
