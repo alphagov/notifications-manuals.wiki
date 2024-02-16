@@ -256,9 +256,10 @@ WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
   AND notification_type = 'letter';
 ```
 
-To send the letters, [connect to ECS](https://github.com/alphagov/notifications-manuals/wiki/Running-commands-inside-ECS-containers#connecting-to-a-container-in-ecs), and go into `api-worker-periodic` container. Then:
+To send the letters:
 
 ```bash
+cf ssh notify-delivery-worker-periodic
 #source environment
 /tmp/lifecycle/shell # source the environment
 flask shell
