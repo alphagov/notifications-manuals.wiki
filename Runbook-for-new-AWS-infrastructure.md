@@ -3,7 +3,7 @@
 * [Running commands inside ECS containers](Running-commands-inside-ECS-containers)
 * [Connecting to redis](Connecting-to-REDIS)
 
-### Query ECS logs in Logit
+## Query CloudWatch ECS logs in Logit
 
 1. Log into Logit and click the open to open a saved search
 2. Open "Application Log Queries"
