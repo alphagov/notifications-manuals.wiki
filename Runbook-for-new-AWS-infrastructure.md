@@ -3,7 +3,23 @@
 * [Running commands inside ECS containers](Running-commands-inside-ECS-containers)
 * [Connecting to redis](Connecting-to-REDIS)
 
-## Query ECS logs
+### Query ECS logs in Logit
+
+1. Log into Logit and click the open to open a saved search
+2. Open "Application Log Queries"
+3. Enable the filter "aws_tags exists" by clicking on the tick (the filter will turn blue)
+
+You will be able to see all the logs from applications running in ECS.
+
+## CloudFront Logs in Logit.
+
+We now have cloudfront logs in Logit and there is a nice Dashboard for you to look at.
+
+https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/goto/8e0aeebe93e573111c873f9f5c9fd15b
+
+To Search for ClodFront logs click open in the discover Tab and select "CloudFront Logs" in the saved searches
+
+## Query ECS logs in Cloudwatch
 
 ### See all error logs across all ECS apps
 
