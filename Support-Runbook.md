@@ -41,6 +41,7 @@
 * [Rerun a task in production](#rerun-a-task-in-production)
 * [Add new inbound SMS numbers](#add-new-inbound-sms-numbers)
 * [Update provider priority](#update-provider-priority)
+* [MMG and Firetext Staging Limits](#mmg-and-firetext-staging-limits)
 * [Rotate all yearly credentials](#rotate-all-yearly-credentials)
 * [Search events table](#search-events-table)
 * [Retry: inbound_sms/callback has retried the max number of times for service](#retry-inbound_smscallback-has-retried-the-max-number-of-times-for-service)
@@ -708,6 +709,17 @@ delete from service_sms_senders where id = 'service_sms_senders_id from query 1'
 
 You will need to clear the service cache in order to see the permission update on the front end. 
 Notice the only difference in the queries is to mark the inbound number as inactive. 
+
+## MMG and Firetext Staging Limits
+
+We have sms limits in place in Staging currently set to 5000 sms messages per month each. This limit is in place to prevent accidentally spending large amounts of money while performing load tests.
+
+If we do hit this limit we should get the following errors:
+
+- MMG: Error 208
+- Firetext: 7: Insufficient credit
+
+Unfortunately, as of the time of writing, there is currently no way to increase these limits via the website. A support request must be made.
 
 ## Rotate all yearly credentials
 
