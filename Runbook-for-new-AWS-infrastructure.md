@@ -17,7 +17,7 @@ We now have cloudfront logs in Logit and there is a nice Dashboard for you to lo
 
 https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/goto/8e0aeebe93e573111c873f9f5c9fd15b
 
-To Search for ClodFront logs click open in the discover Tab and select "CloudFront Logs" in the saved searches
+To Search for CloudFront logs click open in the discover Tab and select "CloudFront Logs" in the saved searches
 
 ## Query ECS logs in Cloudwatch
 
