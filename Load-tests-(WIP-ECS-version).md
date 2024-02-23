@@ -4,67 +4,55 @@ Normally, we run load tests on staging, from an EC2 instance (so that we know ra
 
 ## Making Staging read for load tests
 
-Normally for load tests, we make Staging look as close to live as possible. If you're only doing a low volume test - say 100 requests per second - you don't need to do everything below, except switching to use stubs for email and SMS.
+Normally for load tests, we make Staging look as close to live as possible. If you're only doing a low volume test - say 100 requests per second - you don't need to enable everything other than switching to use stubs for email and SMS.
 
-For high volume load tests - 800+ requests per second - you will need to do *all* of the following.
+For high volume load tests - 800+ requests per second - you will need to enable all options.
 
-### Scale down Sentry tracing
+### Pause active staging pipelines
 
-We sometimes have Sentry request tracing enabled in Staging to inspect the performance of endpoints. This can often be set to trace 100% of all requests. If we leave this enabled when running a load test we will be at risk of using up a lot of our monthly allowances. Consider disabling Sentry error reporting/request tracing during the load test.
+From [notifications-aws](https://github.com/alphagov/notifications-aws) run:
 
-Update the following feature flag in the terraform tfvars file:
+```
+make load-pause-pipelines
+```
 
-[sentry_traces_disabled = true](https://github.com/alphagov/notifications-aws/blob/d6ae58a5d62ae0709b1b44498e91d2af86d9039f/terraform/notify-apps/tfvars/staging.tfvars#L251)
+Ensure you wait for any running pipelines to finish. You can run:
 
-and deploy the terraform.
+```
+make load-check-pipelines
+```
 
-Please note as of today you also are required to deploy all the applications again once this terraform has been deployed. Kick off the staging concourse jobs again:
+### Convert the environment for load testing
 
-https://concourse.notify.tools/teams/notify/pipelines/admin/jobs/deploy-admin-staging
-https://concourse.notify.tools/teams/notify/pipelines/api/jobs/deploy-api-staging
-https://concourse.notify.tools/teams/notify/pipelines/document-download-api/jobs/deploy-document-download-api-staging
-https://concourse.notify.tools/teams/notify/pipelines/document-download-frontend/jobs/deploy-document-download-frontend-staging
+From [notifications-aws](https://github.com/alphagov/notifications-aws):
 
-https://concourse.notify.tools/teams/notify/pipelines/template-preview/jobs/deploy-template-preview-staging
+- Ensure you github repo is up-to-date and on the `main` branch.
+- Check there are no pending changes to staging lingering in your workspace.
 
+```
+cd terraform/notify-apps
+gds aws notify-staging-admin -- make staging plan
+```
+The plan should be empty.
 
-### Autoscaling apps
+- Apply load testing profiles to tfvars for staging
 
-TBD - We need to see if autoscaling settings in staging can be set in such a way that test ramps will be enough to autoscale it to a large number.
+```
+cd terraform/notify-apps
+gds aws notify-staging-admin -- make staging profile-load apply
+```
 
-### Provider stubs
+profile-load includes all the following options:
 
-We have two stubs:
+- (profile-prod-like)[https://github.com/alphagov/notifications-aws/blob/main/terraform/tfvars/profiles/prod-scaling.tfvars]: Changes scaling options to be more production like.
+- (profile-sentry-disable)[https://github.com/alphagov/notifications-aws/blob/main/terraform/tfvars/profiles/disable-sentry.tfvars]: Disables sentry. Ensures we don't use all our staging sentry budget while load testing.
+- (profile-enable-stubs)[https://github.com/alphagov/notifications-aws/blob/main/terraform/tfvars/profiles/enable-stubs.tfvars]: Enables stubs for ses and sms messages.
 
-* https://github.com/alphagov/notifications-sms-provider-stub
-* https://github.com/alphagov/notifications-email-provider-stub
-
-Both stubs also simulate delivery receipts, so functional tests will continue to pass once you switch API to use them. You don't need to switch every API app / worker to use stubs - in particular, keep `notify-delivery-worker-internal` sending for real so people can login!
-
-Suggested apps / workers to deploy with stubs turned on:
-
-- `notify-delivery-worker-sender`
-- `notify-delivery-worker-retry-tasks`
-
-Update the following feature flag in the terraform tfvars file:
-
-[stubs_enabled          = true](https://github.com/alphagov/notifications-aws/blob/d6ae58a5d62ae0709b1b44498e91d2af86d9039f/terraform/notify-apps/tfvars/staging.tfvars#L250C26-L250C31)
-
-
-and deploy the terraform.
-
-Please note as of today you also are required to deploy all the applications again once this terraform has been deployed. Kick off the staging concourse jobs again:
-
-https://concourse.notify.tools/teams/notify/pipelines/api/jobs/deploy-api-staging
-
-You will also need to deploy the latest stubs by running (You do not need to run these as part of the backout):
-
-https://concourse.notify.tools/teams/notify/pipelines/email-provider-stub/jobs/deploy-email-provider-stub-staging
-https://concourse.notify.tools/teams/notify/pipelines/sms-provider-stub/jobs/deploy-sms-provider-stub-staging
+These can be applied in individually if you don't want to do everything (i.e. low load test). You should certainly do enable stubs for any kind of volume.
 
 #### Verify the stubs are working
 
-Consider sending some manual notifications after these stubs are enabled and make sure that they are receiving calls from Notify (i.e. there isn't a misconfiguration that is causing notifications to be sent to the real providers). This can be done manually through the Notify web interface and tailing the provider logs through the aws console.
+Consider sending some manual notifications after these stubs are enabled and make sure that they are receiving calls from Notify (i.e. there isn't a misconfiguration that is causing notifications to be sent to the real providers). This can be done manually through the Notify web interface and tailing the provider logs through the aws console. You could also run a short test of 1 rps for 60 seconds.
 
 ### Disable AWS WAF/Shield DDoS mitigation
 
@@ -141,17 +129,19 @@ from (
 
 ## Rolling Back
 
-**🚨 Ensure all traffic has finished processing (including making sure any sender queues being empty) before rolling back! 🚨**
+**🚨 Ensure all traffic has finished processing (including making sure any sender queues are empty) before rolling back! If you skip this you can end up costing us lots of money and hitting our sms limits. 🚨**
 
-### Provider stubs
+Check SQS depths in the aws console to ensure they are all 0. 
 
-WARNING! Check the sqs queues are empty and everything is processed before reverting the stubs. Even though the gatling tests have finished,  messages could be backed up on the queue and will go out to the live services if you back out too soon.
+Manually unpause [the notify infra pipeline for staging](https://concourse.notify.tools/teams/notify/pipelines/notify-infra/jobs/run-terraform-staging). Start a new deployment with the "re-run with same inputs" of the last build.
 
-Refer to the instructions for `Provider stubs`. Change `stubs_enabled          = true` to `stubs_enabled          = false`
+### Unpause the rest of the pipelines
 
-### Sentry 
+From [notifications-aws](https://github.com/alphagov/notifications-aws) run:
 
-Refer to the instructions for 'Scale down Sentry tracing'. Change `sentry_traces_disabled = true` to `sentry_traces_disabled = false`
+```
+make load-unpause-pipelines
+```
 
 ### Re-enable AWS WAF/Shield DDoS Mitigation
 
