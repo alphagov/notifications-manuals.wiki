@@ -1,3 +1,33 @@
+
+# Users with manage service permission (for at least one trial or live service) who have logged in at least twice in the last year
+
+```sql
+WITH users_with_permission AS (
+     SELECT DISTINCT u.id, u.name, u.email_address
+     FROM users u
+     JOIN permissions p on u.id = p.user_id AND p.permission = 'manage_settings'
+     JOIN services s on s.id = p.service_id
+     WHERE u.state = 'active'
+     AND s.active IS true
+ ),
+ recent_logins AS (
+     SELECT (data ->> 'user_id')::uuid AS id, count(*)
+     FROM events
+     WHERE
+         event_type = 'sucessful_login'
+         AND created_at > (now() - interval '12 months')::date
+     GROUP BY 1
+     HAVING count(*) >= 2
+ ),
+ eligible_users AS (
+     SELECT uwp.*
+     FROM users_with_permission uwp
+     JOIN recent_logins rl ON uwp.id = rl.id
+ )
+ SELECT * from eligible_users
+```
+
+
 # Find services sending emails without a reply to email address
 
 ```sql
