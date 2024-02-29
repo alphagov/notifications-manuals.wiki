@@ -2,7 +2,7 @@
 
 So you don't get called by Pagerduty when you are on holiday
 
-Go to the GOV.UK Notify - P1 outages escalation policy in Pagerduty.
+Just before you go away, go to the GOV.UK Notify - P1 outages escalation policy in Pagerduty.
 
 https://governmentdigitalservice.pagerduty.com/escalation_policies
 
