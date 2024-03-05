@@ -36,6 +36,12 @@ When testing changes to the email template, it is important to be aware of all t
 |Branding banner|logo without text|org_banner|section with `if brand_banner` shows, `brand_alt_text will be set|
 |Branding banner|logo with text|org_banner|section with `if brand_banner` shows, `brand_text will be set|
 
+### Previewing the current branding
+
+You can view the email template (with the current branding) at the `/_email` endpoint. So on production this would be:
+
+https://www.notifications.service.gov.uk/_email
+
 ## Accessibility hacks
 
 The following hacks have been added to make the template work with assistive technologies.
