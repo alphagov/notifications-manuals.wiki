@@ -52,6 +52,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Pagerduty](Pagerduty)
 * [Rotating secrets](Rotating-secrets)
+* [Sending Emails with queries](Sending-Emails)
 
 ## Joiners and leavers
 
