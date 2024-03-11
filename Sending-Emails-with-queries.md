@@ -2,8 +2,14 @@ In order to send emails to subsets of our users, developers have to run queries 
 
 
 ## Queries used for sending price change emails
+Some of these queries use a temporary allowance table. This should be populated with the new allowance values like the following.
+
+```CREATE TEMP TABLE allowance (organisation_type  varchar, allowance INT);
+INSERT INTO allowance VALUES ('central', 30000), ('nhs_central', 30000), ('local', 10000), ('nhs_local', 10000), ('emergency_service', 10000), ('other', 5000), ('school_or_college', 5000);
+```
+
 ```\copy (
-    WITH users_with_permission AS
+WITH users_with_permission AS
 (
        SELECT users.id,
               users.NAME,
