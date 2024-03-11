@@ -2,7 +2,7 @@ In order to send emails to subsets of our users, developers have to run queries 
 
 
 ## Queries used for sending price change emails
-`\copy (
+```\copy (
     WITH users_with_permission AS
 (
        SELECT users.id,
@@ -40,7 +40,7 @@ eligible_users AS
 SELECT *
 FROM   eligible_users
 ) to '/Users/pea.tyczynska/Downloads/gp_surgeries.csv' delimiter ',' csv header;
-`
+```
 
 `\copy (
 WITH users_with_permission AS (
