@@ -42,7 +42,7 @@ FROM   eligible_users
 ) to '/Users/pea.tyczynska/Downloads/gp_surgeries.csv' delimiter ',' csv header;
 ```
 
-`\copy (
+```\copy (
 WITH users_with_permission AS (
      SELECT u.id, u.name, u.email_address, s.id as service_id, s.name as service_name
      FROM users u
@@ -72,9 +72,9 @@ WITH users_with_permission AS (
  )
  SELECT * from eligible_users
 ) to '/Users/pea.tyczynska/Downloads/multiple_types.csv' delimiter ',' csv header;
-`
+```
 
-`\copy (
+```\copy (
 WITH users_with_permission AS (
      SELECT DISTINCT u.id, u.name, u.email_address
      FROM users u
@@ -105,9 +105,9 @@ WITH users_with_permission AS (
 ) to '/Users/pea.tyczynska/Downloads/trial_mode.csv' delimiter ',' csv header;
 
 
-`
+```
 
-`\copy (
+```\copy (
 WITH users_with_permission AS (
      SELECT u.id, u.name, u.email_address, s.id as service_id, s.name as service_name
      FROM users u
@@ -154,8 +154,8 @@ WITH users_with_permission AS (
  SELECT * from eligible_users
 ) to '/Users/pea.tyczynska/Downloads/One_type_fewer_than_380k.csv' delimiter ',' csv header;
 
-`
-`
+```
+```
 \copy (
 WITH users_with_permission AS (
      SELECT u.id, u.name, u.email_address, s.id as service_id, s.name as service_name
@@ -200,9 +200,9 @@ WITH users_with_permission AS (
      uwp.id,uwp.email_address, uwp.name, uwosa.allowance
  )
  SELECT * from eligible_users
-) to '/Users/pea.tyczynska/Downloads/One_type_more_than_380k.csv' delimiter ',' csv header;`
+) to '/Users/pea.tyczynska/Downloads/One_type_more_than_380k.csv' delimiter ',' csv header;```
 
-`\copy (WITH users_from_organisation AS (
+```\copy (WITH users_from_organisation AS (
      SELECT DISTINCT u.id, u.name, u.email_address
      FROM users u
      JOIN user_to_organisation uto on u.id = uto.user_id
@@ -227,4 +227,4 @@ WITH users_with_permission AS (
  )
   SELECT * from eligible_users
 
-) to '/Users/will.pearson/Downloads/org_users_non_gp.csv' delimiter ',' csv header;`
+) to '/Users/will.pearson/Downloads/org_users_non_gp.csv' delimiter ',' csv header;```
