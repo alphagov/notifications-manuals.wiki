@@ -17,7 +17,6 @@
 * [FTP upload failed resend notifications in technical failure](#ftp-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
-* [Letter ack file does not contain all zip files sent](#letter-ack-file-does-not-contain-all-zip-files-sent)
 * [Find the name of the zip file for a given letter reference](#find-the-name-of-the-zip-file-for-a-given-letter-reference)
 
 
@@ -378,70 +377,6 @@ AND notification_type = 'letter'
 AND created_at BETWEEN '<start datetime>' AND '<end datetime>';;
 ```
 
-## Letter ack file does not contain all zip files sent
-
-We get this error if DVLA does not respond with acknowledgment files for every zip that we sent out the previous evening. The check runs at 11pm every evening. DVLA send these files automatically over to us - if the responses they send don't match the zip files we sent out they may have missed some of our letters despite the FTP succeeding.
-
-To check:
-
-```bash
-gds aws notify-prod -- aws s3 ls s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/ | awk '{print $4}' | sed -e 's/.ZIP.TXT//' | sort > zips
-
-gds aws notify-prod -- aws s3 ls s3://notifications.service.gov.uk-ftp/root/dispatch/NOTIFY.<DATE OF AFFECTED LETTERS (YYYY-MM-DD)> | awk '{print $4}' | sed -e 's/.ACK.TXT//' | sort > acks
-
-comm -3 acks zips
-```
-
-If this returns no differences then there's nothing more to do. Otherwise, [Email DVLA](https://github.com/alphagov/notifications-manuals/wiki/Provider-contact-details#dvla) with a list of the missing file prefixes (returned by the above command). If DVLA can't account for the missing ACK files, we'll need to resend the ZIPs.
-
-**Start by extracting references for all the affected letters.**
-
-```bash
-# run the three export commands returned by this
-eval $(gds aws notify-prod -e)
-
-# parse and concatenate all letters references
-comm -3 acks zips | xargs -I {} aws s3 cp s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/{}.ZIP.TXT - | jq '.[]' | cut -d '.' -f 2 > refs
-```
-
-**Set those letters to created in the database.**
-
-```sql
-update notifications set 
-  notification_status = 'created',
-  sent_by = null,
-  sent_at = null,
-  updated_at = now()
-where reference in (
-  <paste refs in here>
-);
-```
-
-Use `cat refs | pbcopy` to copy the whole file contents.
-
-**Send the letters again in new ZIP files**
-
-You can let the letters go out in the next evening's batch, or re-trigger the collate task to re-send them if we need to do so promptly.
-
-## Find the name of the zip file for a given letter reference
-
-If a group of notifications can't be found by DVLA, they may ask for the filenames of the zips they were sent in.
-
-```sh
-# download all the zips_sent confirmation files to local folder
-mkdir zips_sent_files
-gds aws notify-prod -- aws s3 cp "s3://production-letters-pdf/<SENDING DATE OF AFFECTED LETTER (YYYY-MM-DD)>/zips_sent/" zips_sent_files  --recursive
-
-# given a new-line separated list of references (no quotes, no header row):
-# -f: read patterns to find from file
-# -r: recursively search the zips_sent_files subdirectory
-# -l: --files-with-matches
-cat missing_references.txt | grep -f - -r -l zips_sent_files
-```
-That outputs the list of zip filenames that contained those references. You might want to get all the references out of those files to see if they match the missing ones - you can use some of the "Letter ack file does not contain all zips sent" command above to get those.
-```sh
-cat missing_references.txt | grep -f - -r -l zips_sent_files | xargs cat | jq '.[]' | cut -d '.' -f 2
-```
 
 ## Log into the DB as the admin/root postgres user
 
