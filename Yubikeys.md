@@ -29,7 +29,18 @@ You can use your YubiKey as your 2FA device for your Google Account.
 
 Visit your [Google account settings](https://myaccount.google.com/signinoptions/two-step-verification) to add your YubiKey as a Security Key.
 
-When you use your Google account to log in to the GDS VPN, when prompted you will need to choose 'Get a one-time security code' as the pop up does not support your Yubikey by default.
+Alternatively, you can use your touch ID on your laptop:
+
+- go to https://myaccount.google.com/signinoptions/passkeys
+- click “+ create a passkey”
+- click “create a passkey”
+- optional - you might need to allow chrome to access passkeys at this point
+- click “cancel” on the iCloud Keychain prompt
+- click “Your Chrome Profile” on the create a passkey prompt
+- click “continue”
+- touch your fingerprint when prompted
+
+When you use your Google account to log in to the GDS VPN, when prompted you will need to choose 'Get a one-time security code' as the pop up does not support your Yubikey or touch ID by default.
 
 <img width="386" alt="image" src="https://user-images.githubusercontent.com/7228605/170997100-bec21f15-e284-45c0-b887-318349d28514.png">
 
