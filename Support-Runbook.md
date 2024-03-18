@@ -30,6 +30,7 @@
 * [SSH into one of our EC2 instances](#ssh-into-one-of-our-ec2-instances)
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
+* [Manage SES email sender static IPs](#manage-ses-email-sender-static-ips)
 
 #### Document download
 * [429s on document-download-api](#429s-on-document-download-api)
@@ -492,6 +493,18 @@ For each failed deletion, you will need to figure out where the data for the key
 - `broadcast` keys will also only affect preview of broadcast messages.
 
 This runbook was written following a 5 second outage.
+
+## Manage SES email sender static IPs
+
+We send from a pool of static IPs in SES. This is so that we can more tightly. Each IP address can send up to x emails per second (how much?), so we have 25 IP addresses so that we can support a burst volume of up to x concurrent email sends. 
+
+If we need to increase this amount, we have to create a manual support ticket with AWS support. IP addresses take a while (how long?) to "warm up" (where they ramp up sending emails via them so that mailboxes dont view their sending patterns as suspicious), so we should try and do this in advance if possible.
+
+The IP addresses can be viewed here:
+
+> https://eu-west-1.console.aws.amazon.com/ses/home?region=eu-west-1#/dedicated-ips?tabId=standard-pools
+
+If the IP addresses are amended (either new ones added or old ones removed) we should contact Egress, who maintain CJSM (Criminal Justice Secure Mail). Ask in the team for the email address of who to contact for that.
 
 ## Fixing a service that can't validate reply-to email address
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
