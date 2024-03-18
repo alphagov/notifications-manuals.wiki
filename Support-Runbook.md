@@ -1,3 +1,5 @@
+# Table of contents
+
 #### Updating services/orgs
 * [Changing service rate limits](#changing-service-rate-limits)
 * [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
@@ -9,15 +11,11 @@
 
 #### Letters
 * [Upload returned letters](#upload-returned-letters)
-* [Find zip file names for a given list of references](#find-zip-file-names-for-a-given-list-of-references)
 * [Deal with letter manually printed by postal provider](#deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-letters-still-in-created)
-* [Deal with FTP Celery app not having sent the letters over to DVLA](#deal-with-ftp-celery-app-not-having-sent-the-letters-over-to-dvla)
-* [FTP upload failed resend notifications in technical failure](#ftp-upload-failed-resend-notifications-in-technical-failure)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
-* [Find the name of the zip file for a given letter reference](#find-the-name-of-the-zip-file-for-a-given-letter-reference)
 
 
 #### Requests for stats
@@ -25,9 +23,9 @@
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
 
-#### Infra related stuff (AWS, Redis, PaaS, etc)
+#### Infra related stuff (AWS, Redis, etc)
 * [Log into the DB as the admin/root postgres user](#log-into-the-db-as-the-adminroot-postgres-user)
-* [SSH into one of our EC2 instances](#ssh-into-one-of-our-ec2-instances)
+* [SSH into one of our ECS instances](#ssh-into-one-of-our-ecs-instances)
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
 * [Manage SES email sender static IPs](#manage-ses-email-sender-static-ips)
@@ -51,6 +49,8 @@
 * [Rotating local/tools DVLA API credentials](#rotating-localtools-dvla-api-credentials)
 * [Handle any security vulnerabilities and dependency updates](#handle-any-security-vulnerabilities-and-dependency-updates)
 
+----
+
 ## Handle any security vulnerabilities and dependency updates
 
 [this is not a daily support task *yet*, we need to clean up and prepare for it, so we start with a clean slate]
@@ -69,13 +69,6 @@ When you are on support, spend some time making sure that our dependencies are s
 3. If tests are passing and no obvious issues, merge and deploy the PR
 4. If you find some issues, if you have time, try to fix them, if you are busy, either ask the team for help or write up and prioritise a Pivotal ticket for that update.
 
-
-
-## Emergency Alerts runbook
-
-https://docs.google.com/document/d/1J99yOlfp4nQz6et0w5oJVqi-KywtIXkxrEIyq_g2XUs/edit
-
-Contains runbook plays for everything to do with emergency alerts. Private due to contact details in there.
 
 ## Changing service rate limits
 
@@ -99,11 +92,12 @@ It’s worth checking we’re still within our capacity:
 * SMS: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M).
 
 ## Rerun a task in production
-```
-cf ssh notify-delivery-worker-periodic
+```bash
+gds aws notify-preview-admin -- ecs-exec.sh
 /tmp/lifecycle/shell # source the environment
 flask shell
-
+```
+```python
 # then run the appropriate task, for example
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
@@ -125,37 +119,18 @@ Possible reasons for the failures include:
 
 You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service from your normal work email to explain the problem and suggest a next step. Send the email to at least two of the admins for the service in question.
 
-## Find zip file names for a given list of references
-
-Sometimes DVLA may ask us for the list of file names that a group of references were sent in. Here's how you can find them. This assumes you have a list of references (one per line, no quotes) in a file called references.txt
-
-```sh
-eval $(gds aws notify-prod -e)
-
-# download all files sent that day
-mkdir zips_sent
-aws s3 cp "s3://production-letters-pdf/<DATE OF AFFECTED LETTERS (YYYY-MM-DD)>/zips_sent/" zips_sent  --recursive
-
-# list the names of the files that contain those references 
-cat references.txt | grep -f - -r -l
-
-# to count the number of references in those files (ie: to see if the entire file has gone missing on DVLA's end or just partially)
-cat references.txt | grep -f - -r -l zips_sent | xargs cat | jq -c ".[]" | wc -l
-
-# you can search for the full filenames (without ".TXT") in kibana to see if we sent them okay
-open https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/goto/94c80613ce4a8a108bd80fb44cd68e48
-```
 
 ## Deal with letter manually printed by postal provider
+
 Sometimes we get an email from our postal provider to say they had to manually print a letter. This can be because they have included font small than 6pt for example. If they have manually printed the letter will will not get a delivery receipt for the letter.
 
-### Action
 Typically they attach the letter to the email, which means we can find the notification id from the db. 
-```
+
+```sql
 Select * from notifications where reference=?
 ```
 Then update the letter to delivered.
-```
+```sql
 UPDATE notifications
 SET notification_status = 'delivered', updated_at=now()
 where id = ?
@@ -169,7 +144,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
 
 1. Check if the receipts have arrived since the ticket was created. If they have, go to the last step 
 
-    ```psql
+    ```sql
     SELECT count(id),  date(sent_at) sent_at, notification_status
        FROM notifications
     WHERE notification_type = 'letter'
@@ -194,9 +169,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
 
     If we are missing a log line, you'll need to re-run those tasks.
 
-
-
-    ```
+    ```python
     from app.celery.tasks import (
         record_daily_sorted_counts,
         update_letter_notifications_statuses,
@@ -217,7 +190,7 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
 
     If DVLA are still having trouble identifying the letters that are still in sending then you could attach a CSV with a list of affected letters:
 
-   ```
+   ```sql
    SELECT service_id, postage, template_id, array_agg(reference) as references
    FROM notifications
    WHERE
@@ -234,22 +207,22 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
 
 ## Deal with Letters still in created
 We have an alert that runs at 07:00 every morning Monday to Fridays.
-There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider but typically it is usually a problem with sending the files via SFTP. In most cases I recommend re-running the `collate-letter-pdfs-to-be-sent` task. This will look for letters due to be sent and is safe to run the next morning.
+There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider. In most cases I recommend re-running the `collate-letter-pdfs-to-be-sent` task. This will look for letters due to be sent and is safe to run the next morning.
 
 It's worth checking the content of the letter and the service that sent it, to help decide.
 
-You should definitely run the task if:
+You should consider re-running the task if:
 - it's Friday, so the delay users experience will be more than 1 day
 - the content of the letter sent is of high importance (ie. information the user needs to know as soon as possible) or time-based to a near date (ie. about an appointment in the next week)
-- you view the ticket early in the morning (Royal Mail can sometimes still deliver letters sent early enough along with the previous night's batch)
+- you view the ticket early in the morning (DVLA can sometimes still print the letters early enough along with the previous night's batch)
 - any of the letters have first-class postage
 
 It might not be worth running the task if:
 - the intent of the letter wouldn't be affected by a day's delay (ie. copies of documents sent for legal purposes or marketing letters)
-- the impact to the service is low due to number of letters affected (ie. it's a large-volumne service sending a non-critical letter and only a few were still in created)
+- the impact to the service is low due to number of letters affected (ie. it's a large-volume service sending a non-critical letter and only a few were still in created)
 
 You can use this query to find all the notifications still in created but should be in sending.
-```psql
+```sql
 SELECT count(*)
  FROM notifications
 WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
@@ -260,11 +233,12 @@ WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
 To send the letters:
 
 ```bash
-cf ssh notify-delivery-worker-periodic
+gds aws notify-prod-admin -- ecs-exec.sh
 #source environment
 /tmp/lifecycle/shell # source the environment
 flask shell
-
+```
+```python
 from datetime import datetime
 from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 from notifications_utils.timezones import convert_bst_to_utc
@@ -275,41 +249,26 @@ print_run_deadline_utc = convert_bst_to_utc(datetime(<year>, <month>, <day>, 17,
 collate_letter_pdfs_to_be_sent.apply_async(kwargs={"print_run_deadline_utc_str": print_run_deadline_utc}, queue="periodic-tasks")
 ```
 
-Once the tasks on the ftp application are complete you can run the query again, the count should be zero. 
+## Deal with letters not having been sent to DVLA
 
-## Deal with FTP Celery app not having sent the letters over to DVLA
-
-The letter life cycle is complicated and has many moving parts. When there is an issue with sending the files to DVLA there are a few things to consider and the actions you take will depend on what state everything is in. Here we will talk about when the `notify-ftp` app stops consuming tasks from the `liveprocess-ftp-tasks` queue.
-
-If you've been alerted that DVLA has not received all the files or there is a corrupt file, do the following:
+The letter life cycle is complicated and has many moving parts. When there is an issue with sending the files to DVLA there are a few things to consider and the actions you take will depend on what state everything is in. If you've been alerted that DVLA has not received all the files:
 
 1. Assess what happened: 
-- it’s good to do that before we restart the app, because we might want to SSH onto the broken instance.
-- look for errors, you may find a connection error from the FTP app
-- are there old tasks on the `liveprocess-ftp-tasks` queue?
-- did `collate-letter-pdfs-to-be-sent` nightly task complete? You may want to look for `Calling task zip-and-send-letter-pdfs for` in the logs and see how many zip and send tasks have been created.
-
-2. If the collate task has run twice (for example after the weekend or we already re-run it for other reasons), purge the Celery queues responsible for letter sending - you don’t want to send duplicate letters by running the tasks twice.
-To do this:
-* Assume AWS admin role on production
-* Go to Console -> SQS -> liveprocess-ftp-tasks, and click the `Purge` button
-Here is the URL to get there: https://eu-west-1.console.aws.amazon.com/sqs/v2/home?region=eu-west-1#/queues/https%3A%2F%2Fsqs.eu-west-1.amazonaws.com%2F888450439860%2Fliveprocess-ftp-tasks
-
-3. Redeploy notify-ftp (through Concourse)
-4. Decide whether to resend letters or wait until the next day’s collate task. Questions to ask:
+* did the letter PDF get virus scanned/sanitised/generated in time? if the letter was created before 5:30, but the updated at was after 5:50, that could be the issue.
+* did the task try and send that letter via the https api but crash?
+2. Decide whether to resend letters or wait until the next day’s collate task. Questions to ask:
 * did 1st class letters got sent before the app failed?
 * What is the time of day?
 It is worth it to resend in the morning, but maybe not in the afternoon. Late in the afternoon it could even interfere with the regular task at 5:30PM
-5. See if letters were sent over successfully. You can do it by checking if those notification changed status from `created` to `sending`. You can use this query:
+3. See if letters were sent over successfully. You can do it by checking if those notification changed status from `created` to `sending`. You can use this query:
 
-```
+```sql
 SELECT count(id),  date(created_at) sent_at, notification_status
   FROM notifications
  WHERE notification_type = 'letter'
    AND key_type='normal'
 GROUP BY date(created_at), notification_status
 ORDER BY 2;
-
 ```
 
 ## Updating letters or other notifications to either technical-failure or permanent-failure
@@ -340,7 +299,7 @@ If the letter is still in `sending`, check with DVLA if they would send a delive
 
 2. **Now update the letter to `permanent-failure`**
 
-```psql
+```sql
 UPDATE notifications
    SET notification_status = 'permanent-failure', updated_at=now()
  WHERE id = 'id-of-letter';
@@ -393,15 +352,16 @@ We may run out of inbound numbers from time to time. If we do, we'll need to pro
 
 First, you'll need to go into the CSV and make sure all numbers are written `07xxxxxxxxx` rather than `447xxxxxxxxx` or any other variant.
 
-To upload them, make sure you're logged in to cloudfoundry and pointing at prod. Then run the following. (Note: The app chosen to ssh on to is not important as long as it is an API app, but reporting is chosen since it doesn't do any work during the day.)
+To upload them, run the following to ssh to an ECS instance and then run the following commands. (Note: The app chosen to ssh on to is not important as long as it is an API app, but reporting is chosen since it doesn't do any work during the day.)
 
 ```
-cat <FILENAME>.csv | cf ssh notify-delivery-worker-reporting -i 0 -c "cat > new_inbound_numbers.csv" # copy your local file to instance
+gds aws notify-prod-admin -- ecs-exec.sh
 
-cf ssh notify-delivery-worker-reporting -i 0
+# paste numbers into a local file
+vim ./new_inbound_numbers.csv
 
 /tmp/lifecycle/shell
-flask command insert-inbound-numbers -f /home/vcap/new_inbound_numbers.csv
+flask command insert-inbound-numbers -f ./new_inbound_numbers.csv
 ```
 
 You should then test the numbers are good by sending a message to them using the CSV (you'll need to add a `phone_number` header row) and this template:
@@ -420,49 +380,27 @@ If the provider is returning a 500 when we post we reduce this priority level. O
 
 Every five minutes there is a task that will reset the priority to the resting levels if the priorities have been updated because of an exception from the provider or been updated by a platform admin user. 
 
-## FTP upload failed resend notifications in technical failure
-If the FTP upload fails we will have a number of letters with a `technical-failure` status. In order to resend the letters we need to update the status to `created` and then re-run the `collate_letter_pdfs_to_be_sent` task.
+## SSH into one of our ECS instances
 
-Query
-```psql
-UPDATE notifications
-   SET notification_status = 'created', updated_at=now()
-WHERE notification_type = 'letter'
-AND notification_status = 'technical-failure'
-AND created_at > 'previous deadline';
+Follow installation instructions as found here: https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/README.md
+
+```bash
+gds aws notify-prod-admin -- ecs-exec.sh
 ```
-`previous deadline` is 17:30 BST 2 days ago, for instance if it's 2020-07-21 09:00 and you want to re-run yesterdays print run, then use 2020-07-19 16:30 (timestamp in UTC) as the `previous deadline`
-
-Re-run the task
-```
-cf ssh notify-api # any app will be ok
-/tmp/lifecycle/shell # source the environment
-flask shell
-from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
-collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
-```
-
-## SSH into one of our EC2 instances
-
-The easiest way to get a terminal on one of our EC2 instances is to login to the AWS console as an admin user by running `gds aws notify-preview-admin -l`, going to EC2 dashboard, choosing the instance you want and then clicking `connect` on the top right hand side of the screen. Make sure `Session manager` is selected and click "connect".
-
-Note that by default you'll be dropped in a `sh` shell, so usually your first command should be `sudo bash`.
+Note that you'll need to run a cyber security notification process if you're logging on to production
 
 ## Query Redis
 
 We don't offer a direct connection to Redis at the moment. Instead you need to SSH into the admin app and query it using it the redis python package.
 
-```
-cf ssh notify-admin
+```bash
+gds aws notify-prod-admin -- ecs-exec.sh
 /tmp/lifecycle/shell
 flask shell
-
-from app.extensions import redis_client
 ```
-
 You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
-
-```
+```python
+from app.extensions import redis_client
 redis_client.redis_store.keys("*")
 redis_client.redis_store.get("your-key-name")
 redis_client.redis_store.delete("your-key-name)
@@ -525,7 +463,7 @@ We, in rare cases, may want to unarchive a service.
 
 It's normally easier if the user can just create a new service. But they may need old template content, etc. The script is a little nuanced to ensure that templates that were archived during the process are restored, but not those that were manually deleted previously.
 
-You'll need to run a cyber notification, cf ssh on to a production notify-api instance, run the following script from a `flask shell`, and then clear the users, services and templates cache via the platform admin
+You'll need to run a cyber notification, ecs-exec on to a notify-api instance, run the following script from a `flask shell`, and then clear the users, services and templates cache via the platform admin
 
 ```python
 import datetime
@@ -619,7 +557,7 @@ Ask the user again to confirm that they actually want to do it and highlight the
 
 #### Queries to update the service to remove the ability to receive text messages and release the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
 
-```psql
+```sql
 
 select * from service_sms_senders where service_id= 'service_id';
 select * from inbound_numbers where service_id = 'service_id';
@@ -639,7 +577,7 @@ You will need to clear the service cache in order to see the permission update o
 
 #### Queries to update the service to remove the ability to receive text messages and archive the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
 
-```psql
+```sql
 
 select * from service_sms_senders where service_id= 'service_id';
 select * from inbound_numbers where service_id = 'service_id';
@@ -711,11 +649,11 @@ FROM ft_processing_time
 WHERE bst_date >= '<some date>';
 ```
 
-# Search events table
+## Search events table
 
 If a user questions why something happened, for instance why am I no longer on a service. You can search the events table using a query like below.
 
-```psql
+```sql
 select data, data ->> 'user_id' from events where event_type = 'remove_user_from_service' and data ->> 'user_id' = '7e230e3d-0f42-4594-9fd2-98cecd978058' order by created_at desc;
 ```
 
@@ -725,7 +663,7 @@ The data field in the events table is json, you can search the json for a specif
 
 Other than looking in the code for the events we save you can query for distinct event_types
 
-```psql
+```sql
 select distinct event_type from events;
           event_type           
 -------------------------------
@@ -749,7 +687,7 @@ If you need to update who signed an agreement for an organisation, you will have
 
 The query will look something like:
 
-```
+```sql
 UPDATE organisation 
 SET
 agreement_signed_at = now(),
@@ -758,7 +696,6 @@ agreement_signed_on_behalf_of_email_address = 'email@domain.gov.uk',
 agreement_signed_on_behalf_of_name = 'Name Surname',
 updated_at = now()
 WHERE id = 'that-organisation-uuid';
-
 ```
 
 ### Things to note:
@@ -863,7 +800,7 @@ To get data from our database in that format is a two step process.
 
 Firstly, get your data so that you have a new row for every service that a user belongs to, for example
 
-```
+```sql
 select users.email_address, services.name
 from users
 join user_to_service on users.id = user_to_service.user_id
@@ -896,7 +833,7 @@ We have a set of credentials for the DVLA API for letter printing that we use fo
 
 We will get an email from the DVLA API when the password is 2 weeks away from expiring. When that happens, a developer needs to open a local notify API shell and run:
 
-```
+```python
 from app import dvla_client
 dvla_client.rotate_password()
 dvla_client.rotate_api_key()
