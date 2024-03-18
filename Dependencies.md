@@ -40,21 +40,14 @@ Currently we do this as-and-when. We should prioritise dependencies with securit
 
 ## Security updates
 
-We have [a weekly job that audits Production Docker images for vulnerable packages](https://github.com/alphagov/notifications-aws/pull/1102):
+We have a weekly job that scans Production Docker images for vulnerable packages, [in this repo](https://github.com/alphagov/notifications-aws/tree/main/terraform/modules/ecr-scan)
 
-- Check the output in Concourse to see which packages have vulnerabilities. 
-- Make a PR to pin the packages to their patched versions in the Dockerfile.
+These images are stored in the [notify-deploy](https://eu-west-1.console.aws.amazon.com/ecr/private-registry/repositories?region=eu-west-1) account.
 
-Sometimes the package won't be listed in the Dockerfile, which means it's a sub-dependency:
+The resources were created to allow scan of images on the notify-deploy account.
 
-- Try running the master build job in Concourse to install the latest packages. If the scan is reporting OS-level vulnerabilities, you will probably need to build the base image and then the application image before re-running the vulnerability scan.
-  - antivirus:
-    - base: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-antivirus-base/
-    - application: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-antivirus-main/
-    - vulnerability scan: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/image-scan-antivirus-main/
-  - template-preview:
-    - base: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-template-preview-base/
-    - application: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/build-template-preview-main
-    - vulnerability scan: https://concourse.notify.tools/teams/notify/pipelines/apps/jobs/image-scan-template-preview-main/
-- If this doesn't work, you will need to investigate how the package was installed.
-  - e.g. you may need to bump a pinned package to get the latest sub-dependencies.
+An event bridge is scheduled to run once per week triggering the lambda function.
+
+The lambda function scans the ECR repository to list the repositories and it also finds the very latest image version pushed by date.
+
+After that if starts the scan on the images and if any CRITICAL vulnerability is found, it aggregates the results into a findings.txt file that will be sent to a SNS group at the end in the form of an email with the subject: **ECR SCAN-Critical Vulnerability Report**
