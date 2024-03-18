@@ -555,7 +555,8 @@ Ask the user again to confirm that they actually want to do it and highlight the
 > 
 > Please could you confirm that you'd like us to go ahead with turning off receiving text messages for your service?
 
-#### Queries to update the service to remove the ability to receive text messages and release the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
+### Query to remove the ability to receive text messages
+It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
 
 ```sql
 
@@ -566,26 +567,13 @@ select * from service_permissions where service_id= 'service_id';
 
 delete from service_permissions where service_id = 'service_id' and permission = 'inbound_sms';
 
+-- run one of the two following queries
+-- if we wish to release the number (if it has never been used)
 update inbound_numbers 
 set service_id = null, updated_at = now()
 where id = 'inbound_number_id_from query 2';
 
-delete from service_sms_senders where id = 'service_sms_senders_id from query 1';
-```
-
-You will need to clear the service cache in order to see the permission update on the front end. 
-
-#### Queries to update the service to remove the ability to receive text messages and archive the inbound number. It's always good to take a copy of the data before running update/delete statements, so I have included the selects here as well
-
-```sql
-
-select * from service_sms_senders where service_id= 'service_id';
-select * from inbound_numbers where service_id = 'service_id';
-
-select * from service_permissions where service_id= 'service_id';
-
-delete from service_permissions where service_id = 'service_id' and permission = 'inbound_sms';
-
+-- if we wish to archive the number instead (if it has been used before so we dont want new services receiving the prev service's messages)
 update inbound_numbers 
 set service_id = null, updated_at = now(), active = false
 where id = 'inbound_number_id_from query 2';
@@ -594,7 +582,7 @@ delete from service_sms_senders where id = 'service_sms_senders_id from query 1'
 ```
 
 You will need to clear the service cache in order to see the permission update on the front end. 
-Notice the only difference in the queries is to mark the inbound number as inactive. 
+
 
 ## MMG and Firetext Staging Limits
 
