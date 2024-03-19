@@ -23,3 +23,11 @@ Under its `Tasks` tab:
 Select the Task Definition revision used by the current ("Primary") deployment:
 
 <img width="1380" alt="Screenshot 2024-03-19 at 13 56 51s" src="https://github.com/alphagov/notifications-manuals/assets/807447/b36b786e-31ad-44df-944c-42b8b41a664b">
+
+We're going to edit the `image` reference of the app's container definition, for which you can see the existing value under the `JSON` tab:
+
+<img width="1353" alt="Screenshot 2024-03-19 at 13 58 00s" src="https://github.com/alphagov/notifications-manuals/assets/807447/8c7f5335-57c3-4138-b776-ca7df01a1297">
+
+From the `Create new revision` drop-down select `Create new revision with JSON`:
+
+<img width="1376" alt="Screenshot 2024-03-19 at 13 59 06s" src="https://github.com/alphagov/notifications-manuals/assets/807447/41ff8415-e829-4d24-9cfa-652e5813ef2f">
