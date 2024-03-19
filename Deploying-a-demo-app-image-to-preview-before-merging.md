@@ -31,3 +31,8 @@ We're going to edit the `image` reference of the app's container definition, for
 From the `Create new revision` drop-down select `Create new revision with JSON`:
 
 <img width="1376" alt="Screenshot 2024-03-19 at 13 59 06s" src="https://github.com/alphagov/notifications-manuals/assets/807447/41ff8415-e829-4d24-9cfa-652e5813ef2f">
+
+...
+
+<img width="851" alt="Screenshot 2024-03-19 at 14 00 05s" src="https://github.com/alphagov/notifications-manuals/assets/807447/da19799f-0a2f-48d2-9d34-fdc1ef649519">
+
