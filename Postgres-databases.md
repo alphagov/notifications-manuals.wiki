@@ -195,4 +195,6 @@ https://github.com/alphagov/aws-billing-account/blob/master/account_terraform/se
 
 If you need to delete an RDS instance, you will need to either have this service control policy removed to delete the RDS instance.
 
+## Upgrading our Postgres version
 
+...
