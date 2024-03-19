@@ -1,0 +1,18 @@
+This is a quick way to get extra confidence about a change before merging it.
+
+This process is currently a little awkward on ECS, and it will be until we have properly independent environments for development.
+
+Besides running the relevant tests, the concourse job performing pre-merge CI for a pull-request will also build and upload a "demo" image built for the docker "production" target. You need to find the sha256 of this image:
+
+<img width="1468" alt="Screenshot 2024-03-19 at 13 50 45s" src="https://github.com/alphagov/notifications-manuals/assets/807447/c98fa89e-e937-42df-b60e-14261c1341f3">
+
+It is pushed to a docker repo suffixed with `-demo`, under the `demo-production` tag (using unique tag names would give us an additional garbage collection problem to solve, and referencing images by sha256 is more precise anyway - they should stick around long enough to be used for testing).
+
+Before you start this, it's probably a good idea to warn people in an appropriate slack channel and pause the concourse job for that app's deployment to preview, to avoid having your deployment reverted before you're ready.
+
+<img width="644" alt="Screenshot 2024-03-19 at 16 27 14s" src="https://github.com/alphagov/notifications-manuals/assets/807447/c9912f11-99da-49e2-b695-0c737d52181b">
+
+In the aws console, find the ECS service you would like to replace the app image for:
+
+<img width="1362" alt="Screenshot 2024-03-19 at 13 55 12s" src="https://github.com/alphagov/notifications-manuals/assets/807447/48d691ac-b24e-44ef-a01b-141028ac772a">
+
