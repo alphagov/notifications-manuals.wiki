@@ -195,6 +195,13 @@ https://github.com/alphagov/aws-billing-account/blob/master/account_terraform/se
 
 If you need to delete an RDS instance, you will need to either have this service control policy removed to delete the RDS instance.
 
-## Upgrading our Postgres version
+## Upgrading our Postgres minor version
 
-...
+AWS will force us to upgrade our Postgres minor version occasionally. We've done this once before so you can use the following as a guide (but is OK to deviate as you see fit).
+
+1. Test the upgrade against our preview and staging databases. You will need to change the `auto_minor_version_upgrade` value from `false` to `true` and they will then upgrade at their next maintenance window. Ideally the staging one should be a test to give you a rough timing for how long the upgrade will take. Once these have happened you will need to change the `engine_version` for the preview and staging database to match the new Postgres version (otherwise Terraform will error when next run). You will also need to change `auto_minor_version_upgrade` back to `false`.
+2. If you are happy with the test, pick which week you want the upgrade to happen for production. It should be at least 2 weeks in the future so we can give our users at least 2 weeks notice. You should let the team know and anyone who is on support the night of the upgrade.
+2. Set up a scheduled maintenance on statuspage for the production upgrade. You should be able to copy the message from https://status.notifications.service.gov.uk/incidents/cw4c73pz8hd5. Automate as much of the scheduling as possible using statuspage so you don't need to manually update anything when the maintenance window starts. You should send notifications to announce the scheduled maintenance but the in progress and completed notifications are optional.
+3. A few days before the expected day of the production upgrade, you should change productions value for `auto_minor_version_upgrade` to be `true`. 
+4. Production will then upgrade automatically in our maintenance window.
+5. The next morning you should merge a pull request that changes the `engine_version` in our Terraform to match the new Postgres version and sets `auto_minor_version_upgrade` back to `false`.
