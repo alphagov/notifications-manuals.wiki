@@ -16,3 +16,10 @@ In the aws console, find the ECS service you would like to replace the app image
 
 <img width="1362" alt="Screenshot 2024-03-19 at 13 55 12s" src="https://github.com/alphagov/notifications-manuals/assets/807447/48d691ac-b24e-44ef-a01b-141028ac772a">
 
+Under its `Tasks` tab:
+
+<img width="1373" alt="Screenshot 2024-03-19 at 13 56 05s" src="https://github.com/alphagov/notifications-manuals/assets/807447/45160ae3-3cde-4a4c-9eb1-51e77dfc7a02">
+
+Select the Task Definition revision used by the current ("Primary") deployment:
+
+<img width="1380" alt="Screenshot 2024-03-19 at 13 56 51s" src="https://github.com/alphagov/notifications-manuals/assets/807447/b36b786e-31ad-44df-944c-42b8b41a664b">
