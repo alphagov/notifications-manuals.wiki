@@ -50,6 +50,6 @@ The rest of the settings for the service should carry over their correct values,
 
 <img width="1116" alt="Screenshot 2024-03-19 at 14 04 41s" src="https://github.com/alphagov/notifications-manuals/assets/807447/7eed3314-b390-408c-89a1-56f766cd1484">
 
-Now the fun begins watching the new `Primary` deployment hopefully taking over the service and then the previous `Active` one being shut down.
+Now the fun begins watching the new `Primary` deployment hopefully taking over the service and then the previous `Active` one being shut down. If the deployment fails, you can try deciphering the ECS event listing, finding the task id(s) that failed to start properly and look at their log output - either from the ECS task interface or directly in CloudWatch.
 
 <img width="1377" alt="Screenshot 2024-03-19 at 14 05 26s" src="https://github.com/alphagov/notifications-manuals/assets/807447/7a7d7d09-8114-45da-a02a-4bfe9005a67c">
