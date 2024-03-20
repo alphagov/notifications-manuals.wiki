@@ -38,12 +38,18 @@ Append `-demo` to the repo name and change the tag-specifying section to `@sha25
 
 <img width="849" alt="Screenshot 2024-03-19 at 14 01 06s" src="https://github.com/alphagov/notifications-manuals/assets/807447/c06950e5-a3ca-4cde-b2be-fe3ff1f5fb33">
 
-Now deploy:
+Now this needs to be deployed - from the `Deploy` dropdown choose to update a service:
 
 <img width="1370" alt="Screenshot 2024-03-19 at 14 02 53s" src="https://github.com/alphagov/notifications-manuals/assets/807447/cc9f8408-5b55-4035-96f6-ca7c22b86e96">
 
+Choose the respective service:
+
 <img width="1142" alt="Screenshot 2024-03-19 at 14 04 10s" src="https://github.com/alphagov/notifications-manuals/assets/807447/f0fef585-55c8-4334-9776-0cd24f675ae9">
 
+The rest of the settings for the service should carry over their correct values, so hit `Update`:
+
 <img width="1116" alt="Screenshot 2024-03-19 at 14 04 41s" src="https://github.com/alphagov/notifications-manuals/assets/807447/7eed3314-b390-408c-89a1-56f766cd1484">
+
+Now the fun begins watching the new `Primary` deployment hopefully taking over the service and then the previous `Active` one being shut down.
 
 <img width="1377" alt="Screenshot 2024-03-19 at 14 05 26s" src="https://github.com/alphagov/notifications-manuals/assets/807447/7a7d7d09-8114-45da-a02a-4bfe9005a67c">
