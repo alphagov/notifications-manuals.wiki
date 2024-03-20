@@ -32,11 +32,13 @@ From the `Create new revision` drop-down select `Create new revision with JSON`:
 
 <img width="1376" alt="Screenshot 2024-03-19 at 13 59 06s" src="https://github.com/alphagov/notifications-manuals/assets/807447/41ff8415-e829-4d24-9cfa-652e5813ef2f">
 
-...
+Append `-demo` to the repo name and change the tag-specifying section to `@sha256:<sha256-copied-from-earlier>`:
 
 <img width="851" alt="Screenshot 2024-03-19 at 14 00 05s" src="https://github.com/alphagov/notifications-manuals/assets/807447/da19799f-0a2f-48d2-9d34-fdc1ef649519">
 
 <img width="849" alt="Screenshot 2024-03-19 at 14 01 06s" src="https://github.com/alphagov/notifications-manuals/assets/807447/c06950e5-a3ca-4cde-b2be-fe3ff1f5fb33">
+
+Now deploy:
 
 <img width="1370" alt="Screenshot 2024-03-19 at 14 02 53s" src="https://github.com/alphagov/notifications-manuals/assets/807447/cc9f8408-5b55-4035-96f6-ca7c22b86e96">
 
