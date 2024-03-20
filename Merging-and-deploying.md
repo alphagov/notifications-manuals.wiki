@@ -51,50 +51,7 @@ Apps which are not continuously deployed when you merge a pull request will be d
 
 ## Deploying a branch before merging
 
-This is a quick way to get extra confidence about a change before merging it. You can do this from your local machine. Start by checking out the branch you want to deploy.
-
-**Make sure you have the latest `cf` CLI installed: `brew install cloudfoundry/tap/cf-cli@7`.**
-
-Once you have finished testing the branch, use the above steps to manually restore the latest version of the code to the environment you were testing in.
-
-### Python apps (API, Admin, etc.)
-
-Some apps are deployed as multiple containers, such as [the API](https://github.com/alphagov/notifications-aws/blob/f88543d45ba145f2b548c4ff2a34c933e28dc98d/concourse/templates/api.yml.j2#L278-L293) so you will need to decide in advance which of the containers you need to deploy to in order to test your code. Run `cf apps` to see the containers across all apps.
-
-Run the following:
-
-```
-cf login --sso
-
-CF_APP=<container-to-deploy> make <deploy environment> cf-deploy
-```
-
-You may see a prompt for your GPG key passphrase. Your GPG key is needed in order to decrypt credentials needed for the deployment.
-
-### Docker apps (Antivirus, Template Preview)
-
-This is a two stage process.
-
-First upload a fresh image of the app to a Docker registry:
-
-```
-# used to push up the image
-export DOCKER_USER_NAME=$(notify-pass credentials/concourse/github/username)
-export CF_DOCKER_PASSWORD=$(notify-pass credentials/concourse/github/access-token) 
-
-# build local image and upload
-make upload-to-docker-registry
-```
-
-You can see uploaded images in the GitHub UI e.g. [here](https://github.com/orgs/alphagov/packages/container/package/notify%2Fnotifications-antivirus).
-
-Then deploy the app using the image from the registry:
-
-```
-cf login --sso
-
-CF_APP=<container-to-deploy> make <deploy environment> cf-deploy
-```
+This is a quick way to get extra confidence about a change before merging it. See [Deploying a demo app image to preview before merging](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-demo-app-image-to-preview-before-merging)
 
 ## Override Continuous Deployment
 
