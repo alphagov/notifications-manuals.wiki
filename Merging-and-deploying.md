@@ -100,7 +100,7 @@ CF_APP=<container-to-deploy> make <deploy environment> cf-deploy
 
 To stop a continuously deploying app from deploying automatically, you should pause the concourse job that deploys to staging. To do this
 
-1. Go to the staging deploy job, for example https://cd.gds-reliability.engineering/teams/notify/pipelines/apps/jobs/deploy-document-download-api-staging/builds/56
+1. Go to the staging deploy job, for example https://concourse.notify.tools/teams/notify/pipelines/document-download-frontend/jobs/deploy-document-download-frontend-staging/builds/47
 
 2. Click on the name of the deployment job in the green bar
 
