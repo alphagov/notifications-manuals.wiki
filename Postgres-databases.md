@@ -199,11 +199,26 @@ If you need to delete an RDS instance, you will need to either have this service
 
 AWS will force us to upgrade our Postgres minor version occasionally. We've done this once before so you can use the following as a guide (but is OK to deviate as you see fit).
 
-1. We don't currently pin our Postgres to a specific minor version, but we may want to look at doing this and upgrading local environments and CI/CD to ensure that no problems are uncovered with this new minor version.
-2. Test the upgrade against our preview and staging databases. You will need to change the `auto_minor_version_upgrade` value from `false` to `true` and they will then upgrade at their next maintenance window. Ideally the staging one should be a test to give you a rough timing for how long the upgrade will take. Once these have happened you will need to change the `engine_version` for the preview and staging database to match the new Postgres version (otherwise Terraform will error when next run). You will also need to change `auto_minor_version_upgrade` back to `false`.
-3. If you are happy with the test, pick which week you want the upgrade to happen for production. It should be at least 2 weeks in the future so we can give our users at least 2 weeks notice. You should let the team know and anyone who is on support the night of the upgrade.
-4. Set up a scheduled maintenance on statuspage for the production upgrade. You should be able to copy the message from https://status.notifications.service.gov.uk/incidents/cw4c73pz8hd5. Automate as much of the scheduling as possible using statuspage so you don't need to manually update anything when the maintenance window starts. You should send notifications to announce the scheduled maintenance but the in progress and completed notifications are optional.
-5. A few days before the expected day of the production upgrade, you should change productions value for `auto_minor_version_upgrade` to be `true`.
-6. Check in the AWS interface that pending maintenance is set for the production database, and it is upgrading to the version you expect.
-7. Production will then upgrade automatically in our maintenance window.
-8. The next morning you should merge a pull request that changes the `engine_version` in our Terraform to match the new Postgres version and sets `auto_minor_version_upgrade` back to `false`.
+### Test the upgrade against preview
+
+1. Change the value of `auto_minor_version_upgrade` value from `false` to `true`. Make sure this is just for the preview database.
+2. Wait for the maintenance window to happen, confirm that the upgrade was successful and preview is still working.
+3. Change the value of `auto_minor_version_upgrade` back to `false` for preview. Also change the RDS engine version to the new minor version for preview (otherwise Terraform will error).
+
+### Test the upgrade against staging
+
+This test will be useful for checking roughly how much downtime we might expect. Rather than waiting for the maintenance window to happen, we will manually trigger the upgrade using the AWS user interface whilst doing a basic load test to see what happens 
+
+1. Start a low volume load test running against the notify API status endpoint (consider using something like `vegeta` from your local machine)
+2. Manually click the upgrade button in AWS to upgrade staging
+3. Once the upgrade has finished, you can end the load test and see the results for how much downtime there was. We expect there to be less than a minute for minor upgrades. If there is more, then discuss with the team what to do
+4. Change the RDS engine version to the new minor version for staging (otherwise Terraform will error).
+
+### Put out comms and upgrade production
+
+1. If preview and staging have upgraded successfully, pick which week you want the upgrade to happen for production. It should be at least 2 weeks in the future so we can give our users at least 2 weeks notice. You should let the team know and anyone who is on support the night of the upgrade.
+2. Set up a scheduled maintenance on statuspage for the production upgrade. You should be able to copy the message from https://status.notifications.service.gov.uk/incidents/cw4c73pz8hd5. Automate as much of the scheduling as possible using statuspage so you don't need to manually update anything when the maintenance window starts. You should send notifications to announce the scheduled maintenance but the in progress and completed notifications are optional.
+3. A few days before the expected day of the production upgrade, check in the AWS interface that pending maintenance is set for the production database, and it is upgrading to the version you expect. Then you should change the value for `auto_minor_version_upgrade` to be `true` for production.
+4. Production will then upgrade automatically in our maintenance window. We expect it to pagerduty the person on call who will need to make sure that it recovers successfully.
+5. Change the value of `auto_minor_version_upgrade` back to `false` for production. Also change the RDS engine version to the new minor version for production (otherwise Terraform will error). This can be done the morning after the upgrade.
+
