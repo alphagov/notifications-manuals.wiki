@@ -24,12 +24,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [How to raise a support ticket with our providers](Provider-contact-details)
 * [Disaster recovery](Disaster-recovery)
 
-## Developer resources for new AWS infrastructure
-* [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
-* [Postgres databases](Postgres-databases)
-* [Redis](Redis)
-* [How does monitoring work](How-does-monitoring-work)
-
 ## Developer resources
 * [API Client libraries](API-Client-libraries)
 * [Architecture diagrams](Architecture-diagrams)
@@ -41,6 +35,9 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Getting started](Getting-Started)
 * [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
 * [Client-side JavaScript](Client-side-JavaScript)
+* [How does monitoring work](How-does-monitoring-work)
+* [Redis](Redis)
+* [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-testing)
@@ -50,6 +47,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Pagerduty](Pagerduty)
+* [Postgres databases](Postgres-databases)
 * [Rotating secrets](Rotating-secrets)
 * [Sending Emails with queries](Sending-Emails)
 
