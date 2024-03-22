@@ -29,7 +29,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Postgres databases](Postgres-databases)
 * [Redis](Redis)
 * [How does monitoring work](How-does-monitoring-work)
-* [Cloudfront Lambda@edge and DynamoDB Traffic Control with Terraform](how-do-we-change-the-traffic-percentage)
 
 ## Developer resources
 * [API Client libraries](API-Client-libraries)
