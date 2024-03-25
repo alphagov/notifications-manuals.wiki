@@ -24,7 +24,6 @@ You will need the following (on a Mac):
 - [Docker](https://docs.docker.com/docker-for-mac/install/) for repos with fiddly dependencies
 - [Postgres](https://postgresapp.com/) for database management 
 - [gds-cli](https://github.com/alphagov/gds-cli) to check your AWS access
-- [cf-cli]( https://github.com/cloudfoundry/cli/blob/master/doc/installation-instructions/installation-instructions-v7.md#installers-and-compressed-binaries) for interacting with cloudfoundry
 
 You'll need to check the README for each repo to see if it has any other specific prerequisites e.g. Python version, database, NPM. Some common packages you'll need (specifically for Mac M1 machines) include:
 
