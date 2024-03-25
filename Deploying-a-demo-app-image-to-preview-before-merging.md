@@ -46,7 +46,7 @@ Choose the respective service:
 
 <img width="1142" alt="Screenshot 2024-03-19 at 14 04 10s" src="https://github.com/alphagov/notifications-manuals/assets/807447/f0fef585-55c8-4334-9776-0cd24f675ae9">
 
-The rest of the settings for the service should carry over their correct values, but you might like to choose to enable the "circuit breaker" for this deployment, which will detect whether the new apps have failed to come up properly and stop the deployment (otherwise a failing deployment will sit trying to restart the new apps for a long time)
+The rest of the settings for the service should carry over their correct values, but you *might* like to choose to enable the "circuit breaker" for this deployment, which will detect whether the new apps have failed to come up properly and stop the deployment (otherwise a failing deployment will sit trying to restart the new apps for a long time). *Note however* that using this feature may require you to run both the `notify-infra` pipeline job _and_ the app pipeline job to restore the deployment back to its normal state (discussed later).
 
 ![Screenshot 2024-03-25 at 12 02 08](https://github.com/alphagov/notifications-manuals/assets/807447/42408714-7b2a-4294-aaa0-25c720522d1e)
 
@@ -59,3 +59,9 @@ Now the fun begins watching the new `Primary` deployment hopefully taking over t
 <img width="1377" alt="Screenshot 2024-03-19 at 14 05 26s" src="https://github.com/alphagov/notifications-manuals/assets/807447/7a7d7d09-8114-45da-a02a-4bfe9005a67c">
 
 Once you're done, unpause the preview deployment concourse job and trigger a new run of it - it *should* re-deploy a previous task definition and bring everything back as it should be.
+
+If you made changes to the ECS service other than the image, you may find the app pipeline refusing to deploy over this apparent configuration drift.
+
+![Screenshot 2024-03-25 at 17 05 13](https://github.com/alphagov/notifications-manuals/assets/807447/be1a3441-63b6-4a6f-88e1-19ccc505b8e2)
+
+In this case you should probably be able to re-run the respective `notify-infra` job preview and it will restore that configuration. At which point you should be able to run the app pipeline successfully.
