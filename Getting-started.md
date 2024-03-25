@@ -94,8 +94,6 @@ Here are a few suggested steps to get you familiar with the apps.
 
    - You may want to make yourself a Platform Admin so you can access all the functionality. To do this, run: `psql notification_api -c "update users set platform_admin = true where email_address = '<your email>'"`.
 
-   - When you turn on broadcasts for a service, your access will be revoked. Run this in the API app to restore your access: `flask command local-dev-broadcast-permissions -u <your user UUID>`.
-
 4. Clone the [notifications-functional-tests](https://github.com/alphagov/notifications-functional-tests) repo and follow the instructions to get the tests passing with your local environment. This will lead you to set up a bunch of other apps and get more familiar with Notify as a whole.
 
 5. Now that you have more apps running, you can also test sending a letter locally. Try creating a new letter template, viewing the preview, and sending it. Note: letters only actually send in production.
