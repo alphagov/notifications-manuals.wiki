@@ -17,11 +17,11 @@
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
 
-
 #### Requests for stats
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
-* [Performance/Availablity Stats Summary](#performanceavailability-stats-summary)
+* [Performance/Availability Stats Summary](#performanceavailability-stats-summary)
+* [DWP Monthly Reports](#dwp-monthly-reports)
 
 #### Infra related stuff (AWS, Redis, etc)
 * [Log into the DB as the admin/root postgres user](#log-into-the-db-as-the-adminroot-postgres-user)
@@ -571,6 +571,46 @@ SELECT
 sum(messages_within_10_secs)::float / sum(messages_total)::float * 100.0
 FROM ft_processing_time 
 WHERE bst_date >= '<some date>';
+```
+
+## DWP Monthly Reports
+
+Once per month, we have a meeting with DWP. The product team need two reports for their slide deck. Both of these reports are focused on the [DWP Notifications Product - PROD](https://www.notifications.service.gov.uk/services/0cc696c6-b792-409d-99e9-64232f461b0f) service.
+
+### Delivery report
+
+Run [this query](https://github.com/alphagov/notifications-manuals/wiki/Useful-queries#for-an-organisation-show--delivery-times-for-sms-by-day-for-the-previous-month-by-buckets) with service_id `0cc696c6-b792-409d-99e9-64232f461b0f`. This can take a few minutes to run.
+
+### Notification Status Summary
+
+Here's a list of the notification statuses, their counts sent in the previous calendar month, and the percentage that each status represents
+
+```sql
+
+SELECT 
+sum(notification_count) as "Count Sent",
+sum(case when (notification_status = 'delivered') then notification_count else 0 end) as "Count delivered",
+sum(case when (notification_status = 'technical-failure') then notification_count else 0 end) as "Count technical-failure",
+sum(case when (notification_status = 'temporary-failure') then notification_count else 0 end) as "Count temporary-failure",
+sum(case when (notification_status = 'permanent-failure') then notification_count else 0 end) as "Count permanent-failure",
+sum(case when (notification_status = 'sent') then notification_count else 0 end) as "Count sent internationally"
+FROM ft_notification_status
+WHERE service_id = '0cc696c6-b792-409d-99e9-64232f461b0f'
+AND bst_date >= date_trunc('month', date_trunc('month', NOW())::date - interval '1 day')::date  /* First day of last month */
+AND bst_date < date_trunc('month', NOW())::date  /* First day of this month */
+UNION
+SELECT 
+100 as "Count Sent",
+round(sum(case when (notification_status = 'delivered') then notification_count else 0 end)::numeric / sum(notification_count)::numeric * 100.0, 1) as "Count delivered",
+round(sum(case when (notification_status = 'technical-failure') then notification_count else 0 end)::numeric / sum(notification_count)::numeric * 100.0, 1) as "Count technical-failure",
+round(sum(case when (notification_status = 'temporary-failure') then notification_count else 0 end)::numeric / sum(notification_count)::numeric * 100.0, 1) as "Count temporary-failure",
+round(sum(case when (notification_status = 'permanent-failure') then notification_count else 0 end)::numeric / sum(notification_count)::numeric * 100.0, 1) as "Count permanent-failure",
+round(sum(case when (notification_status = 'sent') then notification_count else 0 end)::numeric / sum(notification_count)::numeric * 100.0, 1) as "Count sent internationally"
+FROM ft_notification_status
+WHERE service_id = '0cc696c6-b792-409d-99e9-64232f461b0f'
+AND bst_date >= date_trunc('month', date_trunc('month', NOW())::date - interval '1 day')::date  /* First day of last month */
+AND bst_date < date_trunc('month', NOW())::date  /* First day of this month */
+ORDER BY 1 desc
 ```
 
 ## Request to remove ability to receive inbound text messages for a service
