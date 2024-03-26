@@ -541,6 +541,38 @@ where
   client_reference in ('<ref_1>')                                                                                                                                                       
 ```
 
+## Performance/Availability Stats Summary
+
+Every ~fortnight Caley needs single number summaries for two values:
+
+#### Platform Availability
+
+For this we need to get the X% of requests successfully processed.
+
+You'll need to log in to production AWS (read-only access, no security notification needed) (`gds aws notify-prod -l`).
+
+Head to the saved queries in Athena https://eu-west-1.console.aws.amazon.com/athena/home?region=eu-west-1#/query-editor/saved-queries
+
+> Every session, you'll need to click the View settings button in the "Before you run your first query" blue box. Then click manage on the next page and copy the following s3 URL into the box and hit save.
+>```
+>s3://aws-athena-query-results-888450439860-eu-west-1
+>```
+
+Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date in the query matches the start of this financial year, and click run to get the percentage of successful HTTP requests to Notify API.
+
+#### Processing Performance
+
+For this we need to retrieve Y% of messages being sent within 10 seconds of request
+
+log in to the production notify-db
+
+```sql
+SELECT
+sum(messages_within_10_secs)::float / sum(messages_total)::float * 100.0
+FROM ft_processing_time 
+WHERE bst_date >= '<some date>';
+```
+
 ## Request to remove ability to receive inbound text messages for a service
 
 When a service no longer wishes to receive text messages we need run some updates in the database and determine if it's okay to reuse the inbound number for another service. The only time it's okay to release the inbound number is if the service is in trial mode and the inbound number has never been used. You can check `inbound_sms` and `inbound_sms_history` to see if any messages for the service have been received. 
@@ -605,37 +637,6 @@ On the first of every month we get a list of letter file names that have been re
 
 [API will process the references in batches on 5K](https://github.com/alphagov/notifications-api/blob/6495b192a60a2a1757391770d69b518c2a5584c6/app/letters/rest.py#L13). You can check [Kibana](https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/app/kibana#/discover?_g=(refreshInterval:(display:Off,pause:!f,value:0),time:(from:now-4h,mode:quick,to:now))&_a=(columns:!(message,access.response_code),index:'logstash-*',interval:auto,query:(query_string:(query:'%22process-returned-letters-list%22%20AND%20took')),sort:!('@timestamp',desc))) to see if all the tasks processed as expected.
 
-## Performance/Availability Stats Summary
-
-Every ~fortnight Caley needs single number summaries for two values:
-
-#### Platform Availability
-
-For this we need to get the X% of requests successfully processed.
-
-You'll need to log in to production AWS (read-only access, no security notification needed) (`gds aws notify-prod -l`).
-
-Head to the saved queries in Athena https://eu-west-1.console.aws.amazon.com/athena/home?region=eu-west-1#/query-editor/saved-queries
-
-> Every session, you'll need to click the View settings button in the "Before you run your first query" blue box. Then click manage on the next page and copy the following s3 URL into the box and hit save.
->```
->s3://aws-athena-query-results-888450439860-eu-west-1
->```
-
-Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date in the query matches the start of this financial year, and click run to get the percentage of successful HTTP requests to Notify API.
-
-#### Processing Performance
-
-For this we need to retrieve Y% of messages being sent within 10 seconds of request
-
-log in to the production notify-db
-
-```sql
-SELECT
-sum(messages_within_10_secs)::float / sum(messages_total)::float * 100.0
-FROM ft_processing_time 
-WHERE bst_date >= '<some date>';
-```
 
 ## Search events table
 
