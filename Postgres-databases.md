@@ -211,7 +211,7 @@ This test will be useful for checking roughly how much downtime we might expect.
 
 1. Start a low volume load test running against the notify API status endpoint (consider using something like `vegeta` from your local machine)
 2. Manually click the upgrade button in AWS to upgrade staging
-3. Once the upgrade has finished, you can end the load test and see the results for how much downtime there was. We expect there to be less than a minute for minor upgrades. If there is more, then discuss with the team what to do
+3. Once the upgrade has finished, you can end the load test and see the results for how much downtime there was by looking at the error logs in Logit staging. We expect there to be less than a minute for minor upgrades. If there is more, then discuss with the team what to do
 4. Change the RDS engine version to the new minor version for staging (otherwise Terraform will error).
 
 ### Put out comms and upgrade production
