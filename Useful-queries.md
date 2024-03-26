@@ -625,6 +625,8 @@ and then manually edited into https://docs.google.com/spreadsheets/d/1kAVLoFbnxD
 
 # For an organisation, show % delivery times for SMS, by day for the previous month, by buckets
 
+This is used for the monthly DWP reports
+
 Should be easily adaptable to run for a specific service, for a different notification type, or for different buckets.
 
 ```sql
