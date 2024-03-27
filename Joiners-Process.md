@@ -80,12 +80,6 @@ If the user is expected to contribute to certain repos, such as [notifications-b
 
 The new user will have to set up their VPN. https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-the-white-chapel-building/it-the-white-chapel-building/how-to/gds-vpn.
 
-## PaaS access
-
-Ask David or Leo to add the user account. They'll need to go to https://admin.cloud.service.gov.uk/organisations/55b1eb7d-e4c5-4359-9466-dd3ca5b0e457/users and add the user from there.
-
-When they have accepted their invitation, they need to log in to https://www.cloud.service.gov.uk/ and activate Google Single Sign On so they have to use their Google account which uses MFA.
-
 ## Grafana
 
 We give access to everyone in the team.
