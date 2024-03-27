@@ -35,7 +35,6 @@
 * [Blocking access to document-download files](#blocking-access-to-document-download-files)
 
 #### Other
-* [Emergency alerts runbook](#emergency-alerts-runbook)
 * [Rerun a task in production](#rerun-a-task-in-production)
 * [Add new inbound SMS numbers](#add-new-inbound-sms-numbers)
 * [Update provider priority](#update-provider-priority)
