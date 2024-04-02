@@ -1,7 +1,4 @@
-We currently use GPG keys for:
-
-- Encrypting and decrypting credentials in the [notifications-credentials](https://github.com/alphagov/notifications-credentials) repo.
-- Signing git commits for the [notifications-broadcast-infra](https://github.com/alphagov/notifications-broadcasts-infra) repo, and possibly others in future.
+We currently use GPG keys for encrypting and decrypting credentials in the [notifications-credentials](https://github.com/alphagov/notifications-credentials) repo.
 
 Using a Yubikey makes it easier to migrate to a new machine, without copying files over.
 
