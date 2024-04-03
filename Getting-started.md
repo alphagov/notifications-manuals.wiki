@@ -25,10 +25,7 @@ You will need the following (on a Mac):
 - [Postgres](https://postgresapp.com/) for database management 
 - [gds-cli](https://github.com/alphagov/gds-cli) to check your AWS access
 
-You'll need to check the README for each repo to see if it has any other specific prerequisites e.g. Python version, database, NPM. Some common packages you'll need (specifically for Mac M1 machines) include:
-
-- `brew install proj` - needed for [pyproj in utils](https://github.com/alphagov/notifications-utils/blob/72eb9db1025ff87acdd7b3c72edf000fd8926071/setup.py#L38)
-- `brew install geos` - needed for [shapely in utils](https://github.com/alphagov/notifications-utils/blob/72eb9db1025ff87acdd7b3c72edf000fd8926071/setup.py#L45)
+You'll need to check the README for each repo to see if it has any other specific prerequisites e.g. Python version, database, NPM.
 
 ## Docker
 
