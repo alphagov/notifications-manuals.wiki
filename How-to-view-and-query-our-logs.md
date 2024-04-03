@@ -1,17 +1,17 @@
 We have three logging systems:
 
-- [Logit / Kibana](https://dashboard.logit.io/a/1c6b2316-16e2-4ca5-a3df-ff18631b0e74) - logs for PaaS apps.
-- [AWS Cloudwatch](https://eu-west-1.console.aws.amazon.com/cloudwatch/home) - logs for PaaS apps and things in AWS, such as EC2 instances.
-- [AWS Athena](https://eu-west-1.console.aws.amazon.com/athena/home) - logs for CloudFront and AWS load balancers
+- [Logit / Kibana](https://dashboard.logit.io/a/1c6b2316-16e2-4ca5-a3df-ff18631b0e74) - logs for Notify apps and cloudfront. Limited to 14 days. 
+- [AWS Cloudwatch](https://eu-west-1.console.aws.amazon.com/cloudwatch/home) - logs for Notify apps and things in AWS, such as EC2 instances.
+- [AWS Athena](https://eu-west-1.console.aws.amazon.com/athena/home) - logs for CloudFront and AWS load balancers.
 
 ## Logit / Kibana
 
-This is our preferred way to search logs for PaaS apps, since it's easier to search across all logs or a subset of them. You may need to switch to CloudWatch if you need logs over a longer period (more than 14 days), or if you want to do additional stats processing.
+This is our preferred way to search logs for Notify apps, since it's easier to search across all logs or a subset of them. You may need to switch to CloudWatch if you need logs over a longer period (more than 14 days), or if you want to do additional stats processing.
 
 ### How to search for error logs
 
 ```
-levelname:ERROR OR access.response_code:[500 TO 599]
+levelname:ERROR OR status:[500 TO 599]
 ```
 
 ### How to use it more generally
@@ -26,28 +26,28 @@ By default, all searches do a partial, case-insensitive match:
 levelname: error
 
 # search a specific field (partial match)
-request: "/documents"
+path: "/documents"
 ```
 
 You can also force an exact match on a field by adding `.keyword`:
 
 ```
 # all logs for a specific Celery worker
-cf.app.keyword: notify-delivery-worker-periodic
+application_name: notify-delivery-worker-periodic
 ```
 
 Space are interpreted as "or". Use `AND` or `&&` to match multiple terms e.g.
 
 ```
 # logs containing 'pdfs' and 'upload' for a worker
-cf.app: notify-delivery-worker-periodic AND pdfs AND upload
+application_name: notify-delivery-worker-periodic AND pdfs AND upload
 ```
 
 ## AWS CloudWatch
 
 We originally started using CloudWatch due to an issue with the syslog-drain mechanism we use for Kibana. While Kibana logs should be reliable, CloudWatch is still useful for long term storage (1 year vs. 14 days) and may be easier to do some advanced processing on data within log messages.
 
-Each PaaS space sends logs to the AWS account of the same name.
+Cloudwatch logs can be found in the aws account the service is running in.
 
 ### How to use it
 

@@ -14,15 +14,8 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
   - `gds aws notify-prod-admin -l`
 - if you assume an admin role into the Deploy AWS account, for example:
   - `gds aws notify-deploy-admin -- terraform plan`
-- if you ssh into a production PaaS app, for example:
-  - `cf ssh notify-api`
 - if you go into the production DB with a edit role, for example:
   - `gds aws notify-prod-admin -- db-connect.sh notifydb -- psql`
-- on production the `notify-delivery-worker-broadcasts` app has some additional alerting for some things
-  - `cf run-task`
-  - `cf env`
-  - `cf push`
-  - some other things we should never be doing manually, like altering droplets.
 
 ### Triggering the 2i process
 
@@ -31,7 +24,7 @@ If we need to add/remove alerting or tweak the configuration (for example, filte
 1. Click 'Action Notification'.
 1. Write a brief sentence for what are you doing:
    - **Connecting to Notify DB with write access** e.g. to update a record.
-   - **SSHing onto <exact app name> on notify production paas space** e.g. to run a manual task.
+   - **SSHing onto <exact app name> on notify production ecs cluster** e.g. to run a manual task.
    - **Assume Admin role in Notify AWS** e.g. to run Terraform.
 1. Pick another team member to confirm the action is not unexpected.
 1. Once the the team member has confirmed your action you will get a notification from slackbot, then you can do the thing!
