@@ -45,6 +45,10 @@ The new joiner should join the x-gov slack (https://ukgovernmentdigital.slack.co
 
 They should also go to 'Edit profile' and set their display name in x-gov slack to be `Full name - GOV.UK Notify` to match all our other team members.
 
+### publiccode International Notify slack
+
+There is a instance of Slack run by Public Code which is building a community of teams running Notify across the world (for instance, like the Canadians who have forked our code). You should invite them to this slack so we can share and learn from other governments.
+
 ## Trello
 
 We have a team workspace for Trello. Irina should be able to invite you at https://trello.com/w/gds_platformsandservices/members
