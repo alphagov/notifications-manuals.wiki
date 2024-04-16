@@ -48,7 +48,7 @@ Suggested order of priority for reading new and open tickets:
 | Solved - no further action                                     | Solved  |                                                                                                                   |
 | Solved, but there’s a follow-up action for someone on the team | On Hold | Leave an internal comment on the ticket. Tag the team member who needs to follow up.                              |
 
-## Handovers at the end of your shift on support
+## Use Zendesk to do simple handovers
 Slack is good for discussing tickets, but our threads can easily get lost.
 
 We should use the internal note function in Zendesk to either:
