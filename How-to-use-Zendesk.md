@@ -1,7 +1,7 @@
 A Zendesk ticket is created when a user:
 
-- Submits our [support form](https://www.notifications.service.gov.uk/support)
-- Requests a change, such as a branding or go-live request
+- submits our [support form](https://www.notifications.service.gov.uk/support)
+- requests a change, such as a branding or go-live request
 
 We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385).
 
@@ -18,13 +18,25 @@ Product and delivery managers prioritise all other queries.
 
 We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
 
-## Rules of thumb
+## Response times
+Our team level agreements (TLAs) for responding to support tickets are:
 
-Since multiple people are working on the same pile of tickets, it helps if we can all do a few things to make it clear who's working on what. These are a few suggestions you can try to bear in mind:
+- 30 minutes for an emergency
+- end of the next working day for
+    - non-emergency problems
+    - a request to go live
+    - questions and feedback
 
-- **Provide a first response when you start on a ticket**. This avoids the user submitting another ticket if we're slow to provide a full response. It also keeps the number of "new" tickets down, so we have a better sense of how much of a backlog we have.
+These timings relate to the initial reply, not the resolution.
 
-- **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
+Our suggested TLA for resolving a ticket is 5 working days after the initial response.
+
+This applies to everything except:
+
+- the most complex issues
+- billing tickets
+
+If we cannot resolve the issue within 5 working days, we should send the user an update on day 5, just so they know we haven’t forgotten about them.
 
 ## How to read a ticket in order of priority
 
@@ -57,5 +69,14 @@ We should use the internal note function in Zendesk to either:
 - leave a note about progress or next steps
 
 Then whoever picks up support the next day can access all the latest information from the Zendesk ticket.
+
+## Rules of thumb
+
+Since multiple people are working on the same pile of tickets, it helps if we can all do a few things to make it clear who's working on what. These are a few suggestions you can try to bear in mind:
+
+- **Provide a first response when you start on a ticket**. This avoids the user submitting another ticket if we're slow to provide a full response. It also keeps the number of "new" tickets down, so we have a better sense of how much of a backlog we have.
+
+- **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
+
 
 
