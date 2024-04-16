@@ -5,6 +5,7 @@ A Zendesk ticket is created when a user:
 
 We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385).
 
+## Triage
 Tickets should be triaged shortly after they come in, and at least within 30 minutes so that we know we have a view over any urgent enquiries. Triage should be done by whoever sees the ticket first - either the technical or non-technical support person. Triage essentially consists of two things:
 
 - deciding whether the ticket needs to be handled by a developer
@@ -17,6 +18,15 @@ The developer on support prioritises technical issues and questions.
 Product and delivery managers prioritise all other queries.
 
 We have a [runbook for technical support](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook).
+### How to read a ticket in order of priority
+
+Suggested order of priority for reading new and open tickets:
+
+1. ‘Reported problem’ (new tickets might be an emergency)
+2. ‘General Notify support’ (user might be reporting a problem and unable to sign in)
+3. Open ‘Reported problem’
+4. ‘Request to go live’
+5. Question/Feedback
 
 ## Response times
 Our team level agreements (TLAs) for responding to support tickets are:
@@ -37,16 +47,6 @@ This applies to everything except:
 - billing tickets
 
 If we cannot resolve the issue within 5 working days, we should send the user an update on day 5, just so they know we haven’t forgotten about them.
-
-## How to read a ticket in order of priority
-
-Suggested order of priority for reading new and open tickets:
-
-1. ‘Reported problem’ (new tickets might be an emergency)
-2. ‘General Notify support’ (user might be reporting a problem and unable to sign in)
-3. Open ‘Reported problem’
-4. ‘Request to go live’
-5. Question/Feedback
 
 
 ## What status to put a ticket in
