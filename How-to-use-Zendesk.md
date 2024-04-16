@@ -24,8 +24,38 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 
 - **Provide a first response when you start on a ticket**. This avoids the user submitting another ticket if we're slow to provide a full response. It also keeps the number of "new" tickets down, so we have a better sense of how much of a backlog we have.
 
-- **Use the "pending" status if you ask a question**. This moves the ticket out of the way, until the user replies with the info we need.
-
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
 
-- **Use the "on-hold" status for tickets with planned work**. This moves the ticket out of the way if it's something we're tracking elsewhere e.g. work that's being tracked on a card in Pivotal. We can update the ticket when we've done the work. (If you want to see all "on-hold" tickets, you'll need to skip to the last page of the view in Zendesk.)
+## How to read a ticket in order of priority
+
+Suggested order of priority for reading new and open tickets:
+
+1. ‘Reported problem’ (new tickets might be an emergency)
+2. ‘General Notify support’ (user might be reporting a problem and unable to sign in)
+3. Open ‘Reported problem’
+4. ‘Request to go live’
+5. Question/Feedback
+
+
+## What status to put a ticket in
+
+| Scenario                                                       | Status  | Notes                                                                                                             |
+|----------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------|
+| Internal comment left, but no response sent to the user yet    | New     |                                                                                                                   |
+| Initial response sent, but we still need to work on it         | Open    |                                                                                                                   |
+| User response required                                         | Pending | These will move back to Open when the user replies.<br>If it’s something we need to follow up on, set a reminder. |
+| Still under discussion or being worked on by the team          | Open    |                                                                                                                   |
+| Solved - no further action                                     | Solved  |                                                                                                                   |
+| Solved, but there’s a follow-up action for someone on the team | On Hold | Leave an internal comment on the ticket. Tag the team member who needs to follow up.                              |
+
+## Handovers at the end of your shift on support
+Slack is good for discussing tickets, but our threads can easily get lost.
+
+We should use the internal note function in Zendesk to either:
+
+- link to the Slack thread where the team are discussing how to resolve a ticket
+- leave a note about progress or next steps
+
+Then whoever picks up support the next day can access all the latest information from the Zendesk ticket.
+
+
