@@ -49,6 +49,8 @@ Apps which are not continuously deployed when you merge a pull request will be d
 2. Click on the stage to deploy to staging / production.
 3. Click the "+" button (top right) to kick off the deployment.
 
+Note that preview and staging both require you to be on the VPN.
+
 ## Deploying a branch before merging
 
 This is a quick way to get extra confidence about a change before merging it. See [Deploying a demo app image to preview before merging](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-demo-app-image-to-preview-before-merging)
