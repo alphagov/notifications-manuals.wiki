@@ -61,6 +61,8 @@ They need to get a Yubikey to use as an hardware token. Instructions on how to g
 
 Even those not contributing code will need a Github account.
 
+First, get them to add their work email to their Github account (otherwise they may get booted out of alphagov).
+
 You'll first need a github owner to add them to the organisation. Contact an org owner ([see list of org owners](https://github.com/orgs/alphagov/people?query=role%3Aowner)). David is on this list.
 
 You'll then need to add them to their relevant [Notify github team](https://github.com/orgs/alphagov/teams?query=notify):
