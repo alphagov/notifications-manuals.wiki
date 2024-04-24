@@ -9,6 +9,16 @@ Notify Letters are printed and posted by DVLA. We send them fully formed PDFs, a
 
 We send letters to DVLA via an HTTPS JSON API. We send them in a batch job every evening including weekends and bank holidays.
 
+You can see the DVLA Print API documentation here: https://developer-portal.driver-vehicle-licensing.api.gov.uk/apis/printhub-request-api/printhub-request-api-description.html
+
+# Authentication
+
+We authenticate with the DVLA API via long-lived JWT tokens. We send a username and password to DVLA's auth server, and they respond with a JWT token that lasts for an hour. We then use that JWT token along with an API key when sending requests to their print server.
+
+The password and API keys are rotated every month. This is done automatically via scheduled tasks and should not need any human intervention.
+
+You can see the DVLA Auth API documentation here: https://developer-portal.driver-vehicle-licensing.api.gov.uk/apis/authentication-api/authentication-api-description.html#first-time-setup-and-usage
+
 # Letter timings
 
 Letters are processed by DVLA every working day. They are not printed or processed on weekends or bank holidays.
@@ -22,7 +32,9 @@ A large day of ~150k letters takes about an hour to process (so finishing at ~6:
 
 # Response files
 
-When letters have been printed and moved into their staging area ready to go on a truck, DVLA send us a response file (a text file with extenion `.rs.txt`) over FTP to confirm the references, postage, costs etc of every letter they've printed. There are multiple .rs.txt files per day.
+When letters have been printed and moved into their staging area ready to go on a truck, DVLA send us a response file (a text file with extenion `.rs.txt`) to confirm the references, postage, costs etc of every letter they've printed. There are multiple .rs.txt files per day.
+
+These response files are sent via an AWS Transfer FTP server to an s3 bucket - notifications.service.gov.uk-ftp
 
 # Automated emails
 
@@ -40,3 +52,9 @@ Notes about how this group is setup:
    - This member doesn't receive group emails as this would create new tickets.
 - notify@ is a member of the group so the whole team can see what's in it.
    - This member doesn't receive emails to avoid spamming the team with emails.
+
+# Non-prod environments
+
+Locally, there is no link to DVLA.
+
+On preview and staging we connect to their UAT server. We have separate Notify accounts per environment. DVLA do not normally print or process any files we send on preview or staging, but they can manually if we request (For example if we're testing out new pdf functionality).
