@@ -19,6 +19,8 @@ If a new joiner already has SC clearance with another government department then
 
 To request the transfer this [form](https://docs.google.com/document/d/1AF0ZKpH2gSjGH_NkiZnURCIylSsOJq0f/edit#heading=h.7tthybytgfzp) needs to be completed and sent to [gds-contracting@digital.cabinet-office.gov.uk](mailto:gds-contracting@digital.cabinet-office.gov.uk)
 
+If the new joiner does not have SC clearance, as long as they are applying for it then they can still have access to all the things (including production). If they fail their SC clearance then we will remove access.
+
 ## Google groups
 
 You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Leo and David are able to add them to each relevant group.
