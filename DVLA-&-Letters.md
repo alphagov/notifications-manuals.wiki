@@ -22,7 +22,7 @@ A large day of ~150k letters takes about an hour to process (so finishing at ~6:
 
 # Response files
 
-When letters have been printed and moved into their staging area ready to go on a truck, DVLA send us a response file (a text file with extenion `.rs.txt`) to confirm the references, postage, costs etc of every letter they've printed. There are multiple .rs.txt files per day.
+When letters have been printed and moved into their staging area ready to go on a truck, DVLA send us a response file (a text file with extenion `.rs.txt`) over FTP to confirm the references, postage, costs etc of every letter they've printed. There are multiple .rs.txt files per day.
 
 # Automated emails
 
