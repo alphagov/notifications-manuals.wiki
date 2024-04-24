@@ -117,6 +117,9 @@ You will then need to clear the user Redis cache for this to take effect - https
 
 You may want to do this for them on Preview and Staging as well.
 
+### Removing platform admin
+When someone leaves, if you archive their user account on the Notify website then this automatically remove their platform admin status too
+
 ## Dockerhub
 
 If developers want to run Docker Desktop locally they need a Dockerhub account. They will need adding to the GDS dockerhub organisation by David.
