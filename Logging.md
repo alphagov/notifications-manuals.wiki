@@ -20,7 +20,7 @@ Logs from ECS apps get to Logit via a lambda deployed from notifications-aws. Th
 
 Cloudfront logs are shipped to Logit via a Logstash input on the logit side. They pull from the s3 buckets where the logs are stored. Due to the S3 batching up of logs you will always have some delay in the logs appearing in Kibana (5-15 mins).
 
-We provide aws credentials to logit in order to pull from the s3 bucket. See the [https://github.com/alphagov/notifications-aws/blob/f50be12fa6d56d371e5e69bee1235e488a63867a/terraform/notify-infra/logging.tf#L7].
+We provide aws credentials to logit in order to pull from the s3 bucket. See the [terraform](https://github.com/alphagov/notifications-aws/blob/f50be12fa6d56d371e5e69bee1235e488a63867a/terraform/notify-infra/logging.tf#L7).
 
 Configuration for this on the logit side was set up by logit support.
 
