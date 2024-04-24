@@ -3,37 +3,26 @@ General resources:
 - [Google Drive folder for DVLA](https://drive.google.com/drive/folders/0B4LzWFFIubCTQWcyQ0s0ZHhra1k?resourcekey=0-yupGwLeqGXEpCj4AF-RsTA)
 - [Template Preview docs](https://github.com/alphagov/notifications-template-preview/tree/master/docs)
 
-# FTP vs API
+# Overview
 
-Currently we send letters to DVLA via FTP and receive responses the same way. We are migrating to use DVLA’s new API.
+Notify Letters are printed and posted by DVLA. We send them fully formed PDFs, and they print them, fold them, put them in envelopes, lick the back of the envelopes, and load them onto royal mail trucks.
 
-See email chain: "Question about processing time"
+We send letters to DVLA via an HTTPS JSON API. We send them in a batch job every evening including weekends and bank holidays.
 
 # Letter timings
 
+Letters are processed by DVLA every working day. They are not printed or processed on weekends or bank holidays.
+
 - 5:30PM - Cutuff for new letters to be sent the next day.
 - 5:50PM - Collation process starts. The 20 min delay is to allow for any delays in processing letters created before the cutoff.
-- 9:00PM - DVLA start processing 1st class letters. We collate / send these first, so most should arrive before this time.
+- 9:00PM - DVLA start processing 1st class letters.
 - 5:30AM (next day) - DVLA process any remaining 1st class letters, as well as all other letters.
 
-Queries to check performance:
+A large day of ~150k letters takes about an hour to process (so finishing at ~6:50pm London time)
 
-```
-# latest 1st class letter (CloudWatch)
-fields @timestamp, @message
-| sort @timestamp desc
-| filter message like "Starting to zip"
-| filter message like ".1."
-| stats fromMillis(sortsLast(@timestamp)) as last1stClassFTP by bin(1d)
+# Response files
 
-# latest over all letters
-fields @timestamp, @message
-| sort @timestamp desc
-| filter message like "Celery task zip-and-send"
-| stats fromMillis(sortsLast(@timestamp)) as lastFTP by bin(1d)
-```
-
-Over the last month (December 2021), the latest we've finished processing 1st class letters was 7:20PM, and all letters 7:45PM.
+When letters have been printed and moved into their staging area ready to go on a truck, DVLA send us a response file (a text file with extenion `.rs.txt`) to confirm the references, postage, costs etc of every letter they've printed. There are multiple .rs.txt files per day.
 
 # Automated emails
 
