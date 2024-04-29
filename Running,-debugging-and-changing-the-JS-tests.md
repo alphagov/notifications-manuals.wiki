@@ -35,7 +35,7 @@ What follows are the most common ways to run the tests. For a full list of all t
 Use the `npx` command to run jest on all the tests by pointing it at the test folder:
 
 ```bash
-npx jest --config tests/javascripts/jest.config.js tests/javascripts/
+npx jest tests/javascripts/
 ```
 
 This will just show if each testsuite (files in `tests/javascripts/` ending in `test.js`) passes. Use the `--verbose` flag for output related to the tests in a testsuite.
@@ -45,13 +45,13 @@ This will just show if each testsuite (files in `tests/javascripts/` ending in `
 You can also target a single test like so:
 
 ```bash
-npx jest --config tests/javascripts/jest.config.js tests/javascripts/[name of test]
+npx jest tests/javascripts/[name of test]
 ```
 
 For example:
 
 ```bash
-npx jest --config tests/javascripts/jest.config.js tests/javascripts/errorBanner.test.js
+npx jest tests/javascripts/errorBanner.test.js
 ```
 
 ## Debugging a test
