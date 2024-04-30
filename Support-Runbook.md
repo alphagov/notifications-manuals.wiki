@@ -577,7 +577,35 @@ Once per month, we have a meeting with DWP. The product team need two reports fo
 
 ### Delivery report
 
-Run [this query](https://github.com/alphagov/notifications-manuals/wiki/Useful-queries#for-an-organisation-show--delivery-times-for-sms-by-day-for-the-previous-month-by-buckets) with service_id `0cc696c6-b792-409d-99e9-64232f461b0f`. This can take a few minutes to run.
+This is an adaption of a [more generic query](https://github.com/alphagov/notifications-manuals/wiki/Useful-queries#for-an-organisation-show--delivery-times-for-sms-by-day-for-the-previous-month-by-buckets) to give us the time buckets for how long it took to deliver notifications.
+
+```sql
+
+WITH notif_timings AS (
+    SELECT
+        EXTRACT(EPOCH FROM n.updated_at) - EXTRACT(EPOCH FROM n.created_at) AS "duration"
+    FROM notification_history AS n
+    WHERE
+        service_id = '0cc696c6-b792-409d-99e9-64232f461b0f'
+        AND key_type = 'normal'
+        AND notification_type = 'sms'
+        AND n.created_at >= date_trunc('month', date_trunc('month', NOW())::date - interval '1 day')::date  /* First day of last month */
+        AND n.created_at < date_trunc('month', NOW())::date  /* First day of this month */
+        AND notification_status = 'delivered'
+)
+SELECT
+    COUNT(*) FILTER(WHERE duration < 60) AS "< 60 seconds (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration < 60)) / COUNT(*)::float * 100)::numeric, 2) AS "< 60 seconds (%)",
+    COUNT(*) FILTER(WHERE duration >= 60 AND duration < 300) AS "1 - 5 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 60 AND duration < 300)) / COUNT(*)::float * 100)::numeric, 2) AS "1 - 5 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 300 AND duration < 600) AS "5 - 10 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 300 AND duration < 600)) / COUNT(*)::float * 100)::numeric, 2) AS "5 - 10 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 600 AND duration < 1800) AS "10 - 30 minutes (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 600 AND duration < 1800)) / COUNT(*)::float * 100)::numeric, 2) AS "10 - 30 minutes (%)",
+    COUNT(*) FILTER(WHERE duration >= 1800 AND duration < 3600) AS "30 minutes plus (#)",
+    ROUND(((COUNT(*) FILTER(WHERE duration >= 1800)) / COUNT(*)::float * 100)::numeric, 2) AS "30 minutes plus (%)"
+FROM notif_timings;
+```
 
 ### Notification Status Summary
 
