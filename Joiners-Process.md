@@ -158,7 +158,7 @@ We have limited seats (currently 10) on our StatusPage. Historically, we use Sta
 
 ## Google Analytics (optional)
 
-If they are interested, they can be added to Google Analytics at https://analytics.google.com/analytics/web/#/a72121642w113561044p162795857/admin/suiteusermanagement/property. Several team members (Chris, David, Andy, Katie M currently) are able to add people. 
+If they are interested, they can be added to Google Analytics at https://analytics.google.com/analytics/web/#/a72121642w113561044p162795857/admin/suiteusermanagement/property. Several team members (Chris, David currently) are able to add people. 
 
 ## Splunk (optional)
 
