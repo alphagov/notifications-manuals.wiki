@@ -57,7 +57,11 @@ We have a team workspace for Trello. Irina should be able to invite you at https
 
 ## Yubikey
 
-They need to get a Yubikey to use as an hardware token. Instructions on how to get a yubikey, how to use it and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
+Tech people will need to be given a Yubikey.
+
+Non tech people do not need to get a Yubikey and instead can use the touch ID on their Mac as a secure MFA. 
+
+Instructions on how to get a yubikey, how to use it and when to use it are found in the [Yubikeys section of this team manual](Yubikeys).
 
 ## Github teams
 
@@ -102,11 +106,11 @@ Instructions found in the [AWS accounts section of this team manual](aws-account
 
 ## GOV.UK Notify services and platform admin
 
-Invite them to the "GOV.UK Notify" service in each environment, they don't need any permissions. Accepting the invite will give them access to the WebAuthn feature, so they can register their Yubikey.
+Invite them to the "GOV.UK Notify" service in each environment, they don't need any permissions. Accepting the invite will give them access to the WebAuthn feature, so they can register their security key. They can either use their yubikey or their Mac touch ID.
 
-When they register their Yubikey, their login method should automatically change to `webauthn_auth`. Ask them to log out and log in again to check that this has been set up successfully.
+When they register their security key, their login method should automatically change to `webauthn_auth`. Ask them to log out and log in again to check that this has been set up successfully.
 
-Once they've registered their Yubikey and checked they can log in with it, you can promote them to a Platform Admin. To do this, you should log in to the database with read_only turned off, and run:
+Once they've registered their security and checked they can log in with it, you can promote them to a Platform Admin. To do this, you should log in to the database with read_only turned off, and run:
 
 ```sql
 # check they are using a security key
