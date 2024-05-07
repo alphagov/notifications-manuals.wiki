@@ -71,7 +71,8 @@ To get the MFA secret code for your user you need to
 - Navigate to Security Credentials
 - Manage MFA
 - Remove MFA device (if you have an existing one)
-- Add a new virtual MFA device (do not choose any of the hardware options)
+- Add a new virtual MFA ("Authenticator app") device (do not choose any of the hardware options)
+  - The device name that you choose must be, or start with, your GDS email address
 - Click "Show secret code"
 - (Optional) You can also scan the QR into an authenticator app if you wish to have a back up until you are confident that your yubikey is working. When you are confident, you should remove the QR code from your authenticator app
 
