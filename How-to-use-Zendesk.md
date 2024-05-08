@@ -6,10 +6,10 @@ A Zendesk ticket is created when a user:
 We have a single Zendesk view of these tickets: ["Notify Support"](https://govuk.zendesk.com/agent/filters/360001072385).
 
 ## Triage
-Tickets should be triaged shortly after they come in, and at least within 30 minutes so that we know we have a view over any urgent enquiries. Triage should be done by whoever sees the ticket first - either the technical or non-technical support person. Triage essentially consists of two things:
+Tickets should be triaged within 30 minutes so we know if someone has reported an emergency. Triage should be done by whoever sees the ticket first - either the technical or non-technical support person. Triage essentially consists of two things:
 
-- deciding whether the ticket needs to be handled by a developer
 - deciding whether the ticket requires an urgent response
+- deciding whether the ticket needs to be handled by a developer
 
 If a ticket needs to be handled by a developer, set 'Notify responder' to 'Technical'; otherwise, set it to 'Non-technical' or 'Billing' as appropriate.
 If a ticket requires urgent response, get the relevant support person to start working on it as soon as practicable.
@@ -77,6 +77,8 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 - **Provide a first response when you start on a ticket**. This avoids the user submitting another ticket if we're slow to provide a full response. It also keeps the number of "new" tickets down, so we have a better sense of how much of a backlog we have.
 
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
+
+- **Take a ticket.** Only put your name on a ticket if you plan to keep working on it until it's resolved.
 
 
 
