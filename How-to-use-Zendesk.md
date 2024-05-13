@@ -78,7 +78,7 @@ Since multiple people are working on the same pile of tickets, it helps if we ca
 
 - **Only leave a tab open if you're working on a ticket**. Tabs appear at the top of the page. Your profile will be shown on the left when someone views a ticket, and may stop someone else responding to a ticket if they think you're on it already.
 
-- **Take a ticket.** Only put your name on a ticket if you plan to keep working on it until it's resolved.
+- **Take a ticket.** Only assign a ticket to yourself if you plan to keep working on it until it's resolved.
 
 
 
