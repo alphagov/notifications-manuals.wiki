@@ -29,6 +29,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
+* [Debugging notifications-local](Debugging-notifications-local)
 * [Dependencies](Dependencies)
 * [Deploy a prototype](Deploy-a-prototype)
 * [Email template documentation](Email-template-documentation)
