@@ -29,7 +29,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Architecture diagrams](Architecture-diagrams)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
-* [Debugging notifications-local](Debugging-notifications-local)
 * [Dependencies](Dependencies)
 * [Deploy a prototype](Deploy-a-prototype)
 * [Email template documentation](Email-template-documentation)
@@ -51,6 +50,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Postgres databases](Postgres-databases)
 * [Rotating secrets](Rotating-secrets)
 * [Sending Emails with queries](Sending-Emails)
+* [Troubleshooting notifications-local](Troubleshooting-notifications-local)
 
 ## Joiners and leavers
 
