@@ -186,7 +186,7 @@ Not everyone needs this but to get access we need to request it from the Cabinet
 
 ## Google Postmaster (optional)
 
-Helps us know our delivery rates for delivering to Gmail. Leo to add details here about access
+Helps us know our delivery rates for delivering to Gmail. Leo is the only person who can give access to this.
 
 
 ## Let new developer know everything is set up for them
