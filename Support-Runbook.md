@@ -47,8 +47,11 @@
 * [Get data for an email that contains a bullet point list of services](#get-data-for-an-email-that-contains-a-bullet-point-list-of-services)
 * [Rotating local/tools DVLA API credentials](#rotating-localtools-dvla-api-credentials)
 * [Handle any security vulnerabilities and dependency updates](#handle-any-security-vulnerabilities-and-dependency-updates)
+* [Look at senderID history](#look-at-senderid-history)
 
 ----
+
+
 
 ## Handle any security vulnerabilities and dependency updates
 
@@ -901,3 +904,9 @@ These tasks are automatically scheduled and run for our deployed environments, s
 If you have got here from a Sentry alert flagging slow SMS delivery (over 10% of text messages sent in the last 15 minutes have taken over 5 minutes to deliver), then take a look at grafana: https://grafana-notify.cloudapps.digital/d/icjsQ-MWk2/notify-summary?orgId=1
 
 View the Slow SMS delivery graphs and see if the issue is persisting, and/or seems to be getting worse. Monitor and take action as needed. This may mean raising issues with one or both of our text message providers for them to investigate, or flagging on our public statuspage so that our users can be proactively made aware of the issue.
+
+## Look at senderID history
+Attach to the database in question and run the following query
+```
+select * from service_sms_senders where service_id='$SERVICE_ID';
+```
