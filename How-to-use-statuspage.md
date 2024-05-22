@@ -105,4 +105,4 @@ You must send notifications when you create an incident.
 
 You must send notifications either when the incident moves into monitoring or into resolved. This is so the user knows the incident is finished.
 
-You do not have to send notifications when updating an incident. It is for you to decide whether everyone needs updating. It is not sensible to send notifications for an update that says we are continuing to investigate.
+You do not have to send notifications when updating an incident. It is for you to decide whether everyone needs updating. It is not helpful to send notifications for an update that says we are continuing to investigate.
