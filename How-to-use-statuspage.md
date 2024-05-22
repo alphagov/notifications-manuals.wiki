@@ -89,7 +89,7 @@ For the first message about a new incident, say:
 
 > Thank you for your patience.
 > 
-> The GOV.UK Notify team
+> GOV.UK Notify
 
 In later updates we can say:
 
