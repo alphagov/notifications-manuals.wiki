@@ -68,7 +68,7 @@ Then describe the impact on the user, for example:
 
 If we already know that Notify is operating correctly and that the issue is with one of the third parties we depend on, we can say:
 
-> Notify itself is working as normal.
+> The Notify website and API are working as normal.
 
 Next tell users what, if anything, they need to do.
 
