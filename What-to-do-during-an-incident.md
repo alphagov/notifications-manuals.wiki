@@ -28,7 +28,7 @@ It's better to assume something is an incident and start documenting it early.
 2. Comms lead to begin note taking in a Google Doc and share in #govuk-notify-incident:
 
    - [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
-   - [Previous incidents](https://drive.google.com/drive/folders/0BwAZXqVzWPShSUlxLWprZ1g3SDA)
+   - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
 
 3. Start a huddle in #govuk-notify-incident and invite relevant team members:
    - Only the comms lead and the incident lead _need_ to be in the huddle.
