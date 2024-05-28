@@ -106,6 +106,10 @@ Instructions found in the [AWS accounts section of this team manual](aws-account
 
 ## GOV.UK Notify services and platform admin
 
+> 🚨 You should make sure the joiner has already followed their onboarding trello and created a Notify account themselves already before inviting them to GOV.UK Notify! 🚨
+>
+> This is so that they can go through the new user onboarding flows
+
 Invite them to the "GOV.UK Notify" service in each environment, they don't need any permissions. Accepting the invite will give them access to the WebAuthn feature, so they can register their security key. They can either use their yubikey or their Mac touch ID.
 
 When they register their security key, their login method should automatically change to `webauthn_auth`. Ask them to log out and log in again to check that this has been set up successfully.
