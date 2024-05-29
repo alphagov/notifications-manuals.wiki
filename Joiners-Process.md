@@ -120,7 +120,7 @@ Once they've registered their security and checked they can log in with it, you 
 # check they are using a security key
 select auth_type from users where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 
-update users set platform_admin = true where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
+update users set platform_admin = true, updated_at = now() where email_address = 'firstname.lastname@digital.cabinet-office.gov.uk';
 ```
 
 You will then need to clear the user Redis cache for this to take effect - https://www.notifications.service.gov.uk/platform-admin/clear-cache.
