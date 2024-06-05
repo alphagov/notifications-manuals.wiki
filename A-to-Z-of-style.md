@@ -108,7 +108,7 @@ See the GOV.UK style guide for [quotes and speech marks](https://www.gov.uk/guid
 
 ## R
 ### recipients
-Use recipients or ‘your [users](#users)’.
+Use recipients rather than ‘your [users](#users)’.
 
 ### reply-to email address
 Use reply-to email address or reply-to address, not email reply-to address.
@@ -132,7 +132,7 @@ For more information, see the GOV.UK style guide for [times](https://www.gov.uk/
 ### users
 Do not describe our users as ‘users’. Address them as ‘you’ where possible and call their colleagues ‘team members’.
 
-When you’re talking about message [recipients](#recipients), call them ‘your users’.
+When you’re talking about our users’ users (the people who receive messages), call them [recipients](#recipients).
 
 ## V
 
