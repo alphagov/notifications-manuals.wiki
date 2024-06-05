@@ -4,4 +4,4 @@ It was drawn live on air by Leo in a presentation that was recorded here: <ishwa
 
 ----------
 
-See our current diagrams in https://drive.google.com/drive/folders/0ByhfTGUd3a0DUWs0MWZZWG1Hem8 and please add more as you see fit.
+See our current diagrams in https://drive.google.com/drive/folders/1qGX2sK7ixzS0ndKp7NkXw1oWxl7fP-hc and please add more as you see fit.
