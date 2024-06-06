@@ -98,7 +98,7 @@ We give access to everyone in the team.
 
 Users must authenticate using their GitHub account and be member of the `notify` GitHub team. David or Leo can add users to this team. 
 
-Grafana may be accessed here: https://grafana-notify.cloudapps.digital/
+Grafana may be accessed here: https://grafana.notify.tools/
 
 ## AWS access
 
