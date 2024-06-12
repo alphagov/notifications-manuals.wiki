@@ -5,7 +5,6 @@ All team members should either use their Yubikey or their GDS Managed mac as the
 Developers must Yubikeys for
 - AWS MFA
 - Github MFA
-- Google MFA
 
 ## Set up
 
