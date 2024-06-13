@@ -35,7 +35,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Getting started](Getting-Started)
 * [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
 * [Client-side JavaScript](Client-side-JavaScript)
-* [How does monitoring work](How-does-monitoring-work)
 * [Redis](Redis)
 * [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
