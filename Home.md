@@ -47,6 +47,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Pagerduty](Pagerduty)
 * [Postgres databases](Postgres-databases)
+* [Protected Sender IDs](Protected-sender-ids)
 * [Rotating secrets](Rotating-secrets)
 * [Sending Emails with queries](Sending-Emails)
 * [Troubleshooting notifications-local](Troubleshooting-notifications-local)
