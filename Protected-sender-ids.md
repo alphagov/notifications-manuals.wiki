@@ -6,6 +6,7 @@ Protected sender ids is the concept of having some sender IDs that should be res
 *To be determined* we will get excel spreadsheet in some fashion. It should be uploaded to google drive and saved to `GOV.UK Notify/Operations Team/Protected Sender IDs`. Then export and download this as a csv. There is a [script in api](https://github.com/alphagov/notifications-api/blob/main/scripts/process_sender_names.sh). When you 
 
 ``` cat $CSV_DOWNLOADED_FROM_BT | python process_sender_names.py  ```
+
 You will get a set of inserts. Give this list a once over to make sure there are no sender ids used by government (this would indicate a breaking change between the script and the data).
 If you are happy with the list run the Insert in preview, staging in production using [write access](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#write-access) wrapped in BEGIN and COMMIT commands. It should be idempotent, that is it can be run multiple times with out erroring. 
 
