@@ -96,7 +96,6 @@ It’s worth checking we’re still within our capacity:
 ## Rerun a task in production
 ```bash
 gds aws notify-preview-admin -- ecs-exec.sh
-/tmp/lifecycle/shell # source the environment
 flask shell
 ```
 ```python
@@ -236,8 +235,6 @@ To send the letters:
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh
-#source environment
-/tmp/lifecycle/shell # source the environment
 flask shell
 ```
 ```python
@@ -362,7 +359,6 @@ gds aws notify-prod-admin -- ecs-exec.sh
 # paste numbers into a local file
 vim ./new_inbound_numbers.csv
 
-/tmp/lifecycle/shell
 flask command insert-inbound-numbers -f ./new_inbound_numbers.csv
 ```
 
@@ -397,7 +393,6 @@ We don't offer a direct connection to Redis at the moment. Instead you need to S
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh
-/tmp/lifecycle/shell
 flask shell
 ```
 You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
