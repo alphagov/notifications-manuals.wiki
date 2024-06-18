@@ -3,7 +3,7 @@ Protected senders definition: scammers try to use some SMS sender names to imper
 
 ## How to update the db table with new protected sender names
 
-*To be determined* we will get an excel spreadsheet, we are not sure how yet. Once we do, the steps are as follows:
+[To be determined] we will get an excel spreadsheet, we are not sure how yet. Once we do, the steps are as follows:
 
 1. Upload it to Google Drive and save it to `GOV.UK Notify/Operations Team/Protected Sender IDs`. 
 2. Then export and download this as a CSV. 
