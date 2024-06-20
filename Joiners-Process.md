@@ -23,7 +23,7 @@ If the new joiner does not have SC clearance, as long as they are applying for i
 
 ## Google groups
 
-You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Leo and David are able to add them to each relevant group.
+You can find a list of our google groups by searching for 'notify' on https://groups.google.com/my-groups. From there, one of Leo and Ishwar are able to add them to each relevant group.
 
 Some Google Groups are automatically accessible if the person belongs to the "notify" group. For example, [GOV.UK Notify Support (Zendesk)](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/gov-uk-notify-support) and [GOV.UK Notify DVLA](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/notify-dvla).
 
