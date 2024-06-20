@@ -49,7 +49,7 @@ export PATH=${PATH}:/Applications/Postgres.app/Contents/Versions/latest/bin/
 It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial/venv.html) for each project, to avoid dependency clashes where different repos are using different versions. There are several options here, but we prefer `pyenv-virtualenv` as it works seamlessly with pyenv.
 
 - [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv) (recommended). 
-  - Make a new environment with e.g. `pyenv virtualenv 3.6.12 notifications-admin` and use it with `pyenv local notifications-admin`.
+  - Make a new environment with e.g. `pyenv virtualenv 3.11.7 notifications-admin` and use it with `pyenv local notifications-admin`.
   - [Setup a global `.gitignore` file](https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files#configuring-ignored-files-for-all-repositories-on-your-computer) and run `echo .python-version >> ~/.gitignore` to avoid the version lockfiles turning polluting your Git diffs.
 
 - [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/latest/). 
