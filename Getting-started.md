@@ -59,7 +59,7 @@ It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial
 
 Installing `pycurl` is a common problem in several of our repos. 
 
-When you setup a new virtualenv, you may need to install it separately ([adapted from a gist](https://gist.github.com/vidakDK/de86d751751b355ed3b26d69ecdbdb99)):
+**When you setup a new virtualenv, you may need to install it separately ([adapted from a gist](https://gist.github.com/vidakDK/de86d751751b355ed3b26d69ecdbdb99)):**
 
 ```
 brew install curl openssl@1.1
