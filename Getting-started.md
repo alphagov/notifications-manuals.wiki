@@ -89,6 +89,17 @@ Example:
 
 ## verify that the active python version is the one installed in the virtual environment
 ~ python --version 
+
+## inside your virtual env set up pycurl
+~ brew install curl openssl@1.1
+
+~ PYCURL_SSL_LIBRARY="openssl" \
+LDFLAGS="-L/opt/homebrew/opt/openssl@1.1/lib" \
+CPPFLAGS="-I/opt/homebrew/opt/openssl@1.1/include" \
+pip install --ignore-installed pycurl==<**VERSION_IN_REQUIREMENTS_TXT**> --global-option="--with-openssl" --global-option="--openssl-dir=/opt/homebrew/opt/openssl@1.1"
+
+# check if it works - should not error
+~ python -c "import pycurl; print(pycurl.version)"
 ```
 
 ## pycurl
