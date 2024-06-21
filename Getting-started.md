@@ -57,17 +57,38 @@ It's advisable to use a [virtual environment](https://docs.python.org/3/tutorial
 
 Example:
 ```
-~ cd notifications-api ## navigate to the project directory
-~ git pull origin main ## update the local repository with the latest changes from the main branch
-~ python --version ## check to see if you have system python installed
-~ pyenv virtualenv ## check if pyenv-virtualenv is installed and set up
-~ pyenv versions ## list all python versions and virtual environments managed by pyenv
-~ cat /path/to/your/project/notifications-api/.python-version ## check if there is a file specifying the python version for this project
-~ pyenv install 3.11.7 ## install the specified python version using pyenv
-~ pyenv virtualenv 3.11.7 ## create a virtual environment for the specified python version
-~ pyenv virtualenv 3.11.7 notifications-api-3.11.7 ## create a virtual environment named notifications-api-3.11.7 using python 3.11.7
-~ pyenv activate notifications-api-3.11.7 ## activate the virtual environment named notifications-api-3.11.7
-~ python --version ## verify that the active python version is the one installed in the virtual environment
+## navigate to the project directory
+~ cd notifications-api 
+
+## update the local repository with the latest changes from the main branch
+~ git pull origin main 
+
+## check to see if you have system python installed
+~ python --version 
+
+## check if pyenv-virtualenv is installed and set up
+~ pyenv virtualenv 
+
+## list all python versions and virtual environments managed by pyenv
+~ pyenv versions 
+
+## check if there is a file specifying the python version for this project
+~ cat /path/to/your/project/notifications-api/.python-version 
+
+## install the specified python version using pyenv
+~ pyenv install 3.11.7 
+
+## create a virtual environment for the specified python version
+~ pyenv virtualenv 3.11.7 
+
+## create a virtual environment named notifications-api-3.11.7 using python 3.11.7
+~ pyenv virtualenv 3.11.7 notifications-api-3.11.7 
+
+## activate the virtual environment named notifications-api-3.11.7
+~ pyenv activate notifications-api-3.11.7 
+
+## verify that the active python version is the one installed in the virtual environment
+~ python --version 
 ```
 
 ## pycurl
