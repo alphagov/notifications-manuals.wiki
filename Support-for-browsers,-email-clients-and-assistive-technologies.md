@@ -2,7 +2,7 @@
 
 ## Browsers
 
-We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022) and IE11. Tom uses [https://www.browserstack.com](https://www.browserstack.com) for this so talk to him if you need to use it.
+We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022). Tom uses [https://www.browserstack.com](https://www.browserstack.com) for this so talk to him if you need to use it.
 
 ### Rules of the game
 
