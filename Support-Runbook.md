@@ -29,6 +29,7 @@
 * [Query Redis](#query-redis)
 * [Deal with Redis outages](#deal-with-redis-outages)
 * [Manage SES email sender static IPs](#manage-ses-email-sender-static-ips)
+* [Deal with AWS Shield events (DDoS mitigation)](#deal-with-aws-shield-events-ddos-mitigation)
 
 #### Document download
 * [429s on document-download-api](#429s-on-document-download-api)
@@ -440,6 +441,14 @@ The IP addresses can be viewed here:
 > https://eu-west-1.console.aws.amazon.com/ses/home?region=eu-west-1#/dedicated-ips?tabId=standard-pools
 
 If the IP addresses are amended (either new ones added or old ones removed) we should contact Egress, who maintain CJSM (Criminal Justice Secure Mail). Ask in the team for the email address of who to contact for that.
+
+## Deal with AWS Shield events (DDoS mitigation)
+
+We have configured [AWS Shield Advanced](https://aws.amazon.com/shield/) on our public-facing Cloudfront distributions, and enabled automatic application layer DDoS mitigation. This means that when AWS detects something that looks like an application-layer DDoS attack (for example, a request flood), a WAF rule will automatically be added to the ACL for that Cloudfront distribution to try to stop the attack. When this happens, a CloudWatch alarm will be triggered, which in turn will raise an incident on PagerDuty.
+
+If this happens, the first thing you'll want to do is figure out if this is a genuine DDoS attack, as this alarm can sometimes be triggered by large volumes of requests from a single one of our users (potentially due to a service team testing their integration with our API).
+
+If it _is_ a genuine DDoS attack, and the automatic mitigation is working, then you don't need to take any further action other than monitoring the situation.
 
 ## Fixing a service that can't validate reply-to email address
 Sometimes the service is having trouble getting the reply-to email address to validate properly because of delays to delivery receipts. As a platform admin you can add the reply-to email address for the service, the validation step will be skipped.
