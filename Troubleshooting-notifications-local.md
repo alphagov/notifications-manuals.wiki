@@ -8,4 +8,6 @@ If you are running your local apps using `notifications-local`, and you run into
  docker compose build template-preview-api
 ```
 
+If all the containers are running during these steps, you may need to stop them (ctrl + c) and restart (`make up`) for the changes to be picked up.
+
 If you encounter issues that were not fixed with the help the above manual, and you manage to troubleshoot them, please add new troubleshooting instructions to this manual, thanks!
