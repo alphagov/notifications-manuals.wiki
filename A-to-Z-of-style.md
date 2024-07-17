@@ -88,7 +88,7 @@ Use messages if you’re not being specific about the channel.
 
 ## N
 ### Notify
-See [GOV.UK Notify](#GOV.UK Notify)
+See [GOV.UK Notify](#GOV-UK-Notify)
 
 ### numbers
 See the GOV.UK style guide for [numbers](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#numbers).
