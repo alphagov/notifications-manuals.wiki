@@ -7,7 +7,24 @@ This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
 ## User authentication
 
-Authentication is handled via Github. See [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf) for which users get which permissions. Note, this is for the "Notify" team, which controls our pipelines for deploying notify. There is also the "main" team which controls changes to the actual concourse infrastructure itself. The access for the main team is controlled in [this terraform file](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf#L58).
+Authentication is handled via Github. There are a few teams within Concourse.
+
+* "Notify"
+  - Pipelines for deploying Notify across all environments. (Also updating those pipelines themselves)
+  - managed in https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf
+* "Main"
+  - Pipelines for deploying Concourse itself (eg to change the boxes that concourse runs on, change the list of users who are allowed to access concourse)
+  - managed via the `main_team_github_users` (superadmins of the entire concourse) and `main_team_pipeline_operator_github_users` vars in https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf
+* "Dev-[a-d]"
+  - Pipelines for deploying Notify to dev environments (to test changes to infra, etc, without impacting the main pipelines)
+  - managed via https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-dev.tf
+
+There are a few user classes (strictly ordered, so for example members can also operate pipelines and view them as well)
+
+* owner - can update user auth, create teams, etc. do anything.
+* member - can update pipelines etc via the `fly` CLI
+* pipeline_operator - can trigger pipelines, pause pipelines, pin resources, and see progress, but can't update via the `fly` CLI
+* viewer - can only view pipeline progress
 
 ## Making changes to Notify's concourse pipelines
 
