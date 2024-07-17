@@ -65,6 +65,8 @@ See [less or fewer](#less-or-fewer).
 ### GOV.UK Notify
 Use GOV.UK Notify the first time you mention the product on a page. After that you can call it Notify.
 
+The Notify website, not user interface or UI. 
+
 ## H
 ### headings and titles
 See the GOV.UK style guide for [titles](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#titles).
@@ -132,6 +134,9 @@ For time ranges, use ‘to’ instead of a dash or slash. For example, 9am to 10
 For more information, see the GOV.UK style guide for [times](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#times).
 
 ## U
+### user interface (UI)
+See [GOV.UK Notify](#govuk-notify)
+
 ### users
 Do not describe our users as ‘users’. Address them as ‘you’ where possible and call their colleagues ‘team members’.
 
