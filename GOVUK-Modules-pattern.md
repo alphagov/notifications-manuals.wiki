@@ -1,3 +1,11 @@
+We will be moving away from this pattern soon.
+
+As we no longer support legacy browsers (IE11 and lower), we will write our application Javascript in ES6 using [ECMA Script (Javascript native) modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+
+To initialise components we will continue to use data attributes, but will implicitly import and initialise each one.
+
+----
+
 ## GOVUK Modules pattern
 
 The Admin app uses a module pattern for most of its JavaScript, taken from GOVUK and adapted. The pattern was designed to make it easy to write re-usable modular components, without having to worry about where and when the module should be instantiated.
