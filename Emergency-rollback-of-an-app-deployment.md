@@ -19,3 +19,7 @@ Once you've chosen a revision to roll back to, you'll need to "Create a new revi
 <img width="1653" alt="Screenshot 2024-07-25 at 10 06 08" src="https://github.com/user-attachments/assets/1676e57d-415e-4bea-be7f-4bd3e001fe90">
 
 <img width="1080" alt="Screenshot 2024-07-25 at 10 08 43" src="https://github.com/user-attachments/assets/f0c041f0-4a87-4178-893b-c58c67bececb">
+
+Once you've created the new revision the procedure to deploy it will be the same as in [Deploying a demo app image to preview before merging](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-demo-app-image-to-preview-before-merging)
+
+<img width="1672" alt="Screenshot 2024-07-25 at 12 03 03" src="https://github.com/user-attachments/assets/5bf11e4c-43bc-483f-b3d0-6bf7ce3101e4">
