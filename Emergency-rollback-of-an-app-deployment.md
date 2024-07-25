@@ -13,3 +13,9 @@ Instead, the most straightforward way to rollback such an app without a full new
 When choosing the Task Definition revision, you will probably need to change the listing's "Filter status" dropdown to show "Inactive" revisions, otherwise the most recent revisions won't be visible.
 
 <img width="1313" alt="Screenshot 2024-07-25 at 09 55 38" src="https://github.com/user-attachments/assets/6b0c5ccc-f14e-4150-afff-def7c3d52d03">
+
+Once you've chosen a revision to roll back to, you'll need to "Create a new revision" based on it:
+
+<img width="1653" alt="Screenshot 2024-07-25 at 10 06 08" src="https://github.com/user-attachments/assets/1676e57d-415e-4bea-be7f-4bd3e001fe90">
+
+<img width="1080" alt="Screenshot 2024-07-25 at 10 08 43" src="https://github.com/user-attachments/assets/f0c041f0-4a87-4178-893b-c58c67bececb">
