@@ -10,6 +10,6 @@ Instead, the most straightforward way to rollback such an app without a full new
 
 <img width="1313" alt="Screenshot 2024-07-25 at 09 52 32" src="https://github.com/user-attachments/assets/fa27bf77-75c3-4993-9078-8cf1fe9ca0d3">
 
-When choosing the Task Definition revision, you may have to change the listing's "Filter status" dropdown to show "Inactive" revisions
+When choosing the Task Definition revision, you will probably need to change the listing's "Filter status" dropdown to show "Inactive" revisions, otherwise the most recent revisions won't be visible.
 
 <img width="1313" alt="Screenshot 2024-07-25 at 09 55 38" src="https://github.com/user-attachments/assets/6b0c5ccc-f14e-4150-afff-def7c3d52d03">
