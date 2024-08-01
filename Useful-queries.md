@@ -67,7 +67,7 @@ Clear the organisation cache from platform admin: https://www.notify.works/platf
 
 # Delete old preview functional test templates+folders
 
-SSH to `notify-api` in preview.
+SSH to `notify-api` in preview. Use https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#ssh-into-one-of-our-ecs-instances
 
 ```python
 from app.models import Template, TemplateFolder
