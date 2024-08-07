@@ -6,6 +6,12 @@ The RDS instance itself is configured in [our Terraform code](https://github.com
 
 For Postgres users and extensions, these are configured using our [DB setup script](https://github.com/alphagov/notifications-aws/tree/main/scripts/db-setup). This script is idempotent and is run by Concourse every time we deploy our Terraform code.
 
+We recommend using pgcli as your database client. Run these commands in your terminal to install it:
+```bash
+brew tap dbcli/tap
+brew install pgcli
+```
+
 ## Connecting to a database
 
 To install the db-connect script, clone the [notifications-aws](https://github.com/alphagov/notifications-aws) repo and [follow the install instructions](https://github.com/alphagov/notifications-aws/blob/main/scripts/db-connect/README.md).
@@ -18,7 +24,7 @@ You can then connect to the database with an appropriate role:
 Developers should use this role by default. You'll only be able to read data, not write it. The postgres `readonly` user is automatically assumed by using the `readonly` AWS role.
 
 ```
-gds aws notify-preview -- db-connect.sh notifydb -- psql
+gds aws notify-preview -- db-connect.sh notifydb -- pgcli
 ```
 
 ### Write access
@@ -26,7 +32,7 @@ gds aws notify-preview -- db-connect.sh notifydb -- psql
 Developers should only use this role if you need to write data. When doing so, you should get any queries you run reviewed by another developer. The postgres `write` user is automatically assumed by using the `-admin` AWS role.
 
 ```
-gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
+gds aws notify-preview-admin -- db-connect.sh notifydb -- pgcli
 ```
 
 ### Admin access
@@ -34,7 +40,7 @@ gds aws notify-preview-admin -- db-connect.sh notifydb -- psql
 Developers should only use this role in emergencies, when no other role has sufficient permissions. An example would be for running a `vacuum` statement.
 
 ```
-gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- psql
+gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- pgcli
 ```
 
 ## Postgres users
