@@ -8,7 +8,7 @@
 
 Our status page is found at https://status.notifications.service.gov.uk/.
 
-To log in use https://manage.statuspage.io/login. You should log in using Google Auth.
+To log in use https://manage.statuspage.io/login. You should log in using Google Auth if you've been added to in. If not, use details from credentials store.
 
 ## Guidance for writing incident communications
 
