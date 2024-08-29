@@ -45,6 +45,11 @@ You can also use GDS CLI to run local commands like Terraform and the AWS CLI, i
 gds aws notify-tools-admin -- terraform plan
 gds aws notify-tools-admin -- aws s3 ls
 ```
+### Setup AWS MFA
+
+`gds-cli` tool is required to setup AWS MFA with Yubikey.
+
+👉 See https://github.com/alphagov/notifications-manuals/wiki/Yubikeys#Set-up-AWS-MFA for installation. 
 
 ### Set up local development
 
