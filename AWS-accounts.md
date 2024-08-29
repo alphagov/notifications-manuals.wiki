@@ -49,7 +49,7 @@ gds aws notify-tools-admin -- aws s3 ls
 
 `gds-cli` tool is required to setup AWS MFA with Yubikey.
 
-👉 See https://github.com/alphagov/notifications-manuals/wiki/Yubikeys#Set-up-AWS-MFA for installation. 
+👉 See https://github.com/alphagov/notifications-manuals/wiki/Yubikeys#Set-up-AWS-MFA for setup. 
 
 ### Set up local development
 
