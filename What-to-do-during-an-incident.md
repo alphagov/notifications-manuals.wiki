@@ -44,7 +44,7 @@ It's better to assume something is an incident and start documenting it early.
    - Send details of the incident to the dsp-incidents@digital.cabinet-office.gov.uk and the gds-technical-incidents@digital.cabinet-office.gov.uk groups, and CC notify-support@ email address for reference.
    - Optional: post in #incident if it would help other parts of GDS to know about it.
 
-After the incident, the incident lead should schedule a meeting to review the report.
+After the incident, the incident lead should schedule a meeting to review the report.  The incident lead should also update the [DSP Monthly Incident Review](https://docs.google.com/document/d/1lF0fjWjXLBKmtdeeoZZKbXov7Z05QMeLUIdGMQCEQEA) document.  Update the "incidents to review" table for the next meeting with the team name, date of incident, incident priority, link to any incident actions and one line description of the incident (with a link to the incident report).
 
 ## Escalate to someone senior for help
 
