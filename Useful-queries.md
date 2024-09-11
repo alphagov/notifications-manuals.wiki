@@ -789,8 +789,8 @@ Query to extract notification data for specific services into a CSV file. The pr
 **1. Set Parameters for the Query**
 Before running the query, you must set the following parameters:
 
-:service_id: Replace this placeholder with the actual service_id for the service you are querying.
-:notification_type: Define which notification types you are interested in ('sms', 'email', 'letter'). You can include multiple types.
+* :service_id: Replace this placeholder with the actual service_id for the service you are querying
+* :notification_type: Define which notification types you are interested in ('sms', 'email', 'letter'). You can include multiple types.
 
 ```
 WHERE n.service_id = 'your-service-id'
