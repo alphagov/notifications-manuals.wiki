@@ -781,3 +781,126 @@ group by 1, 2, 3, 4
 having count(*) > 1000
 order by 1, 3 desc;
 ```
+
+# Export Notification Data for Services to CSV (Manual process)
+
+Query to extract notification data for specific services into a CSV file. The process includes handling multiple runs by appending data to the same file and using the last created_at timestamp from each run to avoid duplicate rows.
+
+**1. Set Parameters for the Query**
+Before running the query, you must set the following parameters:
+
+:service_id: Replace this placeholder with the actual service_id for the service you are querying.
+:notification_type: Define which notification types you are interested in ('sms', 'email', 'letter'). You can include multiple types.
+
+```
+WHERE n.service_id = 'your-service-id'
+AND n.notification_type IN ('sms', 'email')
+```
+
+**2. First Run: Export Data and Write CSV with Headers**
+In the first query run, you will generate the CSV file with the column headers included. This will export up to 250K rows, at a time. At this moment we have this limitation because when we try to retrieve higher numbers, our application is affected.
+
+```
+\copy (
+    SELECT
+        n.to AS recipient,                           -- Recipient
+        n.client_reference AS reference,             -- Reference
+        t.name AS template_name,                     -- Template
+        n.notification_type AS type,                 -- Type
+        u.name AS sent_by_name,                      -- Sent by (Created by name)
+        u.email_address AS sent_by_email,            -- Sent by email (Created by email)
+        j.original_file_name AS job_name,            -- Job (Job original file name)
+        CASE
+            WHEN n.notification_type = 'email' THEN
+                CASE n.notification_status
+                    WHEN 'failed' THEN 'Failed'
+                    WHEN 'technical-failure' THEN 'Technical failure'
+                    WHEN 'temporary-failure' THEN 'Inbox not accepting messages right now'
+                    WHEN 'permanent-failure' THEN 'Email address doesn’t exist'
+                    WHEN 'delivered' THEN 'Delivered'
+                    WHEN 'sending' THEN 'Sending'
+                    ELSE n.notification_status
+                END
+            WHEN n.notification_type = 'sms' THEN
+                CASE n.notification_status
+                    WHEN 'failed' THEN 'Failed'
+                    WHEN 'technical-failure' THEN 'Technical failure'
+                    WHEN 'temporary-failure' THEN 'Phone not accepting messages right now'
+                    WHEN 'permanent-failure' THEN 'Phone number doesn’t exist'
+                    WHEN 'delivered' THEN 'Delivered'
+                    WHEN 'sending' THEN 'Sending'
+                    ELSE n.notification_status
+                END
+            WHEN n.notification_type = 'letter' THEN
+                CASE n.notification_status
+                    WHEN 'technical-failure' THEN 'Technical failure'
+                    WHEN 'permanent-failure' THEN 'Permanent failure'
+                    WHEN 'sending' THEN 'Accepted'
+                    WHEN 'created' THEN 'Accepted'
+                    WHEN 'delivered' THEN 'Received'
+                    ELSE n.notification_status
+                END
+            ELSE n.notification_status
+        END AS status,                               -- Status
+        n.created_at AS time,                        -- Time (Created at)
+        a.name AS api_key_name                       -- API key name
+    FROM notifications n
+    LEFT JOIN templates_history t ON n.template_id = t.id AND n.template_version = t.version
+    LEFT JOIN users u ON n.created_by_id = u.id
+    LEFT JOIN jobs j ON n.job_id = j.id
+    LEFT JOIN api_keys a ON n.api_key_id = a.id
+    -- Join service_data_retention to get retention days
+    JOIN service_data_retention sdr ON sdr.service_id = n.service_id
+    AND sdr.notification_type = n.notification_type
+    WHERE n.service_id = :service_id
+        -- Filter by notification_type
+        AND n.notification_type IN (:notification_type)
+        -- Filter based on dynamic days_of_retention (assumption that the same retention days applies for all notification_type)
+        AND n.created_at >= NOW() - make_interval(days => (SELECT sdr.days_of_retention FROM service_data_retention sdr WHERE sdr.service_id = n.service_id AND sdr.notification_type = n.notification_type))
+        -- Filter by status
+        AND n.notification_status IN ('sending', 'delivered', 'failed')
+    ORDER BY n.created_at ASC -- Sorting by time so we can keep adding date manually
+    LIMIT 250000  -- Limit to 250k rows for each batch
+) TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
+```
+
+* Output: This will generate a CSV file (batch_report.csv) in the ~/Downloads/ folder, complete with headers.
+
+**3. After First Run: Use the Last created_at Value**
+
+Once the first query run completes:
+
+3. 1. Open the CSV File:
+* * Open the CSV file generated in the first run and navigate to the last row.
+* * Find the Time (Created at) column and copy the value of the last created_at timestamp (e.g., '2024-09-01 12:34:56').
+
+3. 2. Modify the Query for the Next Run:
+* * In subsequent runs, replace the dynamic filter for created_at with the specific last created_at value from the previous run.
+
+Change this line:
+
+```
+AND n.created_at >= NOW() - make_interval(days => (SELECT sdr.days_of_retention FROM service_data_retention sdr WHERE sdr.service_id = n.service_id AND sdr.notification_type = n.notification_type))
+```
+
+To:
+```
+AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value from the first run
+```
+
+**4. Append Data to the Existing CSV File**
+For subsequent query runs, append the new rows to the same CSV file without recreating it. This time, remove the CSV HEADER to avoid duplicating the headers in the output file.
+
+From: 
+```
+TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
+```
+
+To:
+```
+TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV;
+```
+* Output: The new rows will be appended to the same batch_report.csv file, without duplicating the headers.
+
+
+By following these steps, you can extract and append notification data to the same CSV file across multiple runs.
