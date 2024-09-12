@@ -944,7 +944,7 @@ if [ -f "$csv_file" ]; then
 
     # If the file size exceeds the limit, split it
     if [ "$file_size" -gt "$max_size_bytes" ]; then
-        echo "CSV file exceeded 25 MB (testing). Splitting the file..."
+        echo "CSV file exceeded 25 MB. Splitting the file..."
 
         # Create a temporary directory to store the split files
         mkdir -p "$temp_dir"
