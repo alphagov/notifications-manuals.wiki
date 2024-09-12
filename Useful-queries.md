@@ -852,8 +852,6 @@ In the first query run, you will generate the CSV file with the column headers i
     WHERE n.service_id = :service_id
         -- Filter by notification_type
         AND n.notification_type IN (:notification_type)
-        -- Filter by status
-        AND n.notification_status IN ('sending', 'delivered', 'failed')
     ORDER BY n.created_at ASC -- Sorting by time so we can keep adding date manually
     LIMIT 250000  -- Limit to 250k rows for each batch
 ) TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
@@ -990,5 +988,5 @@ adding: batch_report_part_aa.csv (deflated 86%)
 adding: batch_report_part_ab.csv (deflated 60%)
 ```
 
-**5. Delete existing files from your env **
+**5. Delete existing files from your env**
 * Don't forget to remove the downloaded reports as these are personal details from users.
