@@ -989,3 +989,6 @@ bash ~/scripts/split_and_compress_with_zip.sh
 adding: batch_report_part_aa.csv (deflated 86%)
 adding: batch_report_part_ab.csv (deflated 60%)
 ```
+
+5. Delete existing files from your env 
+* Don't forget to remove the downloaded reports as these are personal details from users.
