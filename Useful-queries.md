@@ -849,14 +849,9 @@ In the first query run, you will generate the CSV file with the column headers i
     LEFT JOIN users u ON n.created_by_id = u.id
     LEFT JOIN jobs j ON n.job_id = j.id
     LEFT JOIN api_keys a ON n.api_key_id = a.id
-    -- Join service_data_retention to get retention days
-    JOIN service_data_retention sdr ON sdr.service_id = n.service_id
-    AND sdr.notification_type = n.notification_type
     WHERE n.service_id = :service_id
         -- Filter by notification_type
         AND n.notification_type IN (:notification_type)
-        -- Filter based on dynamic days_of_retention (assumption that the same retention days applies for all notification_type)
-        AND n.created_at >= NOW() - make_interval(days => (SELECT sdr.days_of_retention FROM service_data_retention sdr WHERE sdr.service_id = n.service_id AND sdr.notification_type = n.notification_type))
         -- Filter by status
         AND n.notification_status IN ('sending', 'delivered', 'failed')
     ORDER BY n.created_at ASC -- Sorting by time so we can keep adding date manually
@@ -879,13 +874,8 @@ Once the first query run completes:
 3. 1.2.  Modify the Query for the Next Run:
 * * In subsequent runs, replace the dynamic filter for created_at with the specific last created_at value from the previous run.
 
-Change this line:
+Add the following line to WHERE clause (current timestamp is an example):
 
-```
-AND n.created_at >= NOW() - make_interval(days => (SELECT sdr.days_of_retention FROM service_data_retention sdr WHERE sdr.service_id = n.service_id AND sdr.notification_type = n.notification_type))
-```
-
-To:
 ```
 AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value from the first run
 ```
