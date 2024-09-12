@@ -803,13 +803,13 @@ In the first query run, you will generate the CSV file with the column headers i
 ```
 \copy (
     SELECT
-        n.to AS recipient,                           -- Recipient
-        n.client_reference AS reference,             -- Reference
-        t.name AS template_name,                     -- Template
-        n.notification_type AS type,                 -- Type
-        u.name AS sent_by_name,                      -- Sent by (Created by name)
-        u.email_address AS sent_by_email,            -- Sent by email (Created by email)
-        j.original_file_name AS job_name,            -- Job (Job original file name)
+        n.to AS "Recipient",                          -- Recipient
+        n.client_reference AS "Reference",            -- Reference
+        t.name AS "Template",                         -- Template
+        n.notification_type AS "Type",                -- Type
+        u.name AS "Sent by",                          -- Sent by (Created by name)
+        u.email_address AS "Sent by email",           -- Sent by email (Created by email)
+        j.original_file_name AS "Job",                -- Job (Job original file name)
         CASE
             WHEN n.notification_type = 'email' THEN
                 CASE n.notification_status
@@ -841,9 +841,9 @@ In the first query run, you will generate the CSV file with the column headers i
                     ELSE n.notification_status
                 END
             ELSE n.notification_status
-        END AS status,                               -- Status
-        n.created_at AS time,                        -- Time (Created at)
-        a.name AS api_key_name                       -- API key name
+        END AS "Status",                              -- Status
+        n.created_at AS "Time",                       -- Time (Created at)
+        a.name AS "API key name"                      -- API key name
     FROM notifications n
     LEFT JOIN templates_history t ON n.template_id = t.id AND n.template_version = t.version
     LEFT JOIN users u ON n.created_by_id = u.id
@@ -888,8 +888,8 @@ To:
 AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value from the first run
 ```
 
-**4. Append Data to the Existing CSV File**
-For subsequent query runs, append the new rows to the same CSV file without recreating it. This time, remove the CSV HEADER to avoid duplicating the headers in the output file.
+**4. Export Data Without Headers for Subsequent Runs**
+For subsequent query runs, remove the CSV HEADER option to append the new rows to the same CSV file.
 
 From: 
 ```
@@ -898,9 +898,15 @@ TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
 
 To:
 ```
-TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV;
+TO '~/Downloads/temp_batch_report.csv' DELIMITER ',' CSV;
 ```
-* Output: The new rows will be appended to the same batch_report.csv file, without duplicating the headers.
+* Output: The new rows will overwrite existing ones on temp_batch_report.csv file.
 
+**5. Append Data to the Existing CSV File Using cat**
+After each manual query run, you need to append the data from the temporary file to the main CSV file. Use the following command:
+
+```
+cat ~/Downloads/temp_batch_report.csv >> ~/Downloads/batch_report.csv
+```
 
 By following these steps, you can extract and append notification data to the same CSV file across multiple runs.
