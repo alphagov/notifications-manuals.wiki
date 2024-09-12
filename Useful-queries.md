@@ -786,6 +786,11 @@ order by 1, 3 desc;
 
 Query to extract notification data for specific services into a CSV file. The process includes handling multiple runs by appending data to the same file and using the last created_at timestamp from each run to avoid duplicate rows.
 
+**Before we start the process it might be useful to run a count of all notifications available for the service so you know how many rows are expected**
+```
+SELECT COUNT(*) FROM notifications where service_id = 'your-service-id'
+```
+
 **1. Set Parameters for the Query**
 Before running the query, you must set the following parameters:
 
@@ -923,7 +928,7 @@ nano ~/scripts/split_and_compress_with_zip.sh
 
 # Define the file paths and size limit
 csv_file="$HOME/Downloads/batch_report.csv"
-max_size_mb=25  # Set to 25MB for testing
+max_size_mb=25
 max_size_bytes=$((max_size_mb * 1024 * 1024))
 temp_dir="$HOME/Downloads/csv_split_parts"
 zip_file="$HOME/Downloads/batch_report.zip"
