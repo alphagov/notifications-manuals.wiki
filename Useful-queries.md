@@ -866,15 +866,17 @@ In the first query run, you will generate the CSV file with the column headers i
 
 * Output: This will generate a CSV file (batch_report.csv) in the ~/Downloads/ folder, complete with headers.
 
-**3. After First Run: Use the Last created_at Value**
+**3. After First Run:**
+
+**3. 1. Use the Last created_at Value**
 
 Once the first query run completes:
 
-3. 1. Open the CSV File:
+3. 1.1.  Open the CSV File:
 * * Open the CSV file generated in the first run and navigate to the last row.
 * * Find the Time (Created at) column and copy the value of the last created_at timestamp (e.g., '2024-09-01 12:34:56').
 
-3. 2. Modify the Query for the Next Run:
+3. 1.2.  Modify the Query for the Next Run:
 * * In subsequent runs, replace the dynamic filter for created_at with the specific last created_at value from the previous run.
 
 Change this line:
@@ -888,7 +890,7 @@ To:
 AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value from the first run
 ```
 
-**4. Export Data Without Headers for Subsequent Runs**
+**3. 2.  Export Data Without Headers for Subsequent Runs**
 For subsequent query runs, remove the CSV HEADER option to append the new rows to the same CSV file.
 
 From: 
@@ -902,7 +904,8 @@ TO '~/Downloads/temp_batch_report.csv' DELIMITER ',' CSV;
 ```
 * Output: The new rows will overwrite existing ones on temp_batch_report.csv file.
 
-**5. Append Data to the Existing CSV File Using cat**
+**3. 3.  Append Data to the Existing CSV File Using cat**
+
 After each manual query run, you need to append the data from the temporary file to the main CSV file. Use the following command:
 
 ```
