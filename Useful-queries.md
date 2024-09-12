@@ -923,7 +923,7 @@ nano ~/scripts/split_and_compress_with_zip.sh
 ```
 #!/bin/bash
 
-# Define the file paths and size limit (for testing, set to 25 MB)
+# Define the file paths and size limit
 csv_file="$HOME/Downloads/batch_report.csv"
 max_size_mb=25  # Set to 25MB for testing
 max_size_bytes=$((max_size_mb * 1024 * 1024))
@@ -933,7 +933,7 @@ zip_file="$HOME/Downloads/batch_report.zip"
 # Check if the CSV file exists
 if [ -f "$csv_file" ]; then
 
-    # Get the file size using macOS stat command
+    # Get the file size
     file_size=$(stat -f%z "$csv_file")
 
     # Extract the header from the original CSV file
@@ -990,5 +990,5 @@ adding: batch_report_part_aa.csv (deflated 86%)
 adding: batch_report_part_ab.csv (deflated 60%)
 ```
 
-5. Delete existing files from your env 
+**5. Delete existing files from your env **
 * Don't forget to remove the downloaded reports as these are personal details from users.
