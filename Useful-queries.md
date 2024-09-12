@@ -872,12 +872,10 @@ Once the first query run completes:
 * * Find the Time (Created at) column and copy the value of the last created_at timestamp (e.g., '2024-09-01 12:34:56').
 
 3. 1.2.  Modify the Query for the Next Run:
-* * In subsequent runs, replace the dynamic filter for created_at with the specific last created_at value from the previous run.
-
-Add the following line to WHERE clause (current timestamp is an example):
+* * In subsequent runs, add the following line to WHERE clause:
 
 ```
-AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value from the first run
+AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value of the last row from the previous run
 ```
 
 **3. 2.  Export Data Without Headers for Subsequent Runs**
@@ -903,3 +901,91 @@ cat ~/Downloads/temp_batch_report.csv >> ~/Downloads/batch_report.csv
 ```
 
 By following these steps, you can extract and append notification data to the same CSV file across multiple runs.
+
+**4. Split and Compress CSV Files into a ZIP**
+
+Use the following script to split and compress large CSV files into multiple smaller parts, ensuring they don't exceed 25 MB, and then compress them into a ZIP file.
+The 25MB limit is in place because that's the max file size we can send via email.
+
+You can run the script directly from the terminal but if you are unsure, here are a few steps to create a file and run it
+
+4. 1. Create the directory
+```
+mkdir -p ~/scripts
+```
+
+4. 2. Create the file
+```
+nano ~/scripts/split_and_compress_with_zip.sh
+```
+
+4. 3. Paste script and save changes
+```
+#!/bin/bash
+
+# Define the file paths and size limit (for testing, set to 25 MB)
+csv_file="$HOME/Downloads/batch_report.csv"
+max_size_mb=25  # Set to 25MB for testing
+max_size_bytes=$((max_size_mb * 1024 * 1024))
+temp_dir="$HOME/Downloads/csv_split_parts"
+zip_file="$HOME/Downloads/batch_report.zip"
+
+# Check if the CSV file exists
+if [ -f "$csv_file" ]; then
+
+    # Get the file size using macOS stat command
+    file_size=$(stat -f%z "$csv_file")
+
+    # Extract the header from the original CSV file
+    header=$(head -n 1 "$csv_file")
+
+    # If the file size exceeds the limit, split it
+    if [ "$file_size" -gt "$max_size_bytes" ]; then
+        echo "CSV file exceeded 25 MB (testing). Splitting the file..."
+
+        # Create a temporary directory to store the split files
+        mkdir -p "$temp_dir"
+
+        # Split the file into parts (without the header)
+        tail -n +2 "$csv_file" | split -b "$max_size_bytes" - "$temp_dir/batch_report_part_"
+
+        # Add the header to each part
+        for file in "$temp_dir"/batch_report_part_*; do
+            # Prepend the header to each split file
+            (echo "$header" && cat "$file") > "$file".csv
+            rm "$file" # Remove the non-header version
+        done
+
+        echo "Splitting complete. Files are saved in $temp_dir."
+
+        # Compress only the split files into a zip archive without preserving directory structure
+        zip -j "$zip_file" "$temp_dir"/*.csv
+        echo "All split CSV parts have been compressed into $zip_file"
+
+        # Clean up temporary split files
+        rm -r "$temp_dir"
+
+    else
+        # If the file is under the limit, just compress the original CSV into a zip file without directory structure
+        zip -j "$zip_file" "$csv_file"
+        echo "CSV file compressed to $zip_file"
+    fi
+
+else
+    echo "CSV file not found!"
+fi
+
+```
+
+4. 4. Make script executable and run it
+```
+chmod +x ~/scripts/split_and_compress_with_zip.sh
+
+bash ~/scripts/split_and_compress_with_zip.sh
+```
+
+* Output will look something like the following:
+```
+adding: batch_report_part_aa.csv (deflated 86%)
+adding: batch_report_part_ab.csv (deflated 60%)
+```
