@@ -420,13 +420,11 @@ Data in Redis may be stale when it comes back. You need to:
 
 To assess the impact, look for logs of the form ["Redis error performing delete on"](https://kibana.logit.io/s/9423a789-282c-4113-908d-0be3b1bc9d1d/app/kibana#/discover?_g=(refreshInterval:(display:Off,pause:!f,value:0),time:(from:now-4h,mode:quick,to:now))&_a=(columns:!(message,access.response_code),index:'logstash-*',interval:auto,query:(query_string:(query:'%22Redis%20error%20performing%20delete%20on%22')),sort:!('@timestamp',desc))). A deletion happens when the original record is being changed; the cache is then repopulated with "set" the next time the record is queried.
 
-For each failed deletion, you will need to figure out where the data for the key is used e.g.
+For each failed deletion, you will need to figure out where the data for the key is used, for example:
 
-- **[`template` keys will affect outgoing messages sent via the API](https://github.com/alphagov/notifications-admin/pull/4162#issuecomment-1048941578).**
+- `template` keys [will affect outgoing messages sent via the API](https://github.com/alphagov/notifications-admin/pull/4162#issuecomment-1048941578)
 
 - `service` keys should only affect preview of the service SMS prefix.
-
-- `broadcast` keys will also only affect preview of broadcast messages.
 
 This runbook was written following a 5 second outage.
 
@@ -785,7 +783,7 @@ If the test failed because the test user logged in with an email that has not be
 ```sql
 UPDATE users 
     SET email_access_validated_at = '2025-05-05 12:10:00' 
-    WHERE email_address = 'notify-tests-preview+broadcast1@digital.cabinet-office.gov.uk'
+    WHERE email_address = 'notify-tests-preview+example@digital.cabinet-office.gov.uk'
 ```
 
 ## 429s on document-download-api
