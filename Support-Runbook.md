@@ -704,7 +704,7 @@ Unfortunately, as of the time of writing, there is currently no way to increase 
 
 ## Rotate all yearly credentials
 
-TBC but we should put in place a list of credentials that need to be rotated every year and instructions here for how to do it. An example credential that we want to rotate every year is the GOV.UK Fastly API keys
+TBC but we should put in place a list of credentials that need to be rotated every year and instructions here for how to do it.
 
 ## Upload returned letters
 
