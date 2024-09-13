@@ -1,6 +1,7 @@
 # Get all org users, their name, email, id and name of service they belong to and their permissions
 Note: this creates a new row for each permission the user has
 
+```sql
 \copy (SELECT DISTINCT services.name AS service_name, services.id as service_id, users.email_address as user_email, users.name as user_name, permission
 FROM services
 JOIN user_to_service ON services.id = user_to_service.service_id
@@ -8,6 +9,7 @@ JOIN users on user_to_service.user_id = users.id
 inner JOIN permissions p on users.id = p.user_id
 WHERE services.organisation_id = 'orgID'
 ORDER BY service_name) TO '~/Downloads/filename.csv' DELIMITER ',' CSV HEADER;
+```
 
 # Users with manage service permission (for at least one trial or live service) who have logged in at least twice in the last year
 
