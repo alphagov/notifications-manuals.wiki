@@ -672,18 +672,17 @@ select * from service_permissions where service_id= 'service_id';
 
 delete from service_permissions where service_id = 'service_id' and permission = 'inbound_sms';
 
+delete from service_sms_senders where service_id = 'service_id' and inbound_number_id is not null;
+
 -- run one of the two following queries
 -- if we wish to release the number (if it has never been used)
-update inbound_numbers 
-set service_id = null, updated_at = now()
-where id = 'inbound_number_id_from query 2';
+update inbound_numbers set service_id = null, updated_at = now()
+where service_id = 'service_id' and active;
 
 -- if we wish to archive the number instead (if it has been used before so we dont want new services receiving the prev service's messages)
-update inbound_numbers 
-set service_id = null, updated_at = now(), active = false
-where id = 'inbound_number_id_from query 2';
+update inbound_numbers set service_id = null, updated_at = now(), active = false
+where service_id = 'service_id' and active;
 
-delete from service_sms_senders where id = 'service_sms_senders_id from query 1';
 ```
 
 You will need to clear the service cache in order to see the permission update on the front end. 
