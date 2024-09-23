@@ -465,6 +465,18 @@ group by notification_type
     ) as results;
 ```
 
+# Count of letters with first class postage grouped by service ID
+```sql
+SELECT COUNT(*) AS total, service_id FROM notifications
+WHERE notification_type = 'letter'
+AND key_type = 'normal'
+AND postage = 'first'
+AND created_at > (now() - interval '7 days')
+AND notification_status IN ('created', 'sending', 'delivered')
+GROUP BY service_id
+ORDER BY total DESC
+LIMIT 20;
+```
 
 # Live Services - SMS and letter notifications and costs for a financial year
 ```sql
