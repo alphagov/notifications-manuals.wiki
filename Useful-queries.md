@@ -950,56 +950,17 @@ nano ~/scripts/split_and_compress_with_zip.sh
 ```
 #!/bin/bash
 
-# Define the file paths and size limit
+# Define the file path
 csv_file="$HOME/Downloads/batch_report.csv"
-max_size_mb=25
-max_size_bytes=$((max_size_mb * 1024 * 1024))
-temp_dir="$HOME/Downloads/csv_split_parts"
 zip_file="$HOME/Downloads/batch_report.zip"
 
-# Check if the CSV file exists
+# Check if the file exists
 if [ -f "$csv_file" ]; then
-
-    # Get the file size
-    file_size=$(stat -f%z "$csv_file")
-
-    # Extract the header from the original CSV file
-    header=$(head -n 1 "$csv_file")
-
-    # If the file size exceeds the limit, split it
-    if [ "$file_size" -gt "$max_size_bytes" ]; then
-        echo "CSV file exceeded 25 MB. Splitting the file..."
-
-        # Create a temporary directory to store the split files
-        mkdir -p "$temp_dir"
-
-        # Split the file into parts (without the header)
-        tail -n +2 "$csv_file" | split -b "$max_size_bytes" - "$temp_dir/batch_report_part_"
-
-        # Add the header to each part
-        for file in "$temp_dir"/batch_report_part_*; do
-            # Prepend the header to each split file
-            (echo "$header" && cat "$file") > "$file".csv
-            rm "$file" # Remove the non-header version
-        done
-
-        echo "Splitting complete. Files are saved in $temp_dir."
-
-        # Compress only the split files into a zip archive without preserving directory structure
-        zip -j "$zip_file" "$temp_dir"/*.csv
-        echo "All split CSV parts have been compressed into $zip_file"
-
-        # Clean up temporary split files
-        rm -r "$temp_dir"
-
-    else
-        # If the file is under the limit, just compress the original CSV into a zip file without directory structure
-        zip -j "$zip_file" "$csv_file"
-        echo "CSV file compressed to $zip_file"
-    fi
-
+    # Compress the file into a .zip archive without including directory structure
+    zip -j "$zip_file" "$csv_file"
+    echo "File compressed successfully: $zip_file"
 else
-    echo "CSV file not found!"
+    echo "File not found: $csv_file"
 fi
 
 ```
