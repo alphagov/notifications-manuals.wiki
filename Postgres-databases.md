@@ -232,7 +232,7 @@ This test will be useful for checking roughly how much downtime we might expect.
 
 You might want to use a copy of one of our environment's databases locally, for example to test a database migration.
 
-You can grab this data using pg_dump.
+You can grab this data using pg_dump. This command takes at least half an hour to run.
 
 ```sh
 gds aws notify-staging -- db-connect.sh notifydb -- pg_dump \
@@ -246,11 +246,11 @@ gds aws notify-staging -- db-connect.sh notifydb -- pg_dump \
     --exclude-table=ft_notification_status
 ````
 
-This grabs a copy of the tables, excluding the four mentioned notifications.
+This grabs a copy of the tables, excluding the two schemas (which produce errors as pg_dump does not have permission to read them - they're related to plugins so not critical) and four mentioned tables (our four biggest tables, which make up 99% of the 440GB staging db size - without them, the dump file is 400mb).
 
 > Note that by excluding them, this includes the schema as well as the data! You'll need to run an appropriate `create table` command later if you want to use and repopulate those tables
 
-You can restore it to a local copy by running
+You can restore it to a local copy by running:
 
 ```sh
 psql -c "create database local_test"
