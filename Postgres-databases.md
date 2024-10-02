@@ -228,3 +228,33 @@ This test will be useful for checking roughly how much downtime we might expect.
 4. Production will then upgrade automatically in our maintenance window. We expect it to pagerduty the person on call who will need to make sure that it recovers successfully.
 5. Change the value of `auto_minor_version_upgrade` back to `false` for production. Also change the RDS engine version to the new minor version for production (otherwise Terraform will error). This can be done the morning after the upgrade.
 
+## Using a copy of the staging database locally
+
+You might want to use a copy of one of our environment's databases locally, for example to test a database migration.
+
+You can grab this data using pg_dump.
+
+```sh
+gds aws notify-staging -- db-connect.sh notifydb -- pg_dump \
+    -Fc \
+    -f staging-db-dump \
+    --exclude-schema=hint_plan \
+    --exclude-schema=pglogical \
+    --exclude-table=notifications \
+    --exclude-table=notification_history \
+    --exclude-table=ft_billing \
+    --exclude-table=ft_notification_status
+````
+
+This grabs a copy of the tables, excluding the four mentioned notifications.
+
+> Note that by excluding them, this includes the schema as well as the data! You'll need to run an appropriate `create table` command later if you want to use and repopulate those tables
+
+You can restore it to a local copy by running
+
+```sh
+psql -c "create database local_test"
+pg_restore -v -d local_test staging-db-dump
+export SQLALCHEMY_DATABASE_URI="postgresql://localhost/local_test"
+# you can now run commands like `flask db upgrade` against this db
+```
