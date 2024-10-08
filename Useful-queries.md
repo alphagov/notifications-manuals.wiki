@@ -820,10 +820,11 @@ Before running the query, you must set the following parameters:
 
 * :service_id: Replace this placeholder with the actual service_id for the service you are querying
 * :notification_type: Define which notification types you are interested in ('sms', 'email', 'letter'). You can include multiple types.
-
+* :start_time: Replace this with the earliest data you want to return from your query. 
 ```
 WHERE n.service_id = 'your-service-id'
 AND n.notification_type IN ('sms', 'email')
+AND n.created_at >= '2024-08-24 00:00:00'
 ```
 
 **2. First Run: Export Data and Write CSV with Headers**
@@ -881,6 +882,7 @@ In the first query run, you will generate the CSV file with the column headers i
     WHERE n.service_id = :service_id
         -- Filter by notification_type
         AND n.notification_type IN (:notification_type)
+        AND n.created_at >= :start_timestamp
     ORDER BY n.created_at ASC -- Sorting by time so we can keep adding date manually
     LIMIT 250000  -- Limit to 250k rows for each batch
 ) TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
@@ -899,7 +901,7 @@ Once the first query run completes:
 * * Find the Time (Created at) column and copy the value of the last created_at timestamp (e.g., '2024-09-01 12:34:56').
 
 3. 1.2.  Modify the Query for the Next Run:
-* * In subsequent runs, add the following line to WHERE clause:
+* * In subsequent runs, update the n.created_at timestamp in the following line in the WHERE clause:
 
 ```
 AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value of the last row from the previous run
