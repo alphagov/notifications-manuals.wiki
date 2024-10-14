@@ -760,6 +760,8 @@ This is used for the monthly DWP reports
 
 Should be easily adaptable to run for a specific service, for a different notification type, or for different buckets.
 
+By default, this will run for the previous month, however you can change the dates by changing the `n.created_at` values to hardcoded dates. It's best to run the query for one month at time since it takes a long time to fetch the data
+
 ```sql
 WITH notif_timings AS (
     SELECT
