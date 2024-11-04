@@ -8,7 +8,7 @@ JOIN services ON user_to_service.service_id = services.id
 JOIN permissions ON permissions.user_id = users.id
 WHERE services.organisation_id=<orgID>
 GROUP BY services.id, users.id
-ORDER BY services.id, users.id;) TO '~/Downloads/filename.csv' DELIMITER ',' CSV HEADER;
+ORDER BY services.id, users.id) TO '~/Downloads/filename.csv' DELIMITER ',' CSV HEADER;
 ```
 
 # Users with manage service permission (for at least one trial or live service) who have logged in at least twice in the last year
