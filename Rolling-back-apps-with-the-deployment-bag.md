@@ -1,4 +1,4 @@
-We in the process of updating the Concourse deployment pipeline. In the future, they will now use the deployment-bag resource to track app versions as they are created, tested and deployed across the environments. This allows for a straightforward process to rollback as previous deployment-bag versions can be pinned and re-deployed.
+We in the process of updating the [Concourse deployment pipelines](https://concourse.notify.tools/). In the future, they will now use the deployment-bag resource to track app versions as they are created, tested and deployed across the environments. This allows for a straightforward process to rollback as previous deployment-bag versions can be pinned and re-deployed.
 
 In `deploy-notify` pipelines, here is the `deploy` pipeline:
 
@@ -9,7 +9,7 @@ Here is the `pack-bag` pipeline:
 
 ![image](https://github.com/user-attachments/assets/671f5d74-f323-429f-b7c0-fd118156ecfc)
 
-Individual apps or previous bag deployments as a whole can be pinned in Concourse.
+Individual apps or previous bag deployments as a whole can be pinned in Concourse. This requires at least the `pipeline operator` role.
 
 ![image](https://github.com/user-attachments/assets/60c468e9-d229-4a30-bb37-5ee633f5aae8)
 
