@@ -830,6 +830,8 @@ AND n.created_at >= '2024-08-24 00:00:00'
 ```
 
 **2. First Run: Export Data and Write CSV with Headers**
+Please note this query must be run with the pgcli tool, not psql.
+
 In the first query run, you will generate the CSV file with the column headers included. This will export up to 250K rows, at a time. At this moment we have this limitation because when we try to retrieve higher numbers, our application is affected.
 
 ```
