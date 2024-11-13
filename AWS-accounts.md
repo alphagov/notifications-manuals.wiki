@@ -12,12 +12,11 @@ This is a guide to the AWS accounts Notify uses and what they are for.
 
 ### Get access to Notify infra
 
-Add the new account to our infra repo:
+Add the new user to our [account-wide Terraform repo](https://github.com/alphagov/notifications-aws-account-wide-terraform), in the `tfvars` file for each environment they need access to. See [this PR](https://github.com/alphagov/notifications-aws-account-wide-terraform/pull/30) for an example of granting a user permission to assume the `admin` role in our dev environments.
 
-- https://github.com/alphagov/notifications-aws/pull/1398 - This PR doesn't add to Prod, SC clearance is needed for Prod access.
+⚠️ Users should not be added to the production environment until they have security clearance.
 
-
-Get someone to apply the Terraform changes.
+Get someone to apply the Terraform changes (this repo is not deployed using Concourse, so the Terraform will need to be manually applied).
 
 ### Install and test the GDS CLI
 
