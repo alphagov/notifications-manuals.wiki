@@ -23,9 +23,7 @@ This will not redeploy immediately, the pack-bag job must be manually repacked u
 
 If reverting to a previous bag version, the start-deploy job can be manually triggered once the previously deployed bag has been pinned.
 
-You can check the image digest being run in the AWS Console to confirm the rollback has completed. For example, in the Containers information page.
-<img width="1287" alt="image" src="https://github.com/user-attachments/assets/32741857-4051-4ebe-83c3-80eb7881d217">
+You can check the image digest being run in the AWS Console to confirm the rollback has completed. This is visible from the ECS Task container overview. For example, a snippet image below.
 
-
-
+![image](https://github.com/user-attachments/assets/c4ff9152-c186-47f4-992e-bc6a3eecaf89)
 
