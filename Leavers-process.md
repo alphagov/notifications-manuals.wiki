@@ -28,12 +28,20 @@ From a practical perspective, this helps signal to others that the key should no
 From a security perspective, this prevents verification of any future commits signed with the key.
 
 ## Extra details for removing access to AWS account
+
 Remove user from:
 
 ### notifications-aws repo
 
-* terraform/modules/local-development/iam.tf
-* terraform/modules/local-development/variables.tf
-* terraform/modules/main/modules/iam/variables.tf
+* `terraform/modules/local-development/variables.tf`
+* `terraform/notify-deploy/users.tf`
+* `terraform/notify-monitoring/users.tf`
+* `terraform/notify-tools/users.tf`
 
-Run terraform on all environments
+Changes in this repo should automatically be applied by Concourse.
+
+### notifications-aws-account-wide-terraform repo
+
+* `terraform/deployments/tfvars/*.tfvars`
+
+Changes in this repo will need to be manually applied.
