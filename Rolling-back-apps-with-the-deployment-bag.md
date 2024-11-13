@@ -17,12 +17,15 @@ Click the pin icon on a previous version:
 
 ![image](https://github.com/user-attachments/assets/228ca3c3-9e4a-4330-886d-838a5ef5248a)
 
-This will not redeploy immediately, it requires signal to the `start-deploy` job.
-If a specific app version within the bag has been pinned, the bag needs to be repacked using the `trigger a new build` button on the `pack-bag` job. This will then go on to trigger the bag deployment.
+This will not redeploy immediately, the pack-bag job must be manually repacked using the `trigger a new build` button on the `pack-bag` job. This will then go on to trigger the bag deployment.
 
 ![image](https://github.com/user-attachments/assets/4012f69f-d85a-4eac-b323-a1100ea8abb8)
 
-If reverting to a previous bag version, the start-deploy job can be manually triggered once a previously deployed bag has been pinned.
+If reverting to a previous bag version, the start-deploy job can be manually triggered once the previously deployed bag has been pinned.
+
+You can check the image digest being run in the AWS Console to confirm the rollback has completed. For example, in the Containers information page.
+<img width="1287" alt="image" src="https://github.com/user-attachments/assets/32741857-4051-4ebe-83c3-80eb7881d217">
+
 
 
 
