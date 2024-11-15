@@ -50,6 +50,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Protected Sender IDs](Protected-sender-ids)
 * [Rotating secrets](Rotating-secrets)
 * [Sending Emails with queries](Sending-Emails)
+* [Tech talk videos](https://drive.google.com/drive/folders/1OuFGCklxK3X1zrlTI6Q2l5FfF96X1QcY)
 * [Troubleshooting notifications-local](Troubleshooting-notifications-local)
 
 ## Joiners and leavers
