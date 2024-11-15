@@ -26,6 +26,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 
 ## Developer resources
 * [API Client libraries](API-Client-libraries)
+* [Architectural Decision Records (ADRs)](https://github.com/alphagov/notifications-architecture/)
 * [Architecture diagrams](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/README.md)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
@@ -36,6 +37,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
 * [Client-side JavaScript](Client-side-JavaScript)
 * [Redis](Redis)
+* [Request for changes (RFC)](https://github.com/alphagov/notifications-architecture/)
 * [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
