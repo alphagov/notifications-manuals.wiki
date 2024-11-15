@@ -26,7 +26,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 
 ## Developer resources
 * [API Client libraries](API-Client-libraries)
-* [Architecture diagrams](Architecture-diagrams)
+* [Architecture diagrams](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/README.md)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
