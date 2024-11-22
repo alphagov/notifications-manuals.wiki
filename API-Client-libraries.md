@@ -15,3 +15,8 @@ Assuming you have the `notify-pass` credentials store set up, run this command t
 ### Templates
 
 The templates used by the tests are part of the 'Client Integration Tests' service on the preview environment. You can see them at https://www.notify.works.
+
+
+## Documentation
+
+When writing and updating documentation for our API client libraries, please do so in line with [Code snippets style guide](https://docs.google.com/document/d/1aKIT9YrSGfv30xoytwJQYuPvLSXj-0qnXmE9gXGA3Bo/edit?usp=sharing)
