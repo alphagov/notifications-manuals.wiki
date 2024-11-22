@@ -21,4 +21,4 @@ The templates used by the tests are part of the 'Client Integration Tests' servi
 
 Technical documentation for our API client libraries lives in [the tech-docs repo](https://github.com/alphagov/notifications-tech-docs).
 
-When writing and updating documentation for our API client libraries, please do so in line with [Code snippets style guide](https://docs.google.com/document/d/1aKIT9YrSGfv30xoytwJQYuPvLSXj-0qnXmE9gXGA3Bo/edit?usp=sharing)
+When writing and updating documentation for our API client libraries, please do so in line with [Code snippets style guide](https://docs.google.com/document/d/1aKIT9YrSGfv30xoytwJQYuPvLSXj-0qnXmE9gXGA3Bo/edit?usp=sharing).
