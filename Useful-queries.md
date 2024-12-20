@@ -940,48 +940,8 @@ By following these steps, you can extract and append notification data to the sa
 Use the following script to split and compress large CSV files into multiple smaller parts, ensuring they don't exceed 25 MB, and then compress them into a ZIP file.
 The 25MB limit is in place because that's the max file size we can send via email.
 
-You can run the script directly from the terminal but if you are unsure, here are a few steps to create a file and run it
-
-4. 1. Create the directory
-```
-mkdir -p ~/scripts
-```
-
-4. 2. Create the file
-```
-nano ~/scripts/split_and_compress_with_zip.sh
-```
-
-4. 3. Paste script and save changes
-```
-#!/bin/bash
-
-# Define the file path
-csv_file="$HOME/Downloads/batch_report.csv"
-zip_file="$HOME/Downloads/batch_report.zip"
-
-# Check if the file exists
-if [ -f "$csv_file" ]; then
-    # Compress the file into a .zip archive without including directory structure
-    zip -j "$zip_file" "$csv_file"
-    echo "File compressed successfully: $zip_file"
-else
-    echo "File not found: $csv_file"
-fi
-
-```
-
-4. 4. Make script executable and run it
-```
-chmod +x ~/scripts/split_and_compress_with_zip.sh
-
-bash ~/scripts/split_and_compress_with_zip.sh
-```
-
-* Output will look something like the following:
-```
-adding: batch_report_part_aa.csv (deflated 86%)
-adding: batch_report_part_ab.csv (deflated 60%)
+```bash
+zip -j ~/Downloads/batch_report.zip ~/Downloads/batch_report.csv
 ```
 
 **5. Delete existing files from your env**
