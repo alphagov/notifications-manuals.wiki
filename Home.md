@@ -23,6 +23,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [How to access production](Production-access)
 * [How to raise a support ticket with our providers](Provider-contact-details)
 * [Disaster recovery](Disaster-recovery)
+* [Draft 2025 BCP/DR summary](Distaster-recovery-2)
 
 ## Developer resources
 * [API Client libraries](API-Client-libraries)
