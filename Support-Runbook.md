@@ -156,39 +156,11 @@ The ticket CCs a Google Group which will automatically notify DVLA about this. A
     ORDER BY 2;
     ```
 
-2. Check if all the tasks to process files have been completed.
+2. Check the logs for the letter callbacks.
 
-    Search in kibana for "rs.txt", and make sure that there are equal amounts of the following 5 log lines
-    ```
-    Received file from DVLA: root/dispatch/<filename>-rs.txt
-    update_letter_notifications_statuses has started for filename root/dispatch/<filename>-rs.txt
-    update_letter_notifications_statuses has finished for filename root/dispatch/<filename>-rs.txt
-    record_daily_sorted_counts has started for filename root/dispatch/<filename>-rs.txt
-    record_daily_sorted_counts has finished for filename root/dispatch/<filename>-rs.txt
-    ```
+The status of a letter gets updated when we receive a callback from DVLA to say that it has been delivered. We don't have a way of checking the logs for all callbacks sent for letters sent on a particular day, but we do create a log line for each callback received. You can check the logs for any errors when running the [task to process callbacks](https://github.com/alphagov/notifications-api/blob/e97bd2e9c914e12f8e1c5f3a635a07387b08d8aa/app/notifications/notifications_letter_callback.py#L102). You can also check a few of the letters we were expecting to be delivered to see if we have the `"Letter callback for notification id %s received"` log line for that letter.
 
-    One way to tell is that if the number of log lines doesn't divide by 5, then we are missing something!
-
-    If we are missing a log line, you'll need to re-run those tasks.
-
-    ```python
-    from app.celery.tasks import (
-        record_daily_sorted_counts,
-        update_letter_notifications_statuses,
-    )
-    from app.config import QueueNames
-
-    for filename in [
-        "root/dispatch/Notify-12341234123412341234-rs.txt", ......
-    ]:
-        # these tasks are idempotent so can be run twice
-        record_daily_sorted_counts.apply_async([filename], queue=QueueNames.NOTIFY)
-        update_letter_notifications_statuses.apply_async([filename], queue=QueueNames.NOTIFY)
-    ```
-   
-    Check if everything has been updated to sending succesfully and then go to the last step
-
-3. If the receipts have not arrived, send a public reply to the ticket asking DVLA for an update on the missing receipts. 
+3. If the callbacks have not arrived, send a public reply to the ticket asking DVLA for an update on the missing callbacks. 
 
     If DVLA are still having trouble identifying the letters that are still in sending then you could attach a CSV with a list of affected letters:
 
