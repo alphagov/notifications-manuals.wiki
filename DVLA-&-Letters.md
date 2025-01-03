@@ -30,11 +30,10 @@ Letters are processed by DVLA every working day. They are not printed or process
 
 A large day of ~150k letters takes about an hour to process (so finishing at ~6:50pm London time)
 
-# Response files
+# Dispatch callback
+Once a letter has been printed and moved into their staging area ready to go on a truck, DVLA send a callback to the /notifications/letter/status notify endpoint to the confirm the letter reference, postage, costs etc.  Details of the callback data structure can be found on the [DVLA API Developer Portal here](https://developer-portal.driver-vehicle-licensing.api.gov.uk/apis/printhub-request-api/printhub-request-api-description.html#print-job-status-notification).  A diagram showing the software flow can be found in the [notifications-architecture repo here](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/images/letter_dispatch_receipt.png)
 
-When letters have been printed and moved into their staging area ready to go on a truck, DVLA send us a response file (a text file with extenion `.rs.txt`) to confirm the references, postage, costs etc of every letter they've printed. There are multiple .rs.txt files per day.
-
-These response files are sent via an AWS Transfer FTP server to an s3 bucket - notifications.service.gov.uk-ftp
+The change to replace SFTP with a callback was made in December 2024.  Details of the change can be found in the [ADR](https://github.com/alphagov/notifications-architecture/blob/main/doc/arch/adr-026-DVLA%20delivery%20receipts%20API.md) in the notifications-architecture repo.
 
 # Automated emails
 
