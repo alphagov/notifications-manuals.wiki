@@ -120,6 +120,25 @@ for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '64f8dff2-913
 db.session.commit()
 ```
 
+# Getting all templates from a 
+
+```sql
+/*
+=======================
+
+Select all templates from all services associated with a given user: */
+
+\copy (SELECT templates.name AS template_name, services.name AS service_name, templates.content
+ FROM templates
+ JOIN services ON services.id = templates.service_id
+ JOIN user_to_service ON user_to_service.service_id = services.id
+ WHERE user_to_service.user_id = '<USER-ID-GUID>'
+ AND services.active
+ AND NOT templates.archived) to '~/Downloads/templates.csv' csv header;
+
+```
+
+
 # Lists of users to send satifaction survey to 2024
 
 ```sql
