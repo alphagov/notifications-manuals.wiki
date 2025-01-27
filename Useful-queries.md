@@ -120,7 +120,7 @@ for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '64f8dff2-913
 db.session.commit()
 ```
 
-# Getting all templates from a 
+# Getting all templates from services associated with a given user
 
 ```sql
 /*
