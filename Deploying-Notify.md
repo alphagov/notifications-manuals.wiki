@@ -86,7 +86,7 @@ The production pipeline additionally has a separate tab for the periodic smoke t
 
 When a deployment to a given environment begins, the `start-deploy` job first acquires a lock, to prevent concurrent deployments to the same environment. Assuming the deployment is successful, the `signal-deploy-completion` job will then release the lock.
 
-If a deployment is unsuccessful, either because the deployment itself failed, or because the tests failed, the lock will not be relinquished. In this case, you will need to manually invoke the `force-unlock-pipeline` job in the `operator` tab to unlock it, before the next deployment may take place.
+If a deployment is unsuccessful, either because the deployment itself failed, or because the tests failed, the lock will not be released. In this case, you will need to manually invoke the `force-unlock-pipeline` job in the `operator` tab to unlock it, before the next deployment may take place.
 
 Terraform itself also locks the state file during a deployment, so it is important not to interrupt or cancel the deploy job.
 
