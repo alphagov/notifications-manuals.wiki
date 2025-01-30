@@ -69,7 +69,7 @@ The general structure of the new pipeline is as follows (though there are some e
 
 # Testing
 
-The test job runs all of the appropriate tests for the current environment. At the time of writing, this is:
+The `test` job runs all of the appropriate tests for the current environment. At the time of writing, this is:
 
 * Preview: Functional tests.
 * Staging: API client integration tests, smoke tests & provider tests.
