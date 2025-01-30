@@ -56,11 +56,9 @@ The staging and production environments lack `pack-bag` jobs, and instead are tr
 
 Each environment has its own Concourse team (displayed in the sidebar), and each team has its own copy of the new deploy pipeline, named `deploy-notify`.
 
-<img width="273" alt="Screenshot 2025-01-30 at 12 17 14" src="https://github.com/user-attachments/assets/8fe91e32-9c61-4dae-a54b-26b8c6534034" />
+<img width="1792" alt="Screenshot 2025-01-30 at 15 32 55" src="https://github.com/user-attachments/assets/1f074033-985e-4ac2-a9ef-392489661418" />
 
 The general structure of the new pipeline is as follows (though there are some environment-specific differences):
-
-<img width="1502" alt="Screenshot 2025-01-30 at 12 17 21" src="https://github.com/user-attachments/assets/43b59987-88c8-4230-833a-e0d684fd5fe7" />
 
 * `start-deploy` acquires the lock for the current environment (among other things)
 * `deploy` performs the actual deployment, running Terraform and the db-setup script
