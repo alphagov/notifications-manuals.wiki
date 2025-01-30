@@ -10,7 +10,7 @@ This is a relatively non-technical overview of how to use the new deploy pipelin
 
 * It’s simpler and more maintainable
 * It only needs a single lock per environment
-* It better captures the reality of how Notify is deployed “under the hood”
+* It better captures the reality of how Notify is deployed "under the hood"
 * It removes the need for the special tricks that the old pipeline uses to ensure that e.g.
   * the app pipelines won’t deploy a version of the infrastructure that hasn’t been deployed into the current environment yet
   * the app pipelines won’t deploy changes to other apps
@@ -24,7 +24,7 @@ This is a relatively non-technical overview of how to use the new deploy pipelin
 
 # Deployment bags
 
-The new deploy pipeline is built around the concept of “deployment bags”, which represent point-in-time snapshots of the current versions of all of Notify’s services.
+The new deploy pipeline is built around the concept of "deployment bags", which represent point-in-time snapshots of the current versions of all of Notify’s services.
 
 The dev environments and preview each have their own `pack-bag` job. When this job is triggered, the current versions of all of its inputs are captured in a new version of the deployment bag. The bag is then deployed as a single unit.
 
@@ -34,11 +34,11 @@ The staging and production environments lack `pack-bag` jobs, and instead deploy
 
 <img width="997" alt="Screenshot 2025-01-30 at 13 54 34" src="https://github.com/user-attachments/assets/4c35829c-5e15-4b61-a61d-fa26ee1e5111" />
 
-# The “meta-pipeline”
+# The "meta-pipeline"
 
-This is where the terminology gets slightly confusing. The below diagram represents “the new deploy pipeline”, which we sometimes choose to call the “meta-pipeline” to distinguish it from Concourse’s concept of “pipelines”. The diagram shows the steps that a release goes through on its way to production.
+This is where the terminology gets slightly confusing. The below diagram represents "the new deploy pipeline", which we sometimes choose to call the "meta-pipeline" to distinguish it from Concourse’s concept of "pipelines". The diagram shows the steps that a release goes through on its way to production.
 
-The outer boxes in the diagram represent Concourse “teams”, and the inner boxes represent Concourse “pipelines”.
+The outer boxes in the diagram represent Concourse "teams", and the inner boxes represent Concourse "pipelines".
 
 ![d2(3)](https://github.com/user-attachments/assets/89d1bfdd-77c0-4db7-aee3-5c18f9b34e60)
 
@@ -48,7 +48,7 @@ When an image building job pushes a new image to ECS, this automatically trigger
 
 When the new bag has been packed, this automatically triggers a run of `deploy-notify` in the `preview` team, which deploys that bag to the preview environment. If the deployment is successful and the tests pass, it tags that release of the deployment bag with the tag `passed-preview-<timestamp>`.
 
-The staging and production environments lack `pack-bag` jobs, and instead are triggered when the deployment bag from the previous stage is tagged with the success tag.
+The staging and production environments lack `pack-bag` jobs, and instead are triggered when the deployment bag from the previous stage is tagged with the success tag. In this way, we can "chain" as many or as few environments together as we like.
 
 # The `deploy-notify` pipeline
 
@@ -96,7 +96,7 @@ Terraform itself also locks the state file during a deployment, so it is importa
 
 ## Pinning a specific version of an app
 
-You can pin a specific version of an app, or mark a version of an app as “bad/broken” using the normal Concourse mechanisms, by selecting the appropriate input of the `pack-bag` job in the preview environment.
+You can pin a specific version of an app, or mark a version of an app as "bad/broken" using the normal Concourse mechanisms, by selecting the appropriate input of the `pack-bag` job in the preview environment.
 
 For example, to pin an older release of notifications-api, navigate to the `deploy-notify` pipeline in the `preview` team, select the `pack-bag` tab, select the app you want to pin/deselect, and use the normal Concourse ticks and pins. You can then manually trigger the `pack-bag` job to kick off a new deployment.
 
