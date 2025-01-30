@@ -11,7 +11,7 @@ This is a relatively non-technical overview of how to use the new deploy pipelin
 * It’s simpler and more maintainable
 * It only needs a single lock per environment
 * It better captures the reality of how Notify is deployed "under the hood"
-* It removes the need for the special tricks that the old pipeline uses to ensure that e.g.
+* It removes the need for the special tricks that the old pipelines use to ensure that e.g.
   * the app pipelines won’t deploy a version of the infrastructure that hasn’t been deployed into the current environment yet
   * the app pipelines won’t deploy changes to other apps
 * It removes the risk that one pipeline is running the functional tests while another pipeline is applying Terraform, which undermined the value of the functional tests
