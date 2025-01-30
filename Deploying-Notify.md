@@ -108,6 +108,8 @@ You can also pin or deselect a specific version of the entire deployment bag, us
 
 For example, to revert a broken deployment in the production environment, navigate to the `deploy-notify` pipeline in the `production` team, select the `deployment-bag` resource, and de-select the broken release by clicking the check mark next to it. You can then manually trigger the `start-deploy` job to perform the rollback.
 
+> ⚠️ The same caveats around reverting deployments that have always applied continue to apply: be very careful when rolling back changes that involve database migrations. The deploy pipeline currently provides no mechanism to roll back a migration.
+
 <img width="767" alt="Screenshot 2025-01-30 at 13 22 06" src="https://github.com/user-attachments/assets/7f2cfa06-bfbf-45e0-934e-ba2b93d1a6cd" />
 
 You can also freeze any environment at a specific version of the deployment bag by selecting the pin next to it, and manually triggering the `start-deploy` job.
