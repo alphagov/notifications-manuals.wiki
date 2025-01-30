@@ -36,11 +36,11 @@ The staging and production environments lack `pack-bag` jobs, and instead deploy
 
 # The "meta-pipeline"
 
-This is where the terminology gets slightly confusing. The below diagram represents "the new deploy pipeline", which we sometimes choose to call the "meta-pipeline" to distinguish it from Concourse’s concept of "pipelines". The diagram shows the steps that a release goes through on its way to production.
+This is where the terminology gets slightly confusing. The below diagram shows a simplified overview of "the new deploy pipeline", which we sometimes choose to call the "meta-pipeline" to distinguish it from Concourse’s concept of "pipelines". The diagram shows the steps that a release goes through on its way to production.
 
-The outer boxes in the diagram represent Concourse "teams", and the inner boxes represent Concourse "pipelines".
+The outer boxes in the diagram represent Concourse "teams", the boxes within those represent Concourse "pipelines", and the boxes within _those_ are a simplified view of the Concourse "jobs" within each pipeline (in reality the "deploy" job in this diagram actually consists of several individual Concourse jobs, as described later).
 
-![d2(3)](https://github.com/user-attachments/assets/89d1bfdd-77c0-4db7-aee3-5c18f9b34e60)
+![d2(4)](https://github.com/user-attachments/assets/aea02db5-17ed-478f-b61f-ca86b78a2460)
 
 Image building is handled by the pre-existing Concourse pipelines within the existing `notify` Concourse team, as it always has been.
 
