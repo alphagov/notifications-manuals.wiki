@@ -78,7 +78,7 @@ The test job runs all of the appropriate tests for the current environment. At t
 
 If the tests fail due to general flakiness, the test job may be retried via the normal Concourse mechanism, without requiring a new deployment.
 
-If the tests fail due to a genuine issue with the new release, then the release will not be allowed to proceed to the next environment. In this case, you will may need to roll back your changes, and release the deployment lock (both of these are discussed below).
+If the tests fail due to a genuine issue with the new release, then the release will not be allowed to proceed to the next environment. In this case, you will need to roll back your changes, and release the deployment lock (both of these are discussed below).
 
 The production pipeline additionally has a separate tab for the periodic smoke tests that run every 10 minutes.
 
