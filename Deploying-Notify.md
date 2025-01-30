@@ -44,7 +44,7 @@ The outer boxes in the diagram represent Concourse "teams", the boxes within tho
 
 Image building is handled by the pre-existing Concourse pipelines within the existing `notify` Concourse team, as it always has been.
 
-When an image building job pushes a new image to ECS, this automatically triggers a run of `pack-bag` in the `preview` team. This captures/freezes the current versions of all of Notify’s services, so they can be deployed as a single unit.
+When an image building job pushes a new image to ECR, this automatically triggers a run of `pack-bag` in the `preview` team. This captures/freezes the current versions of all of Notify’s services, so they can be deployed as a single unit.
 
 When the new bag has been packed, this automatically triggers a run of `deploy-notify` in the `preview` team, which deploys that bag to the preview environment. If the deployment is successful and the tests pass, it tags that release of the deployment bag with the tag `passed-preview-<timestamp>`.
 
