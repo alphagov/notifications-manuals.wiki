@@ -4,6 +4,8 @@
 
 This is an overview of steps needed to configure and deploy a Notify development environment using the deploy pipeline. The intended audience is developers with existing knowledge of the Notify deploy pipeline.
 
+You should already be familiar with how the deploy pipeline works detailed [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify)
+
  # Controlling inputs to the `deploy-notify` pipeline
 
 The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that input to the `pack-bag` job.
