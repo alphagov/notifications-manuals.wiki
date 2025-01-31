@@ -32,11 +32,13 @@ Navigate to Parameter Store (ensuring the London eu-west-2 region is selected):
 
 Search for the specific dev environment you wish to modify:
 
-<img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" />
+<img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" /><br>
 
-Locate the SSM parameter corresponding to the resource you wish to modify to a different source:
+Locate the SSM parameter corresponding to the resource you wish to modify to a different source.
 
 Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
+
+![Screenshot 2025-01-31 at 16 44 11](https://github.com/user-attachments/assets/c4770ab9-b1ae-4d50-96e0-68754b319b84)
 
 
 
