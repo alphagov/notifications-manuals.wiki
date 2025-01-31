@@ -6,6 +6,10 @@ This is an overview of steps needed to configure and deploy a Notify development
 
 You should already be familiar with how the deploy pipeline works detailed [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify)
 
+# Running a dev deployment pipeline
+
+In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs `deploy` `operator` `pack-bag` `destroy`. To deploy an environment you initially run the `pack-bag` job which once complete triggers the `deploy` pipeline. To destroy an environment you can run the `destroy` job and the perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock (care must be taken to ensure no jobs are running that have legitimately taken the lock).
+
  # Controlling inputs to the `deploy-notify` pipeline
 
 The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags).
