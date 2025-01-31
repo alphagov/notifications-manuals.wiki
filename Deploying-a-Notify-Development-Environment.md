@@ -8,7 +8,7 @@ You should already be familiar with how the deploy pipeline works detailed [here
 
  # Controlling inputs to the `deploy-notify` pipeline
 
-The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that input to the `pack-bag` job.
+The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags).
 
 Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account London region (eu-west-2).
 
