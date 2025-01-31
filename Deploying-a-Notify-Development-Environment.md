@@ -8,14 +8,14 @@ You should already be familiar with how the deploy pipeline works detailed [here
 
 # Running a dev deployment pipeline
 
-In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs `deploy` `operator` `pack-bag` `destroy`. To deploy an environment you initially run the `pack-bag` job, which once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. To destroy an environment you can run the `destroy` job and the perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock (care must be taken to ensure no jobs are running that have legitimately taken the lock).
+In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs `deploy` `operator` `pack-bag` `destroy`. To deploy an environment you initially run the `pack-bag` job, which once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. To destroy an environment you can run the `destroy` job. To perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock if it has not been relinquished by a failed job (care must be taken to ensure no jobs are running that have legitimately taken the lock).
 
 <img width="971" alt="dev environment view" src="https://github.com/user-attachments/assets/649b93de-18ea-4470-8886-5d4f6f8c0aad" />
 
 
  # Controlling inputs to the `deploy-notify` pipeline
 
-The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags).
+The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags). It is advisable to pin the versions of each resource while you are developing a feature, as this ensures that changes to the latest versions of other apps do not interfere with the effects of changes you are working on.
 
 Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region (eu-west-2). NB other environment specific AWS accounts all reside in the Ireland region (eu-west-1).
 
