@@ -19,7 +19,7 @@ The deploy pipeline is a single pipeline for the whole of Notify. The versions o
 
 Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region (eu-west-2). NB other environment specific AWS accounts all reside in the Ireland region (eu-west-1).
 
-### Reseting the SSM parameter store to a 'clean slate'
+### Resetting the SSM parameter store to a 'clean slate'
 
 To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify (dev-c used as an example):
 
