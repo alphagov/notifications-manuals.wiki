@@ -4,4 +4,32 @@
 
 This is an overview of steps needed to deploy and modify a development environment using the deploy pipeline. The intended audience is developers with existing knowledge of the Notify deploy pipeline.
 
- 
+ # Controlling inputs to the `deploy-notify` pipeline
+
+The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that input to the `pack-bag` job.
+
+Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account London region (eu-west-2).
+
+To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify (dev-c used as an example):
+
+`gds aws notify-deploy-devsecrets -- make dev-c set-pipeline-vars`
+
+Resources that are git repos such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store.
+
+Resources that are docker images can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are generated using the existing pipelines in the `notify` concourse team.
+
+Log into the deploy-notify console in the London region:
+
+`gds aws notify-deploy-devsecrets -l`
+
+Navigate to Parameter Store (ensuring the London eu-west-2 region is selected):
+
+Search for the specific dev environment you wish to modify
+
+Locate the SSM parameter corresponding to the resource you wish to modify to a different source:
+
+Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
+
+
+
+
