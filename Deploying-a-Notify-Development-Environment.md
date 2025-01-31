@@ -12,13 +12,17 @@ The deploy pipeline is a single pipeline for the whole of Notify. The versions o
 
 Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region (eu-west-2). NB other environment specific AWS accounts all reside in the Ireland region (eu-west-1).
 
+### Reseting the SSM parameter store to a 'clean slate'
+
 To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify (dev-c used as an example):
 
 `gds aws notify-deploy-devsecrets -- make dev-c set-pipeline-vars`
 
+### Setting your development branches/images
+
 Resources that are git repos such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store.
 
-Resources that are docker images can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are generated using the existing pipelines in the `notify` concourse team.
+Resources that are docker images can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are generated using the existing pipelines in the `notify` concourse team, the tag corresponding to the image you wish to use is defined there.
 
 Log into the deploy-notify console in the London region:
 
@@ -26,7 +30,9 @@ Log into the deploy-notify console in the London region:
 
 Navigate to Parameter Store (ensuring the London eu-west-2 region is selected):
 
-Search for the specific dev environment you wish to modify
+Search for the specific dev environment you wish to modify:
+
+<img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" />
 
 Locate the SSM parameter corresponding to the resource you wish to modify to a different source:
 
