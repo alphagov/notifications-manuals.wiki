@@ -52,3 +52,8 @@ Once you have set up the required inputs to your `pack-bag` and pinned the versi
 
 If you find that the deployment seems to hang at the `start-deploy` job, specifically on the step acquiring the pipeline-lock, you may need to forcibly unlock the pipeline using the `force-unlock-pipeline` job under the operator tab (take care that no jobs are running that have legitimately taken the lock).
 
+![Deploy pipeline diagram](https://github.com/user-attachments/assets/6b4d0e15-fba4-448c-9b17-8e75cae8a8ef)
+
+As the deployment progresses through the jobs of the deploy pipeline the same `deployment-bag` is fetched by each job, assuring that the same versions of each app are played together. You must allow the jobs to run in sequence before you can assume that the latest deployment is available (e.g. don't force the tests job to run before the deploy job has completed). If a job fails for transient reasons you can rerun it by clicking into the job and clicking "trigger a new build". Because of the way the deployment-bag is consumed, it will run idempotently as long as the same deployment-bag is still available.
+
+
