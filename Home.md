@@ -55,6 +55,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Sending Emails with queries](Sending-Emails)
 * [Tech talk videos](https://drive.google.com/drive/folders/1OuFGCklxK3X1zrlTI6Q2l5FfF96X1QcY)
 * [Troubleshooting notifications-local](Troubleshooting-notifications-local)
+* [DB Commands](https://github.com/alphagov/notifications-manuals/wiki/DB-Commands)
 
 ## Joiners and leavers
 
