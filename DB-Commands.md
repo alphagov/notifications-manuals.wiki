@@ -24,7 +24,7 @@ DO $$
 After running this command double check that all tables are deleted.
 
 ## Get RDS broker
-To dump the db from RDS replace `dev-x` to environment and use `admin` role. This command prints database connection details.
+Get the RDS database broker connection details.
 
 `gds aws notify-dev-x-admin -- db-connect.sh notifydb`
 
