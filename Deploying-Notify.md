@@ -1,5 +1,3 @@
-⚠️ This is draft documentation for the new deploy pipeline, which has not yet been released.
-
 # Target audience
 
 This is a relatively non-technical overview of how to use the new deploy pipeline, aimed primarily at developers who want to make deployments to production. It explains the overall structure of the new pipeline, but does not go into detail about how the individual pieces work.
