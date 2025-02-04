@@ -37,7 +37,7 @@ To restore all SSM parameters to their default values you can use the following 
 
 ### Setting your development branches/images
 
-Resources that are git repos such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store.
+Resources that are git repos such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
 
 Resources that are docker images can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are generated using the existing pipelines in the `notify` concourse team, the tag corresponding to the image you wish to use is defined there.
 
@@ -52,7 +52,6 @@ Search for the specific dev environment you wish to modify:
 <img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" /><br>
 
 Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. For the branch of a repo resource enter the branch name, for an image tag use a regex. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex that will match the tag of the target image you require.
-
 
 
 Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
