@@ -8,7 +8,17 @@ You should already be familiar with how the deploy pipeline works detailed [here
 
 # Running a dev deployment pipeline
 
-In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs `deploy` `operator` `pack-bag` `destroy`. To deploy an environment you initially run the `pack-bag` job, which once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. To destroy an environment you can run the `destroy` job. To perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock if it has not been relinquished by a failed job (care must be taken to ensure no jobs are running that have legitimately taken the lock).
+In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs:
+* `deploy`
+* `operator`
+* `pack-bag`
+* `destroy`
+
+To deploy an environment you initially run the `pack-bag` job, which once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. 
+
+To destroy an environment you can run the `destroy` job. 
+
+To perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock if it has not been relinquished by a failed job (care must be taken to ensure no jobs are running that have legitimately taken the lock).
 
 <img width="971" alt="dev environment view" src="https://github.com/user-attachments/assets/649b93de-18ea-4470-8886-5d4f6f8c0aad" />
 
