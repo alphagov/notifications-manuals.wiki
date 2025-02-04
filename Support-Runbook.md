@@ -22,6 +22,7 @@
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Performance/Availability Stats Summary](#performanceavailability-stats-summary)
 * [DWP Monthly Reports](#dwp-monthly-reports)
+* [Get a notifications CSV report for a service](get-a-notifications-CSV-report-for-a-service)
 
 #### Infra related stuff (AWS, Redis, etc)
 * [Log into the DB as the admin/root postgres user](#log-into-the-db-as-the-adminroot-postgres-user)
@@ -618,6 +619,147 @@ AND bst_date >= date_trunc('month', date_trunc('month', NOW())::date - interval 
 AND bst_date < date_trunc('month', NOW())::date  /* First day of this month */
 ORDER BY 1 desc
 ```
+
+## Get a notifications CSV report for a service
+
+Query to extract notification data for a specific service into a CSV file. The process includes handling multiple runs by appending data to the same file and using the last created_at timestamp from each run to avoid duplicate rows.
+
+**Before we start the process it might be useful to run a count of all notifications available for the service so you know how many rows are expected**
+```
+SELECT COUNT(*) FROM notifications where service_id = 'your-service-id'
+```
+
+**1. Set Parameters for the Query**
+Before running the query, you must set the following parameters:
+
+* :service_id: Replace this placeholder with the actual service_id for the service you are querying
+* :notification_type: Define which notification types you are interested in ('sms', 'email', 'letter'). You can include multiple types.
+* :start_time: Replace this with the earliest data you want to return from your query. 
+```
+WHERE n.service_id = 'your-service-id'
+AND n.notification_type IN ('sms', 'email')
+AND n.created_at >= '2024-08-24 00:00:00'
+```
+
+**2. First Run: Export Data and Write CSV with Headers**
+Please note this query must be run with the pgcli tool, not psql.
+
+In the first query run, you will generate the CSV file with the column headers included. This will export up to 250K rows, at a time. At this moment we have this limitation because when we try to retrieve higher numbers, our application is affected.
+
+```
+\copy (
+    SELECT
+        n.to AS "Recipient",                          -- Recipient
+        n.client_reference AS "Reference",            -- Reference
+        t.name AS "Template",                         -- Template
+        n.notification_type AS "Type",                -- Type
+        u.name AS "Sent by",                          -- Sent by (Created by name)
+        u.email_address AS "Sent by email",           -- Sent by email (Created by email)
+        j.original_file_name AS "Job",                -- Job (Job original file name)
+        CASE
+            WHEN n.notification_type = 'email' THEN
+                CASE n.notification_status
+                    WHEN 'failed' THEN 'Failed'
+                    WHEN 'technical-failure' THEN 'Technical failure'
+                    WHEN 'temporary-failure' THEN 'Inbox not accepting messages right now'
+                    WHEN 'permanent-failure' THEN 'Email address doesn’t exist'
+                    WHEN 'delivered' THEN 'Delivered'
+                    WHEN 'sending' THEN 'Sending'
+                    ELSE n.notification_status
+                END
+            WHEN n.notification_type = 'sms' THEN
+                CASE n.notification_status
+                    WHEN 'failed' THEN 'Failed'
+                    WHEN 'technical-failure' THEN 'Technical failure'
+                    WHEN 'temporary-failure' THEN 'Phone not accepting messages right now'
+                    WHEN 'permanent-failure' THEN 'Phone number doesn’t exist'
+                    WHEN 'delivered' THEN 'Delivered'
+                    WHEN 'sending' THEN 'Sending'
+                    ELSE n.notification_status
+                END
+            WHEN n.notification_type = 'letter' THEN
+                CASE n.notification_status
+                    WHEN 'technical-failure' THEN 'Technical failure'
+                    WHEN 'permanent-failure' THEN 'Permanent failure'
+                    WHEN 'sending' THEN 'Accepted'
+                    WHEN 'created' THEN 'Accepted'
+                    WHEN 'delivered' THEN 'Received'
+                    ELSE n.notification_status
+                END
+            ELSE n.notification_status
+        END AS "Status",                              -- Status
+        n.created_at AS "Time",                       -- Time (Created at)
+        a.name AS "API key name"                      -- API key name
+    FROM notifications n
+    LEFT JOIN templates_history t ON n.template_id = t.id AND n.template_version = t.version
+    LEFT JOIN users u ON n.created_by_id = u.id
+    LEFT JOIN jobs j ON n.job_id = j.id
+    LEFT JOIN api_keys a ON n.api_key_id = a.id
+    WHERE n.service_id = :service_id
+        -- Filter by notification_type
+        AND n.notification_type IN (:notification_type)
+        AND n.created_at >= :start_timestamp
+    ORDER BY n.created_at ASC -- Sorting by time so we can keep adding date manually
+    LIMIT 250000  -- Limit to 250k rows for each batch
+) TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
+```
+
+* Output: This will generate a CSV file (batch_report.csv) in the ~/Downloads/ folder, complete with headers.
+
+**3. After First Run:**
+
+**3. 1. Use the Last created_at Value**
+
+Once the first query run completes:
+
+3. 1.1.  Open the CSV File:
+* * Open the CSV file generated in the first run and navigate to the last row.
+* * Find the Time (Created at) column and copy the value of the last created_at timestamp (e.g., '2024-09-01 12:34:56').
+
+3. 1.2.  Modify the Query for the Next Run:
+* * In subsequent runs, update the n.created_at timestamp in the following line in the WHERE clause:
+
+```
+AND n.created_at > '2024-09-01 12:34:56'  -- Replace with the actual last created_at value of the last row from the previous run
+```
+
+**3. 2.  Export Data Without Headers for Subsequent Runs**
+For subsequent query runs, remove the CSV HEADER option to append the new rows to the same CSV file.
+
+From: 
+```
+TO '~/Downloads/batch_report.csv' DELIMITER ',' CSV HEADER;
+```
+
+To:
+```
+TO '~/Downloads/temp_batch_report.csv' DELIMITER ',' CSV;
+```
+* Output: The new rows will overwrite existing ones on temp_batch_report.csv file.
+
+**3. 3.  Append Data to the Existing CSV File Using cat**
+
+After each manual query run, you need to append the data from the temporary file to the main CSV file. Use the following command:
+
+```
+cat ~/Downloads/temp_batch_report.csv >> ~/Downloads/batch_report.csv
+```
+
+By following these steps, you can extract and append notification data to the same CSV file across multiple runs.
+
+**4. Split and Compress CSV Files into a ZIP**
+
+Use the following script to split and compress large CSV files into multiple smaller parts, ensuring they don't exceed 25 MB, and then compress them into a ZIP file.
+The 25MB limit is in place because that's the max file size we can send via email.
+
+```bash
+zip -j ~/Downloads/batch_report.zip ~/Downloads/batch_report.csv
+```
+
+**5. Delete existing files from your env**
+* Don't forget to remove the downloaded reports as these are personal details from users.
+
+
 
 ## Request to remove ability to receive inbound text messages for a service
 
