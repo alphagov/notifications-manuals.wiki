@@ -827,9 +827,9 @@ having count(*) > 1000
 order by 1, 3 desc;
 ```
 
-# Export Notification Data for Services to CSV (Manual process)
+# Export Notification Data for a Service to CSV (Manual process)
 
-Query to extract notification data for specific services into a CSV file. The process includes handling multiple runs by appending data to the same file and using the last created_at timestamp from each run to avoid duplicate rows.
+Query to extract notification data for a specific service into a CSV file. The process includes handling multiple runs by appending data to the same file and using the last created_at timestamp from each run to avoid duplicate rows.
 
 **Before we start the process it might be useful to run a count of all notifications available for the service so you know how many rows are expected**
 ```
