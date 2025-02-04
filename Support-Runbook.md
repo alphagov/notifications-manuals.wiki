@@ -22,7 +22,7 @@
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Performance/Availability Stats Summary](#performanceavailability-stats-summary)
 * [DWP Monthly Reports](#dwp-monthly-reports)
-* [Get a notifications CSV report for a service](get-a-notifications-CSV-report-for-a-service)
+* [Get a notifications CSV report for a service](#get-a-notifications-csv-report-for-a-service)
 
 #### Infra related stuff (AWS, Redis, etc)
 * [Log into the DB as the admin/root postgres user](#log-into-the-db-as-the-adminroot-postgres-user)
