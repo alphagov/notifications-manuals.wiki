@@ -53,6 +53,9 @@ Search for the specific dev environment you wish to modify:
 
 Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. For the branch of a repo resource enter the branch name, for an image tag use a regex. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex that will match the tag of the target image you require.
 
+![Screenshot 2025-02-04 at 09 52 49](https://github.com/user-attachments/assets/ec88290d-3d05-489e-9a9c-bab04ec10189)
+
+![Screenshot 2025-02-04 at 09 53 58](https://github.com/user-attachments/assets/3d4903bc-43d7-4656-89ed-e0d4bddd936c)
 
 Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
 
