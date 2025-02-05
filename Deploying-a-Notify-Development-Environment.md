@@ -14,7 +14,25 @@ Before building a development environment using the steps outlined in this guide
 * Update the #govuk-notify-infrastructure-team slack channel topic to claim the development environment you are going to use. 
 * Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
 * Pull the latest version of notifications-credentials
+* Pull the latest version of notification-aws
+* Pull the latest version of notification-aws-account-wide-terraform
 * Check you have the $PASSWORD_STORE_DIR environment variable set by running <i>echo $PASSWORD_STORE_DIR</i>. This should point to the local directory containing notifications-credentials.
+
+## Deploy account wide terraform
+
+From your terminal navigate to the account-wide-terraform repo directory.  Run the following command
+
+`gds aws notify-dev-c-admin -- make dev-c apply`
+
+This will deploy the latest account wide terraform to the dev environment.  Account wide terraform gives concourse workers permissions that they require to manipulate resources in AWS.   In most cases it is unlikely to make any changes, but is worth checking before proceeding.  
+
+## Run upload-credentials 
+
+From your terminal navigate to notifications-aws/scripts/upload-credentials repo directory.  Run the following command:
+
+`gds aws notify-dev-c-admin -- ./upload-credentials.sh dev-c`
+
+This will deploy dev environment specific credentials needed for the deployment.  These update the parameter the parameter store of EU-WEST-1 in the dev specific account.
 
 # Running a dev deployment pipeline
 
