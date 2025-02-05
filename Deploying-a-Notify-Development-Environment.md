@@ -6,6 +6,16 @@ This is an overview of steps needed to configure and deploy a Notify development
 
 You should already be familiar with how the deploy pipeline works detailed [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify)
 
+# Before you begin
+
+Before building a development environment using the steps outlined in this guide, you should:
+
+* Find a development environment that is not in use by checking the #govuk-notify-infrastructure-team slack channel topic
+* Update the #govuk-notify-infrastructure-team slack channel topic to claim the development environment you are going to use. 
+* Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
+* Pull the latest version of notifications-credentials
+* Check you have the $PASSWORD_STORE_DIR environment variable set by running <i>echo $PASSWORD_STORE_DIR</i>. This should point to the local directory containing notifications-credentials.
+
 # Running a dev deployment pipeline
 
 In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs:
@@ -16,7 +26,7 @@ In concourse each development environment has a concourse team and within that t
 
 To deploy an environment you initially run the `pack-bag` job, which once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. 
 
-To destroy an environment you can run the `destroy` job. 
+To destroy an environment you can run the `destroy` job.  When you do, don't forget to update the #govuk-notify-infrastructure-team slack channel topic to show the dev environment is free for the next person.
 
 To perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock if it has not been relinquished by a failed job (care must be taken to ensure no jobs are running that have legitimately taken the lock).
 
@@ -34,6 +44,8 @@ Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store
 To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify (dev-c used as an example):
 
 `gds aws notify-deploy-devsecrets -- make dev-c set-pipeline-vars`
+
+There may be some errors relating to missing items in the password store. This is normal, as these are creds used by other builds.
 
 ### Setting your development branches/images
 
