@@ -21,6 +21,10 @@ Before building a development environment using the steps outlined in this guide
 
 `export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials`
 
+* You will need to install an up-to-date version of:
+    * [GDS-CLI](https://github.com/alphagov/gds-cli)
+    * [Terraform](https://formulae.brew.sh/formula/terraform)
+
 ## Deploy account wide terraform
 
 From your terminal navigate to the account-wide-terraform repo directory.  Run the following command where \<env> is formatted like "dev-c":
