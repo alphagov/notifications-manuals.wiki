@@ -106,6 +106,23 @@ If a job fails for transient reasons you can rerun it by clicking into the job a
 
 ![Screenshot 2025-02-04 at 09 22 08](https://github.com/user-attachments/assets/38fd0641-f542-4bfe-97ec-e3a9de700057)
 
+## Creating accounts and sending notifications from your dev environment
+**Important note.**  The instructions in this sub section do not apply to dev-livemail.  In dev-livemail SES is in production mode and can send emails to any address.
+
+The Simple Email Service (SES) in the dev environments (with the exception of dev-livemail) is running in sandbox mode. When SES is in the sandbox mode, you can only send email to verified identities. A verified identity is an email addresses that you've proven that you own.  Additionally, when SES is in sandbox mode, there are limits to the volume of email you can send each day, and to the number of messages you can send each second.
+
+Therefore to sign up for a Notify account or send email notifications to yourself via Notify in a dev environment, you must make sure your email address is configured as a verified identity in SES.   
+
+SES sandbox identities are not managed via terraform, and should be manually added to each dev environment that you are using.  To do this, log in to the dev environment with full admin privileges with the following command:
+
+`gds aws notify-dev-<env>-admin -l`
+
+From the AWS console, choose Amazon Simple Email Service (SES) using the services search menu. Then click <i>Identities</i> under the <i>Configuration</i> menu on the left hand menu.  Here you will see a list of identities set up in SES.  
+
+![SES Identities configuration](https://github.com/user-attachments/assets/ba6d6b71-e5eb-42d1-bed8-5c1e9ebe59fc)
+
+Use the "Create Identify" button to add a new email address (not domain) to the list that SES is allowed to send to.  SES will send a verification message with a magic link to the email address that you configured to verify you are able to access the address.  Once an identity is verified, the dev environment will be able to send emails to that address.
+
 ## "Shutting down" the Dev environment overnight
 
 "Shutting down" currently means destroying. This can be done by going to the destroy tab of the pipeline and triggering a new "start-destroy" job. (Anything clickops'd will be lost). Other jobs need to be finished before running destroy (it shares the pipeline lock).
