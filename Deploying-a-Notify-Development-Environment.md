@@ -13,16 +13,17 @@ Before building a development environment using the steps outlined in this guide
 * Find a development environment that is not in use by checking the **#govuk-notify-infrastructure-team** slack channel topic
 * Update the **#govuk-notify-infrastructure-team** slack channel topic to claim the development environment you are going to use. 
 * Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
-* Pull the latest version of [notifications-credentials](https://github.com/alphagov/notifications-credentials)
-* Pull the latest version of [notifications-aws](https://github.com/alphagov/)
-* Pull the latest version of [notifications-aws-account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
+* Pull the latest version of these three repos, which should be colocated on your file system:
+    * [notifications-credentials](https://github.com/alphagov/notifications-credentials)
+    * [notifications-aws](https://github.com/alphagov/)
+    * [notifications-aws-account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
 * Check you have the $PASSWORD_STORE_DIR environment variable set by running <i>echo $PASSWORD_STORE_DIR</i>. This should point to the local directory containing notifications-credentials. If you do not have this set, add this line to your ~/.zshrc file and load a new terminal window:
 
 `export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials`
 
 ## Deploy account wide terraform
 
-From your terminal navigate to the account-wide-terraform repo directory.  Run the following command where <env> is formatted like "dev-c":
+From your terminal navigate to the account-wide-terraform repo directory.  Run the following command where \<env> is formatted like "dev-c":
 
 `gds aws notify-<env>-admin -- make <env> apply`
 
@@ -30,7 +31,7 @@ This will deploy the latest account-wide terraform to the dev environment updati
 
 ## Run upload-credentials 
 
-From your terminal navigate to your notifications-aws/scripts/upload-credentials repo directory. Run the following command, where <env> is formatted like "dev-c":
+From your terminal navigate to your notifications-aws/scripts/upload-credentials repo directory. Run the following command, where \<env> is formatted like "dev-c":
 
 `gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
 
