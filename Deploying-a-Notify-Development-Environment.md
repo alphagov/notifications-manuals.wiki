@@ -21,19 +21,19 @@ Before building a development environment using the steps outlined in this guide
 
 `export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials`
 
-* You will need to install an up-to-date version of:
+* You will need an up-to-date version of:
     * [GDS-CLI](https://github.com/alphagov/gds-cli)
-    * [Terraform](https://formulae.brew.sh/formula/terraform)
+    * [Terraform using tfenv](https://formulae.brew.sh/formula/tfenv) (v1.7.5 and above).
 
-## Deploy account wide terraform
+### Deploy the latest account-wide terraform to ensure concourse worker permissions are up-to-date
 
-From your terminal navigate to the account-wide-terraform repo directory.  Run the following command where \<env> is formatted like "dev-c":
+From your terminal navigate to the `notifications-aws-account-wide-terraform` repo directory.  Run the following command where \<env> is formatted like "dev-c":
 
 `gds aws notify-<env>-admin -- make <env> apply`
 
 This will deploy the latest account-wide terraform to the dev environment updating things like concourse worker permissions. In most cases it is unlikely to make any changes, but is worth checking before proceeding.  
 
-## Run upload-credentials 
+### Run upload-credentials to set environment specific variables
 
 From your terminal navigate to your notifications-aws/scripts/upload-credentials repo directory. Run the following command, where \<env> is formatted like "dev-c":
 
@@ -60,7 +60,8 @@ To perform pipeline control tasks you can use jobs in the `operator` tab, for ex
 
  # Controlling inputs to the `deploy-notify` pipeline
 
-The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags). It is advisable to [pin the versions of each resource](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify/#pinning-a-specific-version-of-an-app) while you are developing a feature, as this ensures that changes to the latest versions of other apps do not interfere with the effects of changes you are working on.
+The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags). 
+* You should [pin the versions of each resource](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify/#pinning-a-specific-version-of-an-app) while you are developing a feature, as this ensures that changes to the latest versions of other apps do not interfere with the effects of changes you are working on.
 
 Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region (eu-west-2). NB other environment specific AWS accounts all reside in the Ireland region (eu-west-1).
 
@@ -74,9 +75,14 @@ There may be some errors relating to missing items in the password store. This i
 
 ### Setting your development branches/images
 
-Resources that are git repos such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
+The way that you set custom pack-bag input resources in dev environments is different depending on whether the resource is a git-repo concourse resource (e.g. 
+![Screenshot 2025-02-06 at 15 26 24](https://github.com/user-attachments/assets/4bbc76d0-aa76-457b-8f00-338bf615c157))
+ or a docker-image concourse resource (e.g. 
+![Screenshot 2025-02-06 at 15 26 05](https://github.com/user-attachments/assets/b39b6366-bffc-40e8-aae1-0ea476745ea9)).
 
-Resources that are docker images can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are generated using the existing pipelines in the `notify` concourse team, the tag corresponding to the image you wish to use is defined there.
+* `Git-repo` resources such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
+
+* `Docker-image` resources can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the  the tag corresponding to the image you wish to use is defined there.
 
 Log into the deploy-notify console in the London region:
 
@@ -88,11 +94,19 @@ Search for the specific dev environment you wish to modify:
 
 <img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" /><br>
 
-Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. For the branch of a repo resource enter the branch name, for an image tag use a regex. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex that will match the tag of the target image you require.
+Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. 
+* For the branch of a git-repo resource you need to locate the _branch_name parameter and enter the branch name
+* For a docker image resource you need to locate the _tag_regex parameter and enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
+
+### Example for a `git-repo` resource like notifications-aws:
 
 ![Screenshot 2025-02-04 at 09 52 49](https://github.com/user-attachments/assets/ec88290d-3d05-489e-9a9c-bab04ec10189)
 
 ![Screenshot 2025-02-04 at 09 53 58](https://github.com/user-attachments/assets/3d4903bc-43d7-4656-89ed-e0d4bddd936c)
+
+### Example for a `docker-image` resource e.g. notifications-api:
+
+
 
 Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
 
