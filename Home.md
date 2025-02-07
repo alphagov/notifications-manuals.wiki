@@ -32,6 +32,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
+* [Deploying a Developer Environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment)
 * [Deploy a prototype](Deploy-a-prototype)
 * [Email template documentation](Email-template-documentation)
 * [Getting started](Getting-Started)
