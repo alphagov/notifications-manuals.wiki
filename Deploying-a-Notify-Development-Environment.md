@@ -145,3 +145,7 @@ Use the "Create Identify" button to add a new email address (not domain) to the 
 ## "Shutting down" the Dev environment overnight
 
 "Shutting down" currently means destroying. This can be done by going to the destroy tab of the pipeline and triggering a new "start-destroy" job. (Anything clickops'd will be lost). Other jobs need to be finished before running destroy (it shares the pipeline lock).
+
+After the destroy is complete go back to the pack bag and unpin the components (so the environment is ready for the next person to configure).  
+
+Don't forget to edit the slack channel topic on govuk-notify-infrastructure-team to show that the dev environment that has been destroyed is now available for reuse.
