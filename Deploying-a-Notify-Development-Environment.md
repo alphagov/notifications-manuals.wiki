@@ -61,9 +61,9 @@ The deploy pipeline is a single pipeline for the whole of Notify. The versions o
 
 Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region (eu-west-2). NB other environment specific AWS accounts all reside in the Ireland region (eu-west-1).
 
-### Resetting the SSM parameter store to a 'clean slate'
+### Resetting the Notify-deploy AWS Account SSM Parameter Store to a 'clean slate'
 
-To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify where \<env> is formatted like "dev-c":
+To restore all SSM parameters used by the concourse deploy pipeline to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify where \<env> is formatted like "dev-c":
 
 `gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars`
 
@@ -78,7 +78,7 @@ The way that you set custom pack-bag input resources in dev environments is diff
 
 * `Git-repo` resources such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
 
-* `Docker-image` resources can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the  the tag corresponding to the image you wish to use is defined there.
+* `Docker-image` resources can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the `pull-requests` team. The tag corresponding to the image you wish to use is defined there.
 
 Log into the deploy-notify console in the London region:
 
@@ -102,7 +102,16 @@ Locate the SSM parameter corresponding to the resource you wish to modify to a d
 
 ### Example for a `docker-image` resource e.g. notifications-api:
 
+<img width="1268" alt="Screenshot 2025-02-07 at 16 50 00" src="https://github.com/user-attachments/assets/d9d31091-ca6d-46cb-bcc4-681895d0ef0e" />
 
+<img width="1595" alt="Screenshot 2025-02-07 at 16 47 35" src="https://github.com/user-attachments/assets/32eba9f7-3d1f-4419-86a5-2f64439930ce" />
+
+
+You can ignore this error, the devsecrets account has limited permissions intentionally:
+
+<img width="1287" alt="Screenshot 2025-02-07 at 16 48 01" src="https://github.com/user-attachments/assets/ce95ce59-5c10-4b02-b97c-8e96d49a8e93" />
+
+# Running your development deployment
 
 Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
 
