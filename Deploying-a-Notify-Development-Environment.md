@@ -109,7 +109,8 @@ Locate the SSM parameter corresponding to the resource you wish to modify to a d
 
 You can ignore this error, the devsecrets account has limited permissions intentionally:
 
-<img width="1287" alt="Screenshot 2025-02-07 at 16 48 01" src="https://github.com/user-attachments/assets/ce95ce59-5c10-4b02-b97c-8e96d49a8e93" />
+![Screenshot 2025-02-07 at 16 48 01](https://github.com/user-attachments/assets/c6737019-a0e1-4307-a9fb-7cb013abe1c8)
+
 
 # Running your development deployment
 
