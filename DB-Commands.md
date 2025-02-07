@@ -1,15 +1,21 @@
+# How to copy a database from one environment to a dev env
+
+You can copy a database - you might want to take the preview DB and put it on a dev env for example.
+
 ## Dump database
-To dump the db from RDS replace `dev-x` to environment
 
-`gds aws notify-dev-x -- db-connect.sh notifydb -- pg_dump -Fc -f db_copy --exclude-schema=hint_plan --exclude-schema=pglogical`
+To dump the db from RDS replace `FROM-ENV` with the environment you wish to take the database from. This might take a few minutes depending on the database size.
 
-## Connect to pg cli
-To dump the db from RDS replace `dev-x` to environment and use `admin` role.
+`gds aws notify-FROM-ENV -- db-connect.sh notifydb -- pg_dump -Fc -f db_copy --exclude-schema=hint_plan --exclude-schema=pglogical`
 
-`gds aws notify-dev-x-admin -- db-connect.sh notifydb -- pgcli`
+## Drop the existing data and tables
 
-## Drop the tables
-Drop all the tables from `public` schema and with table owner `notify_schema_owner`.
+To drop the old db we'll need to connect with admin
+
+`gds aws notify-TO-ENV-admin -- db-connect.sh notifydb -- pgcli`
+
+Drop all the tables from `public` schema with table owner `notify_schema_owner`.
+
 ```
 DO $$ 
  DECLARE 
@@ -23,12 +29,16 @@ DO $$
 
 After running this command double check that all tables are deleted.
 
-## Get RDS broker
-Get the RDS database broker connection details.
+## Get RDS database name details
 
-`gds aws notify-dev-x-admin -- db-connect.sh notifydb`
+Get the RDS database name from gds cli
 
-## Restore database
-To restore the db to RDS replace `dev-x` to environment and use `admin` role. Update the db name to rdsbroker.
+`gds aws notify-TO-ENV-admin -- db-connect.sh notifydb`
 
-`gds aws notify-dev-x-admin -- db-connect.sh notifydb -- pg_restore -d rdsbroker_xxxx -c -v db_copy`
+It's the field that reads `Database: rdsbroker_[....]`
+
+## Restore database to your chosen environment
+
+Use the db name you've grabbed from above.
+
+`gds aws notify-dev-TO-ENV-admin -- db-connect.sh notifydb -- pg_restore -d rdsbroker_xxxxxxxx_xxxx_xxxx_xxxx_xxxxxxxxxxxx -c -v db_copy`
