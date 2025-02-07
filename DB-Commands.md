@@ -41,4 +41,4 @@ It's the field that reads `Database: rdsbroker_[....]`
 
 Use the db name you've grabbed from above.
 
-`gds aws notify-dev-TO-ENV-admin -- db-connect.sh notifydb -- pg_restore -d rdsbroker_xxxxxxxx_xxxx_xxxx_xxxx_xxxxxxxxxxxx -c -v db_copy`
+`gds aws notify-dev-TO-ENV-admin -- db-connect.sh notifydb -- pg_restore -d rdsbroker_xxxx -c -v db_copy`
