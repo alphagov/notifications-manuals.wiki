@@ -1,19 +1,15 @@
-⚠️ This is draft documentation for the new deploy pipeline, which has not yet been released.
-
 # Target audience
 
-This is an overview of steps needed to configure and deploy a Notify development environment using the deploy pipeline. The intended audience is developers with existing knowledge of the Notify deploy pipeline.
-
-You should already be familiar with how the deploy pipeline works detailed [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify)
+This is an overview of the steps needed to configure and deploy a Notify development environment using the deploy pipeline. The intended audience is developers with existing knowledge of the Notify deploy pipeline, detailed [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify).
 
 # Before you begin
 
-Before building a development environment using the steps outlined in this guide, you should:
+Before building a development environment you should:
 
 * Find a development environment that is not in use by checking the **#govuk-notify-infrastructure-team** slack channel topic
 * Update the **#govuk-notify-infrastructure-team** slack channel topic to claim the development environment you are going to use. 
 * Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
-* Pull the latest version of these three repos, which should be colocated on your file system:
+* Pull the latest version of these three repos:
     * [notifications-credentials](https://github.com/alphagov/notifications-credentials)
     * [notifications-aws](https://github.com/alphagov/)
     * [notifications-aws-account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
@@ -23,23 +19,23 @@ Before building a development environment using the steps outlined in this guide
 
 * You will need an up-to-date version of:
     * [GDS-CLI](https://github.com/alphagov/gds-cli)
-    * [Terraform using tfenv](https://formulae.brew.sh/formula/tfenv) (v1.7.5 and above).
+    * [Terraform using tfenv](https://formulae.brew.sh/formula/tfenv) (v1.7.5 and above), [instructions for macOS](https://joachim8675309.medium.com/install-terraform-with-tfenv-893433f348dd).
 
 ### Deploy the latest account-wide terraform to ensure concourse worker permissions are up-to-date
 
-From your terminal navigate to the `notifications-aws-account-wide-terraform` repo directory.  Run the following command where \<env> is formatted like "dev-c":
+From your terminal navigate to your `notifications-aws-account-wide-terraform` repo directory. Run the following command where \<env> is formatted like "dev-c":
 
 `gds aws notify-<env>-admin -- make <env> apply`
 
 This will deploy the latest account-wide terraform to the dev environment updating things like concourse worker permissions. In most cases it is unlikely to make any changes, but is worth checking before proceeding.  
 
-### Run upload-credentials to set environment specific variables
+### Run upload-credentials to set environment specific variables needed by the app at runtime
 
 From your terminal navigate to your notifications-aws/scripts/upload-credentials repo directory. Run the following command, where \<env> is formatted like "dev-c":
 
 `gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
 
-This will deploy dev environment specific credentials needed for the deployment.  These update the parameter store of EU-WEST-1 in the dev specific account.
+This will upload dev environment specific credentials needed for the deployment.  These update the parameter store of eu-west-1 (Ireland) in the dev specific account.
 
 # Running a dev deployment pipeline
 
@@ -67,9 +63,9 @@ Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store
 
 ### Resetting the SSM parameter store to a 'clean slate'
 
-To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify (dev-c used as an example):
+To restore all SSM parameters to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify where \<env> is formatted like "dev-c":
 
-`gds aws notify-deploy-devsecrets -- make dev-c set-pipeline-vars`
+`gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars`
 
 There may be some errors relating to missing items in the password store. This is normal, as these are creds used by other builds.
 
@@ -148,4 +144,4 @@ Use the "Create Identify" button to add a new email address (not domain) to the 
 
 After the destroy is complete go back to the pack bag and unpin the components (so the environment is ready for the next person to configure).  
 
-Don't forget to edit the slack channel topic on govuk-notify-infrastructure-team to show that the dev environment that has been destroyed is now available for reuse.
+Don't forget to edit the slack channel topic on #govuk-notify-infrastructure-team to show that the dev environment that has been destroyed is now available for reuse.
