@@ -96,7 +96,7 @@ Locate the SSM parameter corresponding to the resource you wish to modify to a d
 * For the branch of a git-repo resource you need to locate the _branch_name parameter and enter the branch name
 * For a docker image resource you need to locate two resources:
     * The _tag_regex parameter: enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
-    * The _repo_name which should be set to "\<app-name>-demo"
+    * The _repo_name which should be set to "\<app-name>-demo".
 
 ### Example for a `git-repo` resource like notifications-aws:
 
