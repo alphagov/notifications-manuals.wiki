@@ -80,7 +80,8 @@ The way that you set custom pack-bag input resources in dev environments is diff
 
 * `Docker-image` resources can be modified to use specific demo images by altering two SSM parameters: 
     * The `<resource>_tag_regex` parameter
-    * The `<resource>_repo_name` parameter 
+    * The `<resource>_repo_name` parameter
+
 Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the `pull-requests` team. The tag corresponding to the image you wish to use is defined there and the name of the repo that demo image gets pushed to is also there.
 
 Log into the deploy-notify console in the London region:
@@ -89,21 +90,21 @@ Log into the deploy-notify console in the London region:
 
 Navigate to Parameter Store (ensuring the London eu-west-2 region is selected):
 
-Search for the specific dev environment you wish to modify:
-
 <img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" /><br>
 
 Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. 
 * For the branch of a git-repo resource you need to locate the _branch_name parameter and enter the branch name
 * For a docker image resource you need to locate two resources:
     * The _tag_regex parameter: enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
-    * The _repo_name which should be set to "/<app-name>-demo"
+    * The _repo_name which should be set to "\<app-name>-demo"
 
 ### Example for a `git-repo` resource like notifications-aws:
 
-![Screenshot 2025-02-04 at 09 52 49](https://github.com/user-attachments/assets/ec88290d-3d05-489e-9a9c-bab04ec10189)
+![Screenshot 2025-02-12 at 11 51 15](https://github.com/user-attachments/assets/00ba259f-9ccf-497a-a908-1b7fae06f308)
 
-![Screenshot 2025-02-04 at 09 53 58](https://github.com/user-attachments/assets/3d4903bc-43d7-4656-89ed-e0d4bddd936c)
+
+![Screenshot 2025-02-12 at 11 53 40](https://github.com/user-attachments/assets/46ba8c29-e627-4e2a-9479-8bb6a391c5fc)
+
 
 ### Example for a `docker-image` resource e.g. notifications-api:
 
@@ -142,17 +143,15 @@ If a job fails for transient reasons you can rerun it by clicking into the job a
 
 During development you are advised to pin all inputs to the pack-bag except the ones you are actively working on. The reason to do this is so that other changes happening in the background do not impact your work while developing.
 
-There is a script to pin and unpin all resources for convenience. Go to 
-
-To do this firstly login to concourse using the fly CLI tool where \<env> is like "dev-c".
+There is a script to pin and unpin all resources for convenience. To use it login to concourse using the fly CLI tool where \<env> is like "dev-c":
 
 `fly -t notify-<env> login`
 
-Go to `notifications-aws/concourse/deploy-notify` and run:
+Then go to `notifications-aws/concourse/deploy-notify` and run:
 
-make <env> unpin-bag-resources
+* `make <env> unpin-bag-resources` to unpin all resources
 
-make <env> pin-bag-resources
+* `make <env> pin-bag-resources` to pin all resources.
 
 
 ## Creating accounts and sending notifications from your dev environment
