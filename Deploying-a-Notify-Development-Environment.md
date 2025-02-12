@@ -78,7 +78,10 @@ The way that you set custom pack-bag input resources in dev environments is diff
 
 * `Git-repo` resources such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
 
-* `Docker-image` resources can be modified to use specific images by altering a corresponding `<resource>_tag_regex` parameter in SSM Parameter Store. Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the `pull-requests` team. The tag corresponding to the image you wish to use is defined there.
+* `Docker-image` resources can be modified to use specific demo images by altering two SSM parameters: 
+    * The `<resource>_tag_regex` parameter
+    * The `<resource>_repo_name` parameter 
+Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the `pull-requests` team. The tag corresponding to the image you wish to use is defined there and the name of the repo that demo image gets pushed to is also there.
 
 Log into the deploy-notify console in the London region:
 
@@ -92,7 +95,9 @@ Search for the specific dev environment you wish to modify:
 
 Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. 
 * For the branch of a git-repo resource you need to locate the _branch_name parameter and enter the branch name
-* For a docker image resource you need to locate the _tag_regex parameter and enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
+* For a docker image resource you need to locate two resources:
+    * The _tag_regex parameter: enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
+    * The _repo_name which should be set to "/<app-name>-demo"
 
 ### Example for a `git-repo` resource like notifications-aws:
 
@@ -102,9 +107,11 @@ Locate the SSM parameter corresponding to the resource you wish to modify to a d
 
 ### Example for a `docker-image` resource e.g. notifications-api:
 
+![Screenshot 2025-02-12 at 11 01 02](https://github.com/user-attachments/assets/e5ad4cde-2aef-4ad4-baf8-74d79cd1a3de)
+
 <img width="1268" alt="Screenshot 2025-02-07 at 16 50 00" src="https://github.com/user-attachments/assets/d9d31091-ca6d-46cb-bcc4-681895d0ef0e" />
 
-<img width="1595" alt="Screenshot 2025-02-07 at 16 47 35" src="https://github.com/user-attachments/assets/32eba9f7-3d1f-4419-86a5-2f64439930ce" />
+![Screenshot 2025-02-12 at 11 18 19](https://github.com/user-attachments/assets/bfa1aac6-27cd-4d5a-ac38-86de96a8a19f)
 
 
 You can ignore this error, the devsecrets account has limited permissions intentionally:
@@ -131,6 +138,23 @@ If a job fails for transient reasons you can rerun it by clicking into the job a
 
 ![Screenshot 2025-02-04 at 09 22 08](https://github.com/user-attachments/assets/38fd0641-f542-4bfe-97ec-e3a9de700057)
 
+## Pinning and Unpinning
+
+During development you are advised to pin all inputs to the pack-bag except the ones you are actively working on. The reason to do this is so that other changes happening in the background do not impact your work while developing.
+
+There is a script to pin and unpin all resources for convenience. Go to 
+
+To do this firstly login to concourse using the fly CLI tool where \<env> is like "dev-c".
+
+`fly -t notify-<env> login`
+
+Go to `notifications-aws/concourse/deploy-notify` and run:
+
+make <env> unpin-bag-resources
+
+make <env> pin-bag-resources
+
+
 ## Creating accounts and sending notifications from your dev environment
 **Important note.**  The instructions in this sub section do not apply to dev-livemail.  In dev-livemail SES is in production mode and can send emails to any address.
 
@@ -147,6 +171,27 @@ From the AWS console, choose Amazon Simple Email Service (SES) using the service
 ![SES Identities configuration](https://github.com/user-attachments/assets/ba6d6b71-e5eb-42d1-bed8-5c1e9ebe59fc)
 
 Use the "Create Identify" button to add a new email address (not domain) to the list that SES is allowed to send to.  SES will send a verification message with a magic link to the email address that you configured to verify you are able to access the address.  Once an identity is verified, the dev environment will be able to send emails to that address.
+
+## Making changes to the pipeline itself: `set-pipeline`
+
+The pipeline itself is defined as a jinja2 template `deploy-notify.yml.j2` at `notifications-aws/concourse/deploy-notify`.
+
+The template is built using a script called `render-pipeline.sh`.
+
+You can make amendments to how the pipeline is constructed by setting Jinja2 variables then running the set-pipeline make target. You can see what Jinja2 variables are available by looking in the `render-pipeline.sh` script.
+
+To do this firstly login to concourse using the fly CLI tool where \<env> is like "dev-c".
+
+`fly -t notify-<env> login`
+
+Then set a Jinja variable before running the make target from the same directory (`notifications-aws/concourse/deploy-notify`):
+
+`JINJA_BOOL_include_continuity_tests=1 make <env> set-pipeline`
+
+Viewing in concourse you will now see the continuity test job appears as part of the pipeline:
+
+![Screenshot 2025-02-12 at 11 38 12](https://github.com/user-attachments/assets/c242962a-c818-40f6-9738-f6730499dfb9)
+
 
 ## "Shutting down" the Dev environment overnight
 
