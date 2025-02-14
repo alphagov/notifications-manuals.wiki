@@ -881,7 +881,7 @@ If we get 429s from the document-download-api it indicates that someone is tryin
 
 If traffic looks legit, discuss with devs/product around either removing this alert/support entry or increasing the rate limit.
 
-## Blocking access to document-download files
+## Blocking access to document download files
 
 If a service needs to block access to a file they've sent out to users, we can add a `blocked` S3 Object Tag to the file with a value of `true`.
 
