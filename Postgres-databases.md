@@ -95,10 +95,16 @@ To restore a database from the console you need to:
 2. Select the database you want to restore
 3. Click `Actions` -> `Restore to point in time`
 4. Select 'Latest restorable time' or the custom time you want to restore to
-5. Enter a new DB instance identifier
-6. Change Availability Zone to `No Preference`
-7. Review the rest of the settings to ensure they are the same as the original database
-8. Click `Restore DB Instance`
+5. Enter a new DB instance identifier, for example `notifydb-restore`
+6. Set the Availability & durability setting as appropriate for the situation.  If replacing notifydb then `Multi-AZ`, if to simply query then `Don not create a standby instance`
+7. Change Availability Zone to `No Preference`
+8. Set the VPC to `Notify VPC`
+9. Set the subnet group to `notifydb`
+10. Set the security group to be the same as set for `notifydb`.  This is important.  Without it, you cannot connect via the bastion and apps will not be able to connect.
+11. Set the DB parameter group to `notifydb-pg`
+12. Set the backup window to the time set for `notifydb`
+13. Review the rest of the settings to ensure they are the same as the original database
+14. Click `Restore DB Instance`
 
 To restore a database from terraform you need to:
 
@@ -152,13 +158,13 @@ To update via the aws console:
 
 1. Go to the RDS console
 2. Select the database you want to move away from
-3. Click `Actions` follwed by `Stop temporaily` (This is to ensure no existing connections are open)
-4. Make a not of the database endpoint
-4. Go to the route53 console
-5. Select the hosted zone for the environment
-6. Select the `db` CNAME.
-7. Change the value to the new database endpoint
-8. The application will automatically connect to the new database, after the dns ttl has expired
+3. Click `Actions` followed by `Stop temporarily` (This is to ensure no existing connections are open)
+4. From the RDS dashboard, choose the restored DB.  Copy the database endpoint URL.
+5. Go to the route53 console
+6. Select the hosted zone for the environment
+7. Select the `db` CNAME.
+8. Change the value to the new database endpoint copied in step 4.
+9. The application will automatically connect to the new database, after the dns ttl has expired
 
 To update via terraform:
 
