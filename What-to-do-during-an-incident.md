@@ -30,7 +30,7 @@ It's better to assume something is an incident and start documenting it early.
    - [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
    - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
 
-3. Join the [standing incident Meet](http://meet.google.com/bzr-xgqn-nfc) and remind people you're in there:
+3. Join the [standing incident Meet](https://meet.google.com/aiz-ocom-reo) and remind people you're in there:
 
    - Only the comms lead and the incident lead _need_ to be in the Meet.
    - Other people can listen in for info or if one of the incident people asks for help. Having a standing Meet allows people to join easily and find where the discussion is happening
