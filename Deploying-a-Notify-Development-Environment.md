@@ -78,13 +78,15 @@ The way that you set custom pack-bag input resources in dev environments is diff
  or a docker-image concourse resource (e.g. 
 ![Screenshot 2025-02-06 at 15 26 05](https://github.com/user-attachments/assets/b39b6366-bffc-40e8-aae1-0ea476745ea9)).
 
+If you want to test changes to configuration repos, like `notifications-aws`, you will need to make changes to `got-repo` resources, as follows:
 * `Git-repo` resources such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
 
+If you want to test changes to apps, like `notifications-api` or `notifications-admin`, you will need to make changes to `docker-image` resources, as follows:
 * `Docker-image` resources can be modified to use specific demo images by altering two SSM parameters: 
     * The `<resource>_tag_regex` parameter
     * The `<resource>_repo_name` parameter
 
-If you want to test changes to repos like `notifications-api` or `notifications-admin`, look for these `docker-image` resources.
+
 
 Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the `pull-requests` team. The tag corresponding to the image you wish to use is defined there and the name of the repo that demo image gets pushed to is also there.
 
