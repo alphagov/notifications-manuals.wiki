@@ -99,9 +99,9 @@ Locate the SSM parameter corresponding to the resource you wish to modify to a d
    1. locate the _branch_name parameter - that's a parameter with `branch` in the name, for example `/concourse/concourse/pipelines/dev-b/deploy-notify/notifications_deployment_bag_repo_branch`.
    2. Click that resource, Edit it, and enter the branch name in the "Value" textbox.
 
-* For a docker image resource you need to locate two resources:
-    * The _tag_regex parameter: enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
-    * The _repo_name which should be set to "\<app-name>-demo".
+* For a docker image resource you need to locate and edit two parameters:
+    * The _tag_regex parameter:  find it, edit, and in `Value` textbox, enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
+    * The _repo_name:find it, edit, and in `Value` textbox, set it to "\<app-name>-demo".
 
 ### Example for a `git-repo` resource like notifications-aws:
 
