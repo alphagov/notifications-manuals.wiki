@@ -170,7 +170,7 @@ Therefore to sign up for a Notify account or send email notifications to yoursel
 
 SES sandbox identities are not managed via terraform, and should be manually added to each dev environment that you are using.  To do this, log in to the dev environment with full admin privileges with the following command:
 
-`gds aws notify-dev-<env>-admin -l`
+`gds aws notify-<env>-admin -l`
 
 From the AWS console, choose Amazon Simple Email Service (SES) using the services search menu. Then click <i>Identities</i> under the <i>Configuration</i> menu on the left hand menu.  Here you will see a list of identities set up in SES.  
 
