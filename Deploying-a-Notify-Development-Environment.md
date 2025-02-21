@@ -100,8 +100,8 @@ Locate the SSM parameter corresponding to the resource you wish to modify to a d
    2. Click that resource, Edit it, and enter the branch name in the "Value" textbox.
 
 * For a docker image resource you need to locate and edit two parameters:
-    * The _tag_regex parameter:  find it, edit, and in `Value` textbox, enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
-    * The _repo_name:find it, edit, and in `Value` textbox, set it to "\<app-name>-demo".
+    1. The `_tag_regex` parameter:  find it, edit, and in `Value` textbox, enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
+    2. The `_repo_name` parameter: find it, edit, and in `Value` textbox, set it to "\<app-name>-demo".
 
 ### Example for a `git-repo` resource like notifications-aws:
 
