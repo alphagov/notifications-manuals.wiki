@@ -12,15 +12,7 @@ For high volume load tests - 800+ requests per second - you will need to enable 
 
 From [notifications-aws](https://github.com/alphagov/notifications-aws) run:
 
-```
-make load-pause-pipelines
-```
-
-Ensure you wait for any running pipelines to finish. You can run:
-
-```
-make load-check-pipelines
-```
+Manually pause staging deployment from [concourse](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify)
 
 ### Convert the environment for load testing
 
@@ -53,6 +45,8 @@ These can be applied in individually if you don't want to do everything (i.e. lo
 #### Verify the stubs are working
 
 Consider sending some manual notifications after these stubs are enabled and make sure that they are receiving calls from Notify (i.e. there isn't a misconfiguration that is causing notifications to be sent to the real providers). This can be done manually through the Notify web interface and tailing the provider logs through the aws console. You could also run a short test of 1 rps for 60 seconds.
+
+Running the tests without verifying you are using the stubs can cost a lot of money depending upon the number of sms/email message sent. BE CAREFUL.
 
 ### Disable AWS WAF/Shield DDoS mitigation
 
@@ -133,7 +127,7 @@ from (
 
 Check SQS depths in the aws console to ensure they are all 0. 
 
-Manually unpause [the notify infra pipeline for staging](https://concourse.notify.tools/teams/notify/pipelines/notify-infra/jobs/run-terraform-staging). Start a new deployment with the "re-run with same inputs" of the last build.
+Manually unpause [the notify infra pipeline for staging](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/start-deploy). Start a new deployment with the "re-run with same inputs" of the last build.
 
 ### Unpause the rest of the pipelines
 

@@ -46,6 +46,8 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Load testing](Load-tests)
 * [Logging](Logging)
 * [Manual testing resources](Manual-testing-resources)
+* [Deploying Notify](Deploying-Notify)
+* [Deploying-a-Notify-Development-Environment](Deploying-a-Notify-Development-Environment)
 * [Merging and deploying](Merging-and-deploying)
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)

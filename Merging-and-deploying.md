@@ -3,14 +3,15 @@
 **You should only merge a PR if you're going to deploy it straight away**. Whatever is on master should also be in production, unless there's a problem with the deployment. A typical sequence looks like the following:
 
 1. Check if there are any outstanding deployments for the app.
-2. Post about it in `#govuk-notify` e.g. ":mouse: admin".
+2. Post about it in `#govuk-notify-tech` e.g. ":mouse: admin". If manual testing is required in preview. First pause the [staging deployment](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/start-deploy). This should be also be posted on `#govuk-notify-tech`. Consider using a development environment before preview (See below for info).
 3. Merge the branch and monitor the [apps pipeline](https://concourse.notify.tools/teams/notify/pipelines/apps) in Concourse.
    - **You need to be on the VPN to access Concourse**.
-4. Wait for the new version to deploy to the Preview environment.
+4. Wait for the new version to deploy to the [preview environment](https://concourse.notify.tools/teams/preview/pipelines/deploy-notify).
 5. Do any additional manual testing you need to do in Preview.
    - **You need to be on the VPN to access this environment**.
-6. Deploy to Staging and then Production (see below for this).
-   - We don't normally do any further testing in Staging.
+6. Release the pause on [staging deployment](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/start-deploy) if pause. Post on `#govuk-notify-tech`.
+
+Apps are continuously deployed. This means it will be automatically deployed to preview, then staging and then production, as long as the functional tests pass at each stage.
 
 If your deployment fails for some reason, you should start a thread in Slack to keep everyone informed. You should also keep an eye on the `#govuk-notify-release` channel, as some failure notifications will appear there.
 
@@ -36,37 +37,6 @@ Because the new PR is created from within the repo rather than from a fork, conc
 
 If you rebase, merge, or add commits to your branch (or if they add commits to their branch) this won't work.
 
-# Deployment
-
-Some apps are continuously deployed. This means it will be automatically deployed to preview, then staging and then production, as long as the functional tests pass at each stage.
-
-- Apps which are continuously deployed will tell you they are in their pull request template. 
-- In Concourse, you can see if there's a solid (CD) or dashed (manual) line between the stages.
-
-Apps which are not continuously deployed when you merge a pull request will be deployed to preview automatically but you will need to deploy it yourself to staging and then to production.
-
-1. Wait for the functional tests to pass in the preceding stage.
-2. Click on the stage to deploy to staging / production.
-3. Click the "+" button (top right) to kick off the deployment.
-
-Note that preview and staging both require you to be on the VPN.
-
 ## Deploying a branch before merging
 
-This is a quick way to get extra confidence about a change before merging it. See [Deploying a demo app image to preview before merging](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-demo-app-image-to-preview-before-merging)
-
-## Override Continuous Deployment
-
-To stop a continuously deploying app from deploying automatically, you should pause the concourse job that deploys to staging. To do this
-
-1. Go to the staging deploy job, for example https://concourse.notify.tools/teams/notify/pipelines/document-download-frontend/jobs/deploy-document-download-frontend-staging/builds/47
-
-2. Click on the name of the deployment job in the green bar
-
-3. Click on the pause symbol to the left of the job name. Your job is now paused and is shown as blue in the pipeline view
-
-4. You can now merge your pull request, wait for it to finish deploying to preview and then test your changes on preview.
-
-5. As long as your changes are fine, you can unpause the staging deploy job by repeating steps 1-3 and clicking the play symbol. Your job in the pipeline view should go green again and will automatically deploy.
-
-If you wish to test changes on staging, you should follow the above instructions but pause the production deploy job instead of the staging deploy job.
+This is a quick way to get extra confidence about a change before merging it. See [Deploying a Notify Development Environment](Deploying-a-Notify-Development-Environment)
