@@ -168,7 +168,7 @@ Then go to `notifications-aws/concourse/deploy-notify` and run:
 Well done, you have now set up your dev env 🎉 . You can now access your custom Notify app at:
 
 ```
-https://www.<env>.notify-<env>.space/  # substitute <env> with the name of your environment, for example dev-b
+https://www.<env>.notify-<env>.space  # substitute <env> with the name of your environment, for example dev-b
 ```
 
 
