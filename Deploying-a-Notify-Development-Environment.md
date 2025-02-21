@@ -163,6 +163,15 @@ Then go to `notifications-aws/concourse/deploy-notify` and run:
 * `make <env> pin-bag-resources` to pin all resources.
 
 
+## Playing with your dev-env
+
+Well done, you have now set up your dev env 🎉 . You can now access your custom Notify app at:
+
+```
+https://www.<env>.notify-<env>.space/  # substitute <env> with the name of your environment, for example dev-b
+```
+
+
 ## Creating accounts and sending notifications from your dev environment
 **Important note.**  The instructions in this sub section do not apply to dev-livemail.  In dev-livemail SES is in production mode and can send emails to any address.
 
