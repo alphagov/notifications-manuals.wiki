@@ -63,7 +63,9 @@ Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store
 
 ### Resetting the Notify-deploy AWS Account SSM Parameter Store to a 'clean slate'
 
-To restore all SSM parameters used by the concourse deploy pipeline to their default values you can use the following `make` target in notifications-aws/concourse/deploy-notify where \<env> is formatted like "dev-c":
+To restore all SSM parameters used by the concourse deploy pipeline to their default values:
+1. In your Terminal, navigate to your `notifications-aws/concourse/deploy-notify`directory. 
+2. Use the following `make` target, where \<env> is formatted like "dev-c":
 
 `gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars`
 
