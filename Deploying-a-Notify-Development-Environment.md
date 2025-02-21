@@ -95,7 +95,10 @@ Navigate to Parameter Store (ensuring the London eu-west-2 region is selected):
 <img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" /><br>
 
 Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. 
-* For the branch of a git-repo resource you need to locate the _branch_name parameter and enter the branch name
+* For the branch of a git-repo resource you need to:
+   1. locate the _branch_name parameter - that's a parameter with `branch` in the name, for example `/concourse/concourse/pipelines/dev-b/deploy-notify/notifications_deployment_bag_repo_branch`.
+   2. Click that resource, Edit it, and enter the branch name in the "Value" textbox.
+
 * For a docker image resource you need to locate two resources:
     * The _tag_regex parameter: enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
     * The _repo_name which should be set to "\<app-name>-demo".
