@@ -44,6 +44,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-tests)
+* [Enabling stub providers](Stub-providers)
 * [Logging](Logging)
 * [Manual testing resources](Manual-testing-resources)
 * [Deploying Notify](Deploying-Notify)
