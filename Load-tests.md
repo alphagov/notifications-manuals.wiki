@@ -1,4 +1,4 @@
-We primarily use gatling to run our performance tests. We have a repo here: https://github.com/alphagov/notifications-performance-tests.
+We primarily use gatling to run our performance tests. We have a repo here: https://github.com/alphagov/notifications-performance-tests.  There are instructions in the [README in this repo](https://github.com/alphagov/notifications-performance-tests/blob/main/README.md) on how to setup and configure the load testing tool.
 
 Normally, we run load tests on staging, from an EC2 instance (so that we know rates aren't limited by local laptop CPU/Memory/Network constraints) using live API keys. We sometimes send real messages, and sometimes we use provider stubs so that we don't have to pay or worry about deliverability stats.
 
@@ -7,6 +7,11 @@ Normally, we run load tests on staging, from an EC2 instance (so that we know ra
 Normally for load tests, we make Staging look as close to live as possible. If you're only doing a low volume test - say 100 requests per second - you don't need to enable everything other than switching to use stubs for email and SMS.
 
 For high volume load tests - 800+ requests per second - you will need to enable all options.
+
+### Setup your testing org
+The stub-providers mimic the API calls made when sending to SES or our SMS providers.  Once enabled, the Notify instance you are testing will no longer be able to send emails or SMS to external recipients, and therefore you are unable to set up new users or sign in to the admin interface using a SMS or Email based 2FA code.  
+
+This means it is important to fully configure the test environment before enabling the stub-providers. Log in to the platform and set up a load test organisation, user, template, and API key required for the test.  It is also recommended to have platform admin rights, and configure your yubikey as a second factor (so you can use this to log in to the admin app during a test if needed).  More information can be found in the [joiners process](https://github.com/alphagov/notifications-manuals/wiki/Joiners-Process#govuk-notify-services-and-platform-admin) on how to do this.
 
 ### Pause active staging pipelines
 
@@ -125,7 +130,7 @@ from (
 
 **🚨 Ensure all traffic has finished processing (including making sure any sender queues are empty) before rolling back! If you skip this you can end up costing us lots of money and hitting our sms limits. 🚨**
 
-Check SQS depths in the aws console to ensure they are all 0. 
+**🚨Check SQS depths in the aws console to ensure they are all 0. 🚨**
 
 Manually unpause [the notify infra pipeline for staging](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/start-deploy). Start a new deployment with the "re-run with same inputs" of the last build.
 
