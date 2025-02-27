@@ -74,26 +74,40 @@ When you are on support, spend some time making sure that our dependencies are s
 4. If you find some issues, if you have time, try to fix them, if you are busy, either ask the team for help or write up and prioritise a Pivotal ticket for that update.
 
 
-## Changing a service’s rate limit or daily limits
+## Increasing a service’s rate limit or daily limits
 
 Based on [decisions made in a team discussion](https://docs.google.com/document/d/1gY5F8H5T4V-Lto4560kc5pkpR6Fb-8P4jaEnUCJFygA/edit#) [broken link].
 
-Any request to increase a limit should be posted in Slack to allow the team to comment. You don’t have to wait for comments from the team or further information from the service if the request is about email or SMS and:
-
-* The messages are time-critical e.g. MFA, Covid results
-* The service has started getting 429 responses and can’t handle them (yet)
-* The service wants to increase their daily limit to 5 million or less
-
-If the requested increase is not specific (e.g. if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% on the default limit e.g. 3000/min => 4500/min.
-
-After taking any immediate action (see above) you should ask the service how long they need the new limits and why. Make the increase temporary if possible. You only have to wait for comments from the team if the increase is for longer than a month. 
+Any request to increase a limit should be posted in Slack so the team can comment.
 
 All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set “Type” to “Task” and “Due date” to when it should expire, then document the previous limits in an internal note, and submit as “Pending”.
 
-It’s worth checking we’re still within our capacity:
+### Rate limit
 
-* Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M).
-* SMS: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M).
+The number of API requests to send a message a service can make per second. 
+
+You don’t have to wait for comments from the team or further information from the service if:
+* the messages are time-critical, for example two factor texts or covid test results or
+* the service has started getting 429 responses and can’t handle them (yet)
+
+If the requested increase is not specific (for example if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% on the default limit e.g. 3000/min => 4500/min.
+
+After taking immediate action, ask the service how long they need the new limits for and why. Make the increase temporary if possible. You only have to wait for comments from the team if the increase is for longer than a month.
+
+### Daily limits
+
+The number of messages a service can send per day. Shared between API, one off and CSV uploads.
+
+You don’t have to wait for comments from the team or further information from the service if:
+* the request is for less than 5 million emails or text messages per day
+* the service has started getting 429 responses and can’t handle them (yet)
+
+If the user is sending a one-off campaign, ask them how long they need the increase for and make it temporary.
+
+It’s worth checking we’re still within our capacity:
+* Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M)
+* Text messages: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M)
+* Letters: ???
 
 ## Rerun a task in production
 ```bash
