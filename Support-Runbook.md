@@ -78,7 +78,7 @@ When you are on support, spend some time making sure that our dependencies are s
 
 Any request to increase a limit should be posted in Slack so the team can comment.
 
-All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set **Type** to **Task” and **Due date** to when it should expire. Document the previous limits in an internal note and submit as **Pending**.
+All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set **Type** to **Task** and **Due date** to when it should expire. Document the previous limits in an internal note and submit as **Pending**.
 
 ### Rate limit
 
