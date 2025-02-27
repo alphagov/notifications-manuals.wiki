@@ -76,8 +76,6 @@ When you are on support, spend some time making sure that our dependencies are s
 
 ## Increasing a service’s rate limit or daily limits
 
-Based on [decisions made in a team discussion](https://docs.google.com/document/d/1gY5F8H5T4V-Lto4560kc5pkpR6Fb-8P4jaEnUCJFygA/edit#) [broken link].
-
 Any request to increase a limit should be posted in Slack so the team can comment.
 
 All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set “Type” to “Task” and “Due date” to when it should expire, then document the previous limits in an internal note, and submit as “Pending”.
@@ -110,6 +108,10 @@ It’s worth checking we’re still within our capacity:
 * Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M)
 * Text messages: check [daily texts](https://www.notifications.service.gov.uk/performance) are still well below our daily SMS capacity (~10M)
 * Letters: ???
+
+***
+
+Based on [decisions made in a team discussion](https://docs.google.com/document/d/1gY5F8H5T4V-Lto4560kc5pkpR6Fb-8P4jaEnUCJFygA/edit#) [broken link].
 
 ## Rerun a task in production
 ```bash
