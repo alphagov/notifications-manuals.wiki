@@ -45,7 +45,7 @@ profile-load includes all the following options:
 - (profile-sentry-disable)[https://github.com/alphagov/notifications-aws/blob/main/terraform/tfvars/profiles/disable-sentry.tfvars]: Disables sentry. Ensures we don't use all our staging sentry budget while load testing.
 - (profile-enable-stubs)[https://github.com/alphagov/notifications-aws/blob/main/terraform/tfvars/profiles/enable-stubs.tfvars]: Enables stubs for ses and sms messages.
 
-These can be applied in individually if you don't want to do everything (i.e. low load test). You should certainly do enable stubs for any kind of volume.
+These can be applied in individually if you don't want to do everything (i.e. low load test). You should certainly do enable stubs for any kind of volume.  To individually enable just provider stubs, see the (Enabling Stub Providers)https://github.com/alphagov/notifications-manuals/wiki/Stub-providers page in the team manual.
 
 #### Verify the stubs are working
 
