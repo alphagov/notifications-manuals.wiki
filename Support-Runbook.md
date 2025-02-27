@@ -80,9 +80,9 @@ Based on [decisions made in a team discussion](https://docs.google.com/document/
 
 Any request to increase a rate limit should be posted in Slack to allow the team to comment. You don’t have to wait for comments from the team or further information from the service if the request is about email or SMS and:
 
-* The messages are time-critical e.g. MFA, Covid results.
-* The service has started getting 429 responses and can’t handle them (yet).
-* The service wants to increase their daily limit to 5M or below.
+* The messages are time-critical e.g. MFA, Covid results
+* The service has started getting 429 responses and can’t handle them (yet)
+* The service wants to increase their daily limit for emails of text messages to 5 million or less
 
 If the requested increase is not specific (e.g. if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% on the default limit e.g. 3000/min => 4500/min.
 
