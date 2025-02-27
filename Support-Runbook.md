@@ -1,7 +1,7 @@
 # Table of contents
 
 #### Updating services/orgs
-* [Changing a service’s rate limit or daily limits](#changing-a-services-rate-limit-or-daily-limits)
+* [Increasing a service’s rate limit or daily limits](#increasing-a-services-rate-limit-or-daily-limits)
 * [Update who signed the agreement for an organisation](#update-agreement-for-organisation)
 * [Request to remove ability to receive inbound text messages for a service](#request-to-remove-ability-to-receive-inbound-text-messages-for-a-service)
 * [Deal with services with high failure rates or sending sms to tv numbers](#deal-with-services-with-high-failure-rates-or-sending-sms-to-tv-numbers)
