@@ -78,7 +78,7 @@ When you are on support, spend some time making sure that our dependencies are s
 
 Based on [decisions made in a team discussion](https://docs.google.com/document/d/1gY5F8H5T4V-Lto4560kc5pkpR6Fb-8P4jaEnUCJFygA/edit#) [broken link].
 
-Any request to increase a rate limit should be posted in Slack to allow the team to comment. You don’t have to wait for comments from the team or further information from the service if the request is about email or SMS and:
+Any request to increase a limit should be posted in Slack to allow the team to comment. You don’t have to wait for comments from the team or further information from the service if the request is about email or SMS and:
 
 * The messages are time-critical e.g. MFA, Covid results
 * The service has started getting 429 responses and can’t handle them (yet)
