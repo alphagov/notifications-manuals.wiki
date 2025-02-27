@@ -86,7 +86,7 @@ All requests should be recorded in a Zendesk ticket, even if they come from else
 
 The number of API requests to send a message a service can make per second. 
 
-You don’t have to wait for comments from the team or further information from the service if:
+Do not wait for comments from the team or further information from the service if:
 * the messages are time-critical, for example two factor texts or covid test results or
 * the service is getting 429 responses and can’t handle them (yet)
 
@@ -98,11 +98,13 @@ After taking any immediate action, ask the service how long they need the new li
 
 The number of messages a service can send per day. Shared between API, one off and CSV uploads.
 
-You do not have to wait for comments from the team or further information from the service if they are:
-* asking for less than 5 million emails or text messages per day
-* getting 429 responses and can’t handle them (yet)
+Do not wait for comments from the team or further information from the service if they are:
+* asking for less than 5 million emails or text messages per day or
+* blocked from sending messages (either by a 429 response or an error when sending messages through the website)
 
 If the user is sending a one-off campaign, ask them how long they need the increase for and make it temporary.
+
+***
 
 It’s worth checking we’re still within our capacity:
 * Email: check [daily emails](https://www.notifications.service.gov.uk/performance) are still well below our daily SES capacity (30M)
