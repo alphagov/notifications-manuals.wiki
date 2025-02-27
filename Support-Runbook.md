@@ -88,19 +88,19 @@ The number of API requests to send a message a service can make per second.
 
 You don’t have to wait for comments from the team or further information from the service if:
 * the messages are time-critical, for example two factor texts or covid test results or
-* the service has started getting 429 responses and can’t handle them (yet)
+* the service is getting 429 responses and can’t handle them (yet)
 
-If the requested increase is not specific (for example if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% on the default limit e.g. 3000/min => 4500/min.
+If the requested increase is not specific (for example if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% from the default, for example 3000/min => 4500/min.
 
-After taking immediate action, ask the service how long they need the new limits for and why. Make the increase temporary if possible. You only have to wait for comments from the team if the increase is for longer than a month.
+After taking any immediate action, ask the service how long they need the new limits for and why. Make the increase temporary if possible. You only have to wait for comments from the team if the increase is for longer than a month.
 
 ### Daily limits
 
 The number of messages a service can send per day. Shared between API, one off and CSV uploads.
 
-You don’t have to wait for comments from the team or further information from the service if:
-* the request is for less than 5 million emails or text messages per day
-* the service has started getting 429 responses and can’t handle them (yet)
+You do not have to wait for comments from the team or further information from the service if they are:
+* asking for less than 5 million emails or text messages per day
+* getting 429 responses and can’t handle them (yet)
 
 If the user is sending a one-off campaign, ask them how long they need the increase for and make it temporary.
 
