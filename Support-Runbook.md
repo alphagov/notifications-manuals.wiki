@@ -78,7 +78,7 @@ When you are on support, spend some time making sure that our dependencies are s
 
 Any request to increase a limit should be posted in Slack so the team can comment.
 
-All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set “Type” to “Task” and “Due date” to when it should expire, then document the previous limits in an internal note, and submit as “Pending”.
+All requests should be recorded in a Zendesk ticket, even if they come from elsewhere. To make the increase temporary, set **Type** to **Task” and **Due date** to when it should expire. Document the previous limits in an internal note and submit as **Pending**.
 
 ### Rate limit
 
@@ -88,7 +88,7 @@ Do not wait for comments from the team or further information from the service i
 * the messages are time-critical, for example two factor texts or covid test results or
 * the service is getting 429 responses and can’t handle them (yet)
 
-If the requested increase is not specific (for example if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% from the default, for example 3000/min => 4500/min.
+If the requested increase is not specific (for example if the service is having problems and just needs some more headroom) or the reasoning for a specific increase is unclear, suggest a low initial increase of 50% from the default (for example 3,000/min => 4,500/min).
 
 After taking any immediate action, ask the service how long they need the new limits for and why. Make the increase temporary if possible. You only have to wait for comments from the team if the increase is for longer than a month.
 
