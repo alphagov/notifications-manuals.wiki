@@ -154,6 +154,8 @@ During development you are advised to pin all inputs to the pack-bag except the 
 
 There is a script to pin and unpin all resources for convenience. To use it login to concourse using the fly CLI tool where \<env> is like "dev-c":
 
+(if you haven't logged into the target recently): `fly --target notify-dev-livemail login --team-name dev-livemail --concourse-url https://concourse.notify.tools/`
+
 `fly -t notify-<env> login`
 
 Then go to `notifications-aws/concourse/deploy-notify` and run:
