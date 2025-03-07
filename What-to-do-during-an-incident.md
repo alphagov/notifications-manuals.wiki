@@ -47,7 +47,7 @@ It's better to assume something is an incident and start documenting it early.
 ## After the incident
 After the incident, the incident lead should:
 
-- Schedule a meeting to review the report.  
+- Schedule a meeting to review the report (within 1 week).  
 - Ask a tech lead to update the [DSP Monthly Incident Review](https://docs.google.com/document/d/1lF0fjWjXLBKmtdeeoZZKbXov7Z05QMeLUIdGMQCEQEA) document.  Update the incidents to review table for the next meeting with the team name, date of incident, incident priority, link to any incident actions and one line description of the incident (with a link to the incident report).
 
 ## Escalate to someone senior for help
