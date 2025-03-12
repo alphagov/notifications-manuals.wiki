@@ -22,7 +22,7 @@ As mentioned above, the provider stubs mimic the supplier API endpoints for SMS 
 This means it is important to fully configure the test environment before enabling the stub-providers. Log in to the platform and set up the required test organisation, user, template, and API key required for the test.  It is also recommended to have platform admin rights, and configure your yubikey as a second factor (so you can use this to log in to the admin app during a test if needed).  More information can be found in the [joiners process](https://github.com/alphagov/notifications-manuals/wiki/Joiners-Process#govuk-notify-services-and-platform-admin) on how to do this.
 
 ### Enable the provider stubs
-To enable to provider stubs, create a new branch from the [notifications-aws](https://github.com/alphagov/notifications-aws) repo.  Edit the terraform/notify-apps/tfvars/dev-[env].tfvars file.  Towards the bottom of the file there is a section with load test setting:
+To enable to provider stubs, create a new branch from the [notifications-aws](https://github.com/alphagov/notifications-aws) repo.  Edit the terraform/notify-infra/tfvars/dev-[env].tfvars file.  Towards the bottom of the file there is a section with load test setting:
 
 ```
 ### LOAD TESTING SETTINGS
@@ -35,6 +35,25 @@ stubs_deployed         = false
 Change all three settings to true.  Push the branch to github and then follow the [Controlling inputs to the deploy-notify pipeline](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#controlling-inputs-to-the-deploy-notify-pipeline) instructions to deploy the notifications-aws change to the dev environment.
 
 This change updates the provider API URLS to point to the provider stubs, rather than to our supplier's APIs.
+
+### Optional - change provider stubs response delay settings
+When the provider stubs receive a message they wait a random number of milliseconds (between 100ms and 1000ms) before replying with a delivery callback.  You may choose to reduce this delay, for example between 40ms and 100ms.
+
+To do this use your branch from the [notifications-aws](https://github.com/alphagov/notifications-aws) repo that you used to enable provider stubs.  Edit the terraform/notify-infra/service_provider_stubs.tfvars file.  Find and update the environment_map section:
+
+```
+  environment_map = merge(
+    {
+      "MMG_MIN_DELAY_MS" : "40",
+      "MMG_MAX_DELAY_MS" : "100",
+      "MMG_CALLBACK_URL" : "https://api.${local.dns_name}/notifications/sms/mmg",
+      "FIRETEXT_MIN_DELAY_MS" : "40",
+      "FIRETEXT_MAX_DELAY_MS" : "100",
+      "FIRETEXT_CALLBACK_URL" : "https://api.${local.dns_name}/notifications/sms/firetext",
+      "USE_ECS_APPS" : "true",
+    }, var.sms_provider_stub.extra_env
+```
+Push the branch to github and then follow the [Controlling inputs to the deploy-notify pipeline](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#controlling-inputs-to-the-deploy-notify-pipeline) instructions to deploy the notifications-aws change to the dev environment.
 
 ### Check the stubs are working
 **Important**
