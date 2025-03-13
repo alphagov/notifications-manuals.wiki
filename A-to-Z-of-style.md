@@ -14,6 +14,8 @@ See the GOV.UK style guide for [abbreviations and acronyms](https://www.gov.uk/g
 ### account
 How a user signs in to Notify. An account is tied to an email address. An account is not the same thing as a service.
 
+Never say ‘profile’.
+
 ### active voice 
 Use the active rather than passive voice. Try to communicate one idea per sentence. The average sentence length should be between 15 and 20 words. ‘You need to’ is usually more appropriate than ‘you must’.
 
@@ -96,6 +98,8 @@ See [GOV.UK Notify](#govuk-notify)
 See the GOV.UK style guide for [numbers](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#numbers).
 
 ## O
+### organisation
+The public sector body responsible for paying for the text messages and letters a service sends.
 
 ## P
 ### phone number
@@ -105,6 +109,9 @@ Use phone number, mobile phone number or international phone number. There’s n
 
 All content on Notify should be written in plain English. Sometimes it won’t be obvious which plain English term to use. If you’re not sure, speak to a content designer.
 See [Writing for GOV.UK](https://www.gov.uk/guidance/content-design/writing-for-gov-uk#plain-english) for more information.
+
+### profile
+See [account](#account)
 
 ## Q
 ### quotes and speech marks
@@ -119,6 +126,13 @@ Use recipients rather than ‘your [users](#users)’.
 Use reply-to email address or reply-to address, not email reply-to address.
 
 ## S
+### service
+A group, team or programme within an organisation that sends messages.
+
+A service is not linked to the account of the person that created it.
+
+There’s no limit to the number of unique services an organisation can have –  but each service must be unique in its purpose.
+
 ### spreadsheet
 Users upload a spreadsheet, not a CSV or Excel file.
 
