@@ -99,7 +99,7 @@ See the GOV.UK style guide for [numbers](https://www.gov.uk/guidance/style-guide
 
 ## O
 ### organisation
-The public sector body responsible for paying for the text messages and letters a service sends.
+The public sector body responsible for paying for the text messages and letters a [service](#service) sends.
 
 ## P
 ### phone number
@@ -129,9 +129,9 @@ Use reply-to email address or reply-to address, not email reply-to address.
 ### service
 A group, team or programme within an organisation that sends messages.
 
-A service is not linked to the account of the person that created it.
+A service is not linked to the [account](#account) of the person that created it.
 
-There’s no limit to the number of unique services an organisation can have –  but each service must be unique in its purpose.
+There’s no limit to the number of unique services an [organisation](#organisation) can have –  but each service must be unique in its purpose.
 
 ### spreadsheet
 Users upload a spreadsheet, not a CSV or Excel file.
