@@ -11,7 +11,7 @@ Daniel of MMG will send us an excel spreadsheet once a quarter. Once he does, we
 
 1. upload it to Google Drive and save it to GOV.UK Notify/Operations Team/Protected Sender IDs
 2. export and download this as a CSV
-3. use this script in the notification-api repo' to parse the CSV and generate a SQL `INSERT` statement
+3. use this script in the notification-api repo' script directory to parse the CSV and generate a SQL `INSERT` statement
 cat $CSV_DOWNLOADED_FROM_BT | python process_sender_names.py 
 
 Check the list to make sure there are no sender names used by government. We want to only extract non-government sender names. If there are government sender names in our resulting list, this would indicate a breaking change between the script and the data.
