@@ -12,7 +12,7 @@ You can search the A to Z by:
 See the GOV.UK style guide for [abbreviations and acronyms](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#abbreviations-and-acronyms).
 
 ### account
-How a user signs in to Notify. An account is tied to an email address. An account is not the same thing as a service.
+How a user signs in to Notify. An account is tied to an email address. An account is not the same thing as a [service](#service).
 
 Never say ‘profile’.
 
