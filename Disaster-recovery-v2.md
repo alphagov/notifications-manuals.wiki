@@ -1,1 +1,0 @@
-The *DRAFT - Notify BCDR Summary 2025* document can be found here - [https://docs.google.com/document/d/1Pyd86a6joaZewemB38x_e4LIehCwatxfqG3tO3CX4Q0/edit?usp=drive_link](https://docs.google.com/document/d/1Pyd86a6joaZewemB38x_e4LIehCwatxfqG3tO3CX4Q0/edit?usp=drive_link)
