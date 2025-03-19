@@ -107,7 +107,13 @@ We buy https://www.amazon.co.uk/Yubico-Authentication-Security-Supported-Account
 
 1. Tell the team as soon as possible.
 1. Arrange a video call with the developer on support to confirm your identity.
-1. Developer on support will need to downgrade your Notify account from platform admin to regular user and remove the yubikey from your account (TODO: how best to remove yubikey? write query here once we've done this once).
+1. The developer on support will need to downgrade your Notify account from platform admin to regular user and change your authentication method back to email, using a query like this:
+
+    ```sql
+    update users
+    set auth_type = 'email_auth', platform_admin = false, updated_at = now()
+    where email_address = 'user.name@digital.cabinet-office.gov.uk';
+    ```
 1. Get a new yubikey.
 1. Once you have your new yubikey, log in to Notify, set up your new key, revoke your old key and log out.
 1. Log in to Notify using webauthn to check it all works correctly.
