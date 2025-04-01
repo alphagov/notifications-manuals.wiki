@@ -83,6 +83,10 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) (Service manual)
 * [GOV.UK Notify Design Archive](https://github.com/alphagov/notify-design-archive)
 
+## User research
+
+* [Setting up an observer room for user research](Setting-up-an-observer-room-for-user-research)
+
 ## History
 * [Decision records](Decision-records)
 
