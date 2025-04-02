@@ -621,7 +621,7 @@ sum(case when (notification_status = 'permanent-failure') then notification_coun
 sum(case when (notification_status = 'sent') then notification_count else 0 end) as "Count sent internationally"
 FROM ft_notification_status
 WHERE service_id = '0cc696c6-b792-409d-99e9-64232f461b0f'
-AND bst+date >= date_trunc('month', NOW() - interval '1 month')::date  /* First day of last month */
+AND bst_date >= date_trunc('month', NOW() - interval '1 month')::date  /* First day of last month */
 AND bst_date < date_trunc('month', NOW())::date  /* First day of this month */
 UNION
 SELECT 
