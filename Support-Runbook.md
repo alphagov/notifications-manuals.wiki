@@ -606,6 +606,28 @@ SELECT
 FROM notif_timings;
 ```
 
+If you also need the month before, change:
+
+```sql
+        AND n.created_at >= date_trunc('month', NOW() - interval '1 month')::date  /* First day of last month */
+        AND n.created_at < date_trunc('month', NOW())::date  /* First day of this month */
+```
+
+...to:
+
+```sql
+        AND n.created_at >= date_trunc('month', NOW() - interval '2 months')::date  /* First day of month before the last month */
+        AND n.created_at < date_trunc('month', NOW() - interval '1 month')::date  /* First day of the last month */
+```
+
+If you also need the month before that, change it to:
+
+
+```sql
+        AND n.created_at >= date_trunc('month', NOW() - interval '3 months')::date  /* First day of month before the month before the last month */
+        AND n.created_at < date_trunc('month', NOW() - interval '2 month')::date  /* First day of month before the last month */
+```
+
 ### Notification Status Summary
 
 Here's a list of the notification statuses, their counts sent in the previous calendar month, and the percentage that each status represents
@@ -636,6 +658,27 @@ WHERE service_id = '0cc696c6-b792-409d-99e9-64232f461b0f'
 AND bst_date >= date_trunc('month', date_trunc('month', NOW())::date - interval '1 day')::date  /* First day of last month */
 AND bst_date < date_trunc('month', NOW())::date  /* First day of this month */
 ORDER BY 1 desc
+```
+
+If you need the month before, change both uses of these lines:
+
+```sql
+AND bst_date >= date_trunc('month', date_trunc('month', NOW())::date - interval '1 day')::date  /* First day of last month */
+AND bst_date < date_trunc('month', NOW())::date  /* First day of this month */
+```
+
+...to:
+
+```sql
+AND bst_date >= date_trunc('month', NOW() - interval '2 months')::date  /* First day of month before the last month */
+AND bst_date < date_trunc('month', NOW() - interval '1 month')::date  /* First day of the last month */
+```
+
+If you also need the month before that, change it to:
+
+```sql
+AND bst_date >= date_trunc('month', NOW() - interval '3 months')::date  /* First day of month before the month before the last month */
+AND bst_date < date_trunc('month', NOW() - interval '2 months')::date  /* First day of month before the last month */
 ```
 
 ## Get a notifications CSV report for a service
