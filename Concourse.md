@@ -5,18 +5,26 @@ All our apps are deployed and our smoketests run through our own self-managed co
 This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
 
-## User authentication
+## Team
 
-Authentication is handled via Github. There are a few teams within Concourse.
+There are a few teams within Concourse.
 
 * "Notify"
-  - Pipelines for deploying Notify across all environments. (Also updating those pipelines themselves)
+  - Pipelines for building Notify images, and ancillary services. (Also updating those pipelines themselves). Will eventually be replaced by "final-image-builds", and "pull-requests" teams
   - managed in https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf
 * "Main"
   - Pipelines for deploying Concourse itself (eg to change the boxes that concourse runs on, change the list of users who are allowed to access concourse)
   - managed via the `main_team_github_users` (superadmins of the entire concourse) and `main_team_pipeline_operator_github_users` vars in https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf
-* "Dev-[a-d]"
-  - Pipelines for deploying Notify to dev environments (to test changes to infra, etc, without impacting the main pipelines)
+* "Final-image-builds"
+  - Pipelines for building production docker images ready to be deployed.
+* "Pull-requests"
+  - Pipelines for running pull request checks and building demo images (for testing in the dev environments)
+* "Aws-pr"
+  - Pipelines for pull request checks (terraform plan) for the notifications-aws repo
+* "Preview", "Staging", "Production"
+  - Pipelines for deploying Notify images across three environments.  
+* "Dev-[a-d] and Dev-livemail"
+  - Pipelines for deploying Notify to dev environments (to test changes to infra, etc, without impacting the main pipelines), and also to dev-livemail environment (environment which accessible without VPN, used for prototype testing, user research, accessibility audits etc).
   - managed via https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-dev.tf
 
 There are a few user classes (strictly ordered, so for example members can also operate pipelines and view them as well)
@@ -26,7 +34,7 @@ There are a few user classes (strictly ordered, so for example members can also 
 * pipeline_operator - can trigger pipelines, pause pipelines, pin resources, and see progress, but can't update via the `fly` CLI
 * viewer - can only view pipeline progress
 
-## Making changes to Notify's concourse pipelines
+## Viewing / Making changes to Notify's concourse pipelines
 
 ### Using fly
 
@@ -37,6 +45,8 @@ brew install fly
 
 fly login -c https://concourse.notify.tools/ -n notify -t notify
 ```
+
+Authentication is handled via Github.
 
 ### Working with secrets
 
