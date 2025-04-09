@@ -69,19 +69,24 @@ You can view metrics around our concourse CPU usage, worker count, etc at https:
 ## Making changes to our concourse instance
 
 Our concourse instance is defined in two terraform repositories. They're split for legacy reasons.
+
+Changes can be tested inside the concourse-staging environment. This will normally be in a "destroyed" state. Instructions on how to use the staging environment [can be found here](https://github.com/alphagov/notifications-concourse-deployment?tab=readme-ov-file#concourse-staging)
+
 Once changes are merged to either of these repos, you will need to trigger the deploy from concourse via the ["deploy" pipeline](https://concourse.notify.tools/teams/main/pipelines/deploy). This will take 20 mins or so and may interrupt running jobs as the worker instances rotate, but is otherwise zero-downtime.
 
 Concourse runs within the `notify-deploy` AWS environment, and the role can be assumed using the gds cli by senior developers.
 
 ### Updating the concourse version
 
-Concourse will update itself to the latest version if you unpin the resource here: https://concourse.notify.tools/teams/main/pipelines/deploy/resources/concourse-release (Only notify admins can view and edit this pin)
+The concourse version [is fixed here](https://github.com/alphagov/notifications-concourse/blob/28fb524ece286618d88501bb175e84e41d07653c/pipelines/concourse-deployer.yml#L89). Also check to see if the resource has been manually pinned.
 
 ### [notifications-concourse-deployment](https://github.com/alphagov/notifications-concourse-deployment)
 
 This repo defines some of the variables that you might expect to change, such as the definition of the info pipeline, how many AWS instances concourse has (and of what instance type), which github users have permission to view/edit the pipelines, the GDS IP addresses to allow access from and other similar variables.
 
 This repo also contains instructions for how we created the concourse from scratch and thoughts from Reliability Engineering on how to manage it.
+
+Concourse and concourse-staging use separate terraform projects. However they should be "roughly" kept inline.
 
 ### [notifications-concourse](https://github.com/alphagov/notifications-concourse)
 
@@ -94,7 +99,7 @@ This repo contains terraform that defines how concourse is hosted and how it int
 When applying terraform changes, concourse sometimes gets into a race condition e.g.
 
 ```
-no workers satisfying: resource type 'git', version: '2.3'
+no workers satisfying: resource type 'git', version: '2.5'
 ```
 
 We think this is because all the existing workers have been killed as part of the deployment. It's worth waiting a few minutes to see if new workers become available - try manually starting a new run of the job.
