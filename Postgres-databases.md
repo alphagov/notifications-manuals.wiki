@@ -139,16 +139,17 @@ To restore a database from the console open a new browser tab and:
 #### Terraform restore
 To restore a database from terraform you need to:
 
-1. Go to the environment folder you want to restore. Open the `new-migration-resources.tf` file.
-2. Copy the module "rds" block and paste it just below.
-3. Add/Replace the following config to the new module
+1. Create a new branch of notifications-aws. 
+2. Open the `terraformm/notify-infra/main.tf` file.
+3. Compare the ```module "rds"``` section with the commented out ```module "rds_restore"``` section.  Make any changes needed to the 'module "rds_restore"' section.
+4. Uncomment the ```module "rds_restore"``` lines
+5. Update the following lines at the bottom of the ```module "rds_restore"``` section as required
 
 ```
 module "rds_restore" {
   ...
   db_identifier                = "notifydb-restore"
-  dedicated_kms_key            = false
-  external_kms_key             = module.rds.kms_id
+  kms_key                      = aws_kms_key.kms_key.arn
   apply_immediately            = true
 
   restore_to_point_in_time = {
@@ -160,7 +161,7 @@ module "rds_restore" {
 
 Adjust the 'restore_time' to meet your needs. For the latest use `use_latest_restorable_time: true`.
 
-Ensure you allow access from the bastion by adjusting the allowed_services_sg_ids in the bastion module.
+Ensure you allow access from the bastion by adjusting the allowed_services_sg_ids in the bastion module.  Uncomment the line for ```rds_restore```
 
 ```
 module "bastion" {
