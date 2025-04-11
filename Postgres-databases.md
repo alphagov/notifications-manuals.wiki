@@ -140,7 +140,7 @@ To restore a database from the console open a new browser tab and:
 To restore a database from terraform you need to:
 
 1. Create a new branch of notifications-aws. 
-2. Open the `terraformm/notify-infra/main.tf` file.
+2. Open the `terraform/notify-infra/main.tf` file.
 3. Compare the ```module "rds"``` section with the commented out ```module "rds_restore"``` section.  Make any changes needed to the 'module "rds_restore"' section.
 4. Uncomment the ```module "rds_restore"``` lines
 5. Update the following lines at the bottom of the ```module "rds_restore"``` section as required
@@ -173,7 +173,7 @@ module "bastion" {
 }
 ```
 
-4. Use the concourse pipelines or run terraform manually to deploy.
+6. Use the concourse pipelines or run terraform manually to deploy.
 
 ### Get our applications to start using a restored database
 
@@ -183,23 +183,32 @@ Currently the application connects to the database via a CNAME. This means that 
 
 However, be warned that changing the DNS will not disconnect any existing connections to the old database. You'll need to ensure that all connections to the old database are closed before switching over. This can be achieved by stopping the old database. If you choose to stop the application instead, you will need to wait for the DNS TTL before starting the application again.
 
+Before starting the failover you should pause all Concourse deployments to the environment you are failing over.  Until the terraform is updated, a deployment will likely modify or recreate the ```notifydb```.
+
 This can be updated via the aws console or via terraform.
 
+####Failover using the AWS console
 To update via the aws console:
 
-1. Go to the RDS console
-2. Select the database you want to move away from
-3. Click `Actions` followed by `Stop temporarily` (This is to ensure no existing connections are open)
-4. From the RDS dashboard, choose the restored DB.  Copy the database endpoint URL.
-5. Go to the route53 console
-6. Select the hosted zone for the environment
-7. Select the `db` CNAME.
-8. Change the value to the new database endpoint copied in step 4.
-9. The application will automatically connect to the new database, after the dns ttl has expired
+1. Login to the AWS console as an admin user
+2. Go to the ```Aurora and RDS``` console
+3. Click on Databases in the left hand menu
+4. Select the ```notifydb``` from the databases list
+5. Click `Actions` followed by `Stop temporarily` (This is to ensure no existing connections are open)
+6. Click on 'Databases' in the left hand menu
+7. Select the restored DB.  
+8. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and copy the value for Endpoint & port - Endpoint  
+9. Go to the route53 console
+10. Click on 'Hosted zones' in the left hand menu
+11. Select the zone with the description ```public zone```.  In prod this zone is called ```documents.service.gov.uk```, but the name of the zone is different in each environment.
+12. Use the filter to search for ```db``` and select the tickbox next to CNAME record.  The record name should be ```db.[name_of_zone]```, in prod the record name is ```db.notifications.service.gov.uk```.  
+13. Click the edit record button and change the 'value' setting to the new database endpoint copied in step 8.
+14. The application will automatically connect to the new database, after the dns ttl has expired
 
-To update via terraform:
+####Failover using terraform
+To update via terraform sing the branch of notifications-aws you created to do the restore:
 
-1. Go to the environment folder you want to restore. Open the `new-migration-resources.tf` file.
+1. Open the `terraform/notify-infra/main.tf` file.
 2. Update the module "rds_route53" and update the record to point to the new module.rds_restore.host. E.g.
 
 ```
@@ -223,12 +232,48 @@ output "security_group_ids" {
   }
 }
 ```
+4. Open the `terraform/notify-infra/service_api.tf` file
+5. Find the ```allowed_services_sg_ids``` section and change the ```"rds"``` entry to
 
-4. Run both the environment terraform and the application terraform, ideally via concourse.
+```
+ allowed_services_sg_ids = concat([
+...
+{ "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+```
+
+6. Open the `terraform/notify-infra/service_api_worker.tf` file
+7. Find the ```all_security_groups``` section and change the ```"rds"``` entry to
+
+```
+ all_security_groups = merge(
+...
+ "rds"                   = { "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+```
+
+8. Open the `terraform/notify-infra/service_migrations.tf` file
+9. Find the ```allowed_services_sg_ids``` section and change the ```"rds"``` entry to
+
+```
+ allowed_services_sg_ids = [
+...
+ { "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+```
+10. Open the `terraform/notify-infra/task_api_ft_fixtures.tf` file
+11. Find the ```allowed_services_sg_ids``` section and change the ```"rds"``` entry to
+
+```
+ allowed_services_sg_ids = [
+...
+ { "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+```
+12. Run the terraform, ideally via concourse.
+
+### Post failover
+Check the environment, prepare comms to customers (explaining what has been restored and what might have been lost), and update status page.
 
 ### Cleanup
 
-If you have made changes via the aws console. All changes will need to be imported into the terraform state. This can be done via tfmigrate or manually.
+If you have made changes via the aws console. All changes will need to be imported into the terraform state. This can be done via tfmigrate or manually.  Once this is done you can consider re-enabling the deployment pipeline.
 
 ### Deleting RDS instances
 
