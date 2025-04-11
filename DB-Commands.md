@@ -1,3 +1,6 @@
+# How to restore a database from backup
+Instructions for restoring a database and/or failing over are in the [Postgres page](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#backups) in the Notify team manual.
+
 # How to copy a database from one environment to a dev env
 
 You can copy a database - you might want to take the preview DB and put it on a dev env for example.
