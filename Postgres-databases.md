@@ -87,25 +87,56 @@ Notify backups are stored for *31 days*. All transaction logs are kept over this
 
 ### Restoring a database
 
+For some incidents (such as where a specific record has been deleted, or single table corrupted) you may wish to restore a copy of the database so you can extract the lost data, and re-import it in to the main ```notifydb```.  In this case you can follow the instructions below to restore the database, but do not need to fail over.  In the event of a catastrophic database issue, you may need to restore the database and failover.
+
+Before running a restore consider:
+**Do we need to treat this as an incident?**
+* Following the [incident process](https://github.com/alphagov/notifications-manuals/wiki/What-to-do-during-an-incident)
+* Keeping notes in an [incident log](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
+* [Updating statuspage](https://github.com/alphagov/notifications-manuals/wiki/How-to-use-statuspage) to show that there is an issue with Notify that we are working on
+
 To restore a database you need to create a new RDS instance from a snapshot. This can be done using the AWS console or via the terraform.
 
-To restore a database from the console you need to:
+#### Console restore
+Before you start the restore process from the console you need to:
+1. Login to the AWS console as an admin user
+2. Go to the ```Aurora and RDS``` console
+3. Click on Databases in the left hand menu
+4. Select the ```notifydb``` from the databases list
+5. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and make a note of:
+5.1 Networking - VPC
+5.2 Security - VPC security group
+6. From the 'Maintenance & backups' tab find the 'Maintenance' panel and make a note of:
+6.1 Maintenance window (you will need to look at a calendar to see which day of the week this is)
 
-1. Go to the RDS console
-2. Select the database you want to restore
-3. Click `Actions` -> `Restore to point in time`
-4. Select 'Latest restorable time' or the custom time you want to restore to
-5. Enter a new DB instance identifier, for example `notifydb-restore`
-6. Set the Availability & durability setting as appropriate for the situation.  If replacing notifydb then `Multi-AZ`, if to simply query then `Don not create a standby instance`
-7. Change Availability Zone to `No Preference`
-8. Set the VPC to `Notify VPC`
-9. Set the subnet group to `notifydb`
-10. Set the security group to be the same as set for `notifydb`.  This is important.  Without it, you cannot connect via the bastion and apps will not be able to connect.
-11. Set the DB parameter group to `notifydb-pg`
-12. Set the backup window to the time set for `notifydb`
-13. Review the rest of the settings to ensure they are the same as the original database
-14. Click `Restore DB Instance`
+Keep this tab open, so you can compare setting later.
 
+To restore a database from the console open a new browser tab and:
+
+7. Go to the ```Aurora and RDS``` console
+8. Click on Databases in the left hand menu
+9. Select the ```notifydb``` from the databases list
+10. Click `Actions` -> `Restore to point in time`
+11. From the Restore time panel:
+11.1. Select 'Latest restorable time' or the custom time you want to restore to
+12. From the 'setting' panel:
+12.1 Set the 'DB instance identifier', for example `notifydb-restore`
+13. From the 'Availability and durability' panel:
+13.1. Choose  ```Multi-AZ DB instance deployment (2 instances)```  
+14. From the 'Connectivity' panel:
+14.1 Make sure the 'VPC' setting is set to ```notify-vpc```
+14.2 From the 'DB subnet group' choose ```notifydb[digits]```
+14.3 Make sure the 'Public access' is set to ```No```
+14.4 Set the 'Existing VPC security group' to be the value record in step 5.2.  This is important.  Without it, you cannot connect via the bastion and apps will not be able to connect.
+14.5. Change 'Availability Zone' to ```No Preference```
+15. From the Additional configuration' panel (database options, encryption enabled, Monitoring enabled, maintenance):
+15.1 Set the 'DB parameter group' to ```notifydb-pg```
+15.2 From the 'Log exports' options choose: ```PostgrSQL log``` and ```Upgrade log```
+15.3 From the 'Maintenance window' options choose: ```Choose a window``` and apply the values from step 6.1
+16. Review the rest of the settings to ensure they are the same as the ```notifydb``` database
+17. Click `Restore DB Instance` or `Restore to point in time` from the bottom right 
+
+#### Terraform restore
 To restore a database from terraform you need to:
 
 1. Go to the environment folder you want to restore. Open the `new-migration-resources.tf` file.
@@ -140,7 +171,6 @@ module "bastion" {
   ]
 }
 ```
-
 
 4. Use the concourse pipelines or run terraform manually to deploy.
 
