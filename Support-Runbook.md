@@ -31,6 +31,7 @@
 * [Deal with Redis outages](#deal-with-redis-outages)
 * [Manage SES email sender static IPs](#manage-ses-email-sender-static-ips)
 * [Deal with AWS Shield events (DDoS mitigation)](#deal-with-aws-shield-events-ddos-mitigation)
+* [Database restore and/or database failover](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#backups)
 
 #### Document download
 * [429s on document-download-api](#429s-on-document-download-api)
