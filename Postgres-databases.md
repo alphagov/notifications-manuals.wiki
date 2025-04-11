@@ -103,9 +103,9 @@ Before you start the restore process from the console you need to:
 2. Go to the ```Aurora and RDS``` console
 3. Click on Databases in the left hand menu
 4. Select the ```notifydb``` from the databases list
-5. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and make a note of:
-  5.1 Networking - VPC
-  5.2 Security - VPC security group
+5. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and make a note of:  
+5.1 Networking - VPC  
+5.2 Security - VPC security group
 6. From the 'Maintenance & backups' tab find the 'Maintenance' panel and make a note of:
   6.1 Maintenance window (you will need to look at a calendar to see which day of the week this is)
 
