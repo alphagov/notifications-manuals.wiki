@@ -89,7 +89,7 @@ Notify backups are stored for *31 days*. All transaction logs are kept over this
 
 For some incidents (such as where a specific record has been deleted, or single table corrupted) you may wish to restore a copy of the database so you can extract the lost data, and re-import it in to the main ```notifydb```.  In this case you can follow the instructions below to restore the database, but do not need to fail over.  In the event of a catastrophic database issue, you may need to restore the database and failover.
 
-Before running a restore consider:
+Before running a restore consider:  
 **Do we need to treat this as an incident?**
 * Following the [incident process](https://github.com/alphagov/notifications-manuals/wiki/What-to-do-during-an-incident)
 * Keeping notes in an [incident log](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
@@ -184,6 +184,8 @@ Currently the application connects to the database via a CNAME. This means that 
 However, be warned that changing the DNS will not disconnect any existing connections to the old database. You'll need to ensure that all connections to the old database are closed before switching over. This can be achieved by stopping the old database. If you choose to stop the application instead, you will need to wait for the DNS TTL before starting the application again.
 
 Before starting the failover you should pause all Concourse deployments to the environment you are failing over.  Until the terraform is updated, a deployment will likely modify or recreate the ```notifydb```.
+
+Please note that a restore database cannot be renamed once it is created (and we cannot reuse the ```notifydb``` database name.  Terraform will need to be updated to reflect the new db name.
 
 This can be updated via the aws console or via terraform.
 
