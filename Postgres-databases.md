@@ -187,7 +187,7 @@ Before starting the failover you should pause all Concourse deployments to the e
 
 This can be updated via the aws console or via terraform.
 
-####Failover using the AWS console
+#### Failover using the AWS console
 To update via the aws console:
 
 1. Login to the AWS console as an admin user
@@ -205,7 +205,7 @@ To update via the aws console:
 13. Click the edit record button and change the 'value' setting to the new database endpoint copied in step 8.
 14. The application will automatically connect to the new database, after the dns ttl has expired
 
-####Failover using terraform
+#### Failover using terraform
 To update via terraform sing the branch of notifications-aws you created to do the restore:
 
 1. Open the `terraform/notify-infra/main.tf` file.
