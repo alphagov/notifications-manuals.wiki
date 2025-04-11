@@ -106,8 +106,8 @@ Before you start the restore process from the console you need to:
 5. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and make a note of:  
 5.1 Networking - VPC  
 5.2 Security - VPC security group
-6. From the 'Maintenance & backups' tab find the 'Maintenance' panel and make a note of:
-  6.1 Maintenance window (you will need to look at a calendar to see which day of the week this is)
+6. From the 'Maintenance & backups' tab find the 'Maintenance' panel and make a note of:  
+6.1 Maintenance window (you will need to look at a calendar to see which day of the week this is)
 
 Keep this tab open, so you can compare setting later.
 
@@ -121,18 +121,18 @@ To restore a database from the console open a new browser tab and:
 11.1. Select 'Latest restorable time' or the custom time you want to restore to
 12. From the 'setting' panel:
 12.1 Set the 'DB instance identifier', for example `notifydb-restore`
-13. From the 'Availability and durability' panel:
-  13.1. Choose  ```Multi-AZ DB instance deployment (2 instances)```  
-14. From the 'Connectivity' panel:
-  14.1 Make sure the 'VPC' setting is set to ```notify-vpc```
-  14.2 From the 'DB subnet group' choose ```notifydb[digits]```
-  14.3 Make sure the 'Public access' is set to ```No```
-  14.4 Set the 'Existing VPC security group' to be the value record in step 5.2.  This is important.  Without it, you cannot connect via the bastion and apps will not be able to connect.
-  14.5. Change 'Availability Zone' to ```No Preference```
-15. From the Additional configuration' panel (database options, encryption enabled, Monitoring enabled, maintenance):
-  15.1 Set the 'DB parameter group' to ```notifydb-pg```
-  15.2 From the 'Log exports' options choose: ```PostgrSQL log``` and ```Upgrade log```
-  15.3 From the 'Maintenance window' options choose: ```Choose a window``` and apply the values from step 6.1
+13. From the 'Availability and durability' panel:  
+13.1. Choose  ```Multi-AZ DB instance deployment (2 instances)```  
+14. From the 'Connectivity' panel:  
+14.1 Make sure the 'VPC' setting is set to ```notify-vpc```  
+14.2 From the 'DB subnet group' choose ```notifydb[digits]```  
+14.3 Make sure the 'Public access' is set to ```No```  
+14.4 Set the 'Existing VPC security group' to be the value record in step 5.2.  This is important.  Without it, you cannot connect via the bastion and apps will not be able to connect.  
+14.5. Change 'Availability Zone' to ```No Preference```
+15. From the Additional configuration' panel (database options, encryption enabled, Monitoring enabled, maintenance):  
+15.1 Set the 'DB parameter group' to ```notifydb-pg```. 
+15.2 From the 'Log exports' options choose: ```PostgrSQL log``` and ```Upgrade log```. 
+15.3 From the 'Maintenance window' options choose: ```Choose a window``` and apply the values from step 6.1  
 16. Review the rest of the settings to ensure they are the same as the ```notifydb``` database
 17. Click `Restore DB Instance` or `Restore to point in time` from the bottom right 
 
