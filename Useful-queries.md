@@ -137,7 +137,23 @@ Select all templates from all services associated with a given user: */
  AND NOT templates.archived) to '~/Downloads/templates.csv' csv header;
 
 ```
+# List of templates and their last used date for a service
 
+Please note this will only return last_used from yesterday backwards (as using ft_notification_stats which is updated each night)
+```sql
+/*
+=======================
+
+List of templates and all last used dates for a given service: */
+\copy (select ftns.template_id, ftns.last_used, templates.name, templates.template_type
+from
+(Select template_id, max(bst_date) as last_used
+from ft_notification_status 
+Where service_id='[service_id]'
+Group by template_id) as ftns
+left join templates on ftns.template_id = templates.id
+order by ftns.last_used desc) to '~/Downloads/templates_last_used.csv' csv header;
+```
 
 # Lists of users to send satifaction survey to 2024
 
