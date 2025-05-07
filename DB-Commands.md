@@ -45,3 +45,10 @@ It's the field that reads `Database: rdsbroker_[....]`
 Use the db name you've grabbed from above.
 
 `gds aws notify-dev-TO-ENV-admin -- db-connect.sh notifydb -- pg_restore -d rdsbroker_xxxx -c -v db_copy`
+
+
+## Downgrade an alembic migration
+
+If you only wish to revert changes to the database schema you can run a database downgrade using alembic downgrade. You need to exec into a container running notifications-api and run the following command:
+
+`FLASK_APP=application.py NOTIFY_ENVIRONMENT=<env-name> flask db downgrade`
