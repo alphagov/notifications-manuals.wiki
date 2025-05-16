@@ -44,7 +44,7 @@ Changes in this repo should automatically be applied by Concourse.
 * `terraform/deployments/concourse/site.tf`
 * `terraform/deployments/concourse/team-*.tf`
 
-Changes in this repo should automatically be applied by Concourse.
+You will need to trigger the [deploy pipeline](https://concourse.notify.tools/teams/main/pipelines/deploy) to roll out the changes.
 
 ### Remove user from: notifications-aws-account-wide-terraform repo
 
