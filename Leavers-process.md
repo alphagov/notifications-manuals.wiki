@@ -55,4 +55,4 @@ Changes in this repo should automatically be applied by Concourse.
 * `terraform/deployments/notify-env/tfvars/production.tfvars`
 * `terraform/deployments/notify-env/tfvars/staging.tfvars`
 
-Changes in this repo will need to be manually applied.
+Changes in this repo will need to be manually applied as described in [applying-changes](https://github.com/alphagov/notifications-aws-account-wide-terraform?tab=readme-ov-file#applying-changes)
