@@ -29,19 +29,30 @@ From a security perspective, this prevents verification of any future commits si
 
 ## Extra details for removing access to AWS account
 
-Remove user from:
-
-### notifications-aws repo
+### Remove user from: notifications-aws repo
 
 * `terraform/modules/local-development/variables.tf`
-* `terraform/notify-deploy/users.tf`
 * `terraform/notify-monitoring/users.tf`
 * `terraform/notify-tools/users.tf`
 
 Changes in this repo should automatically be applied by Concourse.
 
-### notifications-aws-account-wide-terraform repo
+### Remove user from: notifications-concourse-deployment repo
 
-* `terraform/deployments/tfvars/*.tfvars`
+* `terraform/deployments/concourse-staging/site.tf`
+* `terraform/deployments/concourse-staging/team-notify.tf`
+* `terraform/deployments/concourse/site.tf`
+* `terraform/deployments/concourse/team-*.tf`
+
+Changes in this repo should automatically be applied by Concourse.
+
+### Remove user from: notifications-aws-account-wide-terraform repo
+
+* `terraform/deployments/notify-deploy-env/tfvars/notify-deploy-staging.tfvars`
+* `terraform/deployments/notify-deploy-env/tfvars/notify-deploy.tfvars`
+* `terraform/deployments/notify-env/tfvars/dev-*.tfvars`
+* `terraform/deployments/notify-env/tfvars/preview.tfvars`
+* `terraform/deployments/notify-env/tfvars/production.tfvars`
+* `terraform/deployments/notify-env/tfvars/staging.tfvars`
 
 Changes in this repo will need to be manually applied.
