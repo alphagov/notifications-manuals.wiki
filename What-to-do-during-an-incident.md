@@ -106,7 +106,7 @@ When a code deploy has led to a bug, or broke an environment:
 
 ### A database data/schema issue
 
-If data or schema in the database has been affected due to a manual change, or an attack, you can [restore the database form backup](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#backups).
+If data or schema in the database has been affected due to a manual change, or an attack, you can [restore the database from backup](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#backups).
 
 
 ## Guidance and links
