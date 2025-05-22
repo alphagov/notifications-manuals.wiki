@@ -100,7 +100,7 @@ This is a non complete list of different severity incidents that might happen.
 
 When a code deploy has led to a bug, or broke an environment:
 * if there is a migration issue, [downgrade the migration](https://github.com/alphagov/notifications-manuals/wiki/DB-Commands#downgrade-an-alembic-migration), if it won't cause issues with data. Otherwise, push through a new migration that fixes the issue.
-* then [pin the code](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#pinning-a-specific-version-of-an-app) to the earlier version in Concourse.
+* then [pin the code](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#pinning-a-specific-version-of-an-app) to the earlier version in Concourse. It's best to pin the whole bag - to have confidence that we are rolling back to a known working state.
 * [then revert the code](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#reverting-a-deployment).
 
 
