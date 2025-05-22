@@ -49,7 +49,7 @@ Use the db name you've grabbed from above.
 
 ## Downgrade an alembic migration
 
-If you only wish to revert changes to the database schema you can run a database downgrade using alembic downgrade. You need to exec into a container running notifications-api and run the following command where <env-name> is formatted like dev-a, development, preview, staging, production:
+If you only wish to revert changes to the database schema you can run a database downgrade using alembic downgrade. You need to [exec into a container running notifications-api (api-web)](https://github.com/alphagov/notifications-manuals/wiki/Running-commands-inside-ECS-containers#connecting-to-a-container-in-ecs) and run the following command where <env-name> is formatted like dev-a, development, preview, staging, production:
 
 `FLASK_APP=application.py NOTIFY_ENVIRONMENT=<env-name> flask db downgrade`
 
