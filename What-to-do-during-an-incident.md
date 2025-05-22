@@ -96,7 +96,15 @@ This is a non complete list of different severity incidents that might happen.
 
 ## Common incidents and how to tackle them
 
-* 
+### Code deploy that broke an environment
+
+When a code deploy has led to a bug, or broke an environment:
+* [revert it](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#reverting-a-deployment)
+* [downgrade a migration](https://github.com/alphagov/notifications-manuals/wiki/DB-Commands#downgrade-an-alembic-migration), if it won't cause issues with data. Otherwise, push through a new migration that fixes the issue.
+
+### A database data/schema issue
+
+If data or schema in the database has been affected due to a manual change, or an attack, you can [restore the database form backup](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#backups).
 
 
 ## Guidance and links
