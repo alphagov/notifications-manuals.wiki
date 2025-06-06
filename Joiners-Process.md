@@ -76,11 +76,25 @@ You'll then need to add them to their relevant [Notify github team](https://gith
 - `notify` - if they should contribute code (including, eg, content on our web pages)
 - `notify-wiki-editors` - if they should not contribute code
 
-## Concourse access
+## Add user to Notifications-aws repo
+- terraform/modules/local-development/variables.tf
+- terraform/notify-monitoring/users.tf
+- terraform/notify-tools/users.tf
 
+## Add user to Notifications-aws-account-wide-terraform repo
+- terraform/deployments/notify-deploy-env/tfvars/notify-deploy-staging.tfvars
+- terraform/deployments/notify-deploy-env/tfvars/notify-deploy.tfvars
+- terraform/deployments/notify-env/tfvars/dev-*.tfvars
+- terraform/deployments/notify-env/tfvars/preview.tfvars
+- terraform/deployments/notify-env/tfvars/production.tfvars
+- terraform/deployments/notify-env/tfvars/staging.tfvars
+
+## Add user to notifications-concourse-deployment repo
 Once they've been added to the alphagov org, their github username will also need to be added to the appropriate groups in the notifications-concourse-deployment repo:
-- https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/site.tf
-- https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/team-notify.tf
+- terraform/deployments/concourse-staging/site.tf
+- terraform/deployments/concourse-staging/team-notify.tf
+- terraform/deployments/concourse/site.tf
+- terraform/deployments/concourse/team-*.tf
 
 ## GPG keys
 
