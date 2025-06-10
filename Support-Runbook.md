@@ -344,10 +344,17 @@ We may run out of inbound numbers from time to time. If we do, we'll need to pro
 
 First, you'll need to go into the CSV and make sure all numbers are written `07xxxxxxxxx` rather than `447xxxxxxxxx` or any other variant.
 
-To upload them, run the following to ssh to an ECS instance and then run the following commands. (Note: The app chosen to ssh on to is not important as long as it is an API app, but reporting is chosen since it doesn't do any work during the day.)
+To upload them, run the following to ssh to an ECS instance and then run the following commands. (Note: The app chosen to ssh on to is not important as long as it is an API app, but reporting is chosen since it doesn't do any work during the day.).  Please note as you are using a prod privileged account, you will need to complete the cyber-security-notifications slack workflow to get a cyber thumb before running these commands.
 
 ```
 gds aws notify-prod-admin -- ecs-exec.sh
+```
+Follow the on screen prompts to login to the api-reporting task and run the following commands:
+
+```
+# install VIM
+apt update
+apt install vim
 
 # paste numbers into a local file
 vim ./new_inbound_numbers.csv
