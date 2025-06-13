@@ -95,7 +95,56 @@ Before running a restore consider:
 * Keeping notes in an [incident log](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
 * [Updating statuspage](https://github.com/alphagov/notifications-manuals/wiki/How-to-use-statuspage) to show that there is an issue with Notify that we are working on
 
-To restore a database you need to create a new RDS instance from a snapshot. This can be done using the AWS console or via the terraform.
+To restore a database you need to create a new RDS instance from a snapshot. This can be done using the AWS console or via the terraform. It is recommended to do this via terraform if you think you might need to cutover.
+
+#### Terraform restore
+
+This is the preferred approach to restoring a database especially if you ever think there is a possibility of cutting over to use this database. If you do not do it via terraform you will need to correct the terraform state before you can deploy again.
+
+To restore a database from terraform you need to:
+
+- Create a new branch of `notifications-aws`.
+- Open the `terraform/notify-infra/tfvars/<environment>.tfvars` file
+- Find the section that looks like:
+
+```
+notifydb_rds_instances = {
+  "notifydb" = {}
+  # Uncomment the following to create a restore instance.
+  # This is safe to do as it will not be used by any service.
+  # "notifydb-2" = {
+  #   "source_db_instance_identifier" = "notifydb",
+  #   "restore_time"                  = "2025-05-30T12:00:00Z"
+  # }
+}
+```
+
+- Update selection to uncomment out the second database. Replace the restore time to the one you want, e.g.:
+
+```
+notifydb_rds_instances = {
+  "notifydb" = {}
+  # Uncomment the following to create a restore instance.
+  # This is safe to do as it will not be used by any service.
+  "notifydb-2" = {
+    "source_db_instance_identifier" = "notifydb",
+    "restore_time"                  = "2025-06-02T12:00:00Z"
+  }
+}
+```
+
+Note: this database name can not be changed without downtime.
+
+- Commit the code change and push your branch.
+- Create a PR and closely check the PR checks for the environment you are using.
+- Merge PR or:
+
+If you need to roll out faster than the pipeline will allow you can run the following from notifications-aws:
+
+```
+cd terraform/notify-infra
+gds aws notify-<environment>-admin -- make <environment> apply
+``` 
 
 #### Console restore
 Before you start the restore process from the console you need to:
@@ -136,44 +185,6 @@ To restore a database from the console open a new browser tab and:
 16. Review the rest of the settings to ensure they are the same as the ```notifydb``` database
 17. Click `Restore DB Instance` or `Restore to point in time` from the bottom right 
 
-#### Terraform restore
-To restore a database from terraform you need to:
-
-1. Create a new branch of notifications-aws. 
-2. Open the `terraform/notify-infra/main.tf` file.
-3. Compare the ```module "rds"``` section with the commented out ```module "rds_restore"``` section.  Make any changes needed to the 'module "rds_restore"' section.
-4. Uncomment the ```module "rds_restore"``` lines
-5. Update the following lines at the bottom of the ```module "rds_restore"``` section as required
-
-```
-module "rds_restore" {
-  ...
-  db_identifier                = "notifydb-restore"
-  kms_key                      = aws_kms_key.kms_key.arn
-  apply_immediately            = true
-
-  restore_to_point_in_time = {
-    source_db_instance_identifier = "notifydb"
-    restore_time = "2023-10-02T10:00:00Z"
-  }
-}
-```
-
-Adjust the 'restore_time' to meet your needs. For the latest use `use_latest_restorable_time: true`.
-
-Ensure you allow access from the bastion by adjusting the allowed_services_sg_ids in the bastion module.  Uncomment the line for ```rds_restore```
-
-```
-module "bastion" {
-  ...
-  allowed_services_sg_ids = [
-    ...
-    { "name" : "rds_restore", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
-  ]
-}
-```
-
-6. Use the concourse pipelines or run terraform manually to deploy.
 
 ### Get our applications to start using a restored database
 
@@ -189,86 +200,55 @@ Please note that a restore database cannot be renamed once it is created (and we
 
 This can be updated via the aws console or via terraform.
 
-#### Failover using the AWS console
-To update via the aws console:
-
-1. Login to the AWS console as an admin user
-2. Go to the ```Aurora and RDS``` console
-3. Click on Databases in the left hand menu
-4. Select the ```notifydb``` from the databases list
-5. Click `Actions` followed by `Stop temporarily` (This is to ensure no existing connections are open)
-6. Click on 'Databases' in the left hand menu
-7. Select the restored DB.  
-8. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and copy the value for Endpoint & port - Endpoint  
-9. Go to the route53 console
-10. Click on 'Hosted zones' in the left hand menu
-11. Select the zone with the description ```public zone```.  In prod this zone is called ```documents.service.gov.uk```, but the name of the zone is different in each environment.
-12. Use the filter to search for ```db``` and select the tickbox next to CNAME record.  The record name should be ```db.[name_of_zone]```, in prod the record name is ```db.notifications.service.gov.uk```.  
-13. Click the edit record button and change the 'value' setting to the new database endpoint copied in step 8.
-14. The application will automatically connect to the new database, after the dns ttl has expired
 
 #### Failover using terraform
-To update via terraform sing the branch of notifications-aws you created to do the restore:
 
-1. Open the `terraform/notify-infra/main.tf` file.
-2. Update the module "rds_route53" and update the record to point to the new module.rds_restore.host. E.g.
+This is the preferred approach to cutting over the database. This should only be done if the database restore was done via terraform as well.
 
-```
-module "rds_route53" {
-  ...
-  subdomain = "db"
-
-  records = [
-    { "name" : "notify", "host" : module.rds_restore.host, "weight" : 100 }
-  ]
-}
-```
-
-3. Update the output `security_group_ids` and refer to the new rds module. E.g.
+- Create a new branch of `notifications-aws`.
+- Open the `terraform/notify-infra/tfvars/<environment>.tfvars`
+- Find the section that looks like:
 
 ```
-output "security_group_ids" {
-  value = {
-    ...
-    "rds"                                     = module.rds_restore.db_security_group_id
-  }
-}
+live_notifydb_rds_instance = "notifydb"
 ```
-4. Open the `terraform/notify-infra/service_api.tf` file
-5. Find the ```allowed_services_sg_ids``` section and change the ```"rds"``` entry to
-
+- Update this to be the new database name you created. E.g.
 ```
- allowed_services_sg_ids = concat([
-...
-{ "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+live_notifydb_rds_instance = "notifydb-2"
 ```
 
-6. Open the `terraform/notify-infra/service_api_worker.tf` file
-7. Find the ```all_security_groups``` section and change the ```"rds"``` entry to
+- Commit the code change and push your branch.
+- Create a PR and closely check the PR checks for the environment you are using.
+- Merge PR or:
+
+If you need to roll out faster than the pipeline will allow you can run the following from notifications-aws:
 
 ```
- all_security_groups = merge(
-...
- "rds"                   = { "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
+cd terraform/notify-infra
+gds aws notify-<environment>-admin -- make <environment> apply
 ```
 
-8. Open the `terraform/notify-infra/service_migrations.tf` file
-9. Find the ```allowed_services_sg_ids``` section and change the ```"rds"``` entry to
+#### Failover using the AWS console
 
-```
- allowed_services_sg_ids = [
-...
- { "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
-```
-10. Open the `terraform/notify-infra/task_api_ft_fixtures.tf` file
-11. Find the ```allowed_services_sg_ids``` section and change the ```"rds"``` entry to
+To update via the aws console:
 
-```
- allowed_services_sg_ids = [
-...
- { "name" : "rds", "sg_id" : module.rds_restore.db_security_group_id, "port" : 5432 },
-```
-12. Run the terraform, ideally via concourse.
+1. Pause all deployments to the environment you are working in. The terraform state will need to be manually fixed before deployments can resume. The terraform state manipulation will be non-trivial and that is why the terraform approach is preferred.
+2. Login to the AWS console as an admin user
+3. Go to the ```Aurora and RDS``` console
+4. Click on Databases in the left hand menu
+5. Select the ```notifydb``` from the databases list
+6. Click `Actions` followed by `Stop temporarily` (This is to ensure no existing connections are open)
+7. Click on 'Databases' in the left hand menu
+8. Select the restored DB.  
+9. From the 'Connectivity & security' tab find the 'Connectivity & security' panel and copy the value for Endpoint & port - Endpoint  
+10. Go to the route53 console
+11. Click on 'Hosted zones' in the left hand menu
+12. Select the zone with the description ```public zone```.  In prod this zone is called ```documents.service.gov.uk```, but the name of the zone is different in each environment.
+13. Use the filter to search for ```db``` and select the tickbox next to CNAME record.  The record name should be ```db.[name_of_zone]```, in prod the record name is ```db.notifications.service.gov.uk```.  
+14. Click the edit record button and change the 'value' setting to the new database endpoint copied in step 8.
+15. The application will automatically connect to the new database, after the dns ttl has expired
+16. Update the terraform state to reflect the new database.
+17. Perform a terraform plan to ensure a fail back will not happen before unpausing deployments
 
 ### Post failover
 Check the environment, prepare comms to customers (explaining what has been restored and what might have been lost), and update status page.
