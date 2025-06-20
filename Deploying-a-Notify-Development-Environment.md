@@ -67,7 +67,7 @@ To restore all SSM parameters used by the concourse deploy pipeline to their def
 1. In your Terminal, navigate to your `notifications-aws/concourse/deploy-notify`directory. 
 2. Use the following `make` target, where \<env> is formatted like "dev-c":
 
-`gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars`
+`AWS_PAGER="" gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars`
 
 There may be some errors relating to missing items in the password store. This is normal, as these are creds used by other builds.
 
