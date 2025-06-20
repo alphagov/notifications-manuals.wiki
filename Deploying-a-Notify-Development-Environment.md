@@ -33,7 +33,7 @@ This will deploy the latest account-wide terraform to the dev environment updati
 
 From your terminal navigate to your notifications-aws/scripts/upload-credentials repo directory. Run the following command, where \<env> is formatted like "dev-c":
 
-`gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
+`AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
 
 This will upload dev environment specific credentials needed for the deployment.  These update the parameter store of eu-west-1 (Ireland) in the dev specific account.
 
