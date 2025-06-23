@@ -98,7 +98,7 @@ In some cases - those where you know for some reason the current deployment will
 
 ## Reverting/rolling back a problematic app version from production
 
-There are several approaches that can be taken if a problematic app release has made it to production, and each one is a trade-off between expediency and the level of disruption it causes to the release process.
+There are several approaches that can be taken if a problematic app release has made it to production, and each one is a trade-off between expediency and the level of disruption it causes to the release process for the rest of the team.
 
 > [!WARNING]
 > The same caveats around reverting deployments that have always applied continue to apply: be very careful when rolling back changes that involve database migrations. The deploy pipeline currently provides no mechanism to roll back a migration.
