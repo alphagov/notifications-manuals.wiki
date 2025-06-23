@@ -99,11 +99,11 @@ For example, to pin an older release of notifications-api, navigate to the `depl
 
 <img width="999" alt="Screenshot 2025-01-30 at 13 56 24" src="https://github.com/user-attachments/assets/ffa7f512-87d7-419f-8149-200f78e85723" />
 
-## Reverting a deployment
+## Rolling back a deployment
 
 You can also pin or deselect a specific version of the entire deployment bag, using the normal Concourse mechanisms, by selecting the `deployment-bag` resource in staging or production.
 
-For example, to revert a broken deployment in the production environment, navigate to the `deploy-notify` pipeline in the `production` team, select the `deployment-bag` resource, and de-select the broken release by clicking the check mark next to it. You can then manually trigger the `start-deploy` job to perform the rollback.
+For example, to roll back a broken deployment in the production environment, navigate to the `deploy-notify` pipeline in the `production` team, select the `deployment-bag` resource, and de-select the broken release by clicking the check mark next to it. You can then manually trigger the `start-deploy` job to perform the rollback.
 
 > [!WARNING]
 > The same caveats around reverting deployments that have always applied continue to apply: be very careful when rolling back changes that involve database migrations. The deploy pipeline currently provides no mechanism to roll back a migration.
