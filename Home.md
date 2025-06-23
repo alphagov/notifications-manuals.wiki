@@ -2,7 +2,7 @@
 
 Search this wiki using [Github wiki search](https://github.com/search?type=wikis&q=repo%3Aalphagov%2Fnotifications-manuals+type-your-search-here)
 
-## User Support
+## User support
 
 * [What to do on support](In-hours-support)
 * [Frequently asked questions from users and responses](https://docs.google.com/document/d/1F41AxZdwjebI4yCIhUQvs72ozHfG2aqCnhelSYu_Wi0/edit#heading=h.ylfqtgvc0jay)
@@ -43,6 +43,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Databases (PostgreSQL)](Databases-(PostgreSQL))
 * [Database commands (restoring, copying, downgrading, etc.)](Database-commands-(restoring,-copying,-downgrading,-etc))
 * [Redis](Redis)
+* [Useful database queries](Useful-queries)
 
 ## Getting started (local development)
 * [Getting started](Getting-Started)
