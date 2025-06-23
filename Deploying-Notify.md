@@ -92,7 +92,7 @@ In some cases - those where you know for some reason the current deployment will
 > Terraform itself also locks the state file during a deployment, so it is important not to interrupt or cancel the `deploy` job (though it is perfectly safe to interrupt the `test` job, if desired).
 
 > [!NOTE]
-> Pipelines can also be configured to protect the `functional-tests` job with an externally-visible lock. This is used by the `preview` stage to allow the pull-requests for the `notifications-functional-tests` repo to run against the preview environment without potentially interfering with a deployment that may also be taking place. 
+> Pipelines can also be configured to protect the `functional-tests` job with an externally-visible lock. This is used by the `preview` stage to allow the pull-requests for the `notifications-functional-tests` repo to run against the preview environment without potentially interfering with a deployment that may also be taking place. This lock should rarely get stuck in a locked state as all uses of the lock try to automatically release the lock on failure, but as a last resort, the `force-unlock-functional-tests-lock` job can be run from the `operator` tab to unlock it.
 
 # Runbook/common tasks
 
