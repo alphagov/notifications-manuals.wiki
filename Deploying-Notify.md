@@ -96,7 +96,17 @@ In some cases - those where you know for some reason the current deployment will
 
 # Runbook/common tasks
 
-## Pinning a specific version of an app
+## Reverting/rolling back a problematic app version from production
+
+There are several approaches that can be taken if a problematic app release has made it to production, and each one is a trade-off between expediency and the level of disruption it causes to the release process.
+
+### Ideal scenario: revert problematic PR in app's git repo
+
+This doesn't actually involve the pipeline, but is "ideal" in the sense that it doesn't cause any pipeline blockage.
+
+The disadvantage is that it can take a significant amount of time for the reverted app version to reach production. It takes as long as the app's image build takes + 3× app deployments (`preview`/`staging`/`production`) + the amount of time any of those stages' tests take. If the nature of the problem is too severe to wait this long, another option would be to pin a specific previous app version in pack-bag.
+
+### Pinning a specific version of an app
 
 You can pin a specific version of an app, or mark a version of an app as "bad/broken" using the normal Concourse mechanisms, by selecting the appropriate input of the `pack-bag` job in the preview environment.
 
@@ -104,7 +114,11 @@ For example, to pin an older release of notifications-api, navigate to the `depl
 
 <img width="999" alt="Screenshot 2025-01-30 at 13 56 24" src="https://github.com/user-attachments/assets/ffa7f512-87d7-419f-8149-200f78e85723" />
 
-## Rolling back a deployment
+This approach has the disadvantage that it "blocks" the pipeline for the pinned app as long as it is pinned. It should generally be used as a temporary measure to speed up roll-back while a PR reversion is being prepared (see above).
+
+Deployment takes as long as 3× app deployments (`preview`/`staging`/`production`) + the amount of time any of those stages' tests take.
+
+### Rolling back a deployment
 
 You can also pin or deselect a specific version of the entire deployment bag, using the normal Concourse mechanisms, by selecting the `deployment-bag` resource in staging or production.
 
