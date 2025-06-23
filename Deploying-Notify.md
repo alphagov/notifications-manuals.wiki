@@ -138,4 +138,4 @@ You can also freeze any environment at a specific version of the deployment bag 
 
 This approach has the disadvantage that it blocks the *whole pipeline* for all apps & components as long as the pinning is in place.
 
-The advantage of this approach is that it only takes as long as one deployment run (mostly because this deployment bag version has already been deployed, it doesn't need testing again).
+The advantage of this approach is that it only takes as long as one deployment run (mostly because this exact deployment bag version has already been through the pipeline, it doesn't need testing again).
