@@ -45,20 +45,23 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Redis](Redis)
 * [Useful database queries](Useful-queries)
 
+## Frontend
+
+* [Email template documentation](Email-template-documentation)
+* [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
+* [Client-side JavaScript](Client-side-JavaScript)
+* [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
+* [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
+
 ## Getting started (local development)
 * [Getting started](Getting-Started)
 
-## Developer resources
+## Other developer resources
 * [API client libraries](API-client-libraries)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
-* [Email template documentation](Email-template-documentation)
-* [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
-* [Client-side JavaScript](Client-side-JavaScript)
 * [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
-* [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
-* [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
 * [Load testing](Load-tests)
 * [Enabling stub providers](Stub-providers)
 * [Logging](Logging)
