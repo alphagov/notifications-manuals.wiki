@@ -44,7 +44,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Database commands (restoring, copying, downgrading, etc.)](Database-commands-(restoring,-copying,-downgrading,-etc))
 * [Redis](Redis)
 
-## Getting started with local development
+## Getting started (local development)
 * [Getting started](Getting-Started)
 
 ## Developer resources
@@ -96,10 +96,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 ## User research
 
 * [Setting up an observer room for user research](Setting-up-an-observer-room-for-user-research)
-
-## History
-* [Decision records](Decision-records)
-
 
 ## Things to share with our users
 
