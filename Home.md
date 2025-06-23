@@ -25,25 +25,36 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Disaster recovery](Disaster-recovery)
 * [Draft 2025 BCP/DR summary](Draft-2025-BCPDR-summary)
 
+## Architecture
 
+* [Architectural Decision Records (ADRs) and Requests for Changes (RFC)](https://github.com/alphagov/notifications-architecture/)
+* [Architecture diagrams](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/README.md)
+
+## Deploying
+
+* [Deploying a Developer Environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment)
+* [Deploy a prototype](Deploy-a-prototype)
+* [Deploying Notify](Deploying-Notify)
+* [Deploying-a-Notify-Development-Environment](Deploying-a-Notify-Development-Environment)
+* [Merging and deploying](Merging-and-deploying)
+
+## Databases
+
+* [Databases (PostgreSQL)](Databases-(PostgreSQL))
+* [Database commands (restoring, copying, downgrading, etc.)](Database-commands-(restoring,-copying,-downgrading,-etc))
+* [Redis](Redis)
+
+## Getting started with local development
+* [Getting started](Getting-Started)
 
 ## Developer resources
 * [API client libraries](API-client-libraries)
-* [Architectural Decision Records (ADRs)](https://github.com/alphagov/notifications-architecture/)
-* [Architecture diagrams](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/README.md)
 * [Concourse](Concourse)
-* [Databases (PostgreSQL)](Databases-(PostgreSQL))
-* [Database commands (restoring, copying, downgrading, etc.)](Database-commands-(restoring,-copying,-downgrading,-etc))
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
-* [Deploying a Developer Environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment)
-* [Deploy a prototype](Deploy-a-prototype)
 * [Email template documentation](Email-template-documentation)
-* [Getting started](Getting-Started)
 * [Generating static assets - the frontend build](Generating-static-assets---the-frontend-build)
 * [Client-side JavaScript](Client-side-JavaScript)
-* [Redis](Redis)
-* [Request for changes (RFC)](https://github.com/alphagov/notifications-architecture/)
 * [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [Running, debugging and changing the JS tests](Running,-debugging-and-changing-the-JS-tests)
 * [Support for browsers, email clients and assistive technologies](Support-for-browsers,-email-clients-and-assistive-technologies)
@@ -51,9 +62,6 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Enabling stub providers](Stub-providers)
 * [Logging](Logging)
 * [Manual testing resources](Manual-testing-resources)
-* [Deploying Notify](Deploying-Notify)
-* [Deploying-a-Notify-Development-Environment](Deploying-a-Notify-Development-Environment)
-* [Merging and deploying](Merging-and-deploying)
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Pagerduty](Pagerduty)
