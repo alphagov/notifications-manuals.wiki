@@ -117,7 +117,7 @@ For example, to pin an older release of notifications-api, navigate to the `depl
 
 <img width="999" alt="Screenshot 2025-01-30 at 13 56 24" src="https://github.com/user-attachments/assets/ffa7f512-87d7-419f-8149-200f78e85723" />
 
-This approach has the disadvantage that it "blocks" the pipeline for the pinned app as long as it is pinned. It should generally be used as a temporary measure to speed up roll-back while a PR reversion is being prepared (see above).
+This approach has the disadvantage that it "blocks" the pipeline for the pinned app as long as it is pinned. It should generally be used as a **temporary** measure to speed up roll-back while a PR reversion is being prepared (see above).
 
 Deployment takes as long as 3× app deployments (preview/staging/production) + the amount of time any of those stages' tests take. If the nature of the problem is too severe to wait *this* long, another option would be to roll back the whole deployment in staging or production.
 
@@ -136,6 +136,8 @@ You can also freeze any environment at a specific version of the deployment bag 
 > [!TIP]
 > If a deployment is already in progress on a particular pipeline it's a good idea to let it finish before pinning the deployment-bag, as pinning will prevent any other deployment-bag version progressing to its next job and ultimately releasing the pipeline lock to allow the now-pinned one to start.
 
-This approach has the disadvantage that it blocks the *whole pipeline* for all apps & components as long as the pinning is in place.
+This approach has the disadvantage that it blocks the **whole pipeline** for all apps & components for as long as the pinning is in place. It should be used as **temporary** measure to speed up a roll-back while one of the above, less-severe reversion/roll-back methods is being prepared or making it through the pipeline. Resist the temptation to attempt "failing forward" and preparing a fix while this pinning is in place - rushed fixes have a poor success record and unhurried fixes can stop the whole team from working while they're being prepared.
 
 The advantage of this approach is that it only takes as long as one deployment run (mostly because this exact deployment bag version has already been through the pipeline, it doesn't need testing again).
+
+Once a stage has had its deployment bag pinned using this method, it is often a good idea to propagate the same pinning/unticking back through previous stages of the meta-pipeline so that subsequent deployments to those stages more closely simulate what will happen when that deployment reaches the problematic stage.
