@@ -16,8 +16,12 @@ brew install pgcli
 
 To install the db-connect script, clone the [notifications-aws](https://github.com/alphagov/notifications-aws) repo and [follow the install instructions](https://github.com/alphagov/notifications-aws/blob/main/scripts/db-connect/README.md).
 
-You can then connect to the database with an appropriate role:
+See a list of all the roles you can use to by running:
+```bash
+gds-cli aws | grep notify
+```
 
+You can then connect to the database with an appropriate role:
 
 ### Read only access
 
