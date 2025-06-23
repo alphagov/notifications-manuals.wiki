@@ -86,7 +86,8 @@ When a deployment to a given environment begins, the `start-deploy` job first ac
 
 If a deployment is unsuccessful, either because the deployment itself failed, or because the tests failed, the lock will not be released. In this case, you will need to manually invoke the `force-unlock-pipeline` job in the `operator` tab to unlock it, before the next deployment may take place.
 
-> ⚠️ Terraform itself also locks the state file during a deployment, so it is important not to interrupt or cancel the `deploy` job (though it is perfectly safe to interrupt the `test` job, if desired).
+> [!WARNING]
+> Terraform itself also locks the state file during a deployment, so it is important not to interrupt or cancel the `deploy` job (though it is perfectly safe to interrupt the `test` job, if desired).
 
 # Runbook/common tasks
 
