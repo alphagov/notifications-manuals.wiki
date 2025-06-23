@@ -25,13 +25,15 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Disaster recovery](Disaster-recovery)
 * [Draft 2025 BCP/DR summary](Draft-2025-BCPDR-summary)
 
+
+
 ## Developer resources
 * [API client libraries](API-client-libraries)
 * [Architectural Decision Records (ADRs)](https://github.com/alphagov/notifications-architecture/)
 * [Architecture diagrams](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/README.md)
 * [Concourse](Concourse)
 * [Databases (PostgreSQL)](Databases-(PostgreSQL))
-* [Database-commands-(restoring,-copying,-downgrading,-etc)](Database-commands-(restoring,-copying,-downgrading,-etc))
+* [Database commands (restoring, copying, downgrading, etc.)](Database-commands-(restoring,-copying,-downgrading,-etc))
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
 * [Deploying a Developer Environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment)
