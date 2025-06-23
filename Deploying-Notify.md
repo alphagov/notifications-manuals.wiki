@@ -7,7 +7,7 @@ This is a relatively non-technical overview of how to use the new deploy pipelin
 **A single pipeline for the whole of Notify**, instead of separate pipelines for each application. This has several benefits:
 
 * It’s simpler and more maintainable
-* It only needs a single lock per environment
+* It only needs a single lock per environment (unless functional tests from outside the deploy-notify pipeline also need to use the environment)
 * It better captures the reality of how Notify is deployed "under the hood"
 * It removes the need for the special tricks that the old pipelines use to ensure that e.g.
   * the app pipelines won’t deploy a version of the infrastructure that hasn’t been deployed into the current environment yet
