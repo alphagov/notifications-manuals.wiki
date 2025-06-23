@@ -1,4 +1,4 @@
-# API Client libraries
+# API client libraries
 
 ## Tests
 
