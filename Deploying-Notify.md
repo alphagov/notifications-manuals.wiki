@@ -100,11 +100,14 @@ In some cases - those where you know for some reason the current deployment will
 
 There are several approaches that can be taken if a problematic app release has made it to production, and each one is a trade-off between expediency and the level of disruption it causes to the release process.
 
+> [!WARNING]
+> The same caveats around reverting deployments that have always applied continue to apply: be very careful when rolling back changes that involve database migrations. The deploy pipeline currently provides no mechanism to roll back a migration.
+
 ### Ideal scenario: revert problematic PR in app's git repo
 
 This doesn't actually involve the pipeline, but is "ideal" in the sense that it doesn't cause any pipeline blockage.
 
-The disadvantage is that it can take a significant amount of time for the reverted app version to reach production. It takes as long as the app's image build takes + 3× app deployments (`preview`/`staging`/`production`) + the amount of time any of those stages' tests take. If the nature of the problem is too severe to wait this long, another option would be to pin a specific previous app version in pack-bag.
+The disadvantage is that it can take a significant amount of time for the reverted app version to reach production. It takes as long as the app's image build takes + 3× app deployments (preview/staging/production) + the amount of time any of those stages' tests take. If the nature of the problem is too severe to wait this long, another option would be to pin a specific previous app version in pack-bag.
 
 ### Pinning a specific version of an app
 
@@ -116,16 +119,13 @@ For example, to pin an older release of notifications-api, navigate to the `depl
 
 This approach has the disadvantage that it "blocks" the pipeline for the pinned app as long as it is pinned. It should generally be used as a temporary measure to speed up roll-back while a PR reversion is being prepared (see above).
 
-Deployment takes as long as 3× app deployments (`preview`/`staging`/`production`) + the amount of time any of those stages' tests take.
+Deployment takes as long as 3× app deployments (preview/staging/production) + the amount of time any of those stages' tests take. If the nature of the problem is too severe to wait *this* long, another option would be to roll back the whole deployment in staging or production.
 
 ### Rolling back a deployment
 
 You can also pin or deselect a specific version of the entire deployment bag, using the normal Concourse mechanisms, by selecting the `deployment-bag` resource in staging or production.
 
 For example, to roll back a broken deployment in the production environment, navigate to the `deploy-notify` pipeline in the `production` team, select the `deployment-bag` resource, and de-select the broken release by clicking the check mark next to it. You can then manually trigger the `start-deploy` job to perform the rollback.
-
-> [!WARNING]
-> The same caveats around reverting deployments that have always applied continue to apply: be very careful when rolling back changes that involve database migrations. The deploy pipeline currently provides no mechanism to roll back a migration.
 
 <img width="768" alt="Screenshot 2025-01-30 at 13 22 13" src="https://github.com/user-attachments/assets/57139a7c-fd79-4bc8-85d0-413b1492eb22" />
 
@@ -135,3 +135,7 @@ You can also freeze any environment at a specific version of the deployment bag 
 
 > [!TIP]
 > If a deployment is already in progress on a particular pipeline it's a good idea to let it finish before pinning the deployment-bag, as pinning will prevent any other deployment-bag version progressing to its next job and ultimately releasing the pipeline lock to allow the now-pinned one to start.
+
+This approach has the disadvantage that it blocks the *whole pipeline* for all apps & components as long as the pinning is in place.
+
+The advantage of this approach is that it only takes as long as one deployment run (mostly because this deployment bag version has already been deployed, it doesn't need testing again).
