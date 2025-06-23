@@ -84,10 +84,15 @@ The production pipeline additionally has a separate tab for the periodic smoke t
 
 When a deployment to a given environment begins, the `start-deploy` job first acquires a lock, to prevent concurrent deployments to the same environment. Assuming the deployment is successful, the `signal-deploy-completion` job will then release the lock.
 
-If a deployment is unsuccessful, either because the deployment itself failed, or because the tests failed, the lock will not be released. In this case, you will need to manually invoke the `force-unlock-pipeline` job in the `operator` tab to unlock it, before the next deployment may take place.
+If a deployment is unsuccessful, either because the deployment itself failed, or because the tests failed, the lock will not be released. In the vast majority of cases (particularly in `preview`/`staging`/`production`), the correct thing to do is to re-trigger the failed job to give it a chance to pass the normal intended way (i.e. through the "release" reaching the final pipeline-unlocking job).
+
+In some cases - those where you know for some reason the current deployment will never pass as-is and will require another release to "fix it" - you will need to manually invoke the `force-unlock-pipeline` job in the `operator` tab to unlock it, before the next deployment may take place. This should be a last resort in `preview`/`staging`/`production`, where we should hopefully rarely encounter broken deployments anyway.
 
 > [!WARNING]
 > Terraform itself also locks the state file during a deployment, so it is important not to interrupt or cancel the `deploy` job (though it is perfectly safe to interrupt the `test` job, if desired).
+
+> [!INFO]
+> Pipelines can also be configured to protect the `functional-tests` job with an externally-visible lock. This is used by the `preview` stage to allow the pull-requests for the `notifications-functional-tests` repo to run against the preview environment without potentially interfering with a deployment that may also be taking place. 
 
 # Runbook/common tasks
 
