@@ -26,10 +26,12 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Draft 2025 BCP/DR summary](Draft-2025-BCPDR-summary)
 
 ## Developer resources
-* [API Client libraries](API-Client-libraries)
+* [API client libraries](API-client-libraries)
 * [Architectural Decision Records (ADRs)](https://github.com/alphagov/notifications-architecture/)
 * [Architecture diagrams](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/README.md)
 * [Concourse](Concourse)
+* [Databases (PostgreSQL)](Databases-(PostgreSQL))
+* [Database-commands-(restoring,-copying,-downgrading,-etc)](Database-commands-(restoring,-copying,-downgrading,-etc))
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
 * [Deploying a Developer Environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment)
@@ -53,13 +55,11 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Monitoring and Alerting](Monitoring-and-alerting)
 * [Notify operations Google Drive folder](https://drive.google.com/drive/folders/0B_ujspE9fUGccERxV25ndDFiS3M)
 * [Pagerduty](Pagerduty)
-* [Postgres databases](Postgres-databases)
 * [Protected Sender IDs](Protected-sender-ids)
 * [Rotating secrets](Rotating-secrets)
 * [Sending Emails with queries](Sending-Emails)
 * [Tech talk videos](https://drive.google.com/drive/folders/1OuFGCklxK3X1zrlTI6Q2l5FfF96X1QcY)
 * [Troubleshooting notifications-local](Troubleshooting-notifications-local)
-* [Database Commands](https://github.com/alphagov/notifications-manuals/wiki/DB-Commands)
 
 ## Joiners and leavers
 
