@@ -23,6 +23,7 @@ Our working days are Monday to Friday, 9:30am to 5:30pm, excluding bank holidays
 
 - Monitor emails to notify-support@
   - Messages from Logit with `*-critical` in the subject.
+  - Messages from Logit with `template-preview post-sanitise filesize too big` in the message and 'levelname=error'
   - Messages from users (encourage them to use our support form!).
   - Messages from AWS SNS with `critical` in the subject.
   - Messages from cronitor.io
