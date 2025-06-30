@@ -312,33 +312,41 @@ If this happens the letters have not been sent to DVLA and will not be retried. 
 
 To try and fix the issue, you can use a bookworm version of GhostScript to convert the file.  Instructions provided by Richard Park [in this thread](https://gds.slack.com/archives/C03S5QFTWSD/p1740765298180739) are as follows:
 
-```git clone git@github.com:alphagov/notifications-template-preview.git
+```
+git clone git@github.com:alphagov/notifications-template-preview.git
 cd notifications-template-preview
 git checkout bookworm-2
-docker build -t template-preview-bookworm --no-cache -f docker/Dockerfile .```
+docker build -t template-preview-bookworm --no-cache -f docker/Dockerfile .
+```
 
 create a local directory, `<path to local dir>` that contains the pdf you want to convert, and copy in the contents of `notifications-template-preview/tree/main/app/ghostscript`
 
 your directory should look like:
-```richard.parke:GhostScript Example % ls
-control.txt	example.pdf	rgb_to_cmyk.icc```
+```
+richard.parke:GhostScript Example % ls
+control.txt	example.pdf	rgb_to_cmyk.icc
+```
 
 edit control.txt so that it points to the local version of `rgb_to_cmyk.icc` it should look like this:
-```richard.parke:GhostScript Example % cat control.txt
+```
+richard.parke:GhostScript Example % cat control.txt
 Text_RGB	rgb_to_cmyk.icc	0	1	0
 Graphic_RGB	rgb_to_cmyk.icc	0	1	0
-Image_RGB	rgb_to_cmyk.icc	0	1	0```
+Image_RGB	rgb_to_cmyk.icc	0	1	0
+```
 
 Once you're done, create a container from the image you built at the start and mount the directory
 `docker run -it -v <path to local dir>:/conversion_dir template-preview-bookworm sh`
 
 once you have a shell in the container, navigate to the mounted directory and then run the following:
-```cd /conversion_dir
-gs -o <inputfile>.new.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -sColorConversionStrategy=CMYK -sSourceObjectICC=control.txt -dAutoRotatePages=/None -f <inputfile>.pdf```
+```
+cd /conversion_dir
+gs -o <inputfile>.new.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -sColorConversionStrategy=CMYK -sSourceObjectICC=control.txt -dAutoRotatePages=/None -f <inputfile>.pdf
+```
 
 *note* the above GS command has been modified to prevent printable area problems.  With this command I needed to run the `<inputfile>.new.pdf` through the ghostscript command a second time to get a file smaller than 2mb.
 
-```gs -o <inputfile>.new2.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -sColorConversionStrategy=CMYK -sSourceObjectICC=control.txt -dAutoRotatePages=/None -f <inputfile>.new.pdf```
+`gs -o <inputfile>.new2.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -sColorConversionStrategy=CMYK -sSourceObjectICC=control.txt -dAutoRotatePages=/None -f <inputfile>.new.pdf`
 
 
 ## Cancelling letters for a service
