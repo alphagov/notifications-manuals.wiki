@@ -15,6 +15,7 @@
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
 * [Deal with Letters still in created](#deal-with-letters-still-in-created)
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
+* [Fixing letters in technical-failure](#fixing-letters-in-technical-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
 
 #### Requests for stats
@@ -264,10 +265,7 @@ ORDER BY 2;
 ```
 
 ## Updating letters or other notifications to either technical-failure or permanent-failure
-
-We no longer manually set letters to `technical-failure`. 
-
-Any letter that cannot be printed should be set to `permanent-failure`. 
+We no longer manually set letters to `technical-failure`.   If you have a letter with the status of `technical-failure` see the [fixing letters in technical-failure](#fixing-letters-in-technical-failure) section.
 
 1. **Check for a delivery receipt for the letter**
 
@@ -300,6 +298,48 @@ UPDATE notifications
 3. **Rebuild `ft_billing` data for that service and day**
 
 Run `flask command rebuild-ft-billing-for-day --service-id <SERVICE_ID> --day YYYY-MM-DD`. This will delete that service's ft_billing data for that day and recalculate it in full.
+
+## Fixing letters in technical-failure
+Letters can be set with the status of `technical-failure` if the DVLA API rejects letters because the PDF size is above 2mb.  This happens when a service submits a precompiled PDF or letter attachment that inflates in size when Notify use GhostScript to change the file to CYMK colour format.  
+
+You can check for this by searching logit for:
+* `"template-preview post-sanitise filesize too big"` and `levelname: "ERROR"`
+* `"error"` and `queue_name: "send-letter-tasks"`
+
+Note this will likely be fixed when [this trello ticket](https://trello.com/c/iUzmxrq9/233-update-template-preview-docker-image-to-use-debian-bookworm) is complete.
+
+If this happens the letters have not been sent to DVLA and will not be retried.  DVLA will notice the letter quantity discrepancy as the daily volumes email will not match the number of letters received by the DVLA API, they may make contact to confirm.  You will need to contact the service via a zendesk ticket to explain why the letters have the status `technical-failure`.
+
+To try and fix the issue, you can use a bookworm version of GhostScript to convert the file.  Instructions provided by Richard Park [in this thread](https://gds.slack.com/archives/C03S5QFTWSD/p1740765298180739) are as follows:
+
+`git clone git@github.com:alphagov/notifications-template-preview.git`
+`cd notifications-template-preview`
+`git checkout bookworm-2`
+`docker build -t template-preview-bookworm --no-cache -f docker/Dockerfile .`
+
+create a local directory, `<path to local dir>` that contains the pdf you want to convert, and copy in the contents of `notifications-template-preview/tree/main/app/ghostscript`
+
+your directory should look like:
+`richard.parke:GhostScript Example % ls`
+`control.txt	example.pdf	rgb_to_cmyk.icc`
+
+edit control.txt so that it points to the local version of `rgb_to_cmyk.icc` it should look like this:
+`richard.parke:GhostScript Example % cat control.txt`
+`Text_RGB	rgb_to_cmyk.icc	0	1	0`
+`Graphic_RGB	rgb_to_cmyk.icc	0	1	0`
+`Image_RGB	rgb_to_cmyk.icc	0	1	0`
+
+Once you're done, create a container from the image you built at the start and mount the directory
+`docker run -it -v <path to local dir>:/conversion_dir template-preview-bookworm sh`
+
+once you have a shell in the container, navigate to the mounted directory and then run the following:
+`cd /conversion_dir`
+`gs -o <inputfile>.new.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -sColorConversionStrategy=CMYK -sSourceObjectICC=control.txt -dAutoRotatePages=/None -f <inputfile>.pdf`
+
+*note* the above GS command has been modified to prevent printable area problems.  With this command I needed to run the `<inputfile>.new.pdf` through the ghostscript command a second time to get a file smaller than 2mb.
+
+`gs -o <inputfile>.new2.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE=a4 -dFIXEDMEDIA -sColorConversionStrategy=CMYK -sSourceObjectICC=control.txt -dAutoRotatePages=/None -f <inputfile>.new.pdf`
+
 
 ## Cancelling letters for a service
 
