@@ -303,7 +303,7 @@ Run `flask command rebuild-ft-billing-for-day --service-id <SERVICE_ID> --day YY
 Letters can be set with the status of `technical-failure` if the DVLA API rejects letters because the PDF size is above 2mb.  This happens when a service submits a precompiled PDF or letter attachment that inflates in size when Notify use GhostScript to change the file to CYMK colour format.  
 
 You can check for this by searching logit for:
-* `"template-preview post-sanitise filesize too big"` and `levelname: "ERROR"`
+* `"template-preview post-sanitise filesize too big"` and `levelname: "ERROR"` *note* this is logged when the letter is converted and will occur before the letter is attempted to be sent to DVLA in the evening and set to technical failure.  If you find these entries, please triage them straight away as if there is more that 100 letters an [out of hours incident](https://docs.google.com/document/d/10L3sR1lA3PEQdgxqRfDsP4o0BJhChXP7M7lFdg3ampQ/edit?tab=t.0) will be triggered.
 * `"error"` and `queue_name: "send-letter-tasks"`
 
 Note this will likely be fixed when [this trello ticket](https://trello.com/c/iUzmxrq9/233-update-template-preview-docker-image-to-use-debian-bookworm) is complete.
