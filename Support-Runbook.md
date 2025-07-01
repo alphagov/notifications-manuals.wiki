@@ -1111,7 +1111,7 @@ These tasks are automatically scheduled and run for our deployed environments, s
 
 ## Slow SMS delivery
 
-If you have got here from a Sentry alert flagging slow SMS delivery (over 10% of text messages sent in the last 15 minutes have taken over 5 minutes to deliver), then take a look at grafana: https://grafana-notify.cloudapps.digital/d/icjsQ-MWk2/notify-summary?orgId=1
+If you have got here from a Sentry alert flagging slow SMS delivery (over 10% of text messages sent in the last 15 minutes have taken over 5 minutes to deliver), then take a look at grafana: [https://grafana.notifications.service.gov.uk](https://grafana.notifications.service.gov.uk/d/icjsQ-MWk2/notify-summary?var-sample_rate=1m&orgId=1&from=now-5m&to=now&timezone=Europe%2FLondon)
 
 View the Slow SMS delivery graphs and see if the issue is persisting, and/or seems to be getting worse. Monitor and take action as needed. This may mean raising issues with one or both of our text message providers for them to investigate, or flagging on our public statuspage so that our users can be proactively made aware of the issue.
 
