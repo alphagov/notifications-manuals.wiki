@@ -33,7 +33,7 @@ If it is an emergency and no other team member is around, for example out of hou
 
 ## Database access
 
-See https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases for information on how to connect
+See https://github.com/alphagov/notifications-manuals/wiki/Databases-(PostgreSQL) for information on how to connect
 
 ### Safety tips 
 
