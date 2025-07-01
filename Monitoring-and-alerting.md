@@ -21,7 +21,7 @@ We use the following alerting systems:
 
 ## Monitoring
 
-We run a Grafana instance to visualise our metrics: https://grafana.notify.tools/. 
+We run a Grafana instance to visualise our metrics: https://grafana.notifications.service.gov.uk/. 
 
 We have various dashboards for monitoring application system health, individual applications and other services (such as Redis & PostgreSQL).
 
