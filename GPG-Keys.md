@@ -73,9 +73,6 @@ gpg -K
 # upload your public key
 gpg --keyserver keyserver.ubuntu.com --send-keys <fingerprint>
 
-# OR if you continuously run into errors with this , try curl command
-gpg --export <fingerprint> | curl -T - https://keys.openpgp.org
-
 ## Check your key is uploaded correctly.
 Go to https://keyserver.ubuntu.com/
 Enter your KEY id and hit "search Key"
