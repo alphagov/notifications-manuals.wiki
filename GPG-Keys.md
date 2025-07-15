@@ -71,7 +71,8 @@ After you create your keys, make sure you upload the public key to a remote key 
 gpg -K
 
 # upload your public key
-gpg --keyserver keyserver.ubuntu.com --send-keys <fingerprint>
+gpg --keyserver hkp://$(host keyserver.ubuntu.com | awk '/has address/ { print $4; exit }'):80 --send-keys <fingerpint>
+
 
 ## Check your key is uploaded correctly.
 Go to https://keyserver.ubuntu.com/
