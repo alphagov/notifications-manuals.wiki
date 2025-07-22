@@ -162,7 +162,7 @@ This example applies to `notify-env` repo.
 
 I want to look through some Cloudwatch logs, but I'm now unable to, whereas previously I was. 
 
-<img src="images/log_group_error.png" width="300"/>
+<img src="images/log_group_error.png" width="400"/>
 
 <br>
 We know that there's some sort of IAM permission, but rather than messing about comparing what's on `main` and your branch we can instead run a `terraform plan` to see what the changes are. 
