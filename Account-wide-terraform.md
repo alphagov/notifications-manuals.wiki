@@ -1,6 +1,4 @@
-# Account-wide Terraform
-
-This document is intended for engineers who want to learn the basics of what Account-wide Terraform (AWT) is, how to use it to make infra changes and how to use it to debug issues. 
+This document is intended for engineers who want to learn the basics of what [Account-wide Terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform/tree/main/terraform) (AWT) is, how to use it to make infra changes and how to use it to debug issues. 
 It assumes you know Terraform and GDS CLI basics. 
 
 AWT acts as a bootstrap for deploying the initial infra required for other foundational Notify infra to be deployed. It does not deploy the Notify application and the infra it requires, which is deployed from [notifications-aws](https://github.com/alphagov/notifications-aws/tree/main). 
@@ -165,6 +163,7 @@ I want to look through some Cloudwatch logs, but I'm now unable to, whereas prev
 <img src="images/log_group_error.png" width="400"/>
 
 <br>
+
 We know that there's some sort of IAM permission, but rather than messing about comparing what's on `main` and your branch we can instead run a `terraform plan` to see what the changes are. 
 
 ```hcl
@@ -184,8 +183,9 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 ```
 
 <br>
+
 So we know there is config drift, but some inspection is required before blindly applying the change to see if it will actually fix our problem. 
-`arn:aws:iam::aws:policy/ReadOnlyAccess` is an AWS-managed policy, so we can easily search online for what [permissions this role grants](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html)
+`arn:aws:iam::aws:policy/ReadOnlyAccess` is an AWS-managed policy, so we can easily search online for what [permissions this role grants.](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html)
 
 ```hcl
   "Version" : "2012-10-17",
