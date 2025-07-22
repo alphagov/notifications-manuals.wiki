@@ -74,5 +74,5 @@ To check the SQS queues, login to the AWS console for the dev environment using 
 If you need to clear a queue manually (rather than wait), you may need to destroy the environment first (to prevent scheduled tasks from identifying unsent notifications in the DB and adding them back to the queues).  Then from the AWS console, click on the radio next to the queue you wish to clear and click actions, purge.
 
 ### Revert notifications-aws
-Once you are happy that no notifications are being sent, and the queues are empty it is safe to revert notifications-aws by redeploying the MAIN branch or reverting the load test settings in the terraform/notify-apps/tfvars/dev-[env].tfvars file.
+Once you are happy that no notifications are being sent, and the queues are empty it is safe to revert notifications-aws by redeploying the MAIN branch or reverting the load test settings in the terraform/notify-apps/tfvars/dev-[env].tfvars file..
 
