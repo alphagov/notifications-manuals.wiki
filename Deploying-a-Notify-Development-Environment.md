@@ -45,7 +45,8 @@ In concourse each development environment has a concourse team and within that t
 * `pack-bag`
 * `destroy`
 
-To deploy an environment you initially run the `pack-bag` job, which once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. 
+**To deploy an environment you initially run the `pack-bag` job.**
+Once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. 
 
 To destroy an environment you can run the `destroy` job.  When you do, don't forget to update the #govuk-notify-infrastructure-team slack channel topic to show the dev environment is free for the next person.
 
