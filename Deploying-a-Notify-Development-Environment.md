@@ -1,43 +1,51 @@
-# Target audience
+## Target audience
 
 This is an overview of the steps needed to configure and deploy a Notify development environment using the deploy pipeline. The intended audience is developers with existing knowledge of the Notify deploy pipeline, detailed [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify).
+An understand of AWS' Parameter Store and how to log into AWS via the GDS CLI.
 
-# Before you begin
+## Before you begin
 
-Before building a development environment you should:
-
-* Find a development environment that is not in use by checking the **#govuk-notify-infrastructure-team** slack channel topic
-* Update the **#govuk-notify-infrastructure-team** slack channel topic to claim the development environment you are going to use. 
-* Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
 * Pull the latest version of these three repos:
     * [notifications-credentials](https://github.com/alphagov/notifications-credentials)
     * [notifications-aws](https://github.com/alphagov/)
     * [notifications-aws-account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
-* Check you have the $PASSWORD_STORE_DIR environment variable set by running <i>echo $PASSWORD_STORE_DIR</i>. This should point to the local directory containing notifications-credentials. If you do not have this set, add this line to your ~/.zshrc file and load a new terminal window:
-
-`export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials`
-
 * You will need an up-to-date version of:
     * [GDS-CLI](https://github.com/alphagov/gds-cli)
     * [Terraform using tfenv](https://formulae.brew.sh/formula/tfenv) (v1.7.5 and above), [instructions for macOS](https://joachim8675309.medium.com/install-terraform-with-tfenv-893433f348dd).
+
+* Find a development environment that is not in use by checking the **#govuk-notify-infrastructure-team** slack channel topic
+* Update the **#govuk-notify-infrastructure-team** Slack channel topic to claim the development environment you are going to use. 
+* Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
+
+* Check you have the `$PASSWORD_STORE_DIR` environment variable set by running `echo $PASSWORD_STORE_DIR`, pointing to the local directory containing notifications-credentials. If you do not have this set, add this line to your `~/.zshrc` file and load a new terminal window:
+
+```
+# ~/.zshrc
+export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials
+```
+
+<br>
 
 ### Deploy the latest account-wide terraform to ensure concourse worker permissions are up-to-date
 
 From your terminal navigate to your `notifications-aws-account-wide-terraform` repo directory. Run the following command where \<env> is formatted like "dev-c":
 
-`gds aws notify-<env>-admin -- make <env> apply`
+```bash
+gds aws notify-<env>-admin -- make <env> apply
+```
 
-This will deploy the latest account-wide terraform to the dev environment updating things like concourse worker permissions. In most cases it is unlikely to make any changes, but is worth checking before proceeding.  
+In most cases it is unlikely to make any changes, but is worth checking before applying.  
+<br>
 
 ### Run upload-credentials to set environment specific variables needed by the app at runtime
 
-From your terminal navigate to your notifications-aws/scripts/upload-credentials repo directory. Run the following command, where \<env> is formatted like "dev-c":
+From your terminal navigate to your `notifications-aws/scripts/upload-credentials` dir. Run the following command, where \<env> is formatted like "dev-c":
 
 `AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
 
-This will upload dev environment specific credentials needed for the deployment.  These update the parameter store of eu-west-1 (Ireland) in the dev specific account.
+There is no output if successful and will upload dev environment-specific credentials needed for the deployment.  These update the parameter store of `eu-west-1` in the specified account.
 
-# Running a dev deployment pipeline
+## Running a dev deployment pipeline | Overview of running a dev env
 
 In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs:
 * `deploy`
@@ -45,101 +53,177 @@ In concourse each development environment has a concourse team and within that t
 * `pack-bag`
 * `destroy`
 
-**To deploy an environment you initially run the `pack-bag` job.**
-Once complete, triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline. 
+To deploy an environment you initially run the `pack-bag` job.  Select the `deploy` job, then `trigger new build`. Once complete, this triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline.
 
 To destroy an environment you can run the `destroy` job.  When you do, don't forget to update the #govuk-notify-infrastructure-team slack channel topic to show the dev environment is free for the next person.
 
 To perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock if it has not been relinquished by a failed job (care must be taken to ensure no jobs are running that have legitimately taken the lock).
 
-<img width="971" alt="dev environment view" src="https://github.com/user-attachments/assets/649b93de-18ea-4470-8886-5d4f6f8c0aad" />
+<img width="571" alt="dev environment view" src="https://github.com/user-attachments/assets/649b93de-18ea-4470-8886-5d4f6f8c0aad" />
+
+<br>
+
+## Controlling inputs to the `deploy-notify` pipeline
+
+The `deploy-notify` pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags). 
 
 
- # Controlling inputs to the `deploy-notify` pipeline
 
-The deploy pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags). 
-* You should [pin the versions of each resource](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify/#pinning-a-specific-version-of-an-app) while you are developing a feature, as this ensures that changes to the latest versions of other apps do not interfere with the effects of changes you are working on.
 
-Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region (eu-west-2). NB other environment specific AWS accounts all reside in the Ireland region (eu-west-1).
+### Pinning 
+You should initially [pin the versions of each resource](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify/#pinning-a-specific-version-of-an-app) while you are developing a feature, as this ensures that changes to the latest versions of other apps do not interfere with the effects of changes you are working on.
 
-### Resetting the Notify-deploy AWS Account SSM Parameter Store to a 'clean slate'
+Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store (SSM) variable, specifically in the `notify-deploy` AWS account in the London region `eu-west-2`. 
 
-To restore all SSM parameters used by the concourse deploy pipeline to their default values:
-1. In your Terminal, navigate to your `notifications-aws/concourse/deploy-notify`directory. 
+To quickly pin all resources in an environment:
+```bash
+fly --target notify-dev-<env> login --team-name dev-<env> --concourse-url https://concourse.notify.tools/ -b
+fly -t notify-dev-<env> login -b  
+```
+
+```bash
+cd path/to/notifications-aws/concourse/deploy-notify
+make <env> pin-bag-resources
+```
+<br>
+
+### Resetting the Notify-deploy AWS Account SSM Parameter Store to a 'clean slate' | Resetting a dev env's parameter store values
+
+1. In your Terminal, navigate to your `notifications-aws/concourse/deploy-notify` directory. 
 2. Use the following `make` target, where \<env> is formatted like "dev-c":
 
-`AWS_PAGER="" gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars`
+```bash
+AWS_PAGER="" gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars
+```
 
 There may be some errors relating to missing items in the password store. This is normal, as these are creds used by other builds.
 
-### Setting your development branches/images
 
-The way that you set custom pack-bag input resources in dev environments is different depending on whether the resource is a git-repo concourse resource (e.g. 
-![Screenshot 2025-02-06 at 15 26 24](https://github.com/user-attachments/assets/4bbc76d0-aa76-457b-8f00-338bf615c157))
- or a docker-image concourse resource (e.g. 
-![Screenshot 2025-02-06 at 15 26 05](https://github.com/user-attachments/assets/b39b6366-bffc-40e8-aae1-0ea476745ea9)).
-
-If you want to test changes to configuration repos, like `notifications-aws`, you will need to make changes to `git-repo` resources, as follows:
-* `Git-repo` resources such as `notifications-aws` can be modified to use code from a specific branch by altering the value of the corresponding `<resource>_branch` variable in SSM Parameter Store. Be aware that resources in concourse appear with dashes "-", but their corresponding resource paths in SSM use underscores "_".
-
-If you want to test changes to apps, like `notifications-api` or `notifications-admin`, you will need to make changes to `docker-image` resources, as follows:
-* `Docker-image` resources can be modified to use specific demo images by altering two SSM parameters: 
-    * The `<resource>_tag_regex` parameter
-    * The `<resource>_repo_name` parameter
+## Setting your development branches/images
+There are 2 resource types you can use as pack bag inputs:
+1. Docker resources - the apps, stubs and images that make up Notify. <img width="50" src="https://github.com/user-attachments/assets/b39b6366-bffc-40e8-aae1-0ea476745ea9"/>
 
 
+2. Git resources - Code stored in a `git` repo; in our case this is only `notifications-aws`.  <img width="50" src="https://github.com/user-attachments/assets/4bbc76d0-aa76-457b-8f00-338bf615c157"/>
 
-Note that docker images are built using the existing pipelines in the `notify` concourse team, usually in the `pull-requests` team. The tag corresponding to the image you wish to use is defined there and the name of the repo that demo image gets pushed to is also there.
+<br>
+To amend Parameter Store values you will need to use use the `devsecrets` role.
 
-Log into the deploy-notify console in the London region:
+```bash
+gds aws notify-deploy-devsecrets -l
+```
 
-`gds aws notify-deploy-devsecrets -l`
-
-Navigate to Parameter Store (ensuring the London eu-west-2 region is selected):
-
-<img width="1287" alt="Editing SSM Parameters" src="https://github.com/user-attachments/assets/1802f27a-3ed5-463b-83ac-77a4f5ee52af" /><br>
-
-Locate the SSM parameter corresponding to the resource you wish to modify to a different source branch or image tag. 
-* For the branch of a git-repo resource you need to:
-   1. locate the _branch_name parameter - that's a parameter with `branch` in the name, for example `/concourse/concourse/pipelines/dev-b/deploy-notify/notifications_deployment_bag_repo_branch`.
-   2. Click that resource, Edit it, and enter the branch name in the "Value" textbox.
-
-* For a docker image resource you need to locate and edit two parameters:
-    1. The `_tag_regex` parameter:  find it, edit, and in `Value` textbox, enter a regex matching the PR you're using to build your dev PR image. The default regex should be `^\d+-\d+-\d+.*`, you will modify to a regex to something like `^pr-4321-.*`).
-    2. The `_repo_name` parameter: find it, edit, and in `Value` textbox, set it to "\<app-name>-demo".
-
-### Example for a `git-repo` resource like notifications-aws:
-
-![Screenshot 2025-02-12 at 11 51 15](https://github.com/user-attachments/assets/00ba259f-9ccf-497a-a908-1b7fae06f308)
+<br>
+> [!WARNING]
+> Resources in concourse appear with dashes`"-`, but their corresponding resource paths in SSM use underscores `_` .e.g `notifications-api` becomes `notifications_api`.
 
 
-![Screenshot 2025-02-12 at 11 53 40](https://github.com/user-attachments/assets/46ba8c29-e627-4e2a-9479-8bb6a391c5fc)
+### Updating Git resources
+
+There are 2 ways:
+#### Via Packbag
+1. Make the changes to your branch, push the commit(s) and create a PR.
+2. Go to `eu-west-2`'s parameter store and find the parameter `/concourse/concourse/pipelines/dev-<a-f>/deploy-notify/notifications_aws_repo_branch`. Change its value from `main` to the name of your branch.
+3. Unpin the `notifications-aws` resource. This resource will be pulled from the branch you set in parameter store. 
+4. Manually trigger the packbag resource. This will add the update resource to the packbag. 
+5. This should then cause the rest of the pipeline to auto apply. 
 
 
-### Example for a `docker-image` resource e.g. notifications-api:
+In the console this looks like 
+<br>
+<img width="500" src="https://github.com/user-attachments/assets/00ba259f-9ccf-497a-a908-1b7fae06f308" img/>
+<br>
 
-![Screenshot 2025-02-12 at 11 01 02](https://github.com/user-attachments/assets/e5ad4cde-2aef-4ad4-baf8-74d79cd1a3de)
+<img width="500" src="https://github.com/user-attachments/assets/46ba8c29-e627-4e2a-9479-8bb6a391c5fc" img/>
+<br>
 
-<img width="1268" alt="Screenshot 2025-02-07 at 16 50 00" src="https://github.com/user-attachments/assets/d9d31091-ca6d-46cb-bcc4-681895d0ef0e" />
+#### Manual Pipeline Changes
 
-![Screenshot 2025-02-12 at 11 18 19](https://github.com/user-attachments/assets/bfa1aac6-27cd-4d5a-ac38-86de96a8a19f)
+> [!CAUTION]
+> This method is quicker to test changes, but has a larger scope for user errors. 
+
+1. Make the changes to the resources in `notifications-aws` you want to. 
+2. `cd path/to/concourse/deploy-notify/deploy-notify.yml.j2`
+3. Remove the `render-pipeline` job. This will remove this job from the deployment pipeline when you run it. Necessary as that job would apply the pipeline config which is set in the branch you've set in parameter store (`main` by default) - not your local pipeline file's config. 
+4. Manually update the pipeline `make dev-<a-f> set-pipeline`.
+5. Check your changes and apply if happy apply them
+6. Trigger a new build of the start-deploy job. You should see the `render-pipeline` job has disappeared. 
+
+<br>
+
+### Update docker resource
+Docker resources refer to the apps, stubs and images that make up Notify.
+
+#### Background
+When working on a branch, changes to docker resources are built into a 'demo image' which allow the changes to be tested before merged into main. Once merged, docker resources are built into 'final images' in the `final-images-builds` Team in Concourse. 
+
+When demo images are built they are pushed to`eu-west-1`'s ECR under the resource name with `-demo` appended e.g. if you want to test changes to the `notifications-api` docker resource, then the `demo` image will be pushed to the `notifications-api-demo` ECR repo. 
+
+They are pushed with a tag in the following format
+`pr-<pr-number>-production-YYYY-MM-DD-HH-MM-SS-<commit-SHA>` e.g. <br>
+`pr-4524-production-2025-07-30-13.57.09-5195542d0250201cfdbc9f5b5a576964aaa8c05a`
+
+Tag for `final images` are in the format `YYYY-MM-DD-HH-MM-SS-<commit-SHA>`
 
 
-You can ignore this error, the devsecrets account has limited permissions intentionally:
+#### Updating 
 
-![Screenshot 2025-02-07 at 16 48 01](https://github.com/user-attachments/assets/c6737019-a0e1-4307-a9fb-7cb013abe1c8)
+Parameters will be in the format and both must be updated
+- `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_name` e.g.
+    <br>
+  `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_name`
+<br>
+and
+<br>
+- `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_tag_regex` e.g.
+<br>
+  `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_tag_regex`
+
+For all  images which match the `_tag_regex`, the latest version is used. 
+<br>
+
+> [!NOTE]  
+> The `_repo_name` parameter refers to the name the ECR repo, not the Git repo. 
+<br>
+
+1. Go to `eu-west-2`'s parameter store.
+2. Find the `_repo_name` parameter for your docker resource and change the value to append `-demo` e.g. `notifications-api` becomes `notifications-api-demo`.
+3. Find the `tag_regex` parameter for your docker resource and change the value to `^pr-<PR number>-.*` where `PR number` is the number of your PR which triggered the build of the demo image e.g. `^pr-4532-.*`
+4. Unpin the docker resource and you should see an image which matches the `repo_name` and `tag_regex` 
+5. Manually run the pack bag job which should trigger a deploy of the new image. 
+
+You can confirm your new image will be deployed by seeing an update to the `task_definition` in the `deploy` job, `deploy-infra-terraform` task.
 
 
-# Running your development deployment
 
-Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to it’s SSM source variables and retrieve the correct resources:
+  
+In this console this look like 
+<br>
+
+<img width="500" src="https://github.com/user-attachments/assets/e5ad4cde-2aef-4ad4-baf8-74d79cd1a3de" img/>
+<br>
+<img width="468" alt="Screenshot 2025-02-07 at 16 50 00" src="https://github.com/user-attachments/assets/d9d31091-ca6d-46cb-bcc4-681895d0ef0e" img/>
+<br>
+
+<img width="468" src="https://github.com/user-attachments/assets/bfa1aac6-27cd-4d5a-ac38-86de96a8a19f" img/>
+<br>
+
+You can ignore this error, the `devsecrets` account has limited permissions intentionally:
+
+<img width="468" src="https://github.com/user-attachments/assets/c6737019-a0e1-4307-a9fb-7cb013abe1c8" img/>
+<br>
+
+
+## Running your development deployment
+
+Return to concourse and select the team for your dev environment. In the pack-bag tab you can now click into that resource and verify that the latest hash of the commit (if a git-repo resource) or hash of the target image in ECR is correct. It may take a few minutes for concourse to detect changes to its SSM source variables and retrieve the correct resources:
 
 ![Screenshot 2025-01-31 at 16 44 11](https://github.com/user-attachments/assets/c4770ab9-b1ae-4d50-96e0-68754b319b84)
 
 
 Once you have set up the required inputs to your `pack-bag` and pinned the versions of every resource that you are not working on, you can start the `pack-bag` job to begin a deployment of the dev environment.
 
-If you find that the deployment seems to hang at the `start-deploy` job, specifically on the step acquiring the pipeline-lock, you may need to forcibly unlock the pipeline using the `force-unlock-pipeline` job under the operator tab (⚠️take care that no jobs are running that have legitimately taken the lock).
+
 
 ![Deploy pipeline diagram](https://github.com/user-attachments/assets/6b4d0e15-fba4-448c-9b17-8e75cae8a8ef)
 
@@ -149,33 +233,36 @@ If a job fails for transient reasons you can rerun it by clicking into the job a
 
 ![Screenshot 2025-02-04 at 09 22 08](https://github.com/user-attachments/assets/38fd0641-f542-4bfe-97ec-e3a9de700057)
 
-## Pinning and Unpinning
+## Unpinning
 
-During development you are advised to pin all inputs to the pack-bag except the ones you are actively working on. The reason to do this is so that other changes happening in the background do not impact your work while developing.
+Resources should be unpinned in your env when you have finished. 
 
-There is a script to pin and unpin all resources for convenience. To use it login to concourse using the fly CLI tool where \<env> is like "dev-c":
+To quickly pin all resources in an environment:
+```bash
+fly --target notify-dev-<env> login --team-name dev-<env> --concourse-url https://concourse.notify.tools/ -b
+fly -t notify-dev-<env> login -b  
+```
 
-(if you haven't logged into the target recently): `fly --target notify-dev-livemail login --team-name dev-livemail --concourse-url https://concourse.notify.tools/`
+```bash
+cd path/to/notifications-aws/concourse/deploy-notify
+make <env> unpin-bag-resources
+```
+<br>
 
-`fly -t notify-<env> login`
-
-Then go to `notifications-aws/concourse/deploy-notify` and run:
-
-* `make <env> unpin-bag-resources` to unpin all resources
-
-* `make <env> pin-bag-resources` to pin all resources.
 
 
 ## Playing with your dev-env
 
+### Do you need to create a new notify service per env?
+
 Well done, you have now set up your dev env 🎉 . You can now access your custom Notify app at:
 
-```
-https://www.<env>.notify-<env>.space  # substitute <env> with the name of your environment, for example dev-b
+```bash
+https://www.<env>.notify-<env>.space
 ```
 
 
-## Creating accounts and sending notifications from your dev environment
+### Creating accounts and sending notifications from your dev environment
 **Important note.**  The instructions in this sub section do not apply to dev-livemail.  In dev-livemail SES is in production mode and can send emails to any address.
 
 The Simple Email Service (SES) in the dev environments (with the exception of dev-livemail) is running in sandbox mode. When SES is in the sandbox mode, you can only send email to verified identities. A verified identity is an email addresses that you've proven that you own.  Additionally, when SES is in sandbox mode, there are limits to the volume of email you can send each day, and to the number of messages you can send each second.
@@ -220,3 +307,19 @@ Viewing in concourse you will now see the continuity test job appears as part of
 After the destroy is complete go back to the pack bag and unpin the components (so the environment is ready for the next person to configure).  
 
 Don't forget to edit the slack channel topic on #govuk-notify-infrastructure-team to show that the dev environment that has been destroyed is now available for reuse.
+
+
+
+## Troubleshooting
+
+### Waiting to release lock
+If you find that the deployment seems to hang at the `start-deploy` job, specifically on the step acquiring the pipeline-lock, you may need to forcibly unlock the pipeline using the `force-unlock-pipeline` job under the operator tab (⚠️take care that no jobs are running that have legitimately taken the lock).
+
+### Terraform apply fails or Terraform Termination
+This could be because of a time out, or something being wrong in the dependency graph. You should initially re run the job with the same inputs. 
+
+### TargetNotConnected
+This is an intermittent bug and the job should be re run with the same inputs. 
+
+### nothing to commit, working tree clean
+This means there are no changes to the packbag
