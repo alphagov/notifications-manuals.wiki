@@ -45,7 +45,7 @@ From your terminal navigate to your `notifications-aws/scripts/upload-credential
 
 There is no output if successful and will upload dev environment-specific credentials needed for the deployment.  These update the parameter store of `eu-west-1` in the specified account.
 
-## Running a dev deployment pipeline | Overview of running a dev env
+## Overview of running a dev env
 
 In concourse each development environment has a concourse team and within that team a concourse pipeline called `deploy-notify`. This makes up the deployment pipeline for that whole environment. The pipeline consists of four tabs:
 * `deploy`
@@ -87,7 +87,7 @@ make <env> pin-bag-resources
 ```
 <br>
 
-### Resetting the Notify-deploy AWS Account SSM Parameter Store to a 'clean slate' | Resetting a dev env's parameter store values
+### Resetting a dev env's parameter store values
 
 1. In your Terminal, navigate to your `notifications-aws/concourse/deploy-notify` directory. 
 2. Use the following `make` target, where \<env> is formatted like "dev-c":
@@ -114,7 +114,8 @@ gds aws notify-deploy-devsecrets -l
 ```
 
 <br>
-> [!WARNING]
+
+> [!WARNING]  
 > Resources in concourse appear with dashes`"-`, but their corresponding resource paths in SSM use underscores `_` .e.g `notifications-api` becomes `notifications_api`.
 
 
@@ -164,11 +165,11 @@ They are pushed with a tag in the following format
 `pr-4524-production-2025-07-30-13.57.09-5195542d0250201cfdbc9f5b5a576964aaa8c05a`
 
 Tag for `final images` are in the format `YYYY-MM-DD-HH-MM-SS-<commit-SHA>`
-
+<br>
 
 #### Updating 
 
-Parameters will be in the format and both must be updated
+Parameters will be in this format and both must be updated
 - `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_name` e.g.
     <br>
   `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_name`
