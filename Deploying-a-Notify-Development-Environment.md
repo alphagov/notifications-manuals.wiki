@@ -176,9 +176,8 @@ Parameters will be in the format and both must be updated
 and
 <br>
 
-- `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_tag_regex` e.g.
-<br>
-  `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_tag_regex`
+- `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_tag_regex` e.g. <br>
+ `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_tag_regex`
 
 For all  images which match the `_tag_regex`, the latest version is used. 
 <br>
