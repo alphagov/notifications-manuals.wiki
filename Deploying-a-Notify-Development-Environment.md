@@ -172,9 +172,10 @@ Parameters will be in the format and both must be updated
 - `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_name` e.g.
     <br>
   `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_name`
-<br>
+
 and
 <br>
+
 - `/concourse/concourse/pipelines/<env-name>/deploy-notify/<docker-resource-name>_repo_tag_regex` e.g.
 <br>
   `/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_tag_regex`
