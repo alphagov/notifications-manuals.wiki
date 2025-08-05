@@ -216,7 +216,7 @@ It might not be worth running the task if:
 - the intent of the letter wouldn't be affected by a day's delay (ie. copies of documents sent for legal purposes or marketing letters)
 - the impact to the service is low due to number of letters affected (ie. it's a large-volume service sending a non-critical letter and only a few were still in created)
 
-You can use this query to find all the notifications still in created but should be in sending.
+You can use this query to find all the notifications still in created but should be in sending, you need to use 16:30 the day before during British Summer Time, and 17:30 the day before during Greenwich Mean Time:
 ```sql
 SELECT count(*)
  FROM notifications
