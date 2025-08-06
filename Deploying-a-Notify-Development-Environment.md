@@ -18,6 +18,7 @@ An understand of AWS' Parameter Store and how to log into AWS via the GDS CLI.
 * Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
 
 * Check you have the `$PASSWORD_STORE_DIR` environment variable set by running `echo $PASSWORD_STORE_DIR`, pointing to the local directory containing notifications-credentials. If you do not have this set, add this line to your `~/.zshrc` file and load a new terminal window:
+* All actions on this page are run against the `notify-deploy` AWS account.
 
 ```
 # ~/.zshrc
@@ -253,24 +254,24 @@ make <env> unpin-bag-resources
 
 
 ## Playing with your dev-env
-
-### Do you need to create a new notify service per env?
-
-Well done, you have now set up your dev env 🎉 . You can now access your custom Notify app at:
+You have now set up your dev env 🎉 . You can now access your custom Notify app at:
 
 ```bash
 https://www.<env>.notify-<env>.space
 ```
 
+### Creating a new service
+Each time a dev env is brought build anew (not woken) all services within that env must be created. This can only be done via the console. 
+
 
 ### Creating accounts and sending notifications from your dev environment
 **Important note.**  The instructions in this sub section do not apply to dev-livemail.  In dev-livemail SES is in production mode and can send emails to any address.
 
-The Simple Email Service (SES) in the dev environments (with the exception of dev-livemail) is running in sandbox mode. When SES is in the sandbox mode, you can only send email to verified identities. A verified identity is an email addresses that you've proven that you own.  Additionally, when SES is in sandbox mode, there are limits to the volume of email you can send each day, and to the number of messages you can send each second.
+The Simple Email Service (SES) in the dev<a-f> environments is rate-limited and running in sandbox mode meaning you can only send email to verified identities. This is an email addresses that you've proven that you own. 
 
 Therefore to sign up for a Notify account or send email notifications to yourself via Notify in a dev environment, you must make sure your email address is configured as a verified identity in SES.   
 
-SES sandbox identities are not managed via terraform, and should be manually added to each dev environment that you are using.  To do this, log in to the dev environment with full admin privileges with the following command:
+SES sandbox identities are not managed via terraform, and should be manually added to each dev environment that you are using this is a one-time operation.  To do this, log in to the dev environment
 
 `gds aws notify-<env>-admin -l`
 
@@ -279,6 +280,14 @@ From the AWS console, choose Amazon Simple Email Service (SES) using the service
 ![SES Identities configuration](https://github.com/user-attachments/assets/ba6d6b71-e5eb-42d1-bed8-5c1e9ebe59fc)
 
 Use the "Create Identify" button to add a new email address (not domain) to the list that SES is allowed to send to.  SES will send a verification message with a magic link to the email address that you configured to verify you are able to access the address.  Once an identity is verified, the dev environment will be able to send emails to that address.
+
+You can also do this with the CLI
+```bash
+gds aws notify-dev-<>-admin -s 
+aws ses verify-email-identity --email-address <email address> --region eu-west-1
+```
+
+<br>
 
 ## Making changes to the pipeline itself: `set-pipeline`
 
@@ -301,15 +310,23 @@ Viewing in concourse you will now see the continuity test job appears as part of
 ![Screenshot 2025-02-12 at 11 38 12](https://github.com/user-attachments/assets/c242962a-c818-40f6-9738-f6730499dfb9)
 
 
-## "Shutting down" the Dev environment overnight
+## Shutting down the Dev environment overnight
 
-"Shutting down" currently means destroying. This can be done by going to the destroy tab of the pipeline and triggering a new "start-destroy" job. (Anything clickops'd will be lost). Other jobs need to be finished before running destroy (it shares the pipeline lock).
+"Shutting down" currently means destroying. This can be done by going to the destroy tab of the pipeline and triggering a new "start-destroy" job. Anything you have not deployed to this env via Terraform (i.e. `notifications-aws`) will be lost. Other jobs need to be finished before running destroy (it shares the pipeline lock).
 
 After the destroy is complete go back to the pack bag and unpin the components (so the environment is ready for the next person to configure).  
 
 Don't forget to edit the slack channel topic on #govuk-notify-infrastructure-team to show that the dev environment that has been destroyed is now available for reuse.
 
+## Dev environments' overnight behaviour
 
+### Sleeping
+At 1900 each night the dev envs are put to 'sleep' to cost save. You can manually put your env to sleep  by going to the operator tab > sleep-environment > trigger a new build. 
+
+Your env will not be usable once sleeping.
+
+### Waking
+Sleeping envs are not automatically woken the next day. You must manually do this by going to the operator tab > wake-environment > trigger a new build. 
 
 ## Troubleshooting
 
@@ -324,3 +341,6 @@ This is an intermittent bug and the job should be re run with the same inputs.
 
 ### nothing to commit, working tree clean
 This means there are no changes to the packbag
+
+### No emails are coming though
+Your email address may not be registered with SES. See `Creating accounts and sending notifications from your dev environment` section. 
