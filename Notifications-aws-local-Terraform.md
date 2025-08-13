@@ -21,7 +21,16 @@ To apply changes locally you must have [notifications-deployment-bag-dev](https:
 ├── # Other repos
 ```
 
+<br>
+
 In `notifications-deployment-bag-dev` (all dev envs) or `notifications-deployment-bag-live` (`staging` and `production`), the branch **must** be on the branch corresponding to the env you want to apply changes for i.e. for local changes to `dev-c` , `notifications-deployment-bag-dev` must be checked out to `dev-c` to ensure your Terraform commands are run against the state for the environment you want them to run against.  [Further reading on packbag resource.](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify/#pinning-a-specific-version-of-an-app)
+
+<br>
+
+> [!WARNING]  
+> These repos **must** have the latest commits in your local copy before running any Terraform commands locally. The Terraform plan is run against the `notification-aws` input to the deployment back, **not** the Terraform files in your local repo.
+
+<br>
 
 ### What happens here
 For simplicity this is written as if an app (docker resource) has been changed. It is assumed this docker resource is unpinned.
@@ -51,7 +60,7 @@ This new demo image causes a new docker resource to be 'found' which then update
 We can now apply any changes locally.
 
 ```bash
-cd /path/to/notifications/notifications-aws/terraform/notify-infra | notify-grafana
+cd /path/to/notifications-aws/terraform/notify-infra | notify-grafana
 ```
 
 In the dir `tfvars` open the vars file for the env you're working on e.g. `dev-c.tfvars` and make the changes you wish to there e.g.
