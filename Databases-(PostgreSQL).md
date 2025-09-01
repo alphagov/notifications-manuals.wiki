@@ -46,7 +46,14 @@ Developers should only use this role in emergencies, when no other role has suff
 ```
 gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- pgcli
 ```
+## Guardrails Before Querying the Database
 
+These parameters should be set before every query **even read queries that you don't think will be expensive** to prevent issues of the database holding a lock for an excessively long time.
+
+```
+SET max_parallel_workers_per_gather = 0;
+SET statement_timeout = 30000; -- e.g. time in milliseconds, e.g. 30000 for 30 seconds
+```
 ## Postgres users
 
 We have 5 different Postgres users.
