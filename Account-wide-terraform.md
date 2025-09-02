@@ -201,3 +201,25 @@ So we know there is config drift, but some inspection is required before blindly
 We now have confidence that re adding this policy to the role will grant the `logs:DescribeLogGroups` action required to be able to see log groups. After applying the change we can:
 
 <img src="images/log_group.png" width="300"/>
+
+
+## How to deploy changes
+
+> **_NOTE:_** This section refers to how changes have been rolled out in the past and is not best practice. 
+
+Once your changes have been merged in via the PR process they will then need applying to each environment locally as there is no pipeline to apply changes to this repo. This process will take a few days to complete. 
+
+Instructions on how to apply changes can be found in the `How to apply AWT changes` section above.
+
+### Dev envs
+Changes should be first be applied to all unoccupied `dev` environments. You should then communicate on the [#govuk-notify-infrastructure-team](https://gds.slack.com/archives/C03QVEHD4EA) channel that those use dev envs will need to apply these changes to their environments themselves, or that you will do it for them if they wish. You must communicate that this will overwrite any manual changes to AWT's infra they have made and that it may alter the behaviour of the feature they're working on in their environment.
+
+### Staging env
+Once the changes have been applied to **all** dev envs you can then roll the changes out to the `staging` environment. After running an apply locally you can then manually trigger a deploy on the `staging` environment, which will run the automated tests and flag any issues the new changes have introduced. 
+
+If these tests fail you do not need to worry about pinning the `production` pack bag, as the changes have only been applied to `staging` at this point. 
+
+If successful, you should wait a few days until *at least* 1 other deploy to `production` has successfully rolled out. At which point it can be assumed that the changes have not broken anything. 
+
+### Production env
+After running an apply locally you can then manually trigger a deploy on the `production` environment. 
