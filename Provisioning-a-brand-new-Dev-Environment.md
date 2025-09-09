@@ -1,5 +1,5 @@
-The high level steps to create a new Dev environment:
-* Vend a new AWS account
+The high level steps to create a new developer environment:
+* Vend a new AWS account from GDS Engineering Enablement.
 * Add configuration to the [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform) and [notifications-aws](https://github.com/alphagov/notifications-aws) repos
 * Bootstrap the new AWS account using [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
 * Add required secrets to [notifications-credentials](https://github.com/alphagov/notifications-credentials) and upload to the new dev AWS account
@@ -16,17 +16,17 @@ Ask for review from the EE team on the slack channel [\#gds-engineering-enableme
 
 Upon completion of the vending process you need to purchase a domain for the new dev account complete the steps outlined in the [README](https://github.com/alphagov/notifications-aws-account-wide-terraform).
 
-## Add configuration to [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
+## Add configuration to account-wide-terraform
 
-Complete the following:
+Complete the following in the [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform) repo:
 
-* If a `.terraform` folders exists in the directory below then delete it:
+* If a `.terraform` folders exists in your local directory below then delete it:
   ```
   /path/to/notifications-aws-account-wide-terraform/terraform/deployments/notify-env
   ```
 * In the same directory you must define the tfvar file at `./tfvars` and backend file at `./backends` for the new environment using an existing one as a template and replacing all instances of the dev environment name (e.g. in the case of defining a new dev environment `dev-e`: `dev-a.tfvars` becomes `dev-e.tfvars`, `dev-a.backend` becomes `dev-e.backend`, `env = dev-a` becomes `env = dev-e` etc.).
 
-* Use [this PR](https://github.com/alphagov/notifications-aws-account-wide-terraform/pull/93/files) as a mirror for any other changes
+* Use [this PR](https://github.com/alphagov/notifications-aws-account-wide-terraform/pull/93/files) as a mirror for any other changes, and commit them to a PR.
 
 ## Add configuration to notifications-aws
 
@@ -44,7 +44,7 @@ cd /path/to/notifications-aws-account-wide-terraform/
 make bootstrap dev-e
 ```
 
-This step will create the IAM roles in the newly provisioned dev account: a state file S3 bucket, and state locking dynamoDB table called notifications-aws-account-wide-terraform.
+This step will create the IAM roles, a state file S3 bucket, and state locking dynamoDB table called notifications-aws-account-wide-terraform in the new dev environment's AWS account
 
 
 ## Adding the environment specific credentials:
@@ -68,11 +68,15 @@ These will open a vim editor which you can use to amend the credentials to refle
 The functional tests will not pass until a specific google user has been added to the SES sandbox as a trusted identity.
 
 You must add the email address below to the SES sandbox trusted identities list for the new AWS account. Without this step the functional tests will fail:
-`notify-tests-preview@digital.cabinet-office.gov.uk`
+```
+notify-tests-preview@digital.cabinet-office.gov.uk
+```
 You must verify the addition by clicking on the verification link in the email. NB this user was a google user rather than a google group, meaning that the account had to be recovered in the last attempt to add a new dev environment (Sept 2025). A ticket has been raised to convert this email address into a google group but if this has not been done you will need to use a recovery code to recover the account. Be aware that several codes have already been used so either the work to convert to a group should be done, or more thought put into ongoing use of this account:
 
 You can access the recovery codes using:
-`pass credentials/functional-tests/notify-tests-preview-email-2fa-backup-codes`
+```
+pass credentials/functional-tests/notify-tests-preview-email-2fa-backup-codes
+```
 
 ## Initialising the pipeline
 
