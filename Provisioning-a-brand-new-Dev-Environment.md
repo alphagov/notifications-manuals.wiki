@@ -1,3 +1,11 @@
+The high level steps to create a new Dev environment:
+* Vend a new AWS account
+* Add configuration to the [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform) and [notifications-aws](https://github.com/alphagov/notifications-aws) repos
+* Bootstrap the new AWS account using [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
+* Add required secrets to [notifications-credentials](https://github.com/alphagov/notifications-credentials) and upload to the new dev AWS account
+* Add a new team to [notifications-concourse-deployment](https://github.com/alphagov/notifications-concourse-deployment/) and initialise the notify-deploy pipeline in concourse
+
+
 ## Requesting a new AWS account
 
 To vend a new AWS account go to the [Engineering Excellence hub](https://engineering-enablement.gds-reliability.engineering/aws.html#account-vending-creating-a-new-account) and follow the current guidance, contact the slack channel [gds-engineering-enablement slack channel](https://join.slack.com/share/enQtOTQ3MTUxODcyNzgzMS03YzM2N2YzOTM4NjhiMWYzODJhNzlhYmQwMTI1NmYwODQ4ZjUwZWNkZDBmYjU4OWZmMTBmYzNmYWExYWRhMzJm) for queries.
@@ -8,17 +16,28 @@ Ask for review from the EE team on the slack channel [\#gds-engineering-enableme
 
 Upon completion of the vending process you need to purchase a domain for the new dev account complete the steps outlined in the [README](https://github.com/alphagov/notifications-aws-account-wide-terraform).
 
-## Bootstrapping the AWS account:
+## Add configuration to [account-wide-terraform](https://github.com/alphagov/notifications-aws-account-wide-terraform)
 
-You must go through the bootstrap process so that the new AWS account has the IAM roles and capabilities needed to run Notify. Before starting you must complete the following:
+Complete the following:
 
 * If a `.terraform` folders exists in the directory below then delete it:
   ```
   /path/to/notifications-aws-account-wide-terraform/terraform/deployments/notify-env
   ```
-* You must define the tfvar file at `./tfvars` and backend file at `./backends` for the new environment using an existing one as a template and replacing all instances of the dev enviornment name (e.g. in the case of defining a new dev environment `dev-e`: `dev-a.tfvars` becomes `dev-e.tfvars`, `dev-a.backend` becomes `dev-e.backend`, `env = dev-a` becomes `env = dev-e` etc.).
+* In the same directory you must define the tfvar file at `./tfvars` and backend file at `./backends` for the new environment using an existing one as a template and replacing all instances of the dev environment name (e.g. in the case of defining a new dev environment `dev-e`: `dev-a.tfvars` becomes `dev-e.tfvars`, `dev-a.backend` becomes `dev-e.backend`, `env = dev-a` becomes `env = dev-e` etc.).
 
-Now run the make bootstrap target below replacing `dev-e` with the name of your new dev environment:
+* Use [this PR](https://github.com/alphagov/notifications-aws-account-wide-terraform/pull/93/files) as a mirror for any other changes
+
+## Add configuration to notifications-aws
+
+Use [this PR](https://github.com/alphagov/notifications-aws/pull/2709) as a mirror to make additions required for your new dev environment.
+
+
+## Bootstrapping the AWS account:
+
+You must go through the bootstrap process so that the new AWS account has the IAM roles and capabilities needed to run Notify.
+
+Run the make bootstrap target below replacing `dev-e` with the name of your new dev environment:
 
 ```
 cd /path/to/notifications-aws-account-wide-terraform/
