@@ -32,10 +32,9 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 
 ## Deploying
 
-* [Deploying a Developer Environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment)
+* [Deploying a Developer Environment](Deploying-a-Notify-Development-Environment)
 * [Deploy a prototype](Deploy-a-prototype)
 * [Deploying Notify](Deploying-Notify)
-* [Deploying-a-Notify-Development-Environment](Deploying-a-Notify-Development-Environment)
 * [Merging and deploying](Merging-and-deploying)
 
 ## Databases
