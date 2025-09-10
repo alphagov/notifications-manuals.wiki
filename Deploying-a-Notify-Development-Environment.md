@@ -287,8 +287,9 @@ Use the "Create Identify" button to add a new email address (not domain) to the 
 
 You can also do this with the CLI
 ```bash
-gds aws notify-dev-<>-admin -s 
+gds aws notify-dev-<>-admin -s  \\ open a subshell
 aws ses verify-email-identity --email-address <email address> --region eu-west-1
+exit  \\ exit the subshell
 ```
 
 <br>
