@@ -349,3 +349,6 @@ This means there are no changes to the packbag
 
 ### No emails are coming though
 Your email address may not be registered with SES. See `Creating accounts and sending notifications from your dev environment` section. 
+
+###  waiting for ECS Service create: timeout while waiting for state to become 'tfSTABLE'
+Documented in detail [here](https://github.com/alphagov/notifications-aws/blob/main/terraform/README.md), indicates you're trying to deploy an image which no longer exists in ECR. 
