@@ -4,6 +4,36 @@ All our apps are deployed and our smoketests run through our own self-managed co
 
 This can be found at https://concourse.notify.tools/ (requires VPN to access)
 
+## Background
+
+Concourse is deployed from 2 repos, a 'Concourse' and a 'Concourse deployment' repo. 
+
+Originally there were  [Big little Concourse](https://github.com/alphagov/big-little-concourse-deployment) and '[Big Little Concourse deploy](https://github.com/alphagov/big-little-concourse)' repos, which deployed PaaS. These repos can now be forked to create a 'Little Concourse', which your team can use for deploying your own version of Concourse. For Notify these are [notify-concourse](https://github.com/alphagov/notifications-concourse) and [notify-concourse-deployment](https://github.com/alphagov/notifications-concourse-deployment)
+
+Notify's concourse can only be deployed locally via Terraform, using both the `notify-concourse` and `notify-concourse-deployment` repos. However, when you clone `notifications-concourse-deployment` it must be called `module-repo`. This is because Big Little Concourse was written to be forked by multiple teams, so this repo was given a generic name. Notify's fork opted to not to rename refs to `module-repo` to `notify-concourse` in the `notify-concourse-deployment` repo.
+
+For example
+
+```
+├── module-repo # notifications-concourse in Github
+├── notifications-concourse-deployment
+	└── terraform
+	    └── deployments
+	            ├── concourse
+				│   ├── aws-deploy.tf
+				│   ├── compute_optimizer.tf
+				│   ├── ecr_pullthrough.tf
+				│   ├── ecr.tf
+	            └── concourse-staging
+```
+
+```
+# notifications-concourse-deployment
+# terraform/deployments/concourse/ecr.tf
+
+source = "../../../../module-repo/terraform/modules/ecr"
+```
+
 
 ## Team
 
