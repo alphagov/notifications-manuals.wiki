@@ -6,7 +6,7 @@ This is a guide to the AWS accounts Notify uses and what they are for.
 
 ### Create a gds-users account
 
-👉 [Request a gds-users account from Reliability Engineering](https://gds-request-an-aws-account.cloudapps.digital/).
+👉 [Request a gds-users account from Reliability Engineering](https://request-an-aws-user.digital.cabinet-office.gov.uk/).
 
 `gds-users` is the main account for all GDS AWS users. This user can assume any role (typically admin or readonly) on any of our AWS accounts. 
 
