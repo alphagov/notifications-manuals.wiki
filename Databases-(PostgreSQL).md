@@ -96,6 +96,8 @@ We have warning and critical level alerting for CPU, memory and database connect
 
 Notify backups are stored for *31 days*. All transaction logs are kept over this time, meaning that you can restore the database to any point in time between 31 days and 5 minutes ago.
 
+Cross region backups are also enabled, so there is a copy of the AWS backup snapshot in EU-WEST-2 (London) should this be needed for a DR process.
+
 ### Restoring a database
 
 For some incidents (such as where a specific record has been deleted, or single table corrupted) you may wish to restore a copy of the database so you can extract the lost data, and re-import it in to the main ```notifydb```.  In this case you can follow the instructions below to restore the database, but do not need to fail over.  In the event of a catastrophic database issue, you may need to restore the database and failover.
