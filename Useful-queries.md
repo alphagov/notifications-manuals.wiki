@@ -888,6 +888,8 @@ In the first query run, you will generate the CSV file with the column headers i
                     WHEN 'permanent-failure' THEN 'Email address doesn’t exist'
                     WHEN 'delivered' THEN 'Delivered'
                     WHEN 'sending' THEN 'Sending'
+                    WHEN 'created' THEN 'Sending'
+                    WHEN 'sent' THEN 'Delivered'
                     ELSE n.notification_status
                 END
             WHEN n.notification_type = 'sms' THEN
@@ -898,6 +900,8 @@ In the first query run, you will generate the CSV file with the column headers i
                     WHEN 'permanent-failure' THEN 'Phone number doesn’t exist'
                     WHEN 'delivered' THEN 'Delivered'
                     WHEN 'sending' THEN 'Sending'
+                    WHEN 'created' THEN 'Sending'
+                    WHEN 'sent' THEN 'Sent internationally'
                     ELSE n.notification_status
                 END
             WHEN n.notification_type = 'letter' THEN
@@ -907,6 +911,7 @@ In the first query run, you will generate the CSV file with the column headers i
                     WHEN 'sending' THEN 'Accepted'
                     WHEN 'created' THEN 'Accepted'
                     WHEN 'delivered' THEN 'Received'
+                    WHEN 'returned-letter' THEN 'Returned'
                     ELSE n.notification_status
                 END
             ELSE n.notification_status
