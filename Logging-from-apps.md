@@ -8,7 +8,7 @@ These "structured" fields can be supplied in a logging call through a dictionary
 logger.warning("Foo %s doesn't have a bar", foo_id, extra={"foo_id": foo_id})
 ```
 
-While it may be tempting to try and dig out as much context as possible for each log message (e.g. `service_id` for each `notification_id` that's mentioned), this would probably get out of hand, increase code complexity, increase log volume and even increase database load if this information needed to be looked up. Instead, most of the time it's probably best to only include information that the function has readily at hand.
+While it may be tempting to try and dig out as much context as possible for each log message (e.g. `service_id` for each `notification_id` that's mentioned), this would probably get out of hand, increase code complexity, increase log volume and even increase database load if this information needed to be looked up. Instead, most of the time it's probably best to only include information that the function has readily at hand. Providing more extensive context is something that is better left to _tracing_ technology that we're hoping to introduce in the near future and can achieve this more efficiently.
 
 ## Structured field name choice
 
