@@ -10,7 +10,7 @@ This is our preferred way to search logs for ECS apps, since it's easier to sear
 
 ## ECS logs capuring
 
-Logs are outputted from the apps (see [Logging from Apps]) to STDOUT/STDERR and captured via ecs and stored inside cloudwatch.
+Logs are outputted from the apps (see [[Logging from apps]]) to STDOUT/STDERR (hopefully as json lines) and captured via ecs and stored inside cloudwatch.
 
 ### Shipping logs to logit
 
