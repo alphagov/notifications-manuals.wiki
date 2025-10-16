@@ -2,7 +2,11 @@ _This is a draft based on approaches used in (the as-yet unmerged) https://githu
 
 Python apps use the standard python [logging](https://docs.python.org/3/library/logging) module, hooked up to the `JsonFormatter` from the [python-json-logger](https://pypi.org/project/python-json-logger/) package to produce log lines on STDOUT as json dictionaries. More than just allowing us to emit unstructured text-based "messages", this enables us to annotate each log line with arbitrary fields of any primitive type json can support. This "structured" output can often be more useful than the textual "message" itself, as it can be explicitly filtered-by in kibana, numerical fields can be sorted-by and filtered by numerical comparisons, and kibana can show histograms of structured values. The most important role of the natural-language "message" remaining to explain how these various fields relate to one another or explain what event has occurred to produce this log entry.
 
-These "structured" fields can be supplied in a logging call through a dictionary provided to the `extra=` kwarg.
+These "structured" fields can be supplied in a logging call through a dictionary provided to the `extra=` kwarg. e.g.
+
+```
+logger.warning("Foo %s doesn't have a bar", foo_id, extra={"foo_id": foo_id})
+```
 
 ## Structured field name choice
 
