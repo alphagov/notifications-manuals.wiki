@@ -10,6 +10,8 @@ logger.warning("Foo %s doesn't have a bar", foo_id, extra={"foo_id": foo_id})
 
 While it may be tempting to try and dig out as much context as possible for each log message (e.g. `service_id` for each `notification_id` that's mentioned), this would probably get out of hand, increase code complexity, increase log volume and even increase database load if this information needed to be looked up. Instead, most of the time it's probably best to only include information that the function has readily at hand. Providing more extensive context is something that is better left to _tracing_ technology that we're hoping to introduce in the near future and can achieve this more efficiently.
 
+A very small number of structured fields are automatically annotated onto log messages emitted by the apps. These include `service_id` and `current_user_id`. Coverage of these is quite patchy and quite tied to flask requests and contexts. In the future we are considering replacing these with something based on tracing context propagation technology too.
+
 ## Structured field name choice
 
 ```
