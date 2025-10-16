@@ -1,0 +1,1 @@
+_This is a draft based on approaches used in (the as-yet unmerged) https://github.com/alphagov/notifications-api/pull/4589 and its related PRs_
