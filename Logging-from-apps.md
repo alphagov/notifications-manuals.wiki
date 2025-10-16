@@ -2,7 +2,7 @@ _This is a draft based on approaches used in (the as-yet unmerged) https://githu
 
 Python apps use the standard python [logging](https://docs.python.org/3/library/logging) module, hooked up to the `JsonFormatter` from the [python-json-logger](https://pypi.org/project/python-json-logger/) package to produce log lines on STDOUT as json dictionaries. More than just allowing us to emit unstructured text-based "messages", this enables us to annotate each log line with arbitrary fields of any primitive type json can support. This "structured" output can often be more useful than the textual "message" itself, as it can be explicitly filtered-by in kibana, numerical fields can be sorted-by and filtered by numerical comparisons, and kibana can show histograms of structured values.
 
-...
+## Known used field names
 
 ```
 api_key_id
