@@ -143,3 +143,7 @@ zendesk_ticket_id
 ```
 
 ## Types for structured fields
+
+`JsonFormatter` makes a good attempt at converting many python types into types that are natively supported by json. `datetime.datetime` and `datetime.date` are converted into `.isoformat()` strings, which are well-handled by kibana. The standard string representation of these types (as used when string-formatting interpolates the values into the natural-language "message" field) is also (close to) ISO format, so for dates and timestamps it's probably best to just pass these to the logging function as-is.
+
+`datetime.timedelta` has no such special handling, so for `extra=` fields it's probably best to call `.total_seconds()` on them and expose them as a float of seconds. However their standard python-string-representation is a slightly nicer, more human readable format `HH:MM:SS.ssss...` so for the natural-language-destined argument it's better to pass this as a `timedelta` with no further processing.
