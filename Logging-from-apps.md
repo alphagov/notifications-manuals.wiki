@@ -1,1 +1,3 @@
 _This is a draft based on approaches used in (the as-yet unmerged) https://github.com/alphagov/notifications-api/pull/4589 and its related PRs_
+
+Python apps use the standard python [logging](https://docs.python.org/3/library/logging) module, hooked up to the `JsonFormatter` from the [python-json-logger](https://pypi.org/project/python-json-logger/) package to produce log lines on STDOUT as json dictionaries.
