@@ -149,6 +149,10 @@ zendesk_ticket_id
 
 It's likely that a new log annotation you're wishing to add will have an appropriate field name already in use here.
 
+The above log field names loosely follow some broad patterns:
+ - In most places, where a parameter corresponds to a database/object field name, the parameter name tends to begin with `<objectname>_<fieldname>` (e.g. `notification_id`, `notification_created_at`) except where this would unnecessarily prevent fieldname sharing (e.g. we don't have `template_service_id` because what would interfere with the usefulness of having a common `service_id` field, even though the value might have been pulled out of the `service_id` field of a `template` object)
+
+
 ## Types for structured fields
 
 `JsonFormatter` makes a good attempt at converting many python types into types that are natively supported by json. `datetime.datetime` and `datetime.date` are converted into `.isoformat()` strings, which are well-handled by kibana. The standard string representation of these types (as used when string-formatting interpolates the values into the natural-language "message" field) is also (close to) ISO format, so for dates and timestamps it's probably best to just pass these to the logger as-is.
