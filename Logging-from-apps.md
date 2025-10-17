@@ -151,6 +151,8 @@ It's likely that a new log annotation you're wishing to add will have an appropr
 
 The above log field names loosely follow some broad patterns:
  - In most places, where a parameter corresponds to a database/object field name, the parameter name tends to begin with `<objectname>_<fieldname>` (e.g. `notification_id`, `notification_created_at`) except where this would unnecessarily prevent fieldname sharing (e.g. we don't have `template_service_id` because what would interfere with the usefulness of having a common `service_id` field, even though the value might have been pulled out of the `service_id` field of a `template` object)
+- In some places, this may be followed up by a disambiguator where we have multiple values of the same sub-type. In cases where this is "old value"/"new value" generally the "old" value is left un-suffixed and the "new" value has a disambiguating suffix.
+- If the value is an aggregation of some sort, that signifier tends to come at the end (usually this is `_count`)
 
 
 ## Types for structured fields
