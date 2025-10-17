@@ -27,6 +27,8 @@ You can then connect to the database with an appropriate role:
 
 Developers should use this role by default. You'll only be able to read data, not write it. The postgres `readonly` user is automatically assumed by using the `readonly` AWS role.
 
+Access is restricted to systems on the GDS developer VPN.  Please ensure you are connected to the VPN before running the command below to access to the database. 
+
 ```
 gds aws notify-preview -- db-connect.sh notifydb -- pgcli
 ```
@@ -35,6 +37,8 @@ gds aws notify-preview -- db-connect.sh notifydb -- pgcli
 
 Developers should only use this role if you need to write data. When doing so, you should get any queries you run reviewed by another developer. The postgres `write` user is automatically assumed by using the `-admin` AWS role.
 
+Access is restricted to systems on the GDS developer VPN.  Please ensure you are connected to the VPN before running the command below to access to the database. 
+
 ```
 gds aws notify-preview-admin -- db-connect.sh notifydb -- pgcli
 ```
@@ -42,6 +46,8 @@ gds aws notify-preview-admin -- db-connect.sh notifydb -- pgcli
 ### Admin access
 
 Developers should only use this role in emergencies, when no other role has sufficient permissions. An example would be for running a `vacuum` statement.
+
+Access is restricted to systems on the GDS developer VPN.  Please ensure you are connected to the VPN before running the command below to access to the database. 
 
 ```
 gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- pgcli
