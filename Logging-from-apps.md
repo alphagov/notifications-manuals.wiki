@@ -23,6 +23,7 @@ attachment_id
 bounce_message
 branding_id
 celery_task
+celery_task_id
 client_name
 cloudfront_request_id
 complaint_id
@@ -93,11 +94,13 @@ part_number
 pdf_creator
 pdf_producer
 permanent_failure_rate
+process_
 process_day
 provider_name
 provider_priority
 provider_priority_new
 provider_status
+queue_name
 reason
 redis_key
 redis_operation
