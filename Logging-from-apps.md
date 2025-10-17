@@ -14,6 +14,8 @@ A very small number of structured fields are automatically annotated onto log me
 
 ## Structured field name choice
 
+Here is a list of most of the structured log field names emitted by the apps at time of writing:
+
 ```
 api_key_id
 api_key_type
@@ -141,6 +143,8 @@ verify_code_count
 zendesk_operation
 zendesk_ticket_id
 ```
+
+It's likely that a new log annotation you're wishing to add will have an appropriate field name already in use here.
 
 ## Types for structured fields
 
