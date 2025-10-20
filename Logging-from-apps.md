@@ -28,6 +28,7 @@ client_name
 cloudfront_request_id
 complaint_id
 created_record_count
+current_user_id
 days_of_retention
 delay
 delete_events_before
