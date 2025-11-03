@@ -24,6 +24,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [How to raise a support ticket with our providers](Provider-contact-details)
 * [How to get emergency access to AWS if the Cabinet Office VPN is down](emergency-aws-access)
 * [BCP/DR summary](2025-BCPDR-summary)
+* [Restoring S3 data](restore-s3-data)
 
 ## Architecture
 
