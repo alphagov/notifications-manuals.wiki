@@ -1,0 +1,1 @@
+The link to the process describing how to restore S3 data using versioning or AWS backup can be found here: https://docs.google.com/document/d/1aOl1y3oE9ELqwwf4N-7sNw1z5jB6PIpczHca1EggZd8/edit?usp=sharing
