@@ -1,10 +1,10 @@
 ## When can this happen
 
-Users can always submit support tickets from our [support page](https://www.notifications.service.gov.uk/support). Out of our working hours they have the option to say the ticket is an emergency. 
+Users can always submit support tickets from our [support page](https://www.notifications.service.gov.uk/support). We show users a series of questions, and if they select that they are having problems sending messages, and then select that the issue is a ‘technical difficulties’ error trying to upload a file `500` or a response code from the API (one of the top two options in the screenshot below) this will count as an emergency ticket. 
 
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/7228605/187492575-f95f8980-d053-46d1-a2d8-cee2309a9497.png">
+<img width="720" height="353" alt="Screenshot 2025-11-07 at 07 46 00" src="https://github.com/user-attachments/assets/aca92058-2a92-49c0-86fd-2d458c0676c5" />
 
-If they say it is an emergency, this will activate a Pagerduty P1 incident. 
+We activate a Pagerduty P1 incident, both in hours and out of hours, for emergency tickets if the user is logged in and has any live services. If a user selects an emergency ticket option when logged out and out of ours, we tell them to use our emergency email address instead. 
 
 ## What to do
 
