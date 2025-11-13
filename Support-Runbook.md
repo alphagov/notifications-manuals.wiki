@@ -634,6 +634,8 @@ Once per month, we have a meeting with DWP. The product team need two reports fo
 
 This is an adaption of a [more generic query](https://github.com/alphagov/notifications-manuals/wiki/Useful-queries#for-an-organisation-show--delivery-times-for-sms-by-day-for-the-previous-month-by-buckets) to give us the time buckets for how long it took to deliver notifications.
 
+Please note that this is a slow query, and you may suffer timeouts when [guardrail statement timeouts](https://github.com/alphagov/notifications-manuals/wiki/Databases-(PostgreSQL)#guardrails-before-querying-the-database) are applied to your PSQL connection.  Therefore you may wish to run this query on a smaller window of time (try weekly) and then manually aggregate the data together.
+
 ```sql
 
 WITH notif_timings AS (
