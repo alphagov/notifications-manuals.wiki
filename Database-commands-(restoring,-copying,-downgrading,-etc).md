@@ -3,13 +3,13 @@ Instructions for restoring a database and/or failing over are in the [Postgres p
 
 # How to copy a database from one environment to a dev env
 
-You can copy a database - you might want to take the preview DB and put it on a dev env for example.
+You can copy a database - you might want to take the staging DB and put it on a dev env for example.
 
 ## Dump database
 
-To dump the db from RDS replace `FROM-ENV` with the environment you wish to take the database from. This might take a few minutes depending on the database size.
+To dump the db from RDS replace `FROM-ENV` with the environment you wish to take the database from. This might take a few minutes depending on the database size.  Note using the `notifydb-replica-0` database name will use the read replica to dump the data.
 
-`gds aws notify-FROM-ENV -- db-connect.sh notifydb -- pg_dump -Fc -f db_copy --exclude-schema=hint_plan --exclude-schema=pglogical`
+`gds aws notify-FROM-ENV -- db-connect.sh notifydb-replica-0 -- pg_dump -Fc -f db_copy --exclude-schema=hint_plan --exclude-schema=pglogical`
 
 ## Drop the existing data and tables
 
