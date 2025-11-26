@@ -76,23 +76,7 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 
 ## Severity of incidents
 
-This is a non complete list of different severity incidents that might happen.
-
-| Severity    | Description                                                 | Response time (time to open your laptop, post something in Slack that you are looking at this and start investigating)        |
-| ----------- | ----------------------------------------------------------- | ------------------- |
-| P1          | API is unavailable                                          | 30 minutes          | 
-| P1          | www.notifications.service.gov.uk is unavailable             | 30 minutes          | 
-| P1          | Text message or email sending is unavailable                | 30 minutes          | 
-| P2          | Letter sending is unavailable                               | 30 minutes          | 
-| P2          | Delivery receipts are unavailable                           | 30 minutes          | 
-| P2          | Service callbacks are unavailable                           | 30 minutes          | 
-| P2          | Inbound text messages are unavailable                       | 30 minutes          |
-| P2          | Sending documents by email is unavailable                   | 30 minutes          | 
-| P2          | Downloading documents sent by email is unavailable          | 30 minutes          | 
-| P2          | Severe delays to text message or email sending              | 30 minutes          | 
-| P3          | Severe delays to letter sending                             | Next working day    |
-| P3          | Other minor degraded service                                | Next working day    | 
-| P4          | Incident with no user impact (such as Concourse unavailable | Next working day    | 
+See [Severity of incidents](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc) (Google Doc)
 
 ## Common incidents and how to tackle them
 
