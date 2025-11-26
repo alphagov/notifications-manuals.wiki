@@ -42,6 +42,7 @@ It's better to assume something is an incident and start documenting it early.
 
    - [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
    - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
+   - [How to decide the priority of an incident]https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
 
 3. Join the [standing incident Meet](https://meet.google.com/aiz-ocom-reo) and remind people you're in there:
 
@@ -73,10 +74,6 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 - Enter "GOV.UK Notify" in the "Impacted Service" field
 - Assign to "DSP SCS escalation" (or GaaP SCS escalation if you can't find the DSP one)
 - Fill in other fields as needed, and select "Create Incident"
-
-## Severity of incidents
-
-See [Severity of incidents](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc) (Google Doc)
 
 ## Common incidents and how to tackle them
 
