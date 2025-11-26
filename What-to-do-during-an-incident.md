@@ -42,7 +42,7 @@ It's better to assume something is an incident and start documenting it early.
 
    - [Incident template](https://docs.google.com/document/d/1YDA13RU6wicXoKgDv5VucJe3o_Z0k_Qhug9EJC_XdSE/edit)
    - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
-   - [How to decide the priority of an incident]https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
+   - [How to decide the priority of an incident](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
 
 3. Join the [standing incident Meet](https://meet.google.com/aiz-ocom-reo) and remind people you're in there:
 
