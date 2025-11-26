@@ -1,4 +1,4 @@
-We run a Postgres 15 database using Amazon RDS.
+We run a Postgres 15 database using Amazon RDS.  Notify uses a [Multi-AZ DB Postgres RDS instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) to provide a primary read/write instance with a standby for failover.  Notify has also implemented a read replica instance, which can be used for read heavy queries.
 
 ## Configuration
 
@@ -25,22 +25,22 @@ You can then connect to the database with an appropriate role:
 
 ### Read only access
 
-Developers should use this role by default. You'll only be able to read data, not write it. The postgres `readonly` user is automatically assumed by using the `readonly` AWS role.
+Developers should use this role by default. You'll only be able to read data, not write it. The postgres `readonly` user is automatically assumed by using the `readonly` AWS role.  Note that using the database name of `notifydb-replica-0` will connect you to the read replica instance.
 
 Access is restricted to systems on the GDS developer VPN.  Please ensure you are connected to the VPN before running the command below to access to the database. 
 
 ```
-gds aws notify-preview -- db-connect.sh notifydb -- pgcli
+gds aws notify-staging -- db-connect.sh notifydb-replica-0 -- psql
 ```
 
 ### Write access
 
-Developers should only use this role if you need to write data. When doing so, you should get any queries you run reviewed by another developer. The postgres `write` user is automatically assumed by using the `-admin` AWS role.
+Developers should only use this role if you need to write data. When doing so, you should get any queries you run reviewed by another developer. The postgres `write` user is automatically assumed by using the `-admin` AWS role.  Note that using the database name of `notify` will connect you to the read/write instance.
 
 Access is restricted to systems on the GDS developer VPN.  Please ensure you are connected to the VPN before running the command below to access to the database. 
 
 ```
-gds aws notify-preview-admin -- db-connect.sh notifydb -- pgcli
+gds aws notify-staging-admin -- db-connect.sh notifydb -- pgcli
 ```
 
 ### Admin access
@@ -50,16 +50,24 @@ Developers should only use this role in emergencies, when no other role has suff
 Access is restricted to systems on the GDS developer VPN.  Please ensure you are connected to the VPN before running the command below to access to the database. 
 
 ```
-gds aws notify-preview-admin -- db-connect.sh --role admin notifydb -- pgcli
+gds aws notify-staging-admin -- db-connect.sh --role admin notifydb -- pgcli
 ```
 ## Guardrails Before Querying the Database
 
-These parameters should be set before every query **even read queries that you don't think will be expensive** to prevent issues of the database holding a lock for an excessively long time.
+These parameters should be set before every query **even read queries that you don't think will be expensive** to prevent issues of the database holding a lock for an excessively long time.  The following setting should be used when querying the `notifydb` read/write database instance.
 
 ```
 SET max_parallel_workers_per_gather = 0;
 SET statement_timeout = 30000; -- e.g. time in milliseconds, e.g. 30000 for 30 seconds
 ```
+
+When using the `notifydb-replica-0` read replica, the team may choose increase statement timeout times and enabling of parallel queries, as queries on the read replica cannot impact on write performance or blocking on the read/write instance.
+
+```
+SET max_parallel_workers_per_gather = 3;
+SET statement_timeout = 120000; -- e.g. time in milliseconds, e.g. 120000 for 2 minutes
+```
+
 ## Postgres users
 
 We have 5 different Postgres users.
@@ -315,10 +323,10 @@ This test will be useful for checking roughly how much downtime we might expect.
 
 You might want to use a copy of one of our environment's databases locally, for example to test a database migration.
 
-You can grab this data using pg_dump. This command takes at least half an hour to run.
+You can grab this data using pg_dump. This command takes at least half an hour to run.  Note that using the database name of `notifydb-replica-0` will connect you to the read replica instance.
 
 ```sh
-gds aws notify-staging -- db-connect.sh notifydb -- pg_dump \
+gds aws notify-staging -- db-connect.sh notifydb-replica-0 -- pg_dump \
     -Fc \
     -f staging-db-dump \
     --exclude-schema=hint_plan \
