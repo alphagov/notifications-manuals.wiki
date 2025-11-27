@@ -354,7 +354,7 @@ Your email address may not be registered with SES. See `Creating accounts and se
 Documented in detail [here](https://github.com/alphagov/notifications-aws/blob/main/terraform/README.md), indicates you're trying to deploy an image which no longer exists in ECR. 
 
 ### Error loading key "/tmp/git-resource-private-key": error in libcrypto
-This is likely due to the pipeline vars being deleted. You should try re setting these following [these instructions](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment/#resetting-a-dev-envs-parameter-store-values) **after** pulling an up-to-date version of the `notifications-credentials repo` down. 
+This is likely due to the pipeline vars being deleted. You should try re setting the pipeline vars by following [these instructions](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment/#resetting-a-dev-envs-parameter-store-values) **after** pulling an up-to-date version of the `notifications-credentials repo` down. 
 
 ```bash
 cd ./notifications-credentials
