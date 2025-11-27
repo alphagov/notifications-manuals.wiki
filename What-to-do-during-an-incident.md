@@ -75,6 +75,9 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 - Assign to "DSP SCS escalation" (or GaaP SCS escalation if you can't find the DSP one)
 - Fill in other fields as needed, and select "Create Incident"
 
+## Severity of incidents
+- [Severity of incidents guidance](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
+
 ## Common incidents and how to tackle them
 
 ### Code deploy that broke an environment
