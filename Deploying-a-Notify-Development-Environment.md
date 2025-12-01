@@ -362,3 +362,8 @@ git checkout main
 git fetch
 git reset --hard FETCH_HEAD
 ```
+
+### discovery any new versions of <docker image / notifications-aws> not completing 
+If the pack bag job is not completing then it is likely your env inputs in SSM parameter store are incorrect.
+The packbag inputs, for e.g. `notifications-api`, may be incorrect, either, or both, the tag regex, or the branch name. 
+Follow the instructions [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#setting-your-development-branchesimages) to set the correct inputs. 
