@@ -228,7 +228,7 @@ WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
 To send the letters:
 
 ```bash
-gds aws notify-prod-admin -- ecs-exec.sh
+gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
 flask shell
 ```
 ```python
@@ -395,7 +395,7 @@ First, you'll need to go into the CSV and make sure all numbers are written `07x
 To upload them, run the following to ssh to an ECS instance and then run the following commands. (Note: The app chosen to ssh on to is not important as long as it is an API app, but reporting is chosen since it doesn't do any work during the day.).  Please note as you are using a prod privileged account, you will need to complete the cyber-security-notifications slack workflow to get a cyber thumb before running these commands.
 
 ```
-gds aws notify-prod-admin -- ecs-exec.sh
+gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
 ```
 Follow the on screen prompts to login to the api-reporting task and run the following commands:
 
@@ -431,7 +431,7 @@ Every five minutes there is a task that will reset the priority to the resting l
 Follow installation instructions as found here: https://github.com/alphagov/notifications-aws/blob/main/scripts/ecs-exec/README.md
 
 ```bash
-gds aws notify-prod-admin -- ecs-exec.sh
+gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
 ```
 Note that you'll need to run a cyber security notification process if you're logging on to production
 
@@ -440,7 +440,7 @@ Note that you'll need to run a cyber security notification process if you're log
 We don't offer a direct connection to Redis at the moment. Instead you need to SSH into the admin app and query it using it the redis python package.
 
 ```bash
-gds aws notify-prod-admin -- ecs-exec.sh
+gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
 flask shell
 ```
 You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
