@@ -528,7 +528,9 @@ services_to_restore = [
     ...
 ]
 # the date of notify's bulk archiving process
-date_of_archive = datetime.date(2023, 5, 16)
+time = datetime.time(12, 41, 31)
+date = datetime.date(2024, 8, 6)
+date_of_archive = datetime.datetime.combine(date, time).strftime("%Y-%m-%d-%H:%M:%S")
 
 # ===================================================
 
@@ -560,6 +562,7 @@ We need to fetch quarterly stats on our SMS provider's HTTP status responses.
 * Click on the queries tab on the right
 * Choose "SMS provider request success and failure".
 * Set the date range to the desired range and click run.
+* Clear service and template cache from platform admin
 
 Note: after April 2024, we can remove the old log groups from the search query
 
