@@ -70,11 +70,13 @@ There are a few user classes (strictly ordered, so for example members can also 
 
 You can use the `fly` CLI to see and modify pipelines for the Notify team.
 
-```
-brew install fly
+#### Installing fly
 
-fly login -c https://concourse.notify.tools/ -n notify -t notify
-```
+You can get the latest fly binary from the download link at the bottom-right of any concourse page:
+
+<img width="327" height="60" alt="image" src="https://github.com/user-attachments/assets/e97858d2-951b-4ed8-869d-9edc7e5a5190" />
+
+Once downloaded, move it to a folder in your `$PATH`. You will also need to make it executable and 'allow' it to be used in your Mac's Settings > Privacy & Security.
 
 Authentication is handled via Github.
 
