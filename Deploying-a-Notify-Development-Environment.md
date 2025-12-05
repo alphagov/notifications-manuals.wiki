@@ -44,7 +44,9 @@ From your terminal navigate to your `notifications-aws/scripts/upload-credential
 
 `AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
 
-There is no output if successful and will upload dev environment-specific credentials needed for the deployment.  These update the parameter store of `eu-west-1` in the specified account.
+In most cases, there is no output if successful and will upload dev environment-specific credentials needed for the deployment.  These update the parameter store of `eu-west-1` in the specified account.
+
+An exception to this rule is that you may see some errors relating to missing items in the password store. This is normal, as these are creds used by other builds.
 
 ## Overview of running a dev env
 
