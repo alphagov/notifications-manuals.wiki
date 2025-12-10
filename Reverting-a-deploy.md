@@ -14,12 +14,12 @@ These are some common examples, but this list is not exhaustive.
 
 If one of the types of tests fail. These are known to be flakey do you should initially re-run these using the same inputs. It has taken up to 5 retries for the functional tests (FTs)
 
-<img src="images/reverting_a_deploy_rerun_same_inputs.png" width="150"/>
+<img src="images/reverting_a_deploy_rerun_same_inputs.png" width="200"/>
 
 ## How to revert
 Most reverts start out with the same steps, listed below. The steps after this vary depending on whether other deploys are queued behind the failing deploy. 
 
-Generate a revert PR from the PR you have merged in using this button on the PR page of the original merge.
+1. Generate a revert PR from the PR you have merged in using this button on the PR page of the original merge.
 
 <img src="images/reverting-a-deploy-revert-pr-button.png" width="400"/>
 
@@ -31,7 +31,7 @@ Which will generate a revert PR in this format.
 
 <br>
 
-You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then update the channel saying that the revert is complete and it is safe to deploy again.
+2. You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then update the channel saying that the revert is complete and it is safe to deploy again.
 
 ### If there are no other deploys queued
 1. Merge your revert PR and let the changes be rolled out. 
