@@ -58,10 +58,10 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 
 ## Other developer resources
 * [API client libraries](API-client-libraries)
+* [AWS - new infrastructure runbook](Runbook-for-new-AWS-infrastructure)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
-* [Runbook for new AWS infrastructure](Runbook-for-new-AWS-infrastructure)
 * [Load testing](Load-tests)
 * [Enabling stub providers](Stub-providers)
 * [Logging](Logging)
@@ -72,6 +72,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Protected Sender IDs](Protected-sender-ids)
 * [Rotating secrets](Rotating-secrets)
 * [Sending Emails with queries](Sending-Emails)
+* [SMS load balancer - how does it work](how-sms-load-balancer-works)
 * [Tech talk videos](https://drive.google.com/drive/folders/1OuFGCklxK3X1zrlTI6Q2l5FfF96X1QcY)
 * [Troubleshooting notifications-local](Troubleshooting-notifications-local)
 
