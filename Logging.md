@@ -4,6 +4,8 @@ We have three logging systems:
 - [AWS Cloudwatch](https://eu-west-1.console.aws.amazon.com/cloudwatch/home) - logs for ECS apps and things in AWS, such as EC2 instances.
 - [AWS Athena](https://eu-west-1.console.aws.amazon.com/athena/home) - logs for CloudFront and AWS load balancers
 
+[!Logging diagram](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/images/logging.png)
+
 ## Logit / Kibana
 
 This is our preferred way to search logs for ECS apps, since it's easier to search across all logs or a subset of them. You may need to switch to CloudWatch if you need logs over a longer period (more than 14 days), or if you want to do additional stats processing.
