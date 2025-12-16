@@ -4,7 +4,7 @@ We have three logging systems:
 - [AWS Cloudwatch](https://eu-west-1.console.aws.amazon.com/cloudwatch/home) - logs for ECS apps and things in AWS, such as EC2 instances.
 - [AWS Athena](https://eu-west-1.console.aws.amazon.com/athena/home) - logs for CloudFront and AWS load balancers
 
-[!Logging diagram](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/images/logging.png)
+![Logging diagram](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/images/logging.png)
 
 ## Logit / Kibana
 
