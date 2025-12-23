@@ -1,3 +1,14 @@
+# Escalation policies
+
+There are three escalation policies configured in pagerduty:
+
+* Escalate to Managers - Policy not linked to a service and therefore is not in use
+* P1 outages - Escalates P1 outages to:
+  * Tech leads during office hours 
+  * Out Of Hours (OOH) team at other times
+  * Unacknowledged incidents are escalated to Notify managers after 5 minutes
+* Warnings - Escalates lower priority alerts to Tech leads during office hours
+
 # Holiday
 
 ## Before hols
