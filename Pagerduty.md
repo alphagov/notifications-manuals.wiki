@@ -5,12 +5,12 @@
 Notify has set up two "services" in PagerDuty.  A "service" is used to group alerts, have independent integrations and use escalation policies.
 
 * GOV.UK Notify P1 outages 
-  * Alerts sent by Email, Cloudwatch, Elastalert, Concourse, Managed prometheus, Cronitor and Sentry and Live Call Routing
+  * Alerts sent by Email, SNS (Cloudwatch), Elastalert, Concourse, Managed prometheus, Cronitor and Sentry and Live Call Routing
   * Sends alerts to Slack incident channel
   * Automatically escalates using the "P1 outages" escalation policy (see below)
   * Allows manual escalation to "Escalate to Managers" escalation policy
 * GOV.UK Notify Warnings
-  * Alerts sent by Email, Cloudwatch, Elastalert, Concourse, Alertmanager (prometheus), Managed prometheus, Cronitor, Sentry
+  * Alerts sent by Email, SNS (Cloudwatch), Elastalert, Concourse, Alertmanager (prometheus), Managed prometheus, Cronitor, Sentry
   * Sends alerts to Slack incident channel
   * Automatically escalates using the "Warnings" escalation policy (see below)
   * Allows manual escalation to "Escalate to Managers" escalation policy
@@ -26,12 +26,14 @@ There are three escalation policies configured in PagerDuty:
   * Unacknowledged incidents are escalated to Notify managers after 5 minutes
 * Warnings - Escalates lower priority alerts to Tech leads during office hours
 
-# Concourse PagerDuty alerts
+# PagerDuty integrations 
+
+## Concourse PagerDuty alerts
 
 Concourse has PagerDuty integration keys for both the GOV.UK Notify P1 outages and GOV.UK Notify Warnings service.  The Jinja templates define the priority_level for an alert, which defines which integration key should be used.
 
 | Type | Name | PagerDuty Service |
-| ---- | ---- | --------------------------- |
+| ---- | ---- | ----------------- |
 | smoke | file-uploads | Warnings |
 | smoke | text-message-sending | P1 outages |
 | smoke | email-sending | P1 outages |
@@ -40,9 +42,17 @@ Concourse has PagerDuty integration keys for both the GOV.UK Notify P1 outages a
 | provider | text-message-receiving | Warnings |
 | provider | email-delivery-receipts | P1 outages |
 
-# Sentry PagerDuty alerts
+## Sentry PagerDuty alerts
 
 See the information on the [Sentry page.](https://github.com/alphagov/notifications-manuals/wiki/Sentry)
+
+<!---
+## SNS (Cloudwatch) PagerDuty alerts
+
+| SNS Topic | Cloudwatch alarm | PagerDuty Service |
+| --------- | -------- | ----------------- |
+| notify-alerts-critical | production-notifydb-rds-connections-critical <br> production-notifydb-rds-memory-critical <br> production-notifydb-rds-cpu-critical | 8f8d61fe426347bebb1fb8fdc68f4a81 |
+--->
 
 # Holiday
 
