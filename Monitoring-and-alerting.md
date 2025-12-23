@@ -13,7 +13,7 @@ We use the following alerting systems:
 
 * Slack
   * Functional tests.
-  * PagerDuty alerts.
+  * [PagerDuty alerts](https://github.com/alphagov/notifications-manuals/wiki/Pagerduty).
 
 * Zendesk tickets
   * Automated tickets from checks in the API app.
