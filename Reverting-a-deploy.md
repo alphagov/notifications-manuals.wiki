@@ -1,13 +1,19 @@
-This document is intended for engineers who have deployed something in the `staging` or `production` envs that has broken either a component of the pipeline (e.g. Terraform apply failure) or introduced a new bug post-deploy. It will run you through how to revert your deploy for a number of scenarios. 
+# WIP
 
-It assumes familiarity with Concourse, the [pack-bag resource](https://github.com/alphagov/concourse-bag-resource) and that deploys can be queued. Normally changes will be deployed one merge at a time, unless you have explicitly amended the `pack-bag` inputs. 
+This document is intended for engineers who have deployed something in the `staging` or `production` envs that has broken either a component of the pipeline (e.g. Terraform apply failure), or introduced a new bug post-deploy. This document will run you through how to revert your deploy for a number of scenarios. 
 
-> **_WARNING:_** This page does not offer advice on how to revert if your original PR involved database or API changes and the steps set out here should not be followed as-is if your revert refers to either of these scenarios.
+It assumes familiarity with Concourse, the [pack-bag resource](https://github.com/alphagov/concourse-bag-resource) and that deploys can be queued. In most cases changes will be deployed one merge at a time. 
+
+> **_WARNING:_** This page does not offer advice on how to revert if your original PR involved database or API changes and the steps set out here should not be followed 'as-is' if your revert refers to either of these scenarios.
 
 ## When should you revert
 These are some common examples, but this list is not exhaustive.
 
-Terraform apply failure. Often Terraform errors are not known until `terraform apply` runs. Occasionally a re run may fix the issue, but not always.
+- Terraform apply failure. Often Terraform errors are not known until `terraform apply` runs. Occasionally a re run may fix the issue, but not always.
+
+- Something has broken in the `production` pipeline, but not the `staging` pipeline. 
+
+- Users are reporting new errors following a deploy.
 
 ## When should you not revert
 These are some common examples, but this list is not exhaustive.
@@ -21,17 +27,17 @@ Most reverts start out with the same steps, listed below. The steps after this v
 
 1. Generate a revert PR from the PR you have merged in using this button on the PR page of the original merge.
 
-<img src="images/reverting-a-deploy-revert-pr-button.png" width="400"/>
+<img src="images/reverting-a-deploy-revert-pr-button.png" width="600"/>
 
 <br>
 Which will generate a revert PR in this format. 
 
-<br>
+<br><br>
 <img src="images/revert-a-pr-open-a-revert-pr.png" width="400"/>
 
 <br>
 
-2. You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then update the channel saying that the revert is complete and it is safe to deploy again.
+2.  You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then update the channel saying that the revert is complete and it is safe to deploy again.
 
 ### If there are no other deploys queued
 1. Merge your revert PR and let the changes be rolled out. 
@@ -61,9 +67,9 @@ Assume here the failed deploy was for `api` `3a8425`. `admin` `74801` was queued
 
 6. Merge in your revert PR.
 
-7. You will see a new version of the input available, `SHA HERE` the SHA will match the commit SHA on the your revert PR. 
+7. You will see a new version of the input available, `246a49` the SHA will match the commit SHA on the your revert PR's merge commit. 
 
-**Add in new image when new input to API is available **
+<br><img src="images/reverting-a-pr-new-api-input.png" width="400"/><br>
 
 8. Once the new input version is available you can trigger a new build on the packbag job. The only change which will be deployed is the revert PR. 
 
