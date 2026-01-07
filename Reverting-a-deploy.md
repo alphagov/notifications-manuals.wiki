@@ -18,7 +18,9 @@ These are some common examples, but this list is not exhaustive.
 ## When should you not revert
 These are some common examples, but this list is not exhaustive.
 
-If one of the types of tests fail. These are known to be flakey do you should initially re-run these using the same inputs. It has taken up to 5 retries for the functional tests (FTs)
+- If one of the types of tests fail. These are known to be flakey do you should initially re-run these using the same inputs. It has taken up to 5 retries for the functional tests (FTs).
+
+- If Terraform apply fails on the first run.
 
 <img src="images/reverting_a_deploy_rerun_same_inputs.png" width="200"/>
 
@@ -37,7 +39,7 @@ Which will generate a revert PR in this format.
 
 <br>
 
-2.  You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then update the channel saying that the revert is complete and it is safe to deploy again.
+2.  You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then, once complete, update the channel saying that the revert is complete and it is safe to deploy again.
 
 ### If there are no other deploys queued
 1. Merge your revert PR and let the changes be rolled out. 
@@ -55,36 +57,40 @@ Assume here the failed deploy was for `api` `3a8425`. `admin` `74801` was queued
 <img src="images/reverting-a-pr-notifications-api-packbag-input.png" width="380" />
 <br><br>
 <img src="images/reverting-a-deploy-notifications-admin-input.png" width="300"/>
+<br><br>
 
 
-
-1. You must pin all pack bag inputs to their value set during the failed deploy. Manually click on each packbag input and select the `pin resource` button for the latest version of that input. 
+1. You must pin all pack bag inputs which have changed and are queded for deployment to their value set during the failed deploy. In this case, only `api` and `admin` have changed, so only they need changing.  Manually click on each packbag input and select the `pin resource` button for the latest version of that input. 
 
 <br><img src="images/reverting-a-pr-pin-resource.png" width="100"/><br>
 
 2. You must cancel the queued deploy. 
 
-3. You must change the pin on the queued deploy to the input that was present during the failed deploy. In our example, we will need to pin the `admin` input to `90f71`.
+3. You must change the pin on the queued deploy to the input that was present during the failed deploy. In our example, we will need to pin the `admin` input to `90f71` as this was the `admin` version used before the breaking `api` merge. 
+
+`api` input to `04807`, as this is the last working version of the `api` input. 
+
 
 4. You must unpin the input that you are going to amend in your revert PR. In this case, `api`. 
 
 5. Merge in your revert PR.
 
-6. You will see a new version of the input available, `246a49` the SHA will match the commit SHA on the your revert PR's merge commit. 
+6. You will see a new version of the `api` input available, `7090e` the SHA will match the commit SHA on the your revert PR's merge commit. 
 
 <br><img src="images/reverting-a-pr-new-api-input.png" width="400"/><br>
 
-7. Once the new input version is available you can trigger a new build on the packbag job. The only change which will be deployed is the revert PR. 
+7. Once the new input version is available you can trigger a new build on the packbag job. The only change which will be deployed is the revert PR (`api` `7090e` ). 
 
 8. Let the revert PR complete deploying. 
 
 9. Unpin all packbag inputs and trigger a new build on the packbag job. The queued `admin` `74801` input will now be deployed. 
+<br>
 
 
 ### If there are one or more deploys queued
 The `pack-bag` job is continually polled and any new updates are commited to the pack bag and this new version of the pack bag is used as an input in the `start-deploy` job. The `start-deploy` job will only trigger an actual deploy if it can claim the `pipeline-lock` which it cannot do (in most cases), if there is another deploy happening. While waiting to claim the `pipeline-lock`, a newer version of the pack bag input may become available; writing on *top* of the previous packbag. Meaning that both inputs to the packbag will be deployed together. 
 
-1. Find the packbag commit of the failed deploy
+1. Find the packbag commit of the failed deploy.
 
 2. Find latest packbag commit  <br>
 
@@ -100,7 +106,7 @@ https://github.com/alphagov/notifications-deployment-bag-live/compare/eff3121..9
 
 <img src="images/reverting-a-pr-comparing-packbag-changes.png" width="400"/><br>
 
-Assume here we're wanting to revert out `api` change. We know that `antivirus`, `continuity-tests` and `template-preview` have also changed. So we need to pin those 3 inputs to their value in red (e.g. `template-preview` would be `6541d7`).
+Assume here we're wanting to revert our `api` change. We know that `antivirus`, `continuity-tests` and `template-preview` have also changed. So we need to pin those 3 inputs to their value in red (e.g. `template-preview` would be `6541d7`).
 <br>
 
 
@@ -116,8 +122,3 @@ Assume here we're wanting to revert out `api` change. We know that `antivirus`, 
 
 9. If your revert PR is successful then unpin the packbag inputs your previously pinned. 
 
-
-
-
-
-<img src="" width="400"/>
