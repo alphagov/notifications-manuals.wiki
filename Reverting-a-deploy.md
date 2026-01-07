@@ -41,6 +41,7 @@ Which will generate a revert PR in this format.
 
 ### If there are no other deploys queued
 1. Merge your revert PR and let the changes be rolled out. 
+<br>
 
 ### If is one deploy queued 
 
@@ -50,32 +51,34 @@ Which will generate a revert PR in this format.
 
 Assume here the failed deploy was for `api` `3a8425`. `admin` `74801` was queued behind it. We want to revert the `api` change and allow the `admin` change to deploy. 
 
-<img src="images/reverting-a-deploy-notifications-admin-input.png" width="300"/>
+
 <img src="images/reverting-a-pr-notifications-api-packbag-input.png" width="380" />
+<br><br>
+<img src="images/reverting-a-deploy-notifications-admin-input.png" width="300"/>
 
 
 
-2. You must pin all pack bag inputs to their value set during the failed deploy. Manually click on each packbag input and select the `pin resource` button for the latest version of that input. 
+1. You must pin all pack bag inputs to their value set during the failed deploy. Manually click on each packbag input and select the `pin resource` button for the latest version of that input. 
 
-<br><img src="images/reverting-a-pr-pin-resource.png" width="200"/><br>
+<br><img src="images/reverting-a-pr-pin-resource.png" width="100"/><br>
 
-3. You must cancel the queued deploy. 
+2. You must cancel the queued deploy. 
 
-4. You must change the pin on the queued deploy to the input that was present during the failed deploy. In our example, we will need to pin the `admin` input to `90f71`.
+3. You must change the pin on the queued deploy to the input that was present during the failed deploy. In our example, we will need to pin the `admin` input to `90f71`.
 
-5. You must unpin the input that you are going to amend in your revert PR. In this case, `api`. 
+4. You must unpin the input that you are going to amend in your revert PR. In this case, `api`. 
 
-6. Merge in your revert PR.
+5. Merge in your revert PR.
 
-7. You will see a new version of the input available, `246a49` the SHA will match the commit SHA on the your revert PR's merge commit. 
+6. You will see a new version of the input available, `246a49` the SHA will match the commit SHA on the your revert PR's merge commit. 
 
 <br><img src="images/reverting-a-pr-new-api-input.png" width="400"/><br>
 
-8. Once the new input version is available you can trigger a new build on the packbag job. The only change which will be deployed is the revert PR. 
+7. Once the new input version is available you can trigger a new build on the packbag job. The only change which will be deployed is the revert PR. 
 
-9. Let the revert PR complete deploying. 
+8. Let the revert PR complete deploying. 
 
-10. Unpin all packbag inputs and trigger a new build on the packbag job. The queued `admin` `74801` input will now be deployed. 
+9. Unpin all packbag inputs and trigger a new build on the packbag job. The queued `admin` `74801` input will now be deployed. 
 
 
 ### If there are one or more deploys queued
