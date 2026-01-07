@@ -78,14 +78,12 @@ You'll then need to add them to their relevant [Notify github team](https://gith
 
 ## Add user to Notifications-aws repo
 - terraform/modules/local-development/variables.tf
-- terraform/notify-monitoring/users.tf
 - terraform/notify-tools/users.tf
 
 ## Add user to Notifications-aws-account-wide-terraform repo
 - terraform/deployments/notify-deploy-env/tfvars/notify-deploy-staging.tfvars
 - terraform/deployments/notify-deploy-env/tfvars/notify-deploy.tfvars
 - terraform/deployments/notify-env/tfvars/dev-*.tfvars
-- terraform/deployments/notify-env/tfvars/preview.tfvars
 - terraform/deployments/notify-env/tfvars/production.tfvars
 - terraform/deployments/notify-env/tfvars/staging.tfvars
 
