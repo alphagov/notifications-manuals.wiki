@@ -1,4 +1,4 @@
-# WIP
+# 2nd Draft
 
 This document is intended for engineers who have deployed something in the `staging` or `production` envs that has broken either a component of the pipeline (e.g. Terraform apply failure), or introduced a new bug post-deploy. This document will run you through how to revert your deploy for a number of scenarios. 
 
