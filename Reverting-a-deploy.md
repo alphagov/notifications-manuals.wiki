@@ -1,10 +1,10 @@
-# 2nd Draft
-
-This document is intended for engineers who have deployed something in the `staging` or `production` envs that has broken either a component of the pipeline (e.g. Terraform apply failure), or introduced a new bug post-deploy. This document will run you through how to revert your deploy for a number of scenarios. 
+This document is intended for engineers who have deployed something in the `staging` or `production` envs that has broken either a component of the pipeline (e.g. Terraform apply failure), or introduced a new bug, post-deploy. This document will run you through how to revert your deploy for a number of scenarios. 
 
 It assumes familiarity with Concourse, the [pack-bag resource](https://github.com/alphagov/concourse-bag-resource) and that deploys can be queued. In most cases changes will be deployed one merge at a time. 
 
-> **_WARNING:_** This page does not offer advice on how to revert if your original PR involved database or API changes and the steps set out here should not be followed 'as-is' if your revert refers to either of these scenarios.
+Some methods of reveting are mentioned [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#revertingrolling-back-a-problematic-app-version-from-production). This page aims to expand upon them.
+
+> **_WARNING:_** This page does not offer advice on how to revert if your original PR involved database or API changes and the steps set out here should not be followed 'as-is' if your revert refers to either of these scenarios. API changes here refers to endpoints that service users or other Notify microservices may use. 
 
 ## When should you revert
 These are some common examples, but this list is not exhaustive.
@@ -35,11 +35,18 @@ Most reverts start out with the same steps, listed below. The steps after this v
 Which will generate a revert PR in this format. 
 
 <br><br>
-<img src="images/revert-a-pr-open-a-revert-pr.png" width="400"/>
+<img src="images/revert-a-pr-open-a-revert-pr.png" width="300"/>
 
 <br>
 
 2.  You should tell others in the [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) channel that you are doing a revert, and nothing should be merged until the revert completes. Then, once complete, update the channel saying that the revert is complete and it is safe to deploy again.
+
+3. In most cases you will need to force unlock the pipeline, else any reverts will not start deploying, by clicking the `force-unlock-pipeline` button under the `operator` tab. You must not unlock the pack bag has the desired inputs you want to deploy, else a queued deploy will start. 
+
+<br>
+<img src="images/reverting-a-pr-force-unlcok.png" width="400"/>
+<br><br>
+
 
 ### If there are no other deploys queued
 1. Merge your revert PR and let the changes be rolled out. 
@@ -87,7 +94,7 @@ Assume here the failed deploy was for `api` `3a8425`. `admin` `74801` was queued
 <br>
 
 
-### If there are one or more deploys queued
+### If there are more than one deploys queued
 The `pack-bag` job is continually polled and any new updates are commited to the pack bag and this new version of the pack bag is used as an input in the `start-deploy` job. The `start-deploy` job will only trigger an actual deploy if it can claim the `pipeline-lock` which it cannot do (in most cases), if there is another deploy happening. While waiting to claim the `pipeline-lock`, a newer version of the pack bag input may become available; writing on *top* of the previous packbag. Meaning that both inputs to the packbag will be deployed together. 
 
 1. Find the packbag commit of the failed deploy.
