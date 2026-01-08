@@ -566,8 +566,6 @@ We need to fetch quarterly stats on our SMS provider's HTTP status responses.
 
 Note: after April 2024, we can remove the old log groups from the search query
 
-Note: Cloudwatch Insights will time out after 15 minutes so may not be able to retrieve a whole quarter's worth of data. If you want exact figures you'll need to run the query month by month (or some other smaller length of time) and then sum them.
-
 You'll then need to work out a percentage for each provider value by dividing `(num successes / (num successes + num failures)) * 100`. 
 
 ## Requests for historical delivery records
