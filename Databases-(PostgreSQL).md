@@ -54,14 +54,14 @@ gds aws notify-staging-admin -- db-connect.sh --role admin notifydb -- pgcli
 ```
 ## Guardrails Before Querying the Database
 
-These parameters should be set before every query **even read queries that you don't think will be expensive** to prevent issues of the database holding a lock for an excessively long time.  The following setting should be used when querying the `notifydb` read/write database instance.
+The parameters below are set by default for the readonly and write DB roles. These are needed to prevent issues with the database holding a lock for an excessively long time (**even read queries that you don't think will be expensive**). 
 
 ```
-SET max_parallel_workers_per_gather = 0;
-SET statement_timeout = 30000; -- e.g. time in milliseconds, e.g. 30000 for 30 seconds
+max_parallel_workers_per_gather = 0;
+statement_timeout = 30000; -- e.g. time in milliseconds, e.g. 30000 for 30 seconds
 ```
 
-When using the `notifydb-replica-0` read replica, the team may choose increase statement timeout times and enabling of parallel queries, as queries on the read replica cannot impact on write performance or blocking on the read/write instance.
+When using the `notifydb-replica-0` read replica, the team may choose increase statement timeout times and enabling of parallel queries, as queries on the read replica cannot impact on write performance or blocking on the read/write instance. Do this by running:
 
 ```
 SET max_parallel_workers_per_gather = 3;
