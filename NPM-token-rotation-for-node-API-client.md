@@ -16,7 +16,7 @@ Authenticate using the password at:
 
 Use the MFA code like this:
 
-`notify-pass show credentials/npm/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy`
+```notify-pass show credentials/npm/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy```
 
 Follow the instructions here to renew the token:
 
