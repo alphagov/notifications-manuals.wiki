@@ -4,12 +4,13 @@ This page will also talk you through the GDS-specific steps required to purchase
 
 You should only buy SPs for resources you expect to use throughout the whole period your SP covers i.e. if you currently have 15 instances, but only expect to use 10 of them for the whole year and the other 5 for the next month, then your SP should only cover the 10 instances. 
 
-Note all savings plans must be bought for 1 year only (despite 3 years having a cheaper cost) and should be paid upfront to maximise savings. 
+> **_NOTE:_** All savings plans must be bought for 1 year only (despite 3 years having a cheaper cost) and should be paid upfront to maximise savings. 
 
 ## Compute Savings Plans
 1. Identify the applicable compute resources you want to purchase the CSP for e.g. 
 - 10 `r7i.large`
 - 4 `t3a.large` instances
+<br><br>
 
 2. Identify the cost using AWS' [CSP cost calc](https://aws.amazon.com/savingsplans/compute-pricing/)
 
@@ -19,6 +20,7 @@ Set:
 - `Payment options` to `All Upfront`
 - `Operating system` and `Tenancy` to your use case. 
 
+<br>
 Find the `Savings Plans rate` for the instance types you will use e.g. `r7i.large`
 
 `r7i.large` costs $0.10011 per hour usage, we have 10 instances, so 0.10011 * 10 = $1.0011
@@ -30,7 +32,7 @@ Find the `Savings Plans rate` for the instance types you will use e.g. `r7i.larg
 `t3a.large` costs $0.0624 per hour usage, we have 4 instances, so $0.0624 * 4 = $0.2496
 
 <img src="images/Buying AWS savings plans t3a.large.png" width="300"/>
-
+<br><br>
 
 Totalling $1.2507 per hour usage
 
@@ -51,7 +53,7 @@ Once you have your expected spend for the year.
 
 <img src="images/Buy AWS Savings plan Filter Csot Explorere.png" width="300"/>
 
-
+<br><br>
 i.e. in this image the following year will not look like the previous year, so you should not base the following year's EC2-instances costs on the previous year's. In this case, more instances were added and we moved away from spot instances.
 
 
@@ -72,6 +74,8 @@ Make a note of this figure and take a screen grab.
 4. Enter your details for the SP you want to purchase, with `Payment option` set to `All upfront`.
 
 <img src="images/Buying AWS Savings Plans Purchase Plan.png" width="600"/>
+<br>
+<br>
 
 5. Select `Analyse Savings Plan` in the bottom right. 
 
@@ -87,7 +91,7 @@ Click `Run analyze`.
 
 Make a note of the estimated savings and take a screengrab of this chart. 
 
-8. Request this spend from relevant parties. An example of this can be found at the bottom of this page.
+8. Request this spend from relevant parties. A template email can be found at the bottom of this page.
 
 Send an email to gds-engineering-enablement-support@digital.cabinet-office.gov.uk,
 michelle.carmody@digital.cabinet-office.gov.uk,
