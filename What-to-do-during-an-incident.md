@@ -8,9 +8,6 @@
 * [Common incidents and how to tackle them](#common-incidents-and-how-to-tackle-them)
 * [Guidance and links](#guidance-and-links)
 
-
-
-
 ## Security incidents and data breaches
 
 You should follow the normal process below but you also need to follow the [GDS guidance](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-gds/security/cabinet-office-security-breach-policy) and specifically:
@@ -77,6 +74,7 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 
 ## Severity of incidents
 - [Severity of incidents guidance](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
+- It is OK to change the severity of an incident as we find out more during our investigation.  If the severity changes, make a notes of the decision in the incident timeline log to show what the severity has been changed to and why.  When changing the severity, you may also wish to add a note to the thread in the incidents channel, so that those watching the incident are aware in the change in severity rating.
 
 ## Common incidents and how to tackle them
 
