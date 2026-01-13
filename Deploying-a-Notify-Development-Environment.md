@@ -81,11 +81,15 @@ Each resource input to the `pack-bag` job is sourced from an AWS Parameter Store
 To quickly pin all resources in an environment:
 ```bash
 fly --target notify-dev-<env> login --team-name dev-<env> --concourse-url https://concourse.notify.tools/ -b
+```
+```bash
 fly -t notify-dev-<env> login -b  
 ```
 
 ```bash
 cd path/to/notifications-aws/concourse/deploy-notify
+```
+```bash
 make <env> pin-bag-resources
 ```
 <br>
@@ -248,11 +252,15 @@ Resources should be unpinned in your env when you have finished.
 To quickly pin all resources in an environment:
 ```bash
 fly --target notify-dev-<env> login --team-name dev-<env> --concourse-url https://concourse.notify.tools/ -b
+```
+```bash
 fly -t notify-dev-<env> login -b  
 ```
 
 ```bash
 cd path/to/notifications-aws/concourse/deploy-notify
+```
+```bash
 make <env> unpin-bag-resources
 ```
 <br>
