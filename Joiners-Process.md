@@ -188,6 +188,14 @@ We are currently trying to avoid using Splunk or requiring access to it as we al
 
 You don't need to be added to our Twilio account. We use a shared account for it generally instead.
 
+## Cronitor
+
+You don't need to be added to our cronitor account. Use the team shared credential in notifications-credentials:
+
+```
+notify-pass credentials/cronitor
+```
+
 ## SMS registry
 
 ## Browserstack (optional)
