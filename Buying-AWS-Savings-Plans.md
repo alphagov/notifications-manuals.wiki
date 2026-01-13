@@ -112,6 +112,7 @@ You must clearly, in non-technical language:
 - State the current annual spend without the SPs
 - Explain that this request is for resources you are already using and paying for and that this SP will reduce the cost of an existing spend. 
 - Explain how this meets business needs (e.g. these instances are used to run Concourse, our CI system which allows us to deploy code to end users.)
+- Mention that this will be billed as part of the normal monthly bill.
 <br><br>
 
 > **_NOTE:_** For more complex or expensive SPs setting out your ask in a supporting document will be easier and will required to be laid out in more explicit terms. For an example of this ask EE to share a link to the `PaaS - Savings Plan Recommendations` Google doc.
@@ -170,6 +171,8 @@ This SP is AS WELL AS / INSTEAD OF our current monthly spend for these resources
 IF APPLICABLE This SP is for resources we already use and purchasing it will reduce the amount we already spend for these resources. 
 
 Purchasing this SP supports business needs by REASON HERE.
+
+This SP purchase will be billed as part of the normal monthly AWS billing.
 
 Please note these figures are exclusive of VAT. 
 
