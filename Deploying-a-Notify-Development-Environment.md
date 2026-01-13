@@ -42,7 +42,9 @@ In most cases it is unlikely to make any changes, but is worth checking before a
 
 From your terminal navigate to your `notifications-aws/scripts/upload-credentials` dir. Run the following command, where \<env> is formatted like "dev-c":
 
-`AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>`
+```bash
+AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>
+```
 
 In most cases, there is no output if successful and will upload dev environment-specific credentials needed for the deployment.  These update the parameter store of `eu-west-1` in the specified account.
 
