@@ -22,7 +22,7 @@
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Performance/Availability Stats Summary](#performanceavailability-stats-summary)
-* [Product group monthly statistics](#product-group-metrics)
+* [Product group metrics](#product-group-metrics)
 * [DWP Monthly Reports](#dwp-monthly-reports)
 * [Get a notifications CSV report for a service](#get-a-notifications-csv-report-for-a-service)
 
