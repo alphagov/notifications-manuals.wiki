@@ -627,6 +627,47 @@ FROM ft_processing_time
 WHERE bst_date >= '<some date>';
 ```
 
+## Product group metrics
+
+Product group will ask for usage and availability metrics on a monthly basis.  We need to provide:
+
+#### Total number of notifications sent in a month
+
+Change the dates in the following query for the month being requested and query using the read-replica. 
+
+```sql
+
+sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31';
+```
+
+#### Total number of notifications sent in a month broken down by notification type
+
+Change the dates in the following query for the month being requested and query using the read-replica.  
+
+```sql
+
+notification_type, sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31' group by notification_type;
+```
+
+#### Pingdom availability
+
+Login to (pingdom)[https://www.pingdom.com] using the credentials in the credentials store:
+
+``` 
+
+notify-pass credentials/pingdom/username
+notify-pass credentials/pingdom/password 
+```
+
+Click `uptime` to open the uptime page.  From the filters at the top of the page, choose a custom date range.  Choose the month that we need data for in the date picker.  Scroll to the bottom of the list of uptime checks (you will need to click the `display more` button.  Record the uptime percentages for:
+
+* Notify API
+* Notify: Admin check
+
+#### API requests processed successfully
+
+Follow the instructions in the (Platform Availability)[https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#platform-availability] section of this guide to query athena for successful HTTP requests to the Notify API.
+
 ## DWP Monthly Reports
 
 Once per month, we have a meeting with DWP. The product team need two reports for their slide deck. Both of these reports are focused on the [DWP Notifications Product - PROD](https://www.notifications.service.gov.uk/services/0cc696c6-b792-409d-99e9-64232f461b0f) service.
