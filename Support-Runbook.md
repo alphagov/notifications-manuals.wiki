@@ -22,6 +22,7 @@
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
 * [Requests for historical delivery records](#requests-for-historical-delivery-records)
 * [Performance/Availability Stats Summary](#performanceavailability-stats-summary)
+* [Product group monthly statistics](#product-group-metrics)
 * [DWP Monthly Reports](#dwp-monthly-reports)
 * [Get a notifications CSV report for a service](#get-a-notifications-csv-report-for-a-service)
 
@@ -651,10 +652,9 @@ notification_type, sum(notification_count) from ft_notification_status where bst
 
 #### Pingdom availability
 
-Login to (pingdom)[https://www.pingdom.com] using the credentials in the credentials store:
+Login to [pingdom](https://www.pingdom.com) using the credentials in the credentials store:
 
 ``` 
-
 notify-pass credentials/pingdom/username
 notify-pass credentials/pingdom/password 
 ```
@@ -666,7 +666,7 @@ Click `uptime` to open the uptime page.  From the filters at the top of the page
 
 #### API requests processed successfully
 
-Follow the instructions in the (Platform Availability)[https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#platform-availability] section of this guide to query athena for successful HTTP requests to the Notify API.
+Follow the instructions in the [Platform Availability](#platform-availability) section of this guide to query athena for successful HTTP requests to the Notify API.
 
 ## DWP Monthly Reports
 
