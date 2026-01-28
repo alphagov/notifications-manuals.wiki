@@ -379,3 +379,6 @@ git reset --hard FETCH_HEAD
 If the pack bag job is not completing then it is likely your env inputs in SSM parameter store are incorrect.
 The packbag inputs, for e.g. `notifications-api`, may be incorrect, either, or both, the tag regex, or the branch name. 
 Follow the instructions [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#setting-your-development-branchesimages) to set the correct inputs. 
+
+## Error: creating CloudWatch Logs Log Group ... The specified log group already exists
+Go into the AWS console > Cloudwatch > Logs > Logs management and then delete the log group named in the error. Then re run the apply job.
