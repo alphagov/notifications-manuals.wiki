@@ -35,3 +35,117 @@ For our applications to talk to the template preview they must use one of the AP
 4. Deploy the API and the admin apps
 5. Remove the old secret from `credentials/<env>/ssm/template_preview_internal_secrets`
 6. Deploy template preview to preview and then run functional tests for the admin app and api to check they can still talk to template preview. If so, you can then continue to deploy template preview to production
+
+
+# WIP
+## Rotating SMS Provider API Keys
+
+This section assumes knowledge of the [notifications-credentials repo](https://github.com/alphagov/notifications-credentials), how to force ECS to do new deploys and that the rotation is for the `production` environment.
+
+It does not talk about testing the key in different envs first, it is assumed sensible practice is being followed. The steps for rotating the key are applicable to all envs.
+
+
+### Firetext 
+This API key can be rotated with zero downtime.
+#### Logging into the UI
+In `notifications-credentials`, `credentials/firetext.gpg` contain the login details for all envs.
+
+
+You will need to generate an OTP when logging into Firetext. To do this, decrypt the secret, which will give you something like this:
+
+```bash
+notify-pass show credentials/firetext                                                                      
+# Other envs omiited for brevity
+
+Development environments
+------------------------
+Email: notify-provider-accounts+firetext-dev@digital.cabinet-office.gov.uk
+Password: Omitted
+API key: Omitted
+OTP: NRVWS2TVNB4WQZ3GOR4XK2TJNNXWY23KNBTXI6LIOVVGS23JOV4Q==== # Made up for this example
+Recovery key: Omitted
+```
+
+Then generate a 6 digit OTP from the seed secret listed above as OTP
+
+```bash
+pip install pyotp
+python -c 'import pyotp; print(pyotp.TOTP("<yourOTPkey here>").now())' | pbcopy
+```
+
+e.g.
+
+```bash
+python -c 'import pyotp; print(pyotp.TOTP("NRVWS2TVNB4WQZ3GOR4XK2TJNNXWY23KNBTXI6LIOVVGS23JOV4Q====").now())' | pbcopy
+
+# paste 526762
+```
+
+#### Generating a new API key
+Go to settings > cog in top right corner > API > Add Key
+
+<img src="images/rotating-secrets-new-api-key-fire-text-flow.png" width="300"/>
+
+
+#### Rotating the API key
+You must then add edit the existing secret in the `notifications-credentials` repo, using the instructions [here](https://github.com/alphagov/notifications-credentials?tab=readme-ov-file#decrypt-and-change-credentials) and merge the change in. The credential can be found under the `notifications-credentials/credentials/<env-name>/ssm/firetext_api_key` path.
+
+The ECS tasks then need rotating to force them to use the new API key which can be done in one of 2 ways: 
+
+1. (Recommended) a new deployment will rotate all existing workers and force them to use the new key. 
+2. Forcing a new deployment for the following services. 
+   AWS console > ECS > `notify` cluster > 
+	1. for `dev` envs `api-worker`, `api-web`   
+	2. for `staging` and `prod`:  
+    - api-web
+    - api-worker-internal 
+    - api worker jobs
+    - api worker letters
+    - api-worker-periodic
+    - api-worker-receipts
+    - api-worker-report-requests-notifications 
+    - api-worker-reporting, 
+    - api-worker-research,   
+    - api-worker-retry-tasks
+    - api-worker-sender 
+    - api-worker-sender-letters
+    - api-worker-service-callbacks
+    - api-worker-service-callbacks-retry
+<br><br>
+
+<img src="images/rotating-secrets-force-new-deployment-ecs.png" width="300"/>
+
+<br><br><br>
+3. (Optional) You can check that the new task definition is being used by exec'ing onto the new container./
+
+   ```bash
+   gds aws notify-<env name>-admin -- aws ecs execute-command --cluster notify --task <task-name>  --container <service name> --interactive --command '/bin/sh'
+   ```   
+   
+   Then checking the env vars for the new API key
+   
+   ```bash 
+   env | grep FIRETEXT_API_KEY
+   ```
+
+
+#### Removing the old API key
+
+Once you are happy your new API key is being used successfully, you should initially deactivate (not delete) your old API key by clicking the cog icon next to the old API key, setting the status to off and clicking Save Changes. 
+
+<br>
+<img src="images/rotating-secrets-deactivate-api-key.png" width="230"/>
+<br><br>
+
+
+After a period of at least a month of using your new API key with the old one deactivated you can safely delete the old key. 
+Click on the bin icon of the disabled API key and click Remove Key. Deleted keys cannot be recovered.
+
+
+
+
+
+
+### MMG
+In `notifications-credentials`,  `credentials/mmg.gpg` contain the login details for all envs.
+Other content TBC.
