@@ -57,8 +57,8 @@ gds aws notify-staging-admin -- db-connect.sh --role admin notifydb -- pgcli
 The parameters below are set by default for the readonly and write DB roles. These are needed to prevent issues with the database holding a lock for an excessively long time (**even read queries that you don't think will be expensive**). 
 
 ```
-max_parallel_workers_per_gather = 0;
-statement_timeout = 30000; -- e.g. time in milliseconds, e.g. 30000 for 30 seconds
+SET max_parallel_workers_per_gather = 0;
+SET statement_timeout = 30000; -- e.g. time in milliseconds, e.g. 30000 for 30 seconds
 ```
 
 When using the `notifydb-replica-0` read replica, the team may choose increase statement timeout times and enabling of parallel queries, as queries on the read replica cannot impact on write performance or blocking on the read/write instance. Do this by running:
