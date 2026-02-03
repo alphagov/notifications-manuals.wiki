@@ -38,6 +38,40 @@ For our applications to talk to the template preview they must use one of the AP
 
 
 # WIP
+## Rotating MFA codes for SMS providers
+Time-based one time passcodes (TOPTs) are generated using a seed key stored in the `notifications-credentials` repos. This is used to derive the OTP required to log into the SMS providers' UI. Seed keys must not be associated with a mobile authenticator app. 
+
+This section is written as if MFA does not exist on the account you're trying to log into. If it does then go to the Logging into the UI **link here** section for instructions on how to do this.
+
+### Firetext
+[Log into Firetext](https://app.firetext.co.uk/), then click on the cog, then `2FA` under `My Settings`.
+
+The next steps vary depending on whether MFA already exists:
+
+1a. MFA exists: 
+Disable the existing MFA by entering your password and a 2FA Code and click `Save Changes`. This will **immediately** remove your MFA and cannot be undone.
+
+<img src="images/Rotating-secrets-removing-firetext-mfa.png" width="300"/>
+
+
+<br><br>
+1b. MFA does not exist: 
+You can then enable 2FA, which will generate a QR code, containing the seed key. Take a screen grab of this seed key. 
+<br><br>
+
+<img src="images/Rotating-secrets-firetext-enable-mfa.png" width="300"/>
+
+2. Go to [https://zxing.org/w/decode.jspx](https://zxing.org/w/decode.jspx) and upload the picture of the QR code. 
+
+3. This will decode the image and give you the seed key and the backup
+ 
+4. In `notifications-credentials` edit the `notifications/firetext.gpg` credential and replace the seed key and backup code (labelled `OTP`, `Recovery key`) for the appropriate env with the new key. 
+
+5. Commit and merge this change in. 
+
+
+
+
 ## Rotating SMS Provider API Keys
 
 This section assumes knowledge of the [notifications-credentials repo](https://github.com/alphagov/notifications-credentials), how to force ECS to do new deploys and that the rotation is for the `production` environment.
@@ -51,7 +85,7 @@ This API key can be rotated with zero downtime.
 In `notifications-credentials`, `credentials/firetext.gpg` contain the login details for all envs.
 
 
-You will need to generate an OTP when logging into Firetext. To do this, decrypt the secret, which will give you something like this:
+You will need to generate an OTP when [logging into Firetext](https://app.firetext.co.uk/). To do this, decrypt the secret, which will give you something like this:
 
 ```bash
 notify-pass show credentials/firetext                                                                      
