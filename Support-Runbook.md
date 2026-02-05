@@ -638,7 +638,7 @@ Change the dates in the following query for the month being requested and query 
 
 ```sql
 
-sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31';
+select sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31';
 ```
 
 #### Total number of notifications sent in a month broken down by notification type
@@ -647,7 +647,7 @@ Change the dates in the following query for the month being requested and query 
 
 ```sql
 
-notification_type, sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31' group by notification_type;
+select notification_type, sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31' group by notification_type;
 ```
 
 #### Pingdom availability
