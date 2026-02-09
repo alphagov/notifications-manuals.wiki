@@ -9,10 +9,14 @@ This page will cover the 3 likeliest scenarios that Concourse would need to be r
 3. Concourse update destroys our settings and we cannot roll back
 
 
-This document only covers deploying Concourse in the case of an `eu-west-2` outage, not other Notify infra, even though changes are required in `notifications-aws` too.
+> **_Warning:_** This document only covers deploying Concourse in the case of an `eu-west-2` outage, not other Notify infra, even though changes are required in `notifications-aws` too.
 
-This pages assumes you know about: Signing into an AWS account with the admin role. `notifications-concourse-deployment` and `notifications-concourse`; how to use them and their purpose. A primer can be found here ([1](https://github.com/alphagov/notifications-manuals/wiki/Concourse#background), [2](https://github.com/alphagov/notifications-manuals/wiki/Concourse#background)).
+This pages assumes you know about: 
+- Signing into an AWS account with the admin role. 
+- `notifications-concourse-deployment` and `notifications-concourse`; how to use them and their purpose. A primer can be found here ([1](https://github.com/alphagov/notifications-manuals/wiki/Concourse#background), [2](https://github.com/alphagov/notifications-manuals/wiki/Concourse#background)).
 <br>
+
+These methods are **untested** as was agreed to keep the scope of this ticket small.
 
 ## AWS Region is down
 > **_Warning:_**  If `us-east-1` is down then there is nothing we can do if changes are required for [various AWS services](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html) which use `us-east-1`'s [control plane](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html). This is a known and accepted risk.
@@ -83,7 +87,7 @@ You must have a database snapshot from *before* the migration. You cannot use a 
 1. Post in  [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that you are downgrading Concourse. People should not merge anything until this is complete and Concourse jobs will fail while the downgrade is happening. People must not `trigger a new build` in the `main` team's `deploy` pipeline, `update` job. You must pause this job.
 2. Change `Desired capacity ` to 0, `Max desired capacity` to 0 > click `Update`.
 
-<img src="images/concourse-recovery-plan-edit-asg.png" width="400"/>
+<img src="images/concourse-recovery-plan-edit-asg.png" width="200"/><br>
    
 3. Wait for the number of instances called `concourse-concourse-web` to be 0. Force terminating instances will break running Concourse tasks. 
 4. Sign into `notify-deploy` as admin and follow the `Console` instructions for restoring from a DB snapshot [here.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html)
@@ -104,7 +108,7 @@ We are not restoring an older database snapshot because we would lose too much h
 2. Sign into `notify-deploy` as admin and go to EC2 > Autoscaling Groups (asg)
 3. Select the `concourse-concourse-web` asg, click `Edit` 
 4. Change `Desired capacity ` to 1, `Max desired capacity` to 1 > click `Update`.   
-<img src="images/concourse-recovery-plan-edit-asg.png" width="400"/>
+<img src="images/concourse-recovery-plan-edit-asg.png" width="200"/><br>
 
 5. Wait for the number of instances called `concourse-concourse-web` to be 1. Force terminating instances will break running Concourse tasks. 
 6. Session manager onto the remaining `concourse-concourse-web` instance.
