@@ -87,7 +87,7 @@ You must have a database snapshot from *before* the migration. You cannot use a 
 1. Post in  [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that you are downgrading Concourse. People should not merge anything until this is complete and Concourse jobs will fail while the downgrade is happening. People must not `trigger a new build` in the `main` team's `deploy` pipeline, `update` job. You must pause this job.
 2. Change `Desired capacity ` to 0, `Max desired capacity` to 0 > click `Update`.
 
-<img src="images/concourse-recovery-plan-edit-asg.png" width="200"/><br>
+<img src="images/concourse-recovery-plan-edit-asg.png" width="300"/><br>
    
 3. Wait for the number of instances called `concourse-concourse-web` to be 0. Force terminating instances will break running Concourse tasks. 
 4. Sign into `notify-deploy` as admin and follow the `Console` instructions for restoring from a DB snapshot [here.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html)
@@ -108,7 +108,7 @@ We are not restoring an older database snapshot because we would lose too much h
 2. Sign into `notify-deploy` as admin and go to EC2 > Autoscaling Groups (asg)
 3. Select the `concourse-concourse-web` asg, click `Edit` 
 4. Change `Desired capacity ` to 1, `Max desired capacity` to 1 > click `Update`.   
-<img src="images/concourse-recovery-plan-edit-asg.png" width="200"/><br>
+<img src="images/concourse-recovery-plan-edit-asg.png" width="300"/><br>
 
 5. Wait for the number of instances called `concourse-concourse-web` to be 1. Force terminating instances will break running Concourse tasks. 
 6. Session manager onto the remaining `concourse-concourse-web` instance.
