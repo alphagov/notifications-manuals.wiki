@@ -65,60 +65,70 @@ order by
     5 desc;
 ```
 
-# Delete old preview functional test organisation users
+# Delete old staging functional test organisation users
 
 ```sql
 delete from user_to_organisation uts using users u
  where uts.user_id = u.id
-     and uts.organisation_id = 'd587f077-80f3-400d-9483-072524e79f8c'
-     and u.email_address ~* 'notify-tests-preview\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@digital.cabinet-office.gov.uk'
+     and uts.organisation_id = 'ee0e5030-3a7b-4da8-8685-b6efb770231f'
+     and u.email_address ~* 'notify-tests-preview\+staging\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@digital.cabinet-office.gov.uk'
      and u.created_at < (now() - interval '1 days');
 ```
 
-Clear the organisation cache from platform admin: https://www.notify.works/platform-admin/clear-cache
+Clear the 'Organisation' cache from platform admin: https://www.staging-notify.works/platform-admin/clear-cache
 
-# Delete old preview functional test templates+folders
+# Delete old staging functional test templates and folders
 
-SSH to `notify-api` in preview. Use https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#ssh-into-one-of-our-ecs-instances
+ECS exec to `notify-api` in staging. Use https://github.com/alphagov/notifications-manuals/wiki/Running-commands-inside-ECS-containers
 
 ```python
 from app.models import Template, TemplateFolder
 from app import db
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name=='Untitled letter template', Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name=='Untitled letter template', Template.archived==False): t.archived = True
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name.ilike('%sms with placeholders%'), Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('send bilingual letter template%'), Template.archived==False): t.archived = True
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name.ilike('%email with placeholders%'), Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('sms with placeholders%'), Template.archived==False): t.archived = True
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name.ilike('%edit/delete%'), Template.archived==False, Template.folder==None): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('email with placeholders%'), Template.archived==False): t.archived = True
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name.ilike('%test-parent-folder%'), Template.archived==False): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('functional subscription email template%'), Template.archived==False): t.archived = True
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name.ilike('%test-child-folder%'), Template.archived==False): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('template-for-folder-test%'), Template.archived==False): t.archived = True
 
-for t in Template.query.filter(Template.service_id=='ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', Template.name.ilike('%test-grandchild-folder%'), Template.archived==False): t.archived = True
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('edit/delete%'), Template.archived==False): t.archived = True
+
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('test-parent-folder%'), Template.archived==False): t.archived = True
+
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('test-child-folder%'), Template.archived==False): t.archived = True
+
+for t in Template.query.filter(Template.service_id=='07d45b34-240b-462c-8bf3-e8e3502d5f5b', Template.name.ilike('test-grandchild-folder%'), Template.archived==False): t.archived = True
 
 db.session.commit()
-db.session.begin()
 
-for tf in TemplateFolder.query.filter(TemplateFolder.service_id == 'ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', TemplateFolder.name.ilike('test-grandchild-folder %')):
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '07d45b34-240b-462c-8bf3-e8e3502d5f5b', TemplateFolder.name.ilike('test-folder %')):
     db.session.delete(tf)
 
 db.session.commit()
-db.session.begin()
 
-for tf in TemplateFolder.query.filter(TemplateFolder.service_id == 'ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', TemplateFolder.name.ilike('test-child-folder %')):
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '07d45b34-240b-462c-8bf3-e8e3502d5f5b', TemplateFolder.name.ilike('test-grandchild-folder %')):
     db.session.delete(tf)
 
 db.session.commit()
-db.session.begin()
 
-for tf in TemplateFolder.query.filter(TemplateFolder.service_id == 'ff8e32fe-7bfc-4e94-8f67-c3e14917dff8', TemplateFolder.name.ilike('test-parent-folder %')):
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '07d45b34-240b-462c-8bf3-e8e3502d5f5b', TemplateFolder.name.ilike('test-child-folder %')):
     db.session.delete(tf)
 
+db.session.commit()
+
+for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '07d45b34-240b-462c-8bf3-e8e3502d5f5b', TemplateFolder.name.ilike('test-parent-folder %')):
+    db.session.delete(tf)
+    
 db.session.commit()
 ```
+
+Clear the 'Service' and 'Template' cache from platform admin: https://www.staging-notify.works/platform-admin/clear-cache 
 
 # Getting all templates from services associated with a given user
 
