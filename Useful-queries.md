@@ -81,7 +81,11 @@ Clear the 'Organisation' cache from platform admin: https://www.staging-notify.w
 
 ECS exec to `notify-api` in staging. Use https://github.com/alphagov/notifications-manuals/wiki/Running-commands-inside-ECS-containers
 
+You should check that the functional tests aren't running on staging before running these commands otherwise the current test run could fail.
+
 ```python
+flask shell
+
 from app.models import Template, TemplateFolder
 from app import db
 
@@ -124,7 +128,7 @@ db.session.commit()
 
 for tf in TemplateFolder.query.filter(TemplateFolder.service_id == '07d45b34-240b-462c-8bf3-e8e3502d5f5b', TemplateFolder.name.ilike('test-parent-folder %')):
     db.session.delete(tf)
-    
+
 db.session.commit()
 ```
 
