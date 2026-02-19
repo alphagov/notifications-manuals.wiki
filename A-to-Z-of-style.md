@@ -25,6 +25,9 @@ Use address, not postal address. It’s ok to abbreviate email address to addres
 ### Americanisms
 See the GOV.UK style guide for [Americanisms](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style#americanisms).
 
+### apostrophes
+Use smart (curly) apostrophes.
+
 ### authorisation
 Use the -is rather than -iz spelling, unless the word appears in JSON code, where the spelling is important. See the [REST API documentation](https://docs.notifications.service.gov.uk/api_doc_template.html#authorisation-header) for an example of this.
 
