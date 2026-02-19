@@ -58,12 +58,15 @@ If you only wish to revert changes to the database schema you can run a database
 To create a [database diagram](https://github.com/alphagov/notifications-architecture/blob/main/doc/diagrams/images/GOV.UK%20Notify%20Database%20Structure%20(no%20Emegency%20Alerts).png) for the [notifications-architecture](https://github.com/alphagov/notifications-architecture/) repo complete the following steps.
 
 Install sql2dbml:
+
 `brew install dbml-cli`
 
 Export the schema from staging:
+
 `gds aws notify-staging -- db-connect.sh notifydb-replica-0 -- pg_dump -f ~/Downloads/schema.sql --schema-only --exclude-schema=pglogical`
 
 Convert the schema sql to DBML format
+
 `sql2dbml --postgres -o ~/Downloads/schema.dbml ~/Downloads/schema.sql`
 
-Now visit dbdiagram.io and create a diagram with the DBML in the `~/Downloads/schema.dbml` file.
+Now visit dbdiagram.io and create a diagram with the DBML in the `~/Downloads/schema.dbml` file.  Choose the 'compact' auto arrange algorithm.
