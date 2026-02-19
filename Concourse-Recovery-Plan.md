@@ -85,9 +85,10 @@ We are restoring from a database snapshot, as this is a simpler downgrade path a
 You must have a database snapshot from *before* the migration. You cannot use a database which has been upgraded with a Concourse version that has been downgraded. You must use the most recent snapshot feasible. 
 
 1. Post in  [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that you are downgrading Concourse. People should not merge anything until this is complete and Concourse jobs will fail while the downgrade is happening. People must not `trigger a new build` in the `main` team's `deploy` pipeline, `update` job. You must pause this job.
-2. Change `Desired capacity ` to 0, `Max desired capacity` to 0 > click `Update`.
+<br><br>
+2. Alter the `concourse-concourse-web` autoscaling group. Change `Desired capacity ` to 0, `Max desired capacity` to 0 > click `Update`.
 
-<img src="images/concourse-recovery-plan-edit-asg.png" width="400"/><br>
+<img src="images/concourse-recovery-plan-edit-asg.png" width="300"/><br>
    
 3. Wait for the number of instances called `concourse-concourse-web` to be 0. Force terminating instances will break running Concourse tasks. 
 4. Sign into `notify-deploy` as admin and follow the `Console` instructions for restoring from a DB snapshot [here.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html)
@@ -96,7 +97,7 @@ You must have a database snapshot from *before* the migration. You cannot use a 
 6. Merge this in, unpause the `update` job. 
 7. Let the pipeline deploy the new version of Concourse.
 8. Once completed update in [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that people can merge and normal pipeline functionality has resumed.
-
+<br><br>
 
 
 
