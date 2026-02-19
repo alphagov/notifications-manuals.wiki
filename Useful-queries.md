@@ -85,7 +85,11 @@ You should check that the functional tests aren't running on staging before runn
 
 ```python
 flask shell
+```
 
+Then once in the Flask shell, run the following:
+
+```python
 from app.models import Template, TemplateFolder
 from app import db
 
