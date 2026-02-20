@@ -32,7 +32,8 @@ Token name: notifycicd<month><year> <br>
 Description: cicd token <br>
 Choose to Bypass two-factor authentication <br>
 Allowed IP range: Add all the IP ranges specified in [this file](https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/valid-ips/main.tf#L1) <br>
-Read and Write: All packages <br>
+Packages and scopes: All packages <br>
+Organizations: No access <br>
 Choose the maximum expiry time frame (90 days) <br>
 
 https://docs.npmjs.com/creating-and-viewing-access-tokens
