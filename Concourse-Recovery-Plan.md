@@ -86,7 +86,7 @@ You must have a database snapshot from *before* the migration. You cannot use a 
 
 1. Post in  [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that you are downgrading Concourse. People should not merge anything until this is complete and Concourse jobs will fail while the downgrade is happening. People must not `trigger a new build` in the `main` team's `deploy` pipeline, `update` job. You must pause this job.
 <br><br>
-2. Alter the `concourse-concourse-web` autoscaling group. Change `Desired capacity ` to 0, `Max desired capacity` to 0 > click `Update`.
+2. In the notify-deploy account under EC2, alter the `concourse-concourse-web` autoscaling group (it may be on the second page). Change `Desired capacity ` to 0, `Max desired capacity` to 0 > click `Update`.
 
 <img src="images/concourse-recovery-plan-edit-asg.png" width="300"/><br>
    
