@@ -26,7 +26,14 @@ Use the MFA code like this:
 notify-pass show credentials/npm/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy
 ```
 
-Follow the instructions here to renew the token and generate a new secret token which you will store in notifications-credentials:
+Follow the instructions at the link below to renew the token and generate a new secret token which you will store in notifications-credentials. Use these options when asked:
+
+Token name: notifycicd<month><year>
+Description: cicd token
+Choose to Bypass two-factor authentication
+Allowed IP range: Add all the IP ranges specified in [this file](https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/valid-ips/main.tf#L1)
+Read and Write: All packages
+Choose the maximum expiry time frame (90 days)
 
 https://docs.npmjs.com/creating-and-viewing-access-tokens
 
