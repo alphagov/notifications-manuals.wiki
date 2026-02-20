@@ -97,6 +97,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [GOV.UK style guide](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style) (Government content and publishing guidance)
 * [Writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) (Service manual)
 * [GOV.UK Notify Design Archive](https://github.com/alphagov/notify-design-archive)
+* [Updating departmental branding](https://github.com/alphagov/notifications-manuals/wiki/Updating-departmental-email-and-letter-branding)
 
 ## User research
 
