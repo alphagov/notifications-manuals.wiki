@@ -8,7 +8,7 @@ The token is stored in notifications-credentials at
 notify-pass credentials/npm/auth-token
 ```
 
-To log into the npm portal use the username in this entry (not the email address):
+To log into the [npm portal](https://www.npmjs.com/login) use the username in this entry (not the email address):
 
 ```
 notify-pass credentials/npm/user
@@ -26,6 +26,21 @@ Use the MFA code like this:
 notify-pass show credentials/npm/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy
 ```
 
-Follow the instructions here to renew the token:
+Follow the instructions here to renew the token and generate a new secret token which you will store in notifications-credentials:
 
 https://docs.npmjs.com/creating-and-viewing-access-tokens
+
+
+Once you have the new secret token, create a new branch on notifications-credentials, update the token like this:
+
+```
+git checkout -b rotating-npm-token
+```
+
+```
+notify-pass edit credentials/npm/auth-token
+```
+
+Raise a PR to the [notifications-credentials repo](https://github.com/alphagov/notifications-credentials) to get the new token into the main branch.
+
+After the PR has been merged, retry releasing the client using the [api-clients node-client pipeline.](https://concourse.notify.tools/teams/notify/pipelines/api-clients?group=node-client)
