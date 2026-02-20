@@ -2,7 +2,7 @@
 
 As of October 2025 npm now uses granular access tokens which expire every 90 days. As such we have decided it only makes sense to renew the token when required.
 
-The token is stored in notifications-credentials at
+The token is stored in [notifications-credentials](https://github.com/alphagov/notifications-credentials) at
 
 ```
 notify-pass credentials/npm/auth-token
