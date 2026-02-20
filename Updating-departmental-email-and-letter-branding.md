@@ -21,6 +21,9 @@ File format: SVG, cropped to artwork bounds and with all fonts outlined and widt
 - Use Adobe Illustrator (if you can obtain license from DSIT) or [Inkscape](https://inkscape.org/) to generate SVGs and PNGs
 - Optimise PNGS with [Tinify](https://tinypng.com/) and SVGs with [SVGO](https://jakearchibald.github.io/svgomg/)
 
+## Storing branding
+Current branding assets exist in the shared drive under "Government Brand Identities".
+
 ## Updating branding
 
 Once happy with generated assets, use "Letter branding" and "Email branding" sections of platform admin to search and update brandings.
