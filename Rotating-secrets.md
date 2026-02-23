@@ -199,7 +199,7 @@ pass credentials/mmg
 	- The `API Account Type` to `Live`. 
 	- The `Delivery Receipt URL:` to one of the following, depending on the env:
 		- `Dev`     - `https://api.notify.works/notifications/sms/mmg`
-		- `Staging` - 
+		- `Staging` - `https://api.staging-notify.works/notifications/sms/mmg`
 		- `Prod`    - `https://api.notifications.service.gov.uk/notifications/sms/mmg`
 	- Click `Create API Connection`. 
 
@@ -282,15 +282,4 @@ Once you are happy your new API key is being used successfully, you should initi
 
 After a period of at least a month of using your new API key with the old one disabled you can safely revoke the old key. 
 Go to `Service` > `Modify` on the key you want to disable > click `Revoke API`.
-
-
-
-
-
-<img src="images/" width="300"/>
-<img src="images/" width="300"/>
-<img src="images/" width="300"/>
-<img src="images/" width="300"/>
-<img src="images/" width="300"/>
-
 
