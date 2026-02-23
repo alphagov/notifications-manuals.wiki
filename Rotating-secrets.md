@@ -81,8 +81,9 @@ It does not talk about testing the key in different envs first, it is assumed se
 
 ### Firetext 
 This API key can be rotated with zero downtime.
+
 #### Logging into the UI
-In `notifications-credentials`, `credentials/firetext.gpg` contain the login details for all envs.
+`notifications-credentials/credentials/firetext.gpg` contains the login details for all envs.
 
 
 You will need to generate an OTP when [logging into Firetext](https://app.firetext.co.uk/). To do this, decrypt the secret, which will give you something like this:
@@ -114,15 +115,16 @@ python -c 'import pyotp; print(pyotp.TOTP("NRVWS2TVNB4WQZ3GOR4XK2TJNNXWY23KNBTXI
 
 # paste 526762
 ```
+<br>
 
 #### Generating a new API key
-Go to settings > cog in top right corner > API > Add Key
+1. Go to settings > cog in top right corner > API > Add Key
 
-<img src="images/rotating-secrets-new-api-key-fire-text-flow.png" width="300"/>
+<img src="images/rotating-secrets-new-api-key-fire-text-flow.png" width="200"/>
 
 
 #### Rotating the API key
-You must then add edit the existing secret in the `notifications-credentials` repo, using the instructions [here](https://github.com/alphagov/notifications-credentials?tab=readme-ov-file#decrypt-and-change-credentials) and merge the change in. The credential can be found under the `notifications-credentials/credentials/<env-name>/ssm/firetext_api_key` path.
+You must then edit the existing secret in the `notifications-credentials` repo, using the instructions [here](https://github.com/alphagov/notifications-credentials?tab=readme-ov-file#decrypt-and-change-credentials) and merge the change in. The credential can be found under the `notifications-credentials/credentials/<env-name>/ssm/firetext_api_key` path.
 
 The ECS tasks then need rotating to force them to use the new API key which can be done in one of 2 ways: 
 
@@ -181,5 +183,114 @@ Click on the bin icon of the disabled API key and click Remove Key. Deleted keys
 
 
 ### MMG
-In `notifications-credentials`,  `credentials/mmg.gpg` contain the login details for all envs.
-Other content TBC.
+1. Decrypt the MMG creds
+   
+```bash
+cd path/to/notifications-credentials
+pass credentials/mmg
+```
+<br>
+
+2. Log into the relevant MMG account using the creds and go to the `Services` tab.
+<br>
+
+3. Under `Create New API Connection:` set: 
+	- The `API Group Name:` to the environment (`Dev` | `Staging` | `Prod`).
+	- The `API Account Type` to `Live`. 
+	- The `Delivery Receipt URL:` to one of the following, depending on the env:
+		- `Dev`     - `https://api.notify.works/notifications/sms/mmg`
+		- `Staging` - 
+		- `Prod`    - `https://api.notifications.service.gov.uk/notifications/sms/mmg`
+	- Click `Create API Connection`. 
+
+<br>	  
+An active API key has now been created.
+<br><br>
+
+<img src="images/rotating-credentials-mmg-create-new-key.png" width="150"/>
+  
+<br>
+
+4. You will then be given your `Username` and `Password` for this API connection. 
+
+You must add them to the `credentials/mmg` credential now, as you will not be shown these details again. You must generate your API key using this info and add it to the same credential. You can do this by adding your integration name and password to the below code and running it.
+
+<br>
+<img src="images/rotating-credentials-generate-mmg-api-key.png" width="300"/>
+<br><br>
+
+
+   
+```bash
+echo -n 'integration-name:password' | openssl base64
+
+e.g. 
+
+echo -n 'MMG_cabo1721_2:e7awwbX2i5KjUhI' | openssl base64
+
+TU1HX2NhYm8xNzIxXzI6ZTdhd3diWDJpNUtqVWhJ <-- This is the API key
+```
+
+5.  You must then edit the existing secret in the `notifications-credentials` repo, using the instructions [here](https://github.com/alphagov/notifications-credentials?tab=readme-ov-file#decrypt-and-change-credentials) and merge the change in. The credential can be found under the `notifications-credentials/credentials/<env-name>/ssm/mmg_api_key` path.
+
+6. Raise a PR for the changes and merge them in. 
+
+7. (Recommended) a new deployment will rotate all existing workers and force them to use the new key. 
+8. Forcing a new deployment for the following services. 
+   AWS console > ECS > `notify` cluster > 
+	1. for `dev` envs `api-worker`, `api-web`   
+	2. for `staging` and `prod`:  
+    - api-web
+    - api-worker-internal 
+    - api worker jobs
+    - api worker letters
+    - api-worker-periodic
+    - api-worker-receipts
+    - api-worker-report-requests-notifications 
+    - api-worker-reporting, 
+    - api-worker-research,   
+    - api-worker-retry-tasks
+    - api-worker-sender 
+    - api-worker-sender-letters
+    - api-worker-service-callbacks
+    - api-worker-service-callbacks-retry
+<br><br>
+
+<img src="images/rotating-secrets-force-new-deployment-ecs.png" width="300"/>
+
+<br><br><br>
+3. (Optional) You can check that the new task definition is being used by exec'ing onto the new container.
+
+```bash
+gds aws notify-<env name>-admin -- aws ecs execute-command --cluster notify --task <task-name>  --container <service name> --interactive --command '/bin/sh'
+```   
+
+Then checking the env vars for the new API key
+
+```bash 
+env | grep MMG_API_KEY
+```
+<br>
+
+#### Removing the old API key
+
+Once you are happy your new API key is being used successfully, you should initially disable (not delete) your old API key by clicking `Service` > `Modify` on the key you want to disable > change `API status` to `Disabled`, click `Update API`.
+
+<br>
+<img src="images/rotating-credentials-mmg-disable-api-key.png" width="300"/>
+<br><br>
+
+After a period of at least a month of using your new API key with the old one disabled you can safely revoke the old key. 
+Go to `Service` > `Modify` on the key you want to disable > click `Revoke API`.
+
+
+
+
+
+<img src="images/" width="300"/>
+<img src="images/" width="300"/>
+<img src="images/" width="300"/>
+<img src="images/" width="300"/>
+<img src="images/" width="300"/>
+
+
