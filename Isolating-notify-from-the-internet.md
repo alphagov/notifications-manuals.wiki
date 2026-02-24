@@ -4,9 +4,12 @@ This page is part of an on-going piece of work. Further content will be added ov
 
 ## Scaling to all tasks to 0 
 1. Get a cyber thumb to log into the production account as admin. Pause the start-deploy pipeline in the `production` Concourse team.
+
 2. Log into production account as admin `gds aws notify-prod-admin -l`. 
+
 3. Go to ECS > `notify` cluster. The next steps are the same for all ECS tasks, but you should start with `api-web`, `admin`. All ECS tasks must be scaled to 0.
-4. Click on the service name > `Service auto scaling` tab. > tick `Suspend all scheduled actions` > `Save`. 
+
+4. Click on the service name > `Service auto scaling` tab > click `Suspentd/Unsuspend scaling` > tick `Suspend all scheduled actions` > `Save`. 
 <br><br>
 <img src="images/isolating-notify-from-the-internet-scaling-suspended.png" width="200"/>
 <br><br>
