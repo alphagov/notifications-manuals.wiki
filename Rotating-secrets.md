@@ -235,8 +235,11 @@ TU1HX2NhYm8xNzIxXzI6ZTdhd3diWDJpNUtqVWhJ <-- This is the API key
 
 6. Raise a PR for the changes and merge them in. 
 
-7. (Recommended) a new deployment will rotate all existing workers and force them to use the new key. 
-8. Forcing a new deployment for the following services. 
+#### Rotating the API key
+The ECS tasks then need rotating to force them to use the new API key which can be done in one of 2 ways: 
+
+1. (Recommended) a new deployment will rotate all existing workers and force them to use the new key. 
+2. Forcing a new deployment for the following services. 
    AWS console > ECS > `notify` cluster > 
 	1. for `dev` envs `api-worker`, `api-web`   
 	2. for `staging` and `prod`:  
