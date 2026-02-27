@@ -31,8 +31,8 @@ Until we do some proper research, we should review the email clients we support,
 
 We support the same [assisitve technologies specified by the service manual](https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies#which-assistive-technologies-to-test-with) when testing everything on this page.
 
-Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies except Dragon. The assistivelabs VM we use with JAWS (screen reader) and Zoomtext (screen magnifier + screen reader) on it also has Outlook installed along with another copy of NVDA (screen reader) so we can test emails with all of them. Tom has access if you need to use it.
+Testing is done either by on our machines, using Voiceover (the screen reader built into our Macs), Apple Zoom (the screen magnifier built into our Macs) or through [assistive labs](https://assistivlabs.com/) for most other assistive technologies except Dragon. The assistivelabs VM we use with JAWS (screen reader) on it also has a version of Outlook installed along with another copy of NVDA (screen reader) so we can test emails with all of them. Tom has access if you need to use it.
 
-One of the laptops ('Fred') that used to be part of the empathy lab has both Outlook and Dragon installed on it so we use that to test emails with speech recognition software. Note that this does require a headset with a microphone to work properly.
+One of the laptops ('Fred') that used to be part of the empathy lab has both Outlook and Dragon installed on it so we use that to test emails with speech recognition software. Note that this does require a headset with a microphone to work properly. We will also use Voice Control (speech recognition software built into our Macs) to do some first-pass speech recognition testing but will always check any issues we find in Dragon after, as it is the only speech recognition software the service manual says to test with.
 
 We also test with the assistive technologies built into our phones (ie. talkback on Android).
