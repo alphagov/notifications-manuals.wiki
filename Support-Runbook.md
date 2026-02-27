@@ -119,6 +119,7 @@ Based on [decisions made in a team discussion](https://docs.google.com/document/
 ## Rerun a task in production
 ```bash
 gds aws notify-preview-admin -- ecs-exec.sh
+source /opt/venv/bin/activate
 flask shell
 ```
 ```python
