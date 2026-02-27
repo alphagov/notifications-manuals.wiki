@@ -231,6 +231,7 @@ To send the letters:
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
+source /opt/venv/bin/activate
 flask shell
 ```
 ```python
@@ -443,6 +444,7 @@ We don't offer a direct connection to Redis at the moment. Instead you need to S
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
+source /opt/venv/bin/activate
 flask shell
 ```
 You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
