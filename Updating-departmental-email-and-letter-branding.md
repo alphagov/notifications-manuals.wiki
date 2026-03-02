@@ -28,4 +28,11 @@ Current branding assets exist in the shared drive under "Government Brand Identi
 
 Once happy with generated assets, use "Letter branding" and "Email branding" sections of platform admin to search and update brandings.
 
+For email branding there probably 2 to update:
+- Department name
+- [GOV.UK](http://gov.uk/) and department name
+
+For both, you can leave the radio buttons set as they are
+
+
 Additionally, we have a small set of crests that our admin tools uses to generate some email branding. Those should be updated in our [admin repo](https://github.com/alphagov/notifications-admin/tree/main/app/assets/images/branding/insignia)
