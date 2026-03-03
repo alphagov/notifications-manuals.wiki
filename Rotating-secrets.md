@@ -291,7 +291,8 @@ Go to `Service` > `Modify` on the key you want to disable > click `Revoke API`.
 This is achievable without downtime.
 
 From the Logit stack's settings, go to the "Endpoints" page and hit "Add API Key" under "HTTPS API endpoint details":
-<img width="1617" alt="Screenshot 2026-02-20 at 12 46 50" src="https://github.com/user-attachments/assets/32b0d2e5-21e1-446c-a0f5-8f5a16d3845a" />
+
+<img width="450" alt="Screenshot 2026-02-20 at 12 46 50" src="https://github.com/user-attachments/assets/32b0d2e5-21e1-446c-a0f5-8f5a16d3845a" />
 
 Open a PR to notifications-credentials, updating `credentials/<environment-name>/logit/api_key` with the new api key for each affected environment (some Logit stacks have several environments sending logs to them) and get it merged.
 
@@ -300,6 +301,8 @@ Run `scripts/upload-credentials/upload-credentials.sh` (from the `notifications-
 (Re-)run the `deploy` job of that environment's pipeline - the secret is read from the parameter store by terraform when it runs and provided to the lambda as a standard environment variable (no, this is not ideal).
 
 After checking we're still getting **app** logs through to Logit, delete the old API key from the Logit control panel:
-<img width="1617" alt="Screenshot 2026-02-20 at 12 45 18" src="https://github.com/user-attachments/assets/fa6e3663-f24c-4007-8c53-94947c930a5d" />
-<img width="1640" alt="Screenshot 2026-03-02 at 11 52 39" src="https://github.com/user-attachments/assets/bd421dd4-6c5c-469e-9c44-0bae743abdf5" />
+
+<img width="450" alt="Screenshot 2026-02-20 at 12 45 18" src="https://github.com/user-attachments/assets/fa6e3663-f24c-4007-8c53-94947c930a5d" />
+
+<img width="450" alt="Screenshot 2026-03-02 at 11 52 39" src="https://github.com/user-attachments/assets/bd421dd4-6c5c-469e-9c44-0bae743abdf5" />
 
