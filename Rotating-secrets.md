@@ -286,3 +286,16 @@ Once you are happy your new API key is being used successfully, you should initi
 After a period of at least a month of using your new API key with the old one disabled you can safely revoke the old key. 
 Go to `Service` > `Modify` on the key you want to disable > click `Revoke API`.
 
+## Rotating API Key for sending and environment's logs to Logit
+
+This is achievable without downtime.
+
+From the Logit stack's settings, go to the "Endpoints" page and hit "Add API Key" under "HTTPS API endpoint details":
+<img width="1617" height="315" alt="Screenshot 2026-02-20 at 12 46 50" src="https://github.com/user-attachments/assets/32b0d2e5-21e1-446c-a0f5-8f5a16d3845a" />
+
+Open a PR to notifications-credentials, updating `credentials/<environment-name>/logit/api_key` with the new api key for each affected environment (some Logit stacks have several environments sending logs to them) and get it merged.
+
+Run `scripts/upload-credentials/upload-credentials.sh` (from the `notifications-aws` repo) against the affected environments (remember, these credentials are uploaded to the environment's aws account, not the notify-deploy account).
+
+(Re-)run the `deploy` job of that environment's pipeline - the secret is read from the parameter store by terraform when it runs and provided to the lambda as a standard environment variable (no, this is not ideal).
+
