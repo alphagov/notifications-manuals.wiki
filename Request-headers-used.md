@@ -26,3 +26,27 @@ Nothing found
 ### document-download-api
 
 * [Authorization](https://github.com/alphagov/document-download-api/blob/f820255a4c112ce1dc3ba20b926317a642af1ba7/app/utils/authentication.py#L31)
+
+
+Some other headers that are set that we might want for logging or are consumed by other parts of the infra
+
+* :authority
+* :method
+* :path
+* :scheme
+* accept
+* accept-encoding
+* accept-language
+* cache-control
+* cookie
+* priority
+* referer
+* sec-ch-ua
+* sec-ch-ua-mobile
+* sec-ch-ua-platform
+* sec-fetch-dest
+* sec-fetch-mode
+* sec-fetch-site
+* sec-fetch-user
+* upgrade-insecure-requests
+* user-agent
