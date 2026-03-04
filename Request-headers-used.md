@@ -28,7 +28,7 @@ Nothing found
 * [Authorization](https://github.com/alphagov/document-download-api/blob/f820255a4c112ce1dc3ba20b926317a642af1ba7/app/utils/authentication.py#L31)
 
 
-Some other headers that are set that we might want for logging or are consumed by other parts of the infra
+Some other headers that are set that we might want for logging or are consumed by other parts of the infra. These are sent in normal requests to admin in chrome
 
 * :authority
 * :method
