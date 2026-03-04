@@ -19,7 +19,7 @@ The links are indicative they will get out of date, but seemed worth doing.
 
 * [X-Forwarded-For](https://github.com/alphagov/notifications-admin/blob/7e1b364a13ae7c9a2f58ebf81929f036292d55b6/app/event_handlers.py#L56)
 
-### document-download-admin
+### document-download-frontend
 
 Nothing found
 
