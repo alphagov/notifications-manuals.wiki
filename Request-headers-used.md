@@ -1,6 +1,6 @@
 In order to make further decisions on request headers we decided to keep a list
 
-These were found using `git grep headers\\.get` and looking at headers sent during a request normally (not done yet).
+These were found using `git grep headers\\.get` and looking at headers sent during a request normally .
 
 The links are indicative they will get out of date, but seemed worth doing.
 
