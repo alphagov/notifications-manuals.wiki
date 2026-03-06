@@ -6,6 +6,10 @@ The links are indicative they will get out of date, but seemed worth doing.
 
 The following is a list of public facing code bases with headers in each.
 
+### Headers used by all flask apps
+
+* accept-encoding
+
 ### notifications-utils 
 
 * [x-forwarded-for](https://github.com/alphagov/notifications-utils/blob/7dd76f661bc2cda068b523bf6aca094fd763fb76/notifications_utils/logging/flask.py#L54)
@@ -20,6 +24,7 @@ The following is a list of public facing code bases with headers in each.
 ### notifications-admin
 
 * [X-Forwarded-For](https://github.com/alphagov/notifications-admin/blob/7e1b364a13ae7c9a2f58ebf81929f036292d55b6/app/event_handlers.py#L56)
+* Any use of session implies cookies, implies the cookie header
 
 ### document-download-frontend
 
@@ -30,14 +35,14 @@ Nothing found
 * [Authorization](https://github.com/alphagov/document-download-api/blob/f820255a4c112ce1dc3ba20b926317a642af1ba7/app/utils/authentication.py#L31)
 
 
-Some other headers that are set that we might want for logging or are consumed by other parts of the infra. These are sent in normal requests to admin in chrome
+
+Some other headers that are set that we might want for logging or are consumed by other parts of the infra (or by flask). These are sent in normal requests to admin in chrome
 
 * :authority
 * :method
 * :path
 * :scheme
 * accept
-* accept-encoding
 * accept-language
 * cache-control
 * cookie
