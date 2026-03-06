@@ -316,3 +316,5 @@ After this, re-run the `deploy` concourse job, during which terraform will provi
 
 <img width="450" alt="Screenshot 2026-03-06 at 17 16 18" src="https://github.com/user-attachments/assets/8d3a6b13-8861-48e9-bc03-f4e19a41ebe7" />
 
+<img width="450" alt="Screenshot 2026-03-06 at 17 19 42" src="https://github.com/user-attachments/assets/e7199f39-3745-4fac-84a5-4966fbf177fd" />
+
