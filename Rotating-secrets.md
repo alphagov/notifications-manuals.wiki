@@ -314,5 +314,5 @@ For an environment, somehow assume a working terraform shell (my favourite way i
 
 After this, re-run the `deploy` concourse job, during which terraform will provision a new access key to replace the detached one. The new key's credentials will be stored in the parameter store variables `/notify/<env-name>/apps/logit/generated/logit_cloudfront_<env-name>/access_key` and `/notify/<env-name>/apps/logit/generated/logit_cloudfront_<env-name>/access_key`. 
 
-<img width="1596" height="765" alt="Screenshot 2026-03-06 at 17 16 18" src="https://github.com/user-attachments/assets/8d3a6b13-8861-48e9-bc03-f4e19a41ebe7" />
+<img width="400" alt="Screenshot 2026-03-06 at 17 16 18" src="https://github.com/user-attachments/assets/8d3a6b13-8861-48e9-bc03-f4e19a41ebe7" />
 
