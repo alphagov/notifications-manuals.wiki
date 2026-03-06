@@ -12,13 +12,18 @@ We haven't yet rolled back a migration and don't have the machinery to do this i
 
 [Squawk](https://squawkhq.com/) is a linter for migrations. It should be run locally but it won't block deployment or block committing as it lints destructive events. It will help with basic linting and should flag up things like deletions to make sure you are sure.
 
+## Important note on the following 
+
+This is a based on what we have experienced on notify. It is not a exhaustive guide but will hopefully give people a start on to think about migrations. If you think your migration might be problematic, this document is not a substitute to reading postgres migration documentation and consulting others about it.
+
 ## What makes a bad migrations
 
 In general it is database operations that take locks. In modern times these tend to be operations that delete columns (it used to be the case that adding columns with default data took exclusive locks too). Making the migration as small as possible reduces the risks.
 
 One example of a migration that caused problems was [this one](https://github.com/alphagov/notifications-api/pull/4536/changes) that deleted two columns off the notifications database as well as deleting tables. 
 
-It is hard to specify what makes migration dangerous, performance on staging might not be enough. It is advisable to have a broad kick (involving people with lots of experience of postgres) if a migration is involved. This is especially true if you are touching a large table like notifications. 
+
+It is hard to specify what makes migration dangerous, performance on staging might not be enough. It is advisable to have a broad kick off (involving people with lots of experience of postgres) if a migration is involved. This is especially true if you are touching a large table like notifications. 
 
 ## What makes a good postgres migration
 
