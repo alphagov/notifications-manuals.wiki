@@ -22,6 +22,7 @@ In general it is database operations that take locks. In modern times these tend
 
 One example of a migration that caused problems was [this one](https://github.com/alphagov/notifications-api/pull/4536/changes) that deleted two columns off the notifications database as well as deleting tables. 
 
+Another was [adding a constraint](https://github.com/alphagov/notifications-api/pull/4051/changes#diff-e72d1fb8a8744736ae7ca1f906663245581d1d70e0174d6e82ab58b27623f55eR18) to the notifications table without a [not valid option](https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-ADD-TABLE-CONSTRAINT) which caused a long table scan. 
 
 It is hard to specify what makes migration dangerous, performance on staging might not be enough. It is advisable to have a broad kick off (involving people with lots of experience of postgres) if a migration is involved. This is especially true if you are touching a large table like notifications. 
 
