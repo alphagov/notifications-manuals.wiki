@@ -6,9 +6,31 @@ The links are indicative they will get out of date, but seemed worth doing.
 
 The following is a list of public facing code bases with headers in each.
 
-### Headers used by all flask apps
+### Headers potentially used by all flask apps via[werkzeug](https://github.com/search?q=repo%3Apallets%2Fwerkzeug+headers.get%28&type=code)
 
 * accept-encoding
+* Expect
+* content-type
+* Content-Length
+* host 
+* transfer-encoding
+* pragma
+* Accept
+* Accept-charset
+* Accept-language
+* Cache-control
+* If-Match
+* If-None-Match
+* If-modified-since
+* If-unmodified-since
+* If-range
+* range
+* user-agent
+* Authorization
+* etag
+* location
+* last-modified
+
 
 ### notifications-utils 
 
