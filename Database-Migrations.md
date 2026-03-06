@@ -18,6 +18,8 @@ In general it is database operations that take locks. In modern times these tend
 
 One example of a migration that caused problems was [this one](https://github.com/alphagov/notifications-api/pull/4536/changes) that deleted two columns off the notifications database as well as deleting tables. 
 
+It is hard to specify what makes migration dangerous, performance on staging might not be enough. It is advisable to have a broad kick (involving people with lots of experience of postgres) if a migration is involved. This is especially true if you are touching a large table like notifications. 
+
 ## What makes a good postgres migration
 
 Doing operations by hand against production when doing things that are risky. For example [this migration](https://github.com/alphagov/notifications-api/blob/25223567b0a142a3f234ec4d8dbebcbb13c22ff6/migrations/versions/0320_optimise_notifications.py#L3) was not run against prod as the creation of the indexes could not be done inside the transaction in a [concurrent fashion](https://www.postgresql.org/docs/current/sql-createindex.html#SQL-CREATEINDEX-CONCURRENTLY) so needed to be done in another way. This is more important against tables with large number of rows.
