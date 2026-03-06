@@ -306,3 +306,6 @@ After checking we're still getting **app** logs through to Logit, delete the old
 
 <img width="450" alt="Screenshot 2026-03-02 at 11 52 39" src="https://github.com/user-attachments/assets/bd421dd4-6c5c-469e-9c44-0bae743abdf5" />
 
+## AWS Access Key to allow Logit to fetch Cloudfront logs from our S3 buckets
+
+`terraform state rm 'module.logit_user_cloudfront.aws_iam_access_key.iam_user_key["logit_cloudfront_<env-name>"]'`
