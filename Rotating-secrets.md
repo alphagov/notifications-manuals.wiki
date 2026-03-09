@@ -308,6 +308,8 @@ After checking we're still getting **app** logs through to Logit, delete the old
 
 ## AWS Access Key to allow Logit to fetch Cloudfront logs from our S3 buckets
 
+In theory this should be zero-downtime, but in practise switching the keys in logit doesn't always go smoothly. However, there shouldn't be any danger of permanent log loss even in the worst case scenario.
+
 For an environment, somehow assume a working terraform shell (my favourite way is to `fly hijack` the `deploy-infra-terraform` task and manually initialise the shell by copy-pasting the first few commands of the task up to the `terraform init`). Then detach the currently provisioned access key from the terraform state using:
 
 `terraform state rm 'module.logit_user_cloudfront.aws_iam_access_key.iam_user_key["logit_cloudfront_<env-name>"]'`
