@@ -320,7 +320,7 @@ After this, re-run the `deploy` concourse job, during which terraform will provi
 
 <img width="450" alt="Screenshot 2026-03-06 at 17 19 42" src="https://github.com/user-attachments/assets/e7199f39-3745-4fac-84a5-4966fbf177fd" />
 
-Once you're confident the stack is still receiving Cloudfront logs and can see the new access key being used in the AWS IAM console, delete the old access key manually.
+Once you're confident the stack is still receiving Cloudfront logs, can see the new access key being used in the AWS IAM console and the old access key not being used for some time (check this - do not take it for granted because sometimes logit needs to have its stack restarted or other manual intervention), delete the old access key manually.
 
 <img width="450" alt="Screenshot 2026-03-09 at 14 08 15" src="https://github.com/user-attachments/assets/dea9922d-8946-47d9-b550-6dc049267f06" />
 
