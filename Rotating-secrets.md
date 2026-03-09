@@ -318,4 +318,4 @@ After this, re-run the `deploy` concourse job, during which terraform will provi
 
 <img width="450" alt="Screenshot 2026-03-06 at 17 19 42" src="https://github.com/user-attachments/assets/e7199f39-3745-4fac-84a5-4966fbf177fd" />
 
-
+Once you're confident the stack is still receiving Cloudfront logs and can see the new access key being used in the AWS console, delete the old access key manually.
