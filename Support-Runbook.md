@@ -119,6 +119,7 @@ Based on [decisions made in a team discussion](https://docs.google.com/document/
 ## Rerun a task in production
 ```bash
 gds aws notify-preview-admin -- ecs-exec.sh
+source /opt/venv/bin/activate
 flask shell
 ```
 ```python
@@ -230,6 +231,7 @@ To send the letters:
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
+source /opt/venv/bin/activate
 flask shell
 ```
 ```python
@@ -442,6 +444,7 @@ We don't offer a direct connection to Redis at the moment. Instead you need to S
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
+source /opt/venv/bin/activate
 flask shell
 ```
 You can then use any redis-cli commands listed in this link https://redis-py.readthedocs.io/en/latest/commands.html. For example:
@@ -630,27 +633,31 @@ WHERE bst_date >= '<some date>';
 
 ## Product group metrics
 
-Product group will ask for usage and availability metrics on a monthly basis.  We need to provide:
+Product group will ask for usage, performance and availability metrics on a monthly basis (5 sets of data).  We need to provide:
 
-#### Total number of notifications sent in a month
+#### 1. Total number of notifications sent in a month
 
 Change the dates in the following query for the month being requested and query using the read-replica. 
 
 ```sql
-
-select sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31';
+SELECT 
+sum(notification_count) 
+FROM ft_notification_status 
+WHERE bst_date >= '2025-12-01' and bst_date <= '2025-12-31';
 ```
 
-#### Total number of notifications sent in a month broken down by notification type
+#### 2. Total number of notifications sent in a month broken down by notification type
 
 Change the dates in the following query for the month being requested and query using the read-replica.  
 
 ```sql
-
-select notification_type, sum(notification_count) from ft_notification_status where bst_date >= '2025-12-01' and bst_date <= '2025-12-31' group by notification_type;
+SELECT notification_type, sum(notification_count) 
+FROM ft_notification_status 
+WHERE bst_date >= '2025-12-01' and bst_date <= '2025-12-31' 
+GROUP BY notification_type;
 ```
 
-#### Pingdom availability
+#### 3. Pingdom availability
 
 Login to [pingdom](https://www.pingdom.com) using the credentials in the credentials store:
 
@@ -664,9 +671,13 @@ Click `uptime` to open the uptime page.  From the filters at the top of the page
 * Notify API
 * Notify: Admin check
 
-#### API requests processed successfully
+#### 4. API requests processed successfully
 
 Follow the instructions in the [Platform Availability](#platform-availability) section of this guide to query athena for successful HTTP requests to the Notify API.
+
+#### 5. Processing performance
+
+Follow the instructions in the [Processing Performance](#processing-performance) section of this guide to query the ft_processing_time table  to check the percentage of messages sent within 10 seconds.
 
 ## DWP Monthly Reports
 
