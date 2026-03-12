@@ -1,6 +1,7 @@
 This page will mention considerations for when Concourse is upgraded. In most cases you can ignore the content here as Concourse updates - even major ones - don't *tend* to be breaking. 
 This page assumes you are familiar with `notifications-concourse`, `notifications-concourse-deployment`. 
 
+[Previous upgrade ticket](https://trello.com/c/Mw0w4qVo/1473-upgrade-concourse-to-8) contains more details if required.
 
 
 ## General consideration
