@@ -70,7 +70,7 @@ This process is [not guaranteed](https://concourse-ci.org/docs/install/upgrading
 1. Post in  [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that you are upgrading Concourse. People should not merge anything until this is complete and Concourse jobs may fail while the downgrade is happening. People must not `trigger a new build` in the `main` team's `deploy` pipeline, `update` job. You must pause this job.
 2. Set the new version [here](https://github.com/alphagov/notifications-concourse/blob/main/pipelines/concourse-deployer.yml#L89) and merge it in. 
 3. Unpause the `deploy` pipeline's `update` job. Then manually trigger the `main` Concourse team (pipeline) and you should see the new Concourse version be deployed as part of the `deploy / concourse-release` job.
-4. Once completed update in [#govuk-notify-tech ](https://gds.slack.com/archives/C03S5QFTWSD) that people can merge and normal pipeline functionality has resumed.
+4. Once completed update in [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) that people can merge and normal pipeline functionality has resumed.
 
 
 
