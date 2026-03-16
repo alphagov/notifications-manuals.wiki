@@ -16,6 +16,10 @@ We haven't yet rolled back a migration and don't have the machinery to do this i
 
 This is a based on what we have experienced on notify. It is not a exhaustive guide but will hopefully give people a start on to think about migrations. If you think your migration might be problematic, this document is not a substitute to reading postgres migration documentation and consulting others about it.
 
+## General Considerations
+
+When there is migration consider that the old code will be interacting with the new migration for a time period before the workers are the rolled. So it needs to be backwards compatible. After merging PR into master keep an eye on the pipelines.
+
 ## What makes a bad migrations
 
 In general it is database operations that take locks. In modern times these tend to be operations that delete columns (it used to be the case that adding columns with default data took exclusive locks too). Making the migration as small as possible reduces the risks.
