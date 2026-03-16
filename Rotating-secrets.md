@@ -36,6 +36,44 @@ For our applications to talk to the template preview they must use one of the AP
 5. Remove the old secret from `credentials/<env>/ssm/template_preview_internal_secrets`
 6. Deploy template preview to preview and then run functional tests for the admin app and api to check they can still talk to template preview. If so, you can then continue to deploy template preview to production
 
+## Rotating API Key for sending app logs to Logit
+
+This is achievable without downtime.
+
+From the Logit stack's settings, go to the "Endpoints" page and hit "Add API Key" under "HTTPS API endpoint details":
+
+<img width="450" alt="Screenshot 2026-02-20 at 12 46 50" src="https://github.com/user-attachments/assets/32b0d2e5-21e1-446c-a0f5-8f5a16d3845a" />
+
+Open a PR to notifications-credentials, updating `credentials/<environment-name>/logit/api_key` with the new api key for each affected environment (some Logit stacks have several environments sending logs to them) and get it merged.
+
+Run `scripts/upload-credentials/upload-credentials.sh` (from the `notifications-aws` repo) against the affected environments (remember, these credentials are uploaded to the environment's aws account, not the notify-deploy account).
+
+(Re-)run the `deploy` job of that environment's pipeline - the secret is read from the parameter store by terraform when it runs and provided to the lambda as a standard environment variable (no, this is not ideal).
+
+After checking we're still getting **app** logs through to Logit, delete the old API key from the Logit control panel:
+
+<img width="450" alt="Screenshot 2026-02-20 at 12 45 18" src="https://github.com/user-attachments/assets/fa6e3663-f24c-4007-8c53-94947c930a5d" />
+
+<img width="450" alt="Screenshot 2026-03-02 at 11 52 39" src="https://github.com/user-attachments/assets/bd421dd4-6c5c-469e-9c44-0bae743abdf5" />
+
+## AWS Access Key to allow Logit to fetch Cloudfront logs from our S3 buckets
+
+In theory this should be zero-downtime, but in practise switching the keys in logit doesn't always go smoothly. However, there shouldn't be any danger of permanent log loss even in the worst case scenario.
+
+For an environment, somehow assume a working terraform shell (my favourite way is to `fly hijack` the `deploy-infra-terraform` task and manually initialise the shell by copy-pasting the first few commands of the task up to the `terraform init`). Then detach the currently provisioned access key from the terraform state using:
+
+`terraform state rm 'module.logit_user_cloudfront.aws_iam_access_key.iam_user_key["logit_cloudfront_<env-name>"]'`
+
+After this, re-run the `deploy` concourse job, during which terraform will provision a new access key to replace the detached one. The new key's credentials will be stored in the parameter store variables `/notify/<env-name>/apps/logit/generated/logit_cloudfront_<env-name>/access_key` and `/notify/<env-name>/apps/logit/generated/logit_cloudfront_<env-name>/access_key`. Set these values as the "Access Key ID" and "Secret Access Key" for all the S3 buckets configured as inputs for the environment's stack.
+
+<img width="450" alt="Screenshot 2026-03-06 at 17 16 18" src="https://github.com/user-attachments/assets/8d3a6b13-8861-48e9-bc03-f4e19a41ebe7" />
+
+<img width="450" alt="Screenshot 2026-03-06 at 17 19 42" src="https://github.com/user-attachments/assets/e7199f39-3745-4fac-84a5-4966fbf177fd" />
+
+Once you're confident the stack is still receiving Cloudfront logs, can see the new access key being used in the AWS IAM console and the old access key not being used for some time (check this - do not take it for granted because sometimes logit needs to have its stack restarted or other manual intervention before it will successfully and exclusively be using the new key), delete the old access key manually.
+
+<img width="450" alt="Screenshot 2026-03-09 at 14 08 15" src="https://github.com/user-attachments/assets/dea9922d-8946-47d9-b550-6dc049267f06" />
+
 
 # WIP
 ## Rotating MFA codes for SMS providers
@@ -286,41 +324,4 @@ Once you are happy your new API key is being used successfully, you should initi
 After a period of at least a month of using your new API key with the old one disabled you can safely revoke the old key. 
 Go to `Service` > `Modify` on the key you want to disable > click `Revoke API`.
 
-## Rotating API Key for sending app logs to Logit
-
-This is achievable without downtime.
-
-From the Logit stack's settings, go to the "Endpoints" page and hit "Add API Key" under "HTTPS API endpoint details":
-
-<img width="450" alt="Screenshot 2026-02-20 at 12 46 50" src="https://github.com/user-attachments/assets/32b0d2e5-21e1-446c-a0f5-8f5a16d3845a" />
-
-Open a PR to notifications-credentials, updating `credentials/<environment-name>/logit/api_key` with the new api key for each affected environment (some Logit stacks have several environments sending logs to them) and get it merged.
-
-Run `scripts/upload-credentials/upload-credentials.sh` (from the `notifications-aws` repo) against the affected environments (remember, these credentials are uploaded to the environment's aws account, not the notify-deploy account).
-
-(Re-)run the `deploy` job of that environment's pipeline - the secret is read from the parameter store by terraform when it runs and provided to the lambda as a standard environment variable (no, this is not ideal).
-
-After checking we're still getting **app** logs through to Logit, delete the old API key from the Logit control panel:
-
-<img width="450" alt="Screenshot 2026-02-20 at 12 45 18" src="https://github.com/user-attachments/assets/fa6e3663-f24c-4007-8c53-94947c930a5d" />
-
-<img width="450" alt="Screenshot 2026-03-02 at 11 52 39" src="https://github.com/user-attachments/assets/bd421dd4-6c5c-469e-9c44-0bae743abdf5" />
-
-## AWS Access Key to allow Logit to fetch Cloudfront logs from our S3 buckets
-
-In theory this should be zero-downtime, but in practise switching the keys in logit doesn't always go smoothly. However, there shouldn't be any danger of permanent log loss even in the worst case scenario.
-
-For an environment, somehow assume a working terraform shell (my favourite way is to `fly hijack` the `deploy-infra-terraform` task and manually initialise the shell by copy-pasting the first few commands of the task up to the `terraform init`). Then detach the currently provisioned access key from the terraform state using:
-
-`terraform state rm 'module.logit_user_cloudfront.aws_iam_access_key.iam_user_key["logit_cloudfront_<env-name>"]'`
-
-After this, re-run the `deploy` concourse job, during which terraform will provision a new access key to replace the detached one. The new key's credentials will be stored in the parameter store variables `/notify/<env-name>/apps/logit/generated/logit_cloudfront_<env-name>/access_key` and `/notify/<env-name>/apps/logit/generated/logit_cloudfront_<env-name>/access_key`. Set these values as the "Access Key ID" and "Secret Access Key" for all the S3 buckets configured as inputs for the environment's stack.
-
-<img width="450" alt="Screenshot 2026-03-06 at 17 16 18" src="https://github.com/user-attachments/assets/8d3a6b13-8861-48e9-bc03-f4e19a41ebe7" />
-
-<img width="450" alt="Screenshot 2026-03-06 at 17 19 42" src="https://github.com/user-attachments/assets/e7199f39-3745-4fac-84a5-4966fbf177fd" />
-
-Once you're confident the stack is still receiving Cloudfront logs, can see the new access key being used in the AWS IAM console and the old access key not being used for some time (check this - do not take it for granted because sometimes logit needs to have its stack restarted or other manual intervention before it will successfully and exclusively be using the new key), delete the old access key manually.
-
-<img width="450" alt="Screenshot 2026-03-09 at 14 08 15" src="https://github.com/user-attachments/assets/dea9922d-8946-47d9-b550-6dc049267f06" />
 
