@@ -208,6 +208,44 @@ For all  images which match the `_tag_regex`, the latest version is used.
 
 You can confirm your new image will be deployed by seeing an update to the `task_definition` in the `deploy` job, `deploy-infra-terraform` task.
 
+#### Optional: update parameter store using the CLI instead of the AWS console
+
+You can also view and update these parameters using the AWS CLI.
+
+To view the current value:
+
+```bash
+gds aws notify-deploy-devsecrets -- \
+  aws ssm get-parameter \
+  --name "/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_tag_regex"
+```
+
+To update the tag regex:
+
+```bash
+gds aws notify-deploy-devsecrets -- \
+  aws ssm put-parameter \
+  --name "/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_tag_regex" \
+  --type "String" \
+  --value "^pr-5518-.*" \
+  --overwrite
+```
+
+To update the repo name:
+```bash
+gds aws notify-deploy-devsecrets -- \
+  aws ssm put-parameter \
+  --name "/concourse/concourse/pipelines/dev-d/deploy-notify/notifications_api_repo_name" \
+  --type "String" \
+  --value "notifications-api-demo" \
+  --overwrite
+```
+
+Replace:
+- `dev-d` with your target environment  
+- `notifications_api` with your docker resource name  
+- `^pr-5518-.*` with the regex for your PR  
+- `notifications-api-demo` with the correct ECR repo name for your demo image  
 
 
   
