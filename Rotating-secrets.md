@@ -82,7 +82,7 @@ Time-based one time passcodes (TOPTs) are generated using a seed key stored in t
 This section is written as if MFA does not exist on the account you're trying to log into. If it does then go to the Logging into the UI **link here** section for instructions on how to do this.
 
 ### Firetext
-[Log into Firetext](https://app.firetext.co.uk/), then click on the cog, then `2FA` under `My Settings`.
+Log into Firetext, as per [linked instructions](https://github.com/alphagov/notifications-manuals/wiki/Rotating-secrets#firetext-1), then click on the cog, then `2FA` under `My Settings`.
 
 The next steps vary depending on whether MFA already exists:
 
