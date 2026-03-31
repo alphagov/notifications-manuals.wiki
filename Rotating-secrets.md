@@ -143,7 +143,7 @@ Then generate a 6 digit OTP from the seed secret listed above as OTP
 
 ```bash
 pip install pyotp
-python -c 'import pyotp; print(pyotp.TOTP("<yourOTPkey here>").now())' | pbcopy
+echo "<your OTP key here>" | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy
 ```
 
 e.g.
