@@ -52,7 +52,7 @@ You should be asked for your password, and for each successfully uploaded creden
 > Putting to /notify/dev-a/terraform/provided/logit_api_key
 ```
 
-The script should take about 30 seconds to run.
+The script takes a while to run.
 
 After you run the script, to be sure, you can login to AWS and check the credential is in Parameter Store.
 
