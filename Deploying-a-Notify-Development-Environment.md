@@ -49,7 +49,7 @@ AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>
 
 You should be asked for your password, and for each successfully uploaded credential you should see a confirmation in the terminal, for example:
 ```
-Putting to /notify/dev-a/terraform/provided/logit_api_key
+> Putting to /notify/dev-a/terraform/provided/logit_api_key
 ```
 
 The script should take about 30 seconds to run.
