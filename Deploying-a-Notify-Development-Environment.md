@@ -17,7 +17,8 @@ An understand of AWS' Parameter Store and how to log into AWS via the GDS CLI.
 * Update the **#govuk-notify-infrastructure-team** Slack channel topic to claim the development environment you are going to use. 
 * Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
 
-* Check you have the `$PASSWORD_STORE_DIR` environment variable set by running `echo $PASSWORD_STORE_DIR`, pointing to the local directory containing notifications-credentials. If you do not have this set, add this line to your `~/.zshrc` file and load a new terminal window:
+* Check you have the `$PASSWORD_STORE_DIR` environment variable set by running `echo $PASSWORD_STORE_DIR`, pointing to the local directory containing notifications-credentials. If you do not have this set, add this line to your `~/.zshrc` file. It needs to be a full path to your credentials repo, it can't start with tilda. Then load a new terminal window.
+
 * All actions on this page are run against the `notify-deploy` AWS account.
 
 ```
@@ -46,7 +47,14 @@ From your terminal navigate to your `notifications-aws/scripts/upload-credential
 AWS_PAGER="" gds aws notify-<env>-admin -- ./upload-credentials.sh <env>
 ```
 
-In most cases, there is no output if successful and will upload dev environment-specific credentials needed for the deployment.  These update the parameter store of `eu-west-1` in the specified account.
+You should be asked for your password, and for each successfully uploaded credential you should see a confirmation in the terminal, for example:
+```
+Putting to /notify/dev-a/terraform/provided/logit_api_key
+```
+
+The script should take about 30 seconds to run.
+
+After you run the script, to be sure, you can login to AWS and check the credential is in Parameter Store.
 
 An exception to this rule is that you may see some errors relating to missing items in the password store. This is normal, as these are creds used by staging and production.
 
