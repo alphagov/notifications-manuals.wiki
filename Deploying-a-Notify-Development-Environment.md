@@ -297,7 +297,7 @@ If a job fails for transient reasons you can rerun it by clicking into the job a
 
 Resources should be unpinned in your env when you have finished. 
 
-To quickly pin all resources in an environment:
+To quickly unpin all resources in an environment:
 ```bash
 fly --target notify-dev-<env> login --team-name dev-<env> --concourse-url https://concourse.notify.tools/ -b
 ```
