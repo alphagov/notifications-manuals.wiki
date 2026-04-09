@@ -360,3 +360,83 @@ There are around 20 PD credential entries in `notifications-credentials`, howeve
 | h             	| credentials/production/logit/elastalert/pagerduty-critical-key.gpg      	| <br>Logit prod > Settings > Alerting > 5xxs_production_critical.yaml<br>Logit prod > Settings > Alerting > 5XX-critical-production-resolve.yaml<br>Logit prod > Settings > Alerting > celery_failures_production_critical.yaml                                                                                                                                                                                                                                                                                                                                                                                                      	|
 | i             	| credentials/production/logit/elastalert/pagerduty-warning-key.gpg       	| I can't see this in Logit alerting (where youd expect as its same format as above), not used anymore?<br><br>None of the staging alerts have any creds that would allow them to send PD alerts.                                                                                                                                                                                                                                                                                                                                                                                                                                     	|
 | j             	| credentials/sentry.gpg                                                  	| This is integrated with PD, but only owner / admin / manager can see this.<br><br>https://govuk-notify-gds.sentry.io/settings/integrations/pagerduty/                                                                                                                                                                                                                                                                                                                                                                                                                                                                               	|
+
+
+## API Keys used in publishing the API Clients
+
+### Java Client
+
+We publish the [Java client](https://github.com/alphagov/notifications-java-client/) to [Maven Central](https://central.sonatype.com/) (AKA sonatype) using a long lived API token-username and token-password combination. To rotate the token:
+
+Log into [the portal](https://central.sonatype.com/) using the username and password found under:
+
+```
+notify-pass credentials/maven-central/username
+notify-pass credentials/maven-central/password
+```
+
+Navigate to Team > View User Tokens
+
+You will see the token for concourse. To rotate this create a new token. Take note of the token username and token secret and update notifications-credentials here:
+
+```
+notify-pass credentials/maven-central/token-username
+notify-pass edit credentials/maven-central/token-password
+```
+
+Once the new token has merged into notifications-credentials you must revoke the old token in the Maven Central portal.
+
+### Node Client
+
+A [separate wiki page has been written showing how to rotate the NPM client credentials](https://github.com/alphagov/notifications-manuals/wiki/NPM-token-rotation-for-node-API-client). In this case the API key only has an expiry of 90 days. There is not currently a way to automate rotation of the API key, so we have chosen to do Just In Time rotation, as we only publish the client periodically.
+
+### PHP Client
+
+The PHP client is not published to a remote repository for consumption. Instead users are directed to use a PHP dependency manager which targets our github repository. As such we do not have any API keys that need rotating for this client.
+
+### .NET Client
+
+To publish the [.NET client](https://github.com/alphagov/notifications-net-client) we use a tool called [Appveyor](https://ci.appveyor.com/login), which handles CI and pushes to the [Nuget](https://www.nuget.org/users/account/LogOn) package repository on our behalf.
+
+In concourse we use an Appveyor API key held at:
+
+```
+notify-pass credentials/appveyor/api_key
+```
+
+To rotate the API key log into the [Appveyor](https://ci.appveyor.com/login) portal.
+
+Click on GOV.UK Notify in the top right hand corner > My profile.
+
+Then navigate to API Keys in the left hand menu. 
+
+Select GOVUKNotify in the drop down list of accounts to apply to.
+
+The current API key will display.
+
+Click "generate new API token".
+
+Update this in notifications-credentials:
+
+```
+notify-pass credentials/appveyor/api_key
+```
+
+The API key that Appveyor uses to publish to Nuget may also be found in the portal.
+
+
+### Ruby Client
+
+To publish the [Ruby Client](https://github.com/alphagov/notifications-ruby-client) we upload a ruby gem package to [rubygems](https://rubygems.org/sign_in) using the API key at:
+
+```
+notify-pass credentials/rubygems/api_key
+```
+
+Under "My Gems" you will see the notifications-ruby-client.
+
+Navigate to the profile icon drop down menu in top right and select "Settings".
+
+Scroll down and select "API keys" to show the existing API key. You can create a new API key here.
+
+Update notificiations-credentials.
