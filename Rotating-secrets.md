@@ -440,3 +440,26 @@ Navigate to the profile icon drop down menu in top right and select "Settings".
 Scroll down and select "API keys" to show the existing API key. You can create a new API key here.
 
 Update notificiations-credentials.
+
+
+### Python Client
+
+Log into the [PyPi portal](https://pypi.org/account/login/) using the username, password and 2FA code found in notifications-credentials under:
+
+```
+notify-pass credentials/pypi/
+```
+
+NB. email address is not accepted in the username field.
+
+Generate a 2FA code using the python pyotp library like this:
+
+```
+notify-pass credentials/pypi/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy
+```
+
+Once logged in navigate to top right corner "govuknotify" drop down list and select "Account Settings".
+
+Scroll down to the "API tokens" section. Generate a new API token using the Add API token button.
+
+Add the new token to notifications-credentials. Once it has been committed you must revoke the old token in the PyPI portal.
