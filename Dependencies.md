@@ -2,19 +2,17 @@
 
 # Python packages
 
-Each Python app should have:
+Each Python app has:
 
 - `requirements.in` – top-level application dependencies
-- `requirements_for_test_common.in` – common dependencies for local development and running tests (automatically copied from `notifications-utils`)
 - `requirements_for_test.in` – additional dependencies for local development and running tests
+- `requirements_for_test_common.in` – common dependencies for local development and running tests (automatically copied from `notifications-utils`)
 
 These files are used to generate:
 - `requirements.txt` - pinned versions of all application dependencies (installed when building apps to run on ECS)
 - `requirements_for_test.txt` - pinned versions of all application, development and test dependencies (installed locally and on CI)
 
-If you change any of the `*.in` files, run `make freeze-requirements` to regenerate their `*.txt` counterparts.
-
-Note: for Dockerised apps, you'll need to run `./scripts/run_with_docker.sh make freeze-requirements` instead.
+If you change any of the `*.in` files, run `make freeze-requirements` to regenerate their `*.txt` counterparts. For Dockerised apps, you'll need to run `./scripts/run_with_docker.sh make freeze-requirements` instead.
 
 ## General updates
 
