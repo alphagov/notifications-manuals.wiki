@@ -12,9 +12,69 @@ These files are used to generate:
 
 If you change any of the `*.in` files, run `make freeze-requirements` to regenerate their `*.txt` counterparts. For Dockerised apps, you'll need to run `./scripts/run_with_docker.sh make freeze-requirements` instead.
 
-## General updates
+## Specifying dependencies 
 
-Currently we do this as-and-when. We should prioritise dependencies with security vulnerabilities.
+[Semantic version](https://semver.org) numbers look like 1.2.3
+1. Is the major version
+2. Is the minor version
+3. Is the patch version
+
+### In `requirements.in`
+
+Use the [compatible release operator](https://packaging.python.org/en/latest/specifications/version-specifiers/#compatible-release) with a major and minor version:
+```
+example~=1.2
+```
+This means greater than 1.2, but less than the next major version (2.0.0)
+
+### In `requirements_for_test.in`
+
+Do not specify a version:
+```
+example
+```
+
+### If you need a more exact version
+
+For the latest patch version, use
+```
+example~=1.2.3  # A comment explaining why this is necessary 
+```
+
+For an exact version, use
+```
+example==1.2.3  # A comment explaining why this is necessary 
+```
+
+## How to upgrade dependencies
+
+### To upgrade all dependencies to the latest constrained version
+
+1. Run `make refreeze-requirements`
+2. Raise a pull request
+
+By default `make refreeze-requirements` will not fetch dependencies less than 7 days old. If it’s downgraded any existing dependencies you should manually revert those lines.
+
+### Upgrading a dependency’s constraints
+
+1. Run `make show-outdated-dependencies`
+2. If a dependency is flagged with ‘upgrade needed’ then edit `requirements.in` 
+3. Run `make refreeze-requirements`
+4. Raise a pull request
+
+If updating a major version causes the tests to fail then reading the dependency’s changelog can help understand why.
+
+Consider consolidating upgrades into a single pull requests if they don’t require code changes.
+
+Consider if there are any dependencies whose constraints can be loosened (for example from `~=1.2.3` to `~=1.2`)
+
+## If updating a dependency breaks something
+
+Have a strong bias towards fixing the broken thing, rather than constraining the dependency.
+
+If you need to constrain a dependency to anything other than the latest major version, you must:
+- add a comment explaining what is blocking it from being updated
+- put the work to fix it into a backlog
 
 # NPM packages
 
