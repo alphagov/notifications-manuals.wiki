@@ -1,8 +1,10 @@
 # Python packages
 
-Each Python app has:
+## Where dependencies are specified
 
-- `requirements.in` – top-level application dependencies
+Each app has:
+
+- `requirements.in` – application dependencies
 - `requirements_for_test.in` – additional dependencies for local development and running tests
 - `requirements_for_test_common.in` – common dependencies for local development and running tests (automatically copied from `notifications-utils`)
 
@@ -10,14 +12,14 @@ These files are used to generate:
 - `requirements.txt` - pinned versions of all application dependencies (installed when building apps to run on ECS)
 - `requirements_for_test.txt` - pinned versions of all application, development and test dependencies (installed locally and on CI)
 
-If you change any of the `*.in` files, run `make freeze-requirements` to regenerate their `*.txt` counterparts. For Dockerised apps, you'll need to run `./scripts/run_with_docker.sh make freeze-requirements` instead.
+## How to add a new dependency
 
-## Specifying dependencies 
+1. Add the dependency to the appropriate `*.in` file
+2. Run `make freeze-requirements` to regenerate the `*.txt` files
 
-[Semantic version](https://semver.org) numbers look like 1.2.3
-1. Is the major version
-2. Is the minor version
-3. Is the patch version
+For Dockerised apps, you’ll need to run `./scripts/run_with_docker.sh make freeze-requirements`.
+
+## How to specify dependencies 
 
 ### In `requirements.in`
 
@@ -68,7 +70,7 @@ Consider consolidating upgrades into a single pull requests if they don’t requ
 
 Consider if there are any dependencies whose constraints can be loosened (for example from `~=1.2.3` to `~=1.2`)
 
-## If updating a dependency breaks something
+### If updating a dependency breaks something
 
 Have a strong bias towards fixing the broken thing, rather than constraining the dependency.
 
