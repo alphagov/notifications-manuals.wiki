@@ -1,5 +1,3 @@
-👉 [Decision document about how we manage dependencies](https://docs.google.com/document/d/1DO6nFV9E7Qr94_NnUfYsMKFrKTvcjn0ESjjDHodfQUk/edit#heading=h.ywl49jdyadbq)
-
 # Python packages
 
 Each Python app has:
