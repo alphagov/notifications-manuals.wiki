@@ -66,9 +66,9 @@ By default `make refreeze-requirements` will not fetch dependencies less than 7 
 
 If updating a major version causes the tests to fail then reading the dependency’s changelog can help understand why.
 
-Consider consolidating upgrades into a single pull requests if they don’t require code changes.
+Consider consolidating multiple upgrades into a single pull request if they don’t require code changes.
 
-Consider if there are any dependencies whose constraints can be loosened (for example from `~=1.2.3` to `~=1.2`)
+Consider if there are any dependencies whose constraints can be loosened (for example from `~=1.2.3` to `~=1.2`).
 
 ### If updating a dependency breaks something
 
