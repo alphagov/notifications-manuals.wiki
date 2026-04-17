@@ -1,3 +1,7 @@
+# Python versions
+
+We upgrade to [the latest `bugfix` version](https://devguide.python.org/versions/) once a year.
+
 # Python packages
 
 ## Where dependencies are specified
