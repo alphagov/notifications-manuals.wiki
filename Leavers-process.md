@@ -32,8 +32,6 @@ From a security perspective, this prevents verification of any future commits si
 ### Remove user from: notifications-aws repo
 
 * `terraform/modules/local-development/variables.tf`
-* `terraform/notify-monitoring/users.tf`
-* `terraform/notify-tools/users.tf`
 
 Changes in this repo should automatically be applied by Concourse.
 
