@@ -49,8 +49,8 @@ You will need to trigger the [deploy pipeline](https://concourse.notify.tools/te
 * `terraform/deployments/notify-deploy-env/tfvars/notify-deploy-staging.tfvars`
 * `terraform/deployments/notify-deploy-env/tfvars/notify-deploy.tfvars`
 * `terraform/deployments/notify-env/tfvars/dev-*.tfvars`
-* `terraform/deployments/notify-env/tfvars/preview.tfvars`
 * `terraform/deployments/notify-env/tfvars/production.tfvars`
 * `terraform/deployments/notify-env/tfvars/staging.tfvars`
+* `terraform/deployments/notify-env/tfvars/tools.tfvars`
 
 Changes in this repo will need to be manually applied as described in [applying-changes](https://github.com/alphagov/notifications-aws-account-wide-terraform?tab=readme-ov-file#applying-changes)
