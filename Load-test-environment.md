@@ -1,4 +1,5 @@
 # Load Test Environment
+All work related to the load test env was conducted by Ben Corlett, who is no longer here, so we can't gain any articulation into the 'whys' of design decisions. No ADRs exist. 
 
 This page describes the load testing process we are moving to, based on:
 
@@ -7,6 +8,8 @@ This page describes the load testing process we are moving to, based on:
 - a dedicated `dev-loadtest` environment configured for load testing
 
 As of today parts are complete, and parts are still being wired to final state.
+
+This page does not explain how Gatling works and assumes you understand how to deploy a dev env.
 
 ## Current State vs Target State
 
@@ -41,10 +44,12 @@ This being said, here are some examples where you might find the load testing us
 
 ## High-Level Operator Flow
 
-1. Bring up `dev-loadtest` like any other dev environment. Manually kick off [the deployment bag for the environment](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/pack-bag). Wait for completion.
-2. Run desired load test from desired group of tests. See [this example group](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify?group=performance-testing-send-sms-and-email)
-3. Download Gatling performance report zip from the Concourse job.
-4. Destroy the environment by running [the start destroy job](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/start-destroy)
+1. Bring up `dev-loadtest` like [any other dev environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment), except you must set the `snapshot_identifier` to the arn of the sanitised DB snapshot, here.
+# link needed
+2. Manually kick off [the deployment bag for the environment](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/pack-bag). Wait for completion, this will take over an hour.
+3. Run desired load test from desired group of tests. See [this example group](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify?group=performance-testing-send-sms-and-email)
+4. Download Gatling performance report zip from the Concourse job.
+5. Destroy the environment by running [the start destroy job](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/start-destroy)
 
 See [Deploying a Notify Development Environment](Deploying-a-Notify-Development-Environment) for more information on how to manage development environments.
 
@@ -194,4 +199,8 @@ The EC2-based manual Gatling process is deprecated.
 - `notifydb-sanitise`: runs the sanitised snapshot workflow
 - `cleanup-notifydb-sanitise`: stops active sanitise task and cleans transient resources
 - `performance-tests-*`: runs Gatling simulation profiles and uploads results
+
+## Gotchas
+### Functional test errors
+If you're using the `notifydb-sanitise-staging` created on April 13th 2026 then you will see functional test failures if you deploy the `dev-loadtest` env using this snapshot. This is because the personalisation used in the service called by the functional tests was not nullified, [causing errors.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/functional-tests/builds/29) This should **only** happen with this snapshot, as the [PR to fix](https://github.com/alphagov/notifications-aws/pull/2914/changes) this has been merged. 
 
