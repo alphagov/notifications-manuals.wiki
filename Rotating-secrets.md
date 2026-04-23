@@ -379,8 +379,8 @@ There are around 20 PD credential entries in `notifications-credentials`, howeve
 
 #### Rotation instructions:
 
-1. Login to Maven Central using the credentials above
-2. Navigate to Team > View User Tokens
+1. Login to Maven Central using the credentials above.
+2. Navigate to Team > View User Tokens.
 3. You will see the token for Concourse. To rotate this, create a new token. Take note of the token username and token secret and update the notify-pass credential specified above.
 4. Once the new token has merged into notifications-credentials you must revoke the old token in the Maven Central portal.
 
@@ -392,7 +392,7 @@ There are around 20 PD credential entries in `notifications-credentials`, howeve
 |---|---|
 | Client Repo  | https://github.com/alphagov/notifications-net-client/  |
 | External Portal  | [Appveyor](https://ci.appveyor.com/login) handles CI <br> [Nuget](https://www.nuget.org/users/account/LogOn) is the package repository |
-| Notify-pass login details  | <pre> notify-pass credentials/appveyor/username <br> notify-pass credentials/appveyor/password <br><br> notify-pass credentials/appveyor/2fa-key \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
+| Notify-pass login details  | <pre> notify-pass credentials/appveyor/username <br> notify-pass credentials/appveyor/password <br> notify-pass credentials/appveyor/2fa-key \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
 | Notify-pass credential to edit  | <pre> notify-pass edit credentials/appveyor/api_key  </pre>|
 |   |   |
 
@@ -408,7 +408,7 @@ There are around 20 PD credential entries in `notifications-credentials`, howeve
 
 5. Click "generate new API token".
 
-6. Update the token in notifications-credentials at the location above
+6. Update the token in notifications-credentials at the location above.
 
 7. Once committed, revoke the old API token.
 
@@ -422,13 +422,13 @@ The API key that Appveyor uses to publish to Nuget may also be found in the Appv
 |---|---|
 | Client Repo  | https://github.com/alphagov/notifications-ruby-client/  |
 | External Portal  | [rubygems](https://rubygems.org/sign_in) |
-| Notify-pass login details  | <pre> notify-pass credentials/rubygems/email <br> notify-pass credentials/rubygems/password <br><br> notify-pass credentials/rubygems/otp \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
+| Notify-pass login details  | <pre> notify-pass credentials/rubygems/email <br> notify-pass credentials/rubygems/password <br> notify-pass credentials/rubygems/otp \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
 | Notify-pass credential to edit  | <pre> notify-pass credentials/rubygems/api_key  </pre>|
 |   |   |
 
 #### Rotation instructions:
 
-1. Login to the rubygems portal
+1. Login to the rubygems portal.
 
 2. Under "My Gems" you will see the notifications-ruby-client.
 
@@ -448,7 +448,7 @@ The API key that Appveyor uses to publish to Nuget may also be found in the Appv
 |---|---|
 | Client Repo  | https://github.com/alphagov/notifications-python-client/  |
 | External Portal  | [PyPi portal](https://pypi.org/account/login/) |
-| Notify-pass login details  | <pre> notify-pass credentials/pypi/username <br> notify-pass credentials/pypi/password <br><br> notify-pass credentials/pypi/2fa-key \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
+| Notify-pass login details  | <pre> notify-pass credentials/pypi/username <br> notify-pass credentials/pypi/password <br> notify-pass credentials/pypi/2fa-key \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
 | Notify-pass credential to edit  | <pre> notify-pass credentials/pypi/python-client-api-token  </pre>|
 |   |   |
 
