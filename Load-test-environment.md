@@ -73,9 +73,8 @@ Be very careful when disabling stubs, especially after running a load test. Ther
 ## Database Sanitisation Workflow
 
 The sanitise workflow is intentionally automated as a manually triggered operator job.  This is expected to be a very long-running job because of database size. For staging this took 38 hours.
-<br>
+<br><br>
 Go to `Concourse` > `staging | production` team > `operator` tab > `notifydb-sanitise` job 
-<br>
 
 
 At a high level, the sanitise job does this:
