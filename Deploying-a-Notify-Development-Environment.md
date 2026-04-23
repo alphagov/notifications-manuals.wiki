@@ -28,6 +28,10 @@ export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials
 
 <br>
 
+### dev-loadtest
+The process for deploying the `dev-loadtest` env is almost the same as below, but a specific `snapshot_identifier` must be used. 
+For further discussion on this environment see the [Load test environment wiki page.](https://github.com/alphagov/notifications-manuals/wiki/Load-test-environment)
+
 ### Deploy the latest account-wide terraform to ensure concourse worker permissions are up-to-date
 
 From your terminal navigate to your `notifications-aws-account-wide-terraform` repo directory. Run the following command where \<env> is formatted like "dev-c":
@@ -431,3 +435,6 @@ Go into the AWS console > Cloudwatch > Logs > Logs management and then delete th
 
 ### waiting for ECS Service ... create: timeout while waiting for state to become 'tfSTABLE' (last state: 'tfPENDING', timeout: 20m0s)
 You're likely trying to deploy an invalid packbag input. Re pack the bag and try to redeploy.
+
+### fatal: reference is not a tree: 978c0e73ebfbe2f3085483ab1c0d3ef3bf5e5051
+This usually in a `deployment-bag-*` job. You likely just need to re pack the packbag.
