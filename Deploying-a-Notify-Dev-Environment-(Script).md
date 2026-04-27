@@ -47,7 +47,7 @@ This step does:
 - unpin all bag resources
 
 
-**Not dev-loadtest** as the deployment for this is not covered on this script
+**Do not run dev-loadtest** as the deployment for this is not covered on this script, the deployment for loadtest works slightly different
 
 ### 3) Wait for environment health
 In Concourse, wait for the environment to be healthy (all green) before moving on.
