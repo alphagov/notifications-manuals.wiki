@@ -32,6 +32,13 @@ Open https://concourse.notify.tools/
 `chmod +x ~/deploy-dev-env.sh`
 
 ### 2) Run prep step
+`~/deploy-dev-env.sh dev-d prep`
+
+Replace dev-d with your environment, for example:
+
+- dev-a
+- dev-livemail
+
 This step does:
 
 - terraform apply
@@ -39,13 +46,6 @@ This step does:
 - set pipeline vars
 - unpin all bag resources
 
-**Run:**
-
-`~/deploy-dev-env.sh dev-d prep`
-Replace dev-d with your environment, for example:
-
-dev-a
-dev-livemail
 
 **Not dev-loadtest** as the deployment for this is not covered on this script
 
@@ -53,13 +53,13 @@ dev-livemail
 In Concourse, wait for the environment to be healthy (all green) before moving on.
 
 ### 4) Run pin step with your repo targets
+`~/deploy-dev-env.sh dev-d pin notifications-api=5518`
+
 This step does:
 
 - pin all resources first
 - update SSM values for the repos you want to test
 - App repos (for example notifications-api)
-
-`~/deploy-dev-env.sh dev-d pin notifications-api=5518`
 
 This automatically updates:
 
@@ -74,6 +74,7 @@ This automatically updates:
 For notifications-aws, use branch name instead of PR number:
 
 `~/deploy-dev-env.sh dev-d pin notifications-aws@my-feature-branch`
+
 This updates only:
 
 notifications_aws_repo_branch to your branch name
