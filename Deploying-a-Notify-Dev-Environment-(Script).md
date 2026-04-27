@@ -1,5 +1,4 @@
-# Deploying a Notify Dev Environment (Quick Guide)
-This guide explains how to run one local script instead of doing each step manually.
+This explains how to run one local script instead of doing each step manually.
 
 ## Before you start
 Make sure these commands are available:
