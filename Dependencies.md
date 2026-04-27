@@ -31,7 +31,7 @@ Use the [compatible release operator](https://packaging.python.org/en/latest/spe
 ```
 example~=1.2
 ```
-This means greater than 1.2, but less than the next major version (2.0.0)
+This means greater than or equal to 1.2.0, but less than the next major version (2.0.0)
 
 ### In `requirements_for_test.in`
 
