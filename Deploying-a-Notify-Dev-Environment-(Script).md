@@ -71,6 +71,7 @@ This automatically updates:
 `~/deploy-dev-env.sh dev-d pin notifications-api=5518 notifications-admin=5518`
 
 **notifications-aws special case**
+
 For notifications-aws, use branch name instead of PR number:
 
 `~/deploy-dev-env.sh dev-d pin notifications-aws@my-feature-branch`
@@ -78,6 +79,8 @@ For notifications-aws, use branch name instead of PR number:
 This updates only:
 
 notifications_aws_repo_branch to your branch name
+
+After pin run, you should unpin the resources in concourse to get the changes you need into the environment before triggering the pack bag.
 
 ### 5) In Concourse after prep or pin
 - Trigger a new pack-bag build
