@@ -21,7 +21,7 @@ Open https://concourse.notify.tools/
 **You may still be asked for GPG / aws-vault password during script execution and to login into concourse via fly.**
 
 
-# 1) Save the script locally
+### 1) Save the script locally
 - Create the file: `touch ~/deploy-dev-env.sh`
 
 - Open the file: `nano ~/deploy-dev-env.sh`
@@ -29,9 +29,9 @@ Open https://concourse.notify.tools/
 - Save the script
 
 - Make it executable:
-chmod +x ~/deploy-dev-env.sh
+`chmod +x ~/deploy-dev-env.sh`
 
-# 2) Run prep step
+### 2) Run prep step
 This step does:
 
 - terraform apply
@@ -49,10 +49,10 @@ dev-livemail
 
 **Not dev-loadtest** as the deployment for this is not covered on this script
 
-# 3) Wait for environment health
+### 3) Wait for environment health
 In Concourse, wait for the environment to be healthy (all green) before moving on.
 
-# 4) Run pin step with your repo targets
+### 4) Run pin step with your repo targets
 This step does:
 
 - pin all resources first
@@ -78,7 +78,7 @@ This updates only:
 
 notifications_aws_repo_branch to your branch name
 
-# 5) In Concourse after prep or pin
+### 5) In Concourse after prep or pin
 - Trigger a new pack-bag build
 - Check deploy-notify is not stuck waiting on pipeline lock
 - If stuck, go to operator and run force-unlock-pipeline
