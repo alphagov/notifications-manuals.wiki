@@ -16,14 +16,17 @@ Open https://concourse.notify.tools/
 
 - Log in
 - `Download fly CLI` at the bottom of the page
-- Run chmod +x fly
+- Run `chmod +x fly`
 
 **You may still be asked for GPG / aws-vault password during script execution and to login into concourse via fly.**
 
 
 # 1) Save the script locally
-- Save the script as:
-~/deploy-dev-env.sh
+- Create the file: `touch ~/deploy-dev-env.sh`
+
+- Open the file: `nano ~/deploy-dev-env.sh`
+
+- Save the script
 
 - Make it executable:
 chmod +x ~/deploy-dev-env.sh
@@ -80,16 +83,6 @@ notifications_aws_repo_branch to your branch name
 - Check deploy-notify is not stuck waiting on pipeline lock
 - If stuck, go to operator and run force-unlock-pipeline
 
-
-6) Copy the script into a file
-
-- Create the file: `touch ~/deploy-dev-env.sh`
-
-- Open the file: `nano ~/deploy-dev-env.sh`
-
-- Paste the script below
-
-- At last, make it executable `chmod +x ~/deploy-dev-env.sh`
 
 ```
 #!/usr/bin/env bash
