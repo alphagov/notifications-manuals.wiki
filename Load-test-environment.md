@@ -44,11 +44,27 @@ This being said, here are some examples where you might find the load testing us
 
 ## High-Level Operator Flow
 
+> **_NOTE:_** You must only run one load test at a time. You must not run functional tests at the same time as load tests.
+
 1. Bring up `dev-loadtest` like [any other dev environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment), except you must set the `snapshot_identifier` to the arn of the sanitised DB snapshot, here.
 # link needed
-2. Manually kick off [the deployment bag for the environment](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/pack-bag). Wait for completion, this will take over an hour.
+2. Manually kick off [the deployment bag for the environment](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/pack-bag). Wait for completion.
+
+If you are deploying a staging snapshot only, this will take [~1 hour.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/38.1) If you are deploying a fresh DB and a snapshot DB this will take [~2 hours](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/42). If you are deploying a prod snapshop only this will take [~2.5 hours.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/46)
+
 3. Run desired load test from desired group of tests. See [this example group](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify?group=performance-testing-send-sms-and-email)
-4. Download Gatling performance report zip from the Concourse job.
+4. Download Gatling performance report zip. 
+
+The following jobs' report can be downloaded directly from the performance test job
+- `performance-tests-send-sms-and-email-1-rps-60s`
+- `performance-tests-send-sms-and-email-50-rps-5m-ramp-2m-2-steps`
+- `performance-tests-send-letters-sms-and-email-1-rps-60s`
+- `performance-tests-send-letters-sms-and-email-50-rps-5m-ramp-2m-2-steps`
+
+These jobs' reports should be download from the `performance-test-results` job in the `performance-testing-*` tab. All test results going into the same job, so you should match the timestamp the loadtest finished, with the timestamp on the results' filename.
+- `performance-tests-send-sms-and-email-200-rps-30m-ramp-10m-10-steps`
+- `performance-tests-send-sms-and-email-1000-rps-60m-ramp-20m-20-steps`
+
 5. Destroy the environment by running [the start destroy job](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/start-destroy)
 
 See [Deploying a Notify Development Environment](Deploying-a-Notify-Development-Environment) for more information on how to manage development environments.
@@ -72,7 +88,7 @@ Be very careful when disabling stubs, especially after running a load test. Ther
 
 ## Database Sanitisation Workflow
 
-The sanitise workflow is intentionally automated as a manually triggered operator job.  This is expected to be a very long-running job because of database size. For staging this took 38 hours.
+The sanitise workflow is intentionally automated as a manually triggered operator job.  This is expected to be a very long-running job because of database size. For `staging` this took 38 hours and 25 hours for `prod`.
 <br><br>
 Go to `Concourse` > `staging | production` team > `operator` tab > `notifydb-sanitise` job 
 
@@ -114,6 +130,8 @@ The sanitisation process should be enabled in production. In order to enable in 
 - restore from sanitised snapshot source (staging during testing, then production)
 
 If expected jobs are missing in Concourse, check the rendered deploy pipeline inputs and flags for the environment profile.
+
+By default, `dev-loadtest` has the same ECS task min/max values as all other `dev-*` envs. These values must be changed to match those in prod to run a meaningful loadtest. 
 
 
 ## Logging into dev-loadtest
@@ -207,3 +225,32 @@ The EC2-based manual Gatling process is deprecated.
 ### Functional test errors
 If you're using the `notifydb-sanitise-staging` created on April 13th 2026 then you will see functional test failures if you deploy the `dev-loadtest` env using this snapshot. This is because the personalisation used in the service called by the functional tests was not nullified, [causing errors.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/functional-tests/builds/29) This should **only** happen with this snapshot, as the [PR to fix](https://github.com/alphagov/notifications-aws/pull/2914/changes) this has been merged. 
 
+If you need to fix it, then you must connect to the DB via the `scripts/db-connect/db-connect.sh` script. Then check the `service_id` personalisation used by the FTs has no been nullified i.e.
+
+```sql
+SELECT _personalisation from notifications
+WHERE service_id='d6aa2c68-a2d9-4437-ab19-3ae8eb202553'
+LIMIT 10;
+                      _personalisation                       
+-------------------------------------------------------------
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+(10 rows)
+```
+
+And nullify this manually with
+```sql 
+update notifications set _personalisation=NULL where service_id='d6aa2c68-a2d9-4437-ab19-3ae8eb202553';
+```
+
+
+### Clicking on a performance test causes my browser to crash / system to slow up
+This is because the performance test is long-running, so produces a huge Concourse job output, causing the issue. Instead, you should download your test report from the `concourse-dev-loadtest-public-vvuvok` in the `notify-deploy` account.
