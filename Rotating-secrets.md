@@ -361,30 +361,109 @@ There are around 20 PD credential entries in `notifications-credentials`, howeve
 | i             	| credentials/production/logit/elastalert/pagerduty-warning-key.gpg       	| I can't see this in Logit alerting (where youd expect as its same format as above), not used anymore?<br><br>None of the staging alerts have any creds that would allow them to send PD alerts.                                                                                                                                                                                                                                                                                                                                                                                                                                     	|
 | j             	| credentials/sentry.gpg                                                  	| This is integrated with PD, but only owner / admin / manager can see this.<br><br>https://govuk-notify-gds.sentry.io/settings/integrations/pagerduty/                                                                                                                                                                                                                                                                                                                                                                                                                                                                               	|
 
+<br>
 
 ## API Keys used in publishing the API Clients
 
+<br>
+
 ### Java Client
 
-We publish the [Java client](https://github.com/alphagov/notifications-java-client/) to [Maven Central](https://central.sonatype.com/) (AKA sonatype) using a long lived API token-username and token-password combination. To rotate the token:
 
-Log into [the portal](https://central.sonatype.com/) using the username and password found under:
+|   |   |
+|---|---|
+| Client Repo  | https://github.com/alphagov/notifications-java-client/  |
+| External Portal  | [Maven Central](https://central.sonatype.com/)  |
+| Notify-pass login details  | <pre> notify-pass credentials/maven-central/username <br> notify-pass credentials/maven-central/password </pre>  |
+| Notify-pass credentials to edit  | <pre> notify-pass edit credentials/maven-central/token-username <br> notify-pass edit credentials/maven-central/token-password </pre>  |
+|   |   |
 
-```
-notify-pass credentials/maven-central/username
-notify-pass credentials/maven-central/password
-```
+#### Rotation instructions:
 
-Navigate to Team > View User Tokens
+1. Login to Maven Central using the credentials above.
+2. Navigate to Team > View User Tokens.
+3. You will see the token for Concourse. To rotate this, create a new token. Take note of the token username and token secret and update the notify-pass credential specified above.
+4. Once the new token has merged into notifications-credentials you must revoke the old token in the Maven Central portal.
 
-You will see the token for concourse. To rotate this create a new token. Take note of the token username and token secret and update notifications-credentials here:
+<br>
 
-```
-notify-pass credentials/maven-central/token-username
-notify-pass edit credentials/maven-central/token-password
-```
+### .NET Client
 
-Once the new token has merged into notifications-credentials you must revoke the old token in the Maven Central portal.
+|   |   |
+|---|---|
+| Client Repo  | https://github.com/alphagov/notifications-net-client/  |
+| External Portal  | [Appveyor](https://ci.appveyor.com/login) handles CI <br> [Nuget](https://www.nuget.org/users/account/LogOn) is the package repository |
+| Notify-pass login details  | <pre> notify-pass credentials/appveyor/username <br> notify-pass credentials/appveyor/password <br> notify-pass credentials/appveyor/2fa-key \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
+| Notify-pass credential to edit  | <pre> notify-pass edit credentials/appveyor/api_key  </pre>|
+|   |   |
+
+#### Rotation instructions:
+
+1. log into the Appveyor portal. 
+
+2. Click on GOV.UK Notify in the top right hand corner > My profile.
+
+3. Navigate to API Keys in the left hand menu.
+
+4. Select GOVUKNotify in the drop down list of accounts to apply to. The current API key will display.
+
+5. Click "generate new API token".
+
+6. Update the token in notifications-credentials at the location above.
+
+7. Once committed, revoke the old API token.
+
+The API key that Appveyor uses to publish to Nuget may also be found in the Appveyor portal.
+
+<br>
+
+### Ruby Client
+
+|   |   |
+|---|---|
+| Client Repo  | https://github.com/alphagov/notifications-ruby-client/  |
+| External Portal  | [rubygems](https://rubygems.org/sign_in) |
+| Notify-pass login details  | <pre> notify-pass credentials/rubygems/email <br> notify-pass credentials/rubygems/password <br> notify-pass credentials/rubygems/otp \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
+| Notify-pass credential to edit  | <pre> notify-pass credentials/rubygems/api_key  </pre>|
+|   |   |
+
+#### Rotation instructions:
+
+1. Login to the rubygems portal.
+
+2. Under "My Gems" you will see the notifications-ruby-client.
+
+3. Navigate to the profile icon drop down menu in top right and select "Settings".
+
+4. Scroll down and select "API keys" to show the existing API key. You can create a new API key here.
+
+5. Update notificiations-credentials at the location above.
+
+6. Once the new API key is commited, revoke the old API key in the rubygems portal.
+
+<br>
+
+### Python Client
+
+|   |   |
+|---|---|
+| Client Repo  | https://github.com/alphagov/notifications-python-client/  |
+| External Portal  | [PyPi portal](https://pypi.org/account/login/) |
+| Notify-pass login details  | <pre> notify-pass credentials/pypi/username <br> notify-pass credentials/pypi/password <br> notify-pass credentials/pypi/2fa-key \| python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy </pre>  |
+| Notify-pass credential to edit  | <pre> notify-pass credentials/pypi/python-client-api-token  </pre>|
+|   |   |
+
+#### Rotation instructions:
+
+1. Log into the [PyPi portal](https://pypi.org/account/login/). NB. email address is not accepted in the username field.
+
+2. Once logged in navigate to top right corner "govuknotify" drop down list and select "Account Settings".
+
+3. Scroll down to the "API tokens" section. Generate a new API token using the Add API token button.
+
+4. Add the new token to notifications-credentials. Once it has been committed you must revoke the old token in the PyPI portal.
+
+<br>
 
 ### Node Client
 
@@ -393,73 +472,3 @@ A [separate wiki page has been written showing how to rotate the NPM client cred
 ### PHP Client
 
 The PHP client is not published to a remote repository for consumption. Instead users are directed to use a PHP dependency manager which targets our github repository. As such we do not have any API keys that need rotating for this client.
-
-### .NET Client
-
-To publish the [.NET client](https://github.com/alphagov/notifications-net-client) we use a tool called [Appveyor](https://ci.appveyor.com/login), which handles CI and pushes to the [Nuget](https://www.nuget.org/users/account/LogOn) package repository on our behalf.
-
-In concourse we use an Appveyor API key held at:
-
-```
-notify-pass credentials/appveyor/api_key
-```
-
-To rotate the API key log into the [Appveyor](https://ci.appveyor.com/login) portal.
-
-Click on GOV.UK Notify in the top right hand corner > My profile.
-
-Then navigate to API Keys in the left hand menu. 
-
-Select GOVUKNotify in the drop down list of accounts to apply to.
-
-The current API key will display.
-
-Click "generate new API token".
-
-Update this in notifications-credentials:
-
-```
-notify-pass credentials/appveyor/api_key
-```
-
-The API key that Appveyor uses to publish to Nuget may also be found in the portal.
-
-
-### Ruby Client
-
-To publish the [Ruby Client](https://github.com/alphagov/notifications-ruby-client) we upload a ruby gem package to [rubygems](https://rubygems.org/sign_in) using the API key at:
-
-```
-notify-pass credentials/rubygems/api_key
-```
-
-Under "My Gems" you will see the notifications-ruby-client.
-
-Navigate to the profile icon drop down menu in top right and select "Settings".
-
-Scroll down and select "API keys" to show the existing API key. You can create a new API key here.
-
-Update notificiations-credentials.
-
-
-### Python Client
-
-Log into the [PyPi portal](https://pypi.org/account/login/) using the username, password and 2FA code found in notifications-credentials under:
-
-```
-notify-pass credentials/pypi/
-```
-
-NB. email address is not accepted in the username field.
-
-Generate a 2FA code using the python pyotp library like this:
-
-```
-notify-pass credentials/pypi/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy
-```
-
-Once logged in navigate to top right corner "govuknotify" drop down list and select "Account Settings".
-
-Scroll down to the "API tokens" section. Generate a new API token using the Add API token button.
-
-Add the new token to notifications-credentials. Once it has been committed you must revoke the old token in the PyPI portal.

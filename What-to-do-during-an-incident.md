@@ -81,14 +81,14 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 ### Code deploy that broke an environment
 
 When a code deploy has led to a bug, or broke an environment:
-* if there is a migration issue, [downgrade the migration](https://github.com/alphagov/notifications-manuals/wiki/DB-Commands#downgrade-an-alembic-migration), if it won't cause issues with data. Otherwise, push through a new migration that fixes the issue.
+* if there is a migration issue, [downgrade the migration](https://github.com/alphagov/notifications-manuals/wiki/Database-commands-(restoring%2C-copying%2C-downgrading%2C-etc)#downgrade-an-alembic-migration), if it won't cause issues with data. Otherwise, push through a new migration that fixes the issue.
 * then [pin the code](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#pinning-a-specific-version-of-an-app) to the earlier version in Concourse. It's best to pin the whole bag - to have confidence that we are rolling back to a known working state.
 * [then revert the code](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#reverting-a-deployment).
 
 
 ### A database data/schema issue
 
-If data or schema in the database has been affected due to a manual change, or an attack, you can [restore the database from backup](https://github.com/alphagov/notifications-manuals/wiki/Postgres-databases#backups).
+If data or schema in the database has been affected due to a manual change, or an attack, you can [restore the database from backup](https://github.com/alphagov/notifications-manuals/wiki/Databases-(PostgreSQL)#restoring-a-database).
 
 
 ## Guidance and links
