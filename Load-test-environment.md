@@ -138,6 +138,7 @@ The sanitisation process should be enabled in production. In order to enable in 
 If expected jobs are missing in Concourse, check the rendered deploy pipeline inputs and flags for the environment profile.
 
 By default, `dev-loadtest` has the same ECS task min/max values as all other `dev-*` envs. These values must be changed to match those in prod to run a meaningful loadtest. 
+The exception here being `sms/email_provider_stub` which should be set to ?
 
 
 ## Logging into dev-loadtest
