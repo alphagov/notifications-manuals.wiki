@@ -47,7 +47,13 @@ This being said, here are some examples where you might find the load testing us
 > **_NOTE:_** You must only run one load test at a time. You must not run functional tests at the same time as load tests. Ensure you have the [environment expectations](performance-tests-send-letters-sms-and-email-50-rps-5m-ramp-2m-2-steps) set before running load tests.
 
 1. Bring up `dev-loadtest` like [any other dev environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment), except you must set the `snapshot_identifier` to the arn of the sanitised DB snapshot, here.
-# link needed
+
+```hcl
+# dev-loadtest.tfvars
+notifydb_rds_instances = {
+  "notifydb" = {
+    "snapshot_identifier" = "arn:aws:rds:eu-west-1:888450439860:snapshot:notifydb-sanitise-production" }}
+```
 2. Manually kick off [the deployment bag for the environment](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/pack-bag). Wait for completion.
 
 If you are deploying a staging snapshot only, this will take [~1 hour.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/38.1) If you are deploying a fresh DB and a snapshot DB this will take [~2 hours](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/42). If you are deploying a prod snapshop only this will take [~2.5 hours.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/46)
