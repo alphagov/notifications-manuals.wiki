@@ -44,7 +44,7 @@ This being said, here are some examples where you might find the load testing us
 
 ## High-Level Operator Flow
 
-> **_NOTE:_** You must only run one load test at a time. You must not run functional tests at the same time as load tests.
+> **_NOTE:_** You must only run one load test at a time. You must not run functional tests at the same time as load tests. Ensure you have the [environment expectations](performance-tests-send-letters-sms-and-email-50-rps-5m-ramp-2m-2-steps) set before running load tests.
 
 1. Bring up `dev-loadtest` like [any other dev environment](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment), except you must set the `snapshot_identifier` to the arn of the sanitised DB snapshot, here.
 # link needed
