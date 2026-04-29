@@ -65,7 +65,7 @@ After the incident, the incident lead should:
 
 If you are struggling to resolve the incident and want to call in some support then you can use our [team contact details](https://docs.google.com/document/d/1wAsziAa8YYojyE0HZvPWpcwiJumLkRLZ_2At4A7Uq-U/edit). It is better to escalate and find out you didn't need it in the end then not to escalate at all.
 
-If you need a Senior Civil Servant (someone in Digital Service Platforms senior management team) to help with a P1 incident there is a [Senior Civil Servant (SCS)](https://governmentdigitalservice.pagerduty.com/schedules#PE6NQ9Z) pagerduty rota. You can read more about [what they would be expecting if called](https://docs.google.com/document/d/1rjUGnNMz-MXyh4zbA86lK8-gWW9ynThoDJlSupCKnr0/edit).
+If you need a Senior Civil Servant (someone in Digital Service Platforms senior management team) to help with a P1 incident there is a [Senior Civil Servant (SCS)](https://governmentdigitalservice.pagerduty.com/schedules#PE6NQ9Z) pagerduty rota.
 
 - In [PagerDuty](https://governmentdigitalservice.pagerduty.com/), select "New Incident"
 - Enter "GOV.UK Notify" in the "Impacted Service" field
