@@ -15,10 +15,39 @@ This page does not explain how Gatling works and assumes you understand how to d
 
 ### Current state
 
-- Sanitise workflow is implemented and currently being tested [in staging](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/notifydb-sanitise/builds/4)
+- Sanitise workflow is implemented and currently being tested [in staging](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/notifydb-sanitise/builds/4) and prod.
 - `dev-loadtest` exists and has load-test-like settings (for example stubs enabled, Sentry disabled, production-like tuning in tfvars).
-- `dev-loadtest` snapshot source cutover is not yet finalised [in tfvars](https://github.com/alphagov/notifications-aws/blob/e6fa437f4da68e4390d7fffea61b370f5fdd513c/terraform/notify-infra/tfvars/dev-loadtest.tfvars#L65). Add a restore entry under `notifydb_rds_instances` (for example `notifydb-2`) with `snapshot_identifier` set to the full snapshot ARN. Keep `live_notifydb_rds_instance = "notifydb"` until the restore is validated, then switch `live_notifydb_rds_instance` to the restore instance.
+- `dev-loadtest` snapshot source cutover is not yet finalised [in tfvars](https://github.com/alphagov/notifications-aws/blob/e6fa437f4da68e4390d7fffea61b370f5fdd513c/terraform/notify-infra/tfvars/dev-loadtest.tfvars#L65). The [PR is ready](https://github.com/alphagov/notifications-aws/pull/2950), but is dependent on a FT change in API (See next point).
+- `notifications-api` [PR](https://github.com/alphagov/notifications-api/pulls) requires amendments FTs to allow the sanitised snap to pass FTs requires work. This involves:
+1. Checking if the current changes work when merged in as-is, the cache is cleared and the FTs pass consistently. 
+2. If they do, there is nothing else to do.
+3. If they don't, then revert the change, clear the cache, ensure FTs pass. Amend the fixtures so the cache is auto cleared to prevent this issue. 
 - Performance test jobs exist in deploy pipeline templates and should be enabled [for dev-loadtest](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify?group=performance-testing-send-sms-and-email).
+
+### Current known issues
+#### Weird functional test behaviour
+Fix 'weird' behaviour with functional tests breaking when used with the sanitised database. The functional tests pass fine on a 'fresh' deploy of the load test environment, but they break if a load test has been run. The functional tests also break if we do a 'database cutover' from an unsanitised database to a sanitised database.
+
+
+Given the load tests and database cutover don't change the database, we would not expect the functional tests to break.
+[Passing FTs](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/functional-tests/builds/36), broken FTs, 37-45 after load test has been run.
+
+#### Load tests cause out-of-memory issues.
+We would need to investigate which component is running out of memory, but we would not expect this to happen as the autoscaling would increase the amount of available memory.
+
+[Example](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-200-rps-30m-ramp-10m-10-steps/builds/4#L69e3caeb:16606)
+
+#### Load tests are not producing accurate results
+One test suggests that Notify cannot handle 100 TPS, but our day-to-day running shows this is not the case.
+
+[Download this test report](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-200-rps-30m-ramp-10m-10-steps/builds/2#L69e4e042:2)
+
+#### We cannot debug the load tests which run in Concourse
+They produce such large outputs that they cause your browser to crash, meaning it is impossible to debug. Users would need at least a machine with 16GB memory (it could be higher than this.)
+
+[Example](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-1000-rps-60m-ramp-20m-20-steps/builds/2)
+
+
 
 ### Target state
 
@@ -43,6 +72,10 @@ This being said, here are some examples where you might find the load testing us
 
 
 ## High-Level Operator Flow
+> **_WARNING:_** Currently the changes are not merged into `main`. To deploy you must set the `notifications-aws` packbag into to [this branch](https://github.com/alphagov/notifications-aws/pull/2953), which will deploy the prod snapshot, a prod-like DB instance, prod-like ECS task min/maxs.
+<br><br> `notifications-api` must be set to [this branch](https://github.com/alphagov/notifications-api/pull/4834).
+<br><br>If you are freshly deploying this environment ensure you have rebased these branches.
+
 
 > **_NOTE:_** You must only run one load test at a time. You must not run functional tests at the same time as load tests. Ensure you have the [environment expectations](performance-tests-send-letters-sms-and-email-50-rps-5m-ramp-2m-2-steps) set before running load tests.
 
