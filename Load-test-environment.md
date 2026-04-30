@@ -232,7 +232,7 @@ The EC2-based manual Gatling process is deprecated.
 ### Functional test errors
 If you're using the `notifydb-sanitise-staging` created on April 13th 2026 then you will see functional test failures if you deploy the `dev-loadtest` env using this snapshot. This is because the personalisation used in the service called by the functional tests was not nullified, [causing errors.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/functional-tests/builds/29) This should **only** happen with this snapshot, as the [PR to fix](https://github.com/alphagov/notifications-aws/pull/2914/changes) this has been merged. 
 
-If you need to fix it, then you must connect to the DB via the `scripts/db-connect/db-connect.sh` script. Then check the `service_id` personalisation used by the FTs has no been nullified i.e.
+If you need to fix it, then you must connect to the DB via the `scripts/db-connect/db-connect.sh` script. Then check the `service_id` personalisation used by the FTs has not been nullified i.e.
 
 ```sql
 SELECT _personalisation from notifications
