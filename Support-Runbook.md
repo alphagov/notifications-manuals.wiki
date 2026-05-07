@@ -204,7 +204,7 @@ The status of a letter gets updated when we receive a callback from DVLA to say 
 
 ## Deal with Letters still in created
 We have an alert that runs at 07:00 every morning Monday to Fridays.
-There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider. Although re-running the `collate-letter-pdfs-to-be-sent` task will look for letters due to be sent and is safe to run the next morning, it is not always advisable to re-run this task. This is because DVLA normally leave such letters and merge them with the following afternoon’s batch to ensure they get max postage discount. If the letters are first class and need to be processed they can process those manually. 
+There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider. Re-running the `collate-letter-pdfs-to-be-sent` task will look for letters due to be sent and is safe to run the next morning but it is not always advisable to re-run this task. This is because DVLA normally leave such letters and merge them with the following afternoon’s batch to ensure they get max postage discount. If the letters are first class and need to be processed they can process those manually. 
 
 It's therefore worth checking the content or postage type of the letter and the service that sent it to help decide, and email DVLA beforehand.
 
@@ -226,6 +226,8 @@ WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
 ```
 
 To send the letters:
+
+Before running the task, let DVLA know by email ([contact details are here](Provider-contact-details)) that this will happen.
 
 ```bash
 gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
