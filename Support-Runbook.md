@@ -204,14 +204,12 @@ The status of a letter gets updated when we receive a callback from DVLA to say 
 
 ## Deal with Letters still in created
 We have an alert that runs at 07:00 every morning Monday to Fridays.
-There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider. In most cases I recommend re-running the `collate-letter-pdfs-to-be-sent` task. This will look for letters due to be sent and is safe to run the next morning.
+There can be more than one reason that the letters did not get picked up in the nightly job to send to the postal provider. Although re-running the `collate-letter-pdfs-to-be-sent` task will look for letters due to be sent and is safe to run the next morning, it is not always advisable to re-run this task. This is because DVLA normally leave such letters and merge them with the following afternoon’s batch to ensure they get max postage discount. If the letters are first class and need to be processed they can process those manually. 
 
-It's worth checking the content of the letter and the service that sent it, to help decide.
+It's therefore worth checking the content or postage type of the letter and the service that sent it to help decide, and email DVLA beforehand.
 
 You should consider re-running the task if:
-- it's Friday, so the delay users experience will be more than 1 day
 - the content of the letter sent is of high importance (ie. information the user needs to know as soon as possible) or time-based to a near date (ie. about an appointment in the next week)
-- you view the ticket early in the morning (DVLA can sometimes still print the letters early enough along with the previous night's batch)
 - any of the letters have first-class postage
 
 It might not be worth running the task if:
