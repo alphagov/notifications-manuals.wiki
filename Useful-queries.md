@@ -1004,3 +1004,53 @@ zip -j ~/Downloads/batch_report.zip ~/Downloads/batch_report.csv
 
 **5. Delete existing files from your env**
 * Don't forget to remove the downloaded reports as these are personal details from users.
+
+# Users signing into Notify stats
+
+Users signing into Notify in the last week, month, year and since 2016
+```sql
+  SELECT 
+     count(*) FILTER(WHERE logged_in_at >= NOW() - INTERVAL '7 DAYS') as "In the last week",
+     count(*) FILTER(WHERE logged_in_at >= NOW() - INTERVAL '1 MONTH') as "In the last month",
+     count(*) FILTER(WHERE logged_in_at >= NOW() - INTERVAL '12 MONTHS') as "In the last 12 months",
+     count(*) FILTER(WHERE logged_in_at >= '2016-01-01 00:00:00.000000') as "Since 2016"
+  FROM USERS;
+```
+
+# Services sending messages using Notify stats
+
+Live services sending messages in the last week, month, year and since 2016
+```sql
+  WITH last_week AS
+    (SELECT service_id 
+     FROM ft_notification_status 
+     LEFT JOIN services as s on service_id = s.id
+     WHERE bst_date >= date_trunc('day', NOW() - interval '7 DAYS') AND key_type = 'normal' AND s.restricted = FALSE 
+     GROUP BY service_id)
+  SELECT count(*) as "In the last week" FROM last_week;
+
+  WITH last_month AS
+    (SELECT service_id 
+     FROM ft_notification_status 
+     LEFT JOIN services as s on service_id = s.id
+     WHERE bst_date >= date_trunc('day', NOW() - interval '1 MONTH') AND key_type = 'normal' AND s.restricted = FALSE
+     GROUP BY service_id)
+  SELECT count(*) as "In the last month" FROM last_month;
+
+  WITH last_year AS
+    (SELECT service_id 
+     FROM ft_notification_status 
+     LEFT JOIN services as s on service_id = s.id
+     WHERE bst_date >= date_trunc('day', NOW() - interval '12 MONTHS') AND key_type = 'normal' AND s.restricted = FALSE 
+     GROUP BY service_id)
+  SELECT count(*) as "In the last 12 month" FROM last_year;
+
+  WITH since_2016 AS
+    (SELECT service_id 
+     FROM ft_notification_status 
+     LEFT JOIN services as s on service_id = s.id
+     WHERE bst_date >= '2016-01-01' AND key_type = 'normal' AND s.restricted = FALSE
+     GROUP BY service_id) 
+  SELECT count(*) as "Since 2016" FROM since_2016;
+```
+
