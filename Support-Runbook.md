@@ -671,9 +671,23 @@ Click `uptime` to open the uptime page.  From the filters at the top of the page
 
 Follow the instructions in the [Platform Availability](#platform-availability) section of this guide to query athena for successful HTTP requests to the Notify API.
 
+Set the dates for the month you are querying data for, i.e.
+
+```
+AND date > date('2026-03-30')
+AND date < date('2026-05-01')
+```
+
 #### 5. Processing performance
 
 Follow the instructions in the [Processing Performance](#processing-performance) section of this guide to query the ft_processing_time table  to check the percentage of messages sent within 10 seconds.
+
+Set the dates for the month you are query data for, i.e.
+
+```
+WHERE bst_date >= '2026-04-01'
+AND bst_date <= '2026-04-30';
+```
 
 ## DWP Monthly Reports
 
