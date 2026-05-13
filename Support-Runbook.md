@@ -323,7 +323,7 @@ WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
 (1 row)
 ```
 
-2. Ensure the count of affected letters in `technical-failure` is correct. This is the total of all affected services' letters. CLARIFY WITH EMMET ABOUT THE N + 1 THING
+2. Ensure the count of affected letters in `technical-failure` is correct. This is the total of all affected services' letters.
 
 ```sql
 SELECT count(*)
