@@ -303,6 +303,101 @@ UPDATE notifications
 Run `flask command rebuild-ft-billing-for-day --service-id <SERVICE_ID> --day YYYY-MM-DD`. This will delete that service's ft_billing data for that day and recalculate it in full.
 
 ## Fixing letters in technical-failure
+### Validation failure
+Letters can be rejected by DVLA if they fail validation e.g. they don't have the `NOTIFY` tag, or because of international characters (Urdu has been problematic previously). This will cause them to be in `technical-failure`.  On occasion this is [due to a bug](https://gds.slack.com/archives/C010BPLQ4CE/p1778532093943929) and we want to re send these letters for printing. 
+
+To fix this: 
+
+1. Ensure there are no other letters stuck in created for the affected date. You should get a count of `0` if this is the case. 
+
+```sql
+SELECT count(*)
+ FROM notifications
+WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
+  AND notification_status = 'created'
+  AND notification_type = 'letter';
+
+ count 
+-------
+     0
+(1 row)
+```
+
+2. Ensure the count of affected letters in `technical-failure` is correct. This is the total of all affected services' letters. CLARIFY WITH EMMET ABOUT THE N + 1 THING
+
+```sql
+SELECT count(*)
+ FROM notifications
+WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
+  AND notification_status = 'technical-failure'
+  AND notification_type = 'letter'
+  AND service_id IN ('<service_id_1>','<service_id_n>');
+
+ count 
+-------
+   xyz
+(1 row)
+```
+
+3. Write your query to update these letters' status to created.  You **must** get 2 eyes approval and a cyberthumb for this query before running it. Your cyberthumb approval message should mention that you will be exec'ing onto an `api-web` container. 
+
+```sql
+UPDATE notifications
+SET
+    notification_status = 'created',
+    updated_at = now()
+WHERE id IN (
+    SELECT notifications.id
+    FROM notifications
+    WHERE created_at <= '<SOME DATE YYYY-MM-DD> 1<6/7>:30'
+    AND notification_status = 'technical-failure'
+    AND notification_type = 'letter'
+    AND service_id IN ('<service_id_1>','<service_id_n>')
+);
+```
+
+4. Run a query to confirm those letters are now in created. Your count should match the count from step 2.
+```
+SELECT count(*)
+ FROM notifications
+WHERE created_at <= '<same date as above>
+  AND notification_status = 'created'
+  AND notification_type = 'letter';
+
+ count 
+-------
+   xyz
+(1 row)
+```
+
+
+5. Exec onto the api web container, select the `api-web` container
+```bash
+gds aws notify-prod-admin -- ecs-exec.sh -s api-web -a -e "/bin/bash"
+```
+
+6. Activate the venv and start a Flask shell
+```bash
+source /opt/venv/bin/activate
+flask shell
+```
+
+7. Run the follow commands to resend the letters
+
+```python
+from datetime import datetime
+from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
+from notifications_utils.timezones import convert_bst_to_utc
+
+# year/month/day should be the day from which letters are still sending
+# if you're here from a morning support ticket, then it's likely yesterday.
+print_run_deadline_utc = convert_bst_to_utc(datetime(<year>, <month>, <day>, 17, 30, 0)).isoformat()
+collate_letter_pdfs_to_be_sent.apply_async(kwargs={"print_run_deadline_utc_str": print_run_deadline_utc}, queue="periodic-tasks")
+```
+
+
+
+### PDF size about 2mb
 Letters can be set with the status of `technical-failure` if the DVLA API rejects letters because the PDF size is above 2mb.  This happens when a service submits a precompiled PDF or letter attachment that inflates in size when Notify use GhostScript to change the file to CYMK colour format.  
 
 You can check for this by searching logit for:

@@ -11,6 +11,8 @@ As of today parts are complete, and parts are still being wired to final state.
 
 This page does not explain how Gatling works and assumes you understand how to deploy a dev env.
 
+
+
 ## Current State vs Target State
 
 ### Current state
@@ -24,35 +26,39 @@ This page does not explain how Gatling works and assumes you understand how to d
 3. If they don't, then revert the change, clear the cache, ensure FTs pass. Amend the fixtures so the cache is auto cleared to prevent this issue. 
 - Performance test jobs exist in deploy pipeline templates and should be enabled [for dev-loadtest](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify?group=performance-testing-send-sms-and-email).
 
-### Current known issues
-#### Weird functional test behaviour
+
+### Target state
+
+- Sanitise workflow runs against production `notifydb` and snapshot is available.
+- Sanitised snapshot is shared and restored into `dev-loadtest` by default.
+
+
+
+## Current known issues
+### Weird functional test behaviour
 Fix 'weird' behaviour with functional tests breaking when used with the sanitised database. The functional tests pass fine on a 'fresh' deploy of the load test environment, but they break if a load test has been run. The functional tests also break if we do a 'database cutover' from an unsanitised database to a sanitised database.
 
 
 Given the load tests and database cutover don't change the database, we would not expect the functional tests to break.
 [Passing FTs](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/functional-tests/builds/36), broken FTs, 37-45 after load test has been run.
 
-#### Load tests cause out-of-memory issues.
+### Load tests cause out-of-memory issues.
 We would need to investigate which component is running out of memory, but we would not expect this to happen as the autoscaling would increase the amount of available memory.
 
 [Example](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-200-rps-30m-ramp-10m-10-steps/builds/4#L69e3caeb:16606)
 
-#### Load tests are not producing accurate results
+### Load tests are not producing accurate results
 One test suggests that Notify cannot handle 100 TPS, but our day-to-day running shows this is not the case.
 
 [Download this test report](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-200-rps-30m-ramp-10m-10-steps/builds/2#L69e4e042:2)
 
-#### We cannot debug the load tests which run in Concourse
+### We cannot debug the load tests which run in Concourse
 They produce such large outputs that they cause your browser to crash, meaning it is impossible to debug. Users would need at least a machine with 16GB memory (it could be higher than this.)
 
 [Example](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-1000-rps-60m-ramp-20m-20-steps/builds/2)
 
 
 
-### Target state
-
-- Sanitise workflow runs against production `notifydb` and snapshot is available.
-- Sanitised snapshot is shared and restored into `dev-loadtest` by default.
 
 
 ## Load Testing Caveats
