@@ -1,3 +1,63 @@
+# Dependency management
+We want to review dependabot vulnerability alert severity on a weekly basis. This should be done on an alternating basis between Dove and Pidgeon. We know this may take some time initially, but as we reach a point where we have caught up with releases the pressure should decrease.   This process will evolve and change over time.
+
+From Q1 a software engineer will spend one day a week working on the following dependency tasks:
+
+* Ask Ian to run the Dependabot to Trello tool to manage cards on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta).
+* Review the [next repo to update dependencies](https://trello.com/c/9oGnpS57) card to identify which repo is next on the list to be updated.  Don’t forget to keep this updated, so the next person knows where to start.
+
+Spend around 60% of the day doing the following for each repo in turn.  Do as many repos as time allows, keeping notes in the [next repo to update dependencies](https://trello.com/c/9oGnpS57) card.  While working on dependency updates for the repo:
+
+* Follow the instructions on the [team wiki ](https://github.com/alphagov/notifications-manuals/wiki/Dependencies#how-to-upgrade-dependencies)to unfreeze / update / freeze non pinned dependencies on the chosen repo.   Test and deploy. 
+* For template-preview only freeze / update / refreeze non PDF dependencies.
+* Check logit to check for any issues introduced by a dependency update using the following commands;
+  * `access.response_code: [500 TO 599] OR levelname: ERRO`R
+  * `*-critical`
+* Check any remaining dependabot alerts not fixed by the freeze/unfreeze process (likely those for pinned dependencies, or where a fix for a dependency is still withing the 7 day cooldown period). Investigate and triage each remaining dependabot alert, keeping notes in the relevant trello card on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) (created by the dependabot to trello script).  Move the card to:
+  * Fix - dependency issues that could affect Notify and should be fixed quickly
+  * Non urgent fix - dependency issues that need to be fixed but do not pose a significant security threat to Notify.
+  * Acknowledge - dependency updates that we have decided do not need to be fixed (with a detailed explanation of why)
+  * Investigate - dependencies which we do not believe need to be fixed quickly, but need further analysis from a colleague.
+* Investigate and resolve items from the Fix column in the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta), keeping notes on the card.  Test and deploy where possible. Flag any urgent cards to the team that you might need help with, or where deploying an updated pinned dependency might break something.   Decide what to do about vulnerabilities from unpinned dependencies where the fix is applied to an upgrade still within the 7 day cooldown window.
+
+Then for the remaining 40% of the day
+* Check the Investigate and Non urgent fix columns in the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) for the repos you have just processed.  Prioritise which cards to work on, and then try to resolve these issues by upgrading the pinned dependencies.  Keep notes on the card (for the next person).
+* Ask Ian to run the dependabot to trello tool again, to automatically archive all of the card for which fixes have been applied.
+* Run the make show-outdated-requirements tool on the repo, and update any pinned dependencies where it is sensible to do so.
+
+Q2  onwards: Ishwar and Ian review any long open vulnerabilities once a month and decide if those can be closed or require any fix.
+
+## Future dependency management phases
+
+Phase 2 - additional dependabot configuration (for things other than python)
+* notifications-admin (node?)
+* notifications-aws (terraform)
+* notifications-aws-account-wide-terraform (terraform)
+* notifications-go-client (go and or git)
+* notifications-java-client (maven)
+* notifications-net-client (.net and or nuget)
+* notifications-node-client (npm)
+* notifications-performance-tests (?)
+* notifications-php-client (?)
+* notifications-ruby-client  (bundler?)
+* notifications-sms-provider-stub (go)
+* statuspage-customisations (?)
+
+Phase 3 - additional process for vulnerability scan setup and results
+* WebCheck (although this is being retired in March 26)
+* CO vulnerability scans (and whatever these are replaced with)
+
+Phase 4 - revisit the process described above to make it more BAU and aligned with [vulnerability management policy](https://docs.google.com/document/d/1cczLerX1MjY9UXoMxycxyN-yQlLsvm4MWL-eFieSx4M/edit?usp=sharing)
+
+Phase 5 - additional process for infrastructure vulnerability detection and tracking
+* Concourse versions
+* Otel / prometheus / grafana
+* RDS updates
+* Lambda updates
+* OS images
+
+Phase 6 - additional process for webapp and api vulnerability detection and tracking
+
 # Python
 
 We upgrade to [the latest `bugfix` version of Python](https://devguide.python.org/versions/) once a year.
