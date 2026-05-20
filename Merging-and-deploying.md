@@ -4,8 +4,7 @@
 
 1. Check if there are any outstanding deployments for the app.
 2. Post about it in [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) e.g. ":mouse: [link to pull request]".
-3. Merge the branch and monitor the [apps pipeline](https://concourse.notify.tools/teams/notify/pipelines/apps) in Concourse.
-   - **You need to be on the VPN to access Concourse**.
+3. Merge the branch and monitor the [apps pipeline](https://concourse.notify.tools/teams/notify/pipelines/apps) in Concourse (VPN required).
 
 Apps are continuously deployed. This means it will be automatically deployed to staging and then production, as long as the functional tests pass.
 
