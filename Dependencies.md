@@ -27,36 +27,6 @@ Then for the remaining 40% of the day
 
 Q2  onwards: Ishwar and Ian review any long open vulnerabilities once a month and decide if those can be closed or require any fix.
 
-## Future dependency management phases
-
-Phase 2 - additional dependabot configuration (for things other than python)
-* notifications-admin (node?)
-* notifications-aws (terraform)
-* notifications-aws-account-wide-terraform (terraform)
-* notifications-go-client (go and or git)
-* notifications-java-client (maven)
-* notifications-net-client (.net and or nuget)
-* notifications-node-client (npm)
-* notifications-performance-tests (?)
-* notifications-php-client (?)
-* notifications-ruby-client  (bundler?)
-* notifications-sms-provider-stub (go)
-* statuspage-customisations (?)
-
-Phase 3 - additional process for vulnerability scan setup and results
-* WebCheck (although this is being retired in March 26)
-* CO vulnerability scans (and whatever these are replaced with)
-
-Phase 4 - revisit the process described above to make it more BAU and aligned with [vulnerability management policy](https://docs.google.com/document/d/1cczLerX1MjY9UXoMxycxyN-yQlLsvm4MWL-eFieSx4M/edit?usp=sharing)
-
-Phase 5 - additional process for infrastructure vulnerability detection and tracking
-* Concourse versions
-* Otel / prometheus / grafana
-* RDS updates
-* Lambda updates
-* OS images
-
-Phase 6 - additional process for webapp and api vulnerability detection and tracking
 
 # Python
 
