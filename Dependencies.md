@@ -1,7 +1,7 @@
 # Dependency management
-We want to review dependabot vulnerability alert severity on a weekly basis. This should be done on an alternating basis between Dove and Pidgeon. We know this may take some time initially, but as we reach a point where we have caught up with releases the pressure should decrease.   This process will evolve and change over time.
+We want to review dependabot vulnerability alert severity on a weekly basis. This should be done on an alternating basis between Dove and Pigeon. We know this may take some time initially, but as we reach a point where we have caught up with releases the pressure should decrease.   This process will evolve and change over time.
 
-From Q1 a software engineer will spend one day a week working on the following dependency tasks:
+From Q1 a software engineer will spend one day a fortnight working on the following dependency tasks:
 
 * Ask Ian to run the Dependabot to Trello tool to manage cards on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta).
 * Review the [next repo to update dependencies](https://trello.com/c/9oGnpS57) card to identify which repo is next on the list to be updated.  Don’t forget to keep this updated, so the next person knows where to start.
