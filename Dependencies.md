@@ -1,7 +1,7 @@
 # Dependency management
-We want to review dependabot vulnerability alert severity on a weekly basis. This should be done on an alternating basis between Dove and Pigeon. We know this may take some time initially, but as we reach a point where we have caught up with releases the pressure should decrease.   This process will evolve and change over time.
+We want to review dependabot vulnerability alert severity on a weekly basis. We know this may take some time initially, but as we reach a point where we have caught up with releases the pressure should decrease.   This process will evolve and change over time.
 
-From Q1 a software engineer will spend one day a fortnight working on the following dependency tasks:
+From Q1 a software engineer from both Dove and Pigeon will spend one day a fortnight working on the following dependency tasks:
 
 * Ask Ian to run the Dependabot to Trello tool to manage cards on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta).
 * Review the [next repo to update dependencies](https://trello.com/c/9oGnpS57) card to identify which repo is next on the list to be updated.  Don’t forget to keep this updated, so the next person knows where to start.
@@ -11,7 +11,7 @@ Spend around 60% of the day doing the following for each repo in turn.  Do as ma
 * Follow the instructions on the [team wiki ](https://github.com/alphagov/notifications-manuals/wiki/Dependencies#how-to-upgrade-dependencies)to unfreeze / update / freeze non pinned dependencies on the chosen repo.   Test and deploy. 
 * For template-preview only freeze / update / refreeze non PDF dependencies.
 * Check logit to check for any issues introduced by a dependency update using the following commands;
-  * `access.response_code: [500 TO 599] OR levelname: ERRO`R
+  * `access.response_code: [500 TO 599] OR levelname: ERROOR`
   * `*-critical`
 * Check any remaining dependabot alerts not fixed by the freeze/unfreeze process (likely those for pinned dependencies, or where a fix for a dependency is still withing the 7 day cooldown period). Investigate and triage each remaining dependabot alert, keeping notes in the relevant trello card on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) (created by the dependabot to trello script).  Move the card to:
   * Fix - dependency issues that could affect Notify and should be fixed quickly
@@ -21,7 +21,7 @@ Spend around 60% of the day doing the following for each repo in turn.  Do as ma
 * Investigate and resolve items from the Fix column in the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta), keeping notes on the card.  Test and deploy where possible. Flag any urgent cards to the team that you might need help with, or where deploying an updated pinned dependency might break something.   Decide what to do about vulnerabilities from unpinned dependencies where the fix is applied to an upgrade still within the 7 day cooldown window.
 
 Then for the remaining 40% of the day
-* Check the Investigate and Non urgent fix columns in the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) for the repos you have just processed.  Prioritise which cards to work on, and then try to resolve these issues by upgrading the pinned dependencies.  Keep notes on the card (for the next person).
+* Check the `Investigate` and `Non urgent fix` columns in the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) for the repos you have just processed.  Prioritise which cards to work on, and then try to resolve these issues by upgrading the pinned dependencies.  Keep notes on the card (for the next person).
 * Ask Ian to run the dependabot to trello tool again, to automatically archive all of the card for which fixes have been applied.
 * Run the make show-outdated-requirements tool on the repo, and update any pinned dependencies where it is sensible to do so.
 
