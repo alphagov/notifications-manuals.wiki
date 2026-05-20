@@ -1,19 +1,15 @@
 # Overview
 
-**You should only merge a PR if you're going to deploy it straight away**. Whatever is on master should also be in production, unless there's a problem with the deployment. A typical sequence looks like the following:
+**You should only merge a PR if you're going to deploy it straight away**. Whatever is on `main` should also be in production, unless there's a problem with the deployment. A typical sequence looks like the following:
 
 1. Check if there are any outstanding deployments for the app.
-2. Post about it in `#govuk-notify-tech` e.g. ":mouse: admin". If manual testing is required in preview. First pause the [staging deployment](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/start-deploy). This should be also be posted on `#govuk-notify-tech`. Consider using a development environment before preview (See below for info).
+2. Post about it in [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) e.g. ":mouse: [link to pull request]".
 3. Merge the branch and monitor the [apps pipeline](https://concourse.notify.tools/teams/notify/pipelines/apps) in Concourse.
    - **You need to be on the VPN to access Concourse**.
-4. Wait for the new version to deploy to the [preview environment](https://concourse.notify.tools/teams/preview/pipelines/deploy-notify).
-5. Do any additional manual testing you need to do in Preview.
-   - **You need to be on the VPN to access this environment**.
-6. Release the pause on [staging deployment](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/start-deploy) if pause. Post on `#govuk-notify-tech`.
 
-Apps are continuously deployed. This means it will be automatically deployed to preview, then staging and then production, as long as the functional tests pass at each stage.
+Apps are continuously deployed. This means it will be automatically deployed to staging and then production, as long as the functional tests pass.
 
-If your deployment fails for some reason, you should start a thread in Slack to keep everyone informed. You should also keep an eye on the `#govuk-notify-release` channel, as some failure notifications will appear there.
+If your deployment fails for some reason, you should start a thread in Slack to keep everyone informed. You should also keep an eye on the [#govuk-notify-release](https://gds.slack.com/archives/CPBPZQE5A) channel, as some failure notifications will appear there.
 
 # Merging
 
