@@ -3,7 +3,7 @@ We use the following alerting systems:
 
 * Emails to notify-support@
   * Elastalert (configured as part of the Logit ELK stack and stored as code in [notifications-aws](https://github.com/alphagov/notifications-aws/tree/master/logit/elastalert)).
-  * Cronitor ([configured in our code](https://github.com/alphagov/notifications-api/blob/f85dad5acfa7e6da4bb64aaa82e918c114b6dd5f/app/cronitor.py)).
+  * Cronitor (see instructions [here](#cronitor)).
 
 * CloudWatch Alarms (configured in our terraform code)
   * The [alarms for sqs queue](https://github.com/alphagov/notifications-aws/blob/c3cedaf8064dc19e443ce3a8c90623808e4613d1/terraform/modules/sqs-queue-alerts/main.tf#L28)
@@ -158,3 +158,12 @@ In order to send stats to our StatsD server, Celery workers are [configured](htt
 ## Monitoring Concourse
 
 You can view metrics around our concourse CPU usage, worker count, etc at https://grafana.monitoring.concourse.notify.tools/. Sign in via your github account.
+
+# Cronitor
+[Cronitor](cronitor.io) is used to monitor celery beat scheduled tasks (such as update-ft-billing-for-today) have run successfully.  Cronitor monitoring of celery beat tasks is configured [in notifications-api](https://github.com/alphagov/notifications-api/blob/f85dad5acfa7e6da4bb64aaa82e918c114b6dd5f/app/cronitor.py).
+
+All celery beat scheduled tasks should have cronitor monitors configured.  To add a new schedule task to cronitor, login to cronitor.io using the support email address and password in the notifications-credentials store.  From the jobs menu, create a new job.  Use a similar job as a reference / template.  Make a note of the job name and key.  Recommend disabling the alert until the first run of the scheduled tasks is detected.
+
+Add the new cronitor job (celery beat task name and cronitor key) to the JSON configuration in the `credentials/production/ssm/cronitor_keys` entry in notifications-credentials repo.  Instructions on editing an existing value can be found [here](https://github.com/alphagov/notifications-credentials#decrypt-and-change-credentials).  Once reviewed and merged, you will need to get a cyber thumb and run the [upload-credentials.sh script](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#run-upload-credentials-to-set-environment-specific-variables-needed-by-the-app-at-runtime) against production.  
+
+Once the API instances are rolled (or deployment goes out) the new cronitor_keys settings will be picked up and you should see the activity in the cronitor.io task.  At this point you can enable cronitor alerting.
