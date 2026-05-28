@@ -36,8 +36,7 @@ Log into the notify-deploy-staging
 ```bash
 gds aws notify-deploy-staging-admin -l 
 ```
-EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them. 
-> Check the concourse version being run:
+EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them > Check the concourse version being run:
 ```bash 
 /usr/local/concourse/bin/concourse <web | worker>  --version
 8.0.1 
