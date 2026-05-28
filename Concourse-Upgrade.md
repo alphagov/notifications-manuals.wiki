@@ -1,7 +1,58 @@
 This page will mention considerations for when Concourse is upgraded. In most cases you can ignore the content here as Concourse updates - even major ones - don't *tend* to be breaking. 
-This page assumes you are familiar with `notifications-concourse`, `notifications-concourse-deployment`. 
+This page assumes you are familiar with:
+- `notifications-concourse`, `notifications-concourse-deployment`. 
+- the difference between concourse-web and concourse-workers.
 
 [Previous upgrade ticket](https://trello.com/c/Mw0w4qVo/1473-upgrade-concourse-to-8) contains more details if required.
+
+
+## How to upgrade
+> **_NOTE:_** These instructions assume you are doing a minor upgrade. If it is a major upgrade please read through the considerations section before starting.
+
+1. Spin up the Concourse staging environment, [intructions here](https://github.com/alphagov/notifications-concourse-deployment#concourse-staging). 
+
+2. Create a new branch of `notifications-concourse` and set this branch as the reference in [concourse-deployer-staging.vars](https://github.com/alphagov/notifications-concourse/blob/main/pipelines/concourse-deployer-staging.vars.yml#L17)
+
+```yml
+module_repo_uri: git@github.com:alphagov/notifications-concourse.git
+module_repo_branch: <new branch name here>
+```
+
+3. Update the Concourse [version here](https://github.com/alphagov/notifications-concourse/blob/main/pipelines/concourse-deployer.yml#L83C26-L84C1) by updating `semver_restraint`'s value
+```yml
+- name: concourse-release
+  type: github-release
+  check_every: 30m
+  source:
+    owner: concourse
+    repository: concourse
+    semver_constraint: <new-value-here> # No prefixing 'v' required
+```
+
+4. Deploy the changes using [these instructions](https://github.com/alphagov/notifications-concourse-deployment#deploying-the-pipeline). 
+
+5. Check the new version has been deployed for both concourse-web and concourse-worker (the `version` label in the bottom right of Concourse is not enough!)
+Log into the notify-deploy-staging
+```bash
+gds aws notify-deploy-staging-admin -l 
+```
+EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them. 
+> Check the concourse version being run:
+```bash 
+/usr/local/concourse/bin/concourse <web | worker>  --version
+8.0.1 
+```
+
+You must do this for all web and worker instances. 
+
+If the version is incorrect try the following: 
+- Ensure the `deploy` pipeline has completed
+- Manually kill off each instance and wait for it to come up. Note, if you kill off all `web` workers at once you cannot access the UI, so I'd recommend one at a time.
+
+6. Check that the packbag resource works. [Instructions.](https://github.com/alphagov/notifications-manuals/wiki/Concourse-Upgrade#pull-deployment-bag-image) 
+
+
+
 
 
 ## General consideration
@@ -123,3 +174,27 @@ The Concourse DB can be rolled out via the same Terraform mechanism we have in `
 If you decide to create this database and switch over to it locally you **must** commit this change and update the concourse-staging branches for `notifications-concourse` and `notifications-concourse-deployment` or when you next run the pipeline you will destroy the database. If you're paranoid you can pause the `deploy` job.
 
 If your Concourse upgrade contains schema changes then you **must** take a snapshot of the DB using the old schema beforehand. You should clean these up at some point after the upgrade is deployed. 
+
+
+## Troubleshooting
+### Check systemd unit
+Check the currently deployed systemd unit for concourse worker / web
+```bash
+cat /etc/systemd/system/concourse-worker.service
+```
+
+Check it's running
+```bash
+systemd status | grep concourse 
+```
+
+
+Check logs if there's weirdness
+```bash
+journalctl -u <unit name>
+```
+
+
+### Error on web page after upgrade
+Try this same page in a private tab to see if this is the issue - it has been before!
+
