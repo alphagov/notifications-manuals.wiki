@@ -16,13 +16,13 @@ AWT acts as a bootstrap for deploying the initial infra required for other found
 Terraform commands are run via `make` commands in the root of the repo.
 
 ```bash
-make <env name> <init | plan | apply | destroy>
+gds aws notify-<env>-admin -- make <env name> <init | plan | apply | destroy>
 ```
 
 In rare cases you may need to bootstrap an environment. 
 
 ```bash
-make <env name> bootstrap
+gds aws notify-<env>-admin -- make <env name> bootstrap
 ```
 <br>
 
