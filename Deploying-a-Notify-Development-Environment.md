@@ -438,3 +438,7 @@ You're likely trying to deploy an invalid packbag input. Re pack the bag and try
 
 ### fatal: reference is not a tree: 978c0e73ebfbe2f3085483ab1c0d3ef3bf5e5051
 This usually in a `deployment-bag-*` job. You likely just need to re pack the packbag.
+
+### GHCR auth error
+You can check whether this param has a value in the param store on `deploy-notify`. 
+You may need to run make set-pipeline-vars in concourse/deploy-notify
