@@ -1,7 +1,7 @@
 General resources:
 
 - [Google Drive folder for DVLA](https://drive.google.com/drive/folders/0B4LzWFFIubCTQWcyQ0s0ZHhra1k?resourcekey=0-yupGwLeqGXEpCj4AF-RsTA)
-- [Template Preview docs](https://github.com/alphagov/notifications-template-preview/tree/master/docs)
+- [Template Preview docs](https://github.com/alphagov/notifications-template-preview/tree/main/docs)
 
 # Overview
 
@@ -56,4 +56,6 @@ Notes about how this group is setup:
 
 Locally, there is no link to DVLA.
 
-On preview and staging we connect to their UAT server. We have separate Notify accounts per environment. DVLA do not normally print or process any files we send on preview or staging, but they can manually if we request (For example if we're testing out new pdf functionality).
+On staging we connect to their UAT server. We have separate Notify accounts per environment. DVLA do not normally print or process any files we send on staging, but they can manually if we request (For example if we're testing out new PDF functionality).
+
+If the change you want to test is not one that is deployed, you will need to test in `dev-livemail` with the relevant branch deployed there.
