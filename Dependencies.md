@@ -11,7 +11,7 @@ Spend around 60% of the day doing the following for each repo in turn.  Do as ma
 * Follow the instructions on the [team wiki ](https://github.com/alphagov/notifications-manuals/wiki/Dependencies#how-to-upgrade-dependencies)to unfreeze / update / freeze non pinned dependencies on the chosen repo.   Test and deploy. 
 * For template-preview only freeze / update / refreeze non PDF dependencies.
 * Check logit to check for any issues introduced by a dependency update using the following commands;
-  * `access.response_code: [500 TO 599] OR levelname: ERROOR`
+  * `status: [500 TO 599] OR levelname: ERROOR`
   * `*-critical`
 * Check any remaining dependabot alerts not fixed by the freeze/unfreeze process (likely those for pinned dependencies, or where a fix for a dependency is still withing the 7 day cooldown period). Investigate and triage each remaining dependabot alert, keeping notes in the relevant trello card on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) (created by the dependabot to trello script).  Move the card to:
   * Fix - dependency issues that could affect Notify and should be fixed quickly
