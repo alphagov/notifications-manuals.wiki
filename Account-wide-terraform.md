@@ -7,7 +7,7 @@ AWT acts as a bootstrap for deploying the initial infra required for other found
 1. Improved security - IAM config for Concourse workers is stored in this repo. If this was stored in `notifications-aws` a Concourse worker may be able to access this config 
 2. `notifications-aws` uses roles some of the infra we have declared in this repo so must be deployed first. 
 3. Application of environment-specific config - Infra changes may need to be applied to a specific env (e.g. for testing new IAM permissions) and they can be tested by specifying an environment to apply them from in this repo. There are 2 types of envs you can apply AWT changes to:
-	1. [notify-env](https://github.com/alphagov/notifications-aws-account-wide-terraform/tree/main/terraform/deployments/notify-env) - `dev[a-f]`, `preview`, `staging`, `production`
+	1. [notify-env](https://github.com/alphagov/notifications-aws-account-wide-terraform/tree/main/terraform/deployments/notify-env) - `dev[a-f]`, `staging`, `production`
 	2. [notify-deploy-env](https://github.com/alphagov/notifications-aws-account-wide-terraform/tree/main/terraform/deployments/notify-deploy-env) `notify-deploy`, `notify-deploy-staging` (AWS accounts hosting concourse)
 
 
@@ -223,6 +223,3 @@ If successful, you should wait a few days until *at least* 1 other deploy to `pr
 
 ### Production env
 After running an apply locally you can then manually trigger a deploy on the `production` environment.
-
-
-### 11
