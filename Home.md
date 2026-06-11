@@ -37,6 +37,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Deploy a prototype](Deploy-a-prototype)
 * [Deploying Notify](Deploying-Notify)
 * [Merging and deploying](Merging-and-deploying)
+* [Deploying complex or risky changes](https://docs.google.com/document/d/17vx0BJFrR98wnyhZmI_bSHehzSXhCwf2r8CyXKpe5-Q/edit?usp=sharing)
 
 ## Databases
 
