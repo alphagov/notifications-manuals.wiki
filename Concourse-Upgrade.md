@@ -89,11 +89,11 @@ contains the config required to test the deployment bag in `concourse-staging`. 
 gds aws notify-deploy -- aws ecr get-login-password --region eu-west-1 \
 | docker login \
 --username AWS \
---password-stdin 975210404583.dkr.ecr.eu-west-1.amazonaws.com
+--password-stdin 975210404583.dkr.ecr.eu-west-2.amazonaws.com
 ```
 
 3. Pull the image down 
-   `docker pull .dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest`.dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest`
+   `docker pull 975210404583.dkr.ecr.eu-west-2.amazonaws.com/concourse-bag-resource:latest`
    
 5. Log into `notify-deploy-staging`'s ECR
 ```bash
