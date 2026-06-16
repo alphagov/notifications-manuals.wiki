@@ -25,6 +25,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [How to get emergency access to AWS if the Cabinet Office VPN is down](emergency-aws-access)
 * [BCP/DR summary](2025-BCPDR-summary)
 * [Restoring S3 data](restore-s3-data)
+* [Template preview incident recovery processes](https://docs.google.com/document/d/1dBsLe06vj70k-kO3z7LkT4nIPE6zQ0oBJcYG_AGVKhI/edit?tab=t.0#heading=h.aiix68gcyese)
 
 ## Architecture
 
