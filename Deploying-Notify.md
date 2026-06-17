@@ -141,3 +141,37 @@ This approach has the disadvantage that it blocks the **whole pipeline** for all
 The advantage of this approach is that it only takes as long as one deployment run (mostly because this exact deployment bag version has already been through the pipeline, it doesn't need testing again).
 
 Once a stage has had its deployment bag pinned using this method, it is often a good idea to propagate the same pinning/unticking back through previous stages of the meta-pipeline so that subsequent deployments to those stages more closely simulate what will happen when that deployment reaches the problematic stage.
+
+
+
+## How to delete 'protected' infrastructure
+This section does not talk about restrictions enforced by SCPs. 
+
+Some resources have a 'child lock' on them, so they can't be accidentally deleted, such as queues and buckets which is set in our infrastructure.
+
+Hitting this will produce an error
+`Error running command 'if [ "${TF_ALLOW_DESTROY}" = "true" ]; then exit 0; else echo 'Destruction has been prevented. Requires "TF_ALLOW_DESTROY=true" environment variable to proceed!'; exit 1; fi': exit status 1. Output: Destruction has been prevented. Requires "TF_ALLOW_DESTROY=true" environment variable to proceed!` ([example job](https://concourse.notify.tools/teams/dev-c/pipelines/deploy-notify/jobs/deploy/builds/865)).
+
+<br>
+To override this you must:
+
+1. Announce in [`govuk-notify-tech`](https://gds.slack.com/archives/C03S5QFTWSD) that others must not merge in at present, while you are enabling protected resources to be destroyed. 
+
+Ensure there are no other pack bag inputs bundled with yours. You can pause the deploy job if you wish. 
+
+2. Update the variable `tf_allow_destroy_in_deploy_jobs` to true [here](https://github.com/alphagov/notifications-aws/blob/main/concourse/deploy-notify/scripts/set-pipeline-vars.sh#L280) in `notifications-aws/concourse/deploy/notify/scripts`
+
+3. Set the variable using
+```bash
+cd path/to/notifications-aws/concourse/deploy/notify/scripts
+
+gds aws notify-deploy-devsecrets -- make <env> set-pipeline-vars
+```
+
+
+> **_NOTE:_**  You will need to do this for both `staging` and `production`. It's recommended to only do `production`'s once you're happy that `staging` has deleted the resources successfully.
+
+
+4. Once your change has made it to `production` follow steps 2 and 3 again, but setting `tf_allow_destroy_in_deploy_jobs` to false.
+
+5. Unpause the deploy job if you did so. Announce in [`govuk-notify-tech`](https://gds.slack.com/archives/C03S5QFTWSD) that deploys can happen again.
