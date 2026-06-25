@@ -125,7 +125,8 @@ If you need to constrain a dependency to anything other than the latest major ve
    This will let uv install versions of `flask` that are more than 1 day old, rather than the default of 7 days.
 
 2. Run `make freeze-requirements`
-3. Run `make refreeze-requirements`
+3. (if needed) edit `requirements.in` or `requirements_for_test.in`
+4. Run `make refreeze-requirements`
 
 # NPM packages
 
