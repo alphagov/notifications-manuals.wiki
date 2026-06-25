@@ -112,6 +112,21 @@ If you need to constrain a dependency to anything other than the latest major ve
 - add a comment explaining what is blocking it from being updated
 - put the work to fix it into a backlog
 
+### If you need a very fresh version of a dependency (released in the last 7 days)
+
+1. Make a file called `uv-overrides.toml` in the root of the repo, following this example:
+
+   ```toml
+   exclude-newer-package = {
+       flask = "1 day"  # Can be removed after dd/mm/yyyy
+   }
+   ```
+
+   This will let uv install versions of `flask` that are more than 1 day old, rather than the default of 7 days.
+
+2. Run `make freeze-requirements`
+3. Run `make refreeze-requirements`
+
 # NPM packages
 
 We use specific version numbers, not semantic version ranges so, when installing new versions of packages, use [the --save-exact flag](https://docs.npmjs.com/cli/v8/commands/npm-install#save-exact).
