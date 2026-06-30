@@ -1,12 +1,12 @@
-We contact users when:
+We send emails to our users when:
 
-* we need to tell them something important about their service or account
-* a new feature is released
+* we need to tell them something important about Notify, their service or account
+* we release a new feature
 
-We do this by sending emails from one of our 2 services:
+We send emails from one of our 2 services:
 
-* [GOV.UK Notify](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553)
-* [GOV.UK Notify - new features and improvements emails](https://www.notifications.service.gov.uk/services/2242f811-1027-44c0-b7d1-1459823d6740)
+* [GOV.UK Notify](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553) for mandatory updates about changes where recipients cannot opt out of receiving these 
+* [GOV.UK Notify - new features and improvements emails](https://www.notifications.service.gov.uk/services/2242f811-1027-44c0-b7d1-1459823d6740) for optional updates about new features where recipients can unsubscribe can from these
 
 Write emails with a consistent structure, style and tone so recipients recognise they are from Notify. 
 
@@ -28,7 +28,7 @@ Always ask a content designer to review before sending comms. You may also need 
 ## Opening the email
 The subject and opening of the email should lead with the key message.
 
-Say what has changed or is happening.
+Say what has changed or is happening, what the user needs to do or if there is no action.
 
 Example:
 > Subject: You need to update your account
@@ -52,8 +52,8 @@ Include details of what a user needs to do and how to do it.
 
 Make the action clear and easy to follow:
 
-* use bullet points for steps
-* say if no action is needed
+* use a numbered list for step-by-step instructions
+* use bullet points to break down complex information so it's easier to read
 * signpost users to any relevant guidance
 
 Example:
@@ -91,12 +91,14 @@ Example footer:
 ### Emails from the ‘[GOV.UK](http://gov.uk/) Notify - new features and improvements email’ service
 Give recipients the option to unsubscribe from these emails.
 
+The unsubscribe link will appear towards the bottom of the email. 
+
+You will still need to add content about deleting an account. 
+
 Example:
-> If you no longer want to hear about new features and improvements, [update your email preferences](https://www.notifications.service.gov.uk/your-account/get-emails-about-new-features).
 
 > If you need to delete your GOV.​UK Notify account, [contact us](https://www.notifications.service.gov.uk/support).
 
-> [Unsubscribe from these emails](https://www.notifications.service.gov.uk/unsubscribe/example)
 
 
 
