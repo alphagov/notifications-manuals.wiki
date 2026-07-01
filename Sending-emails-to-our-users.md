@@ -51,6 +51,7 @@ Explain the impact clearly:
 
 Example:
 > Large spikes like these can have a negative impact on other teams using Notify. 
+> 
 > From Wednesday 15 October, you will get a ‘RateLimitError (HTTP status 429)’ if you send a large spike of messages.
 
 
