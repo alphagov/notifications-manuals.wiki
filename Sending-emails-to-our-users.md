@@ -65,6 +65,7 @@ Make the action clear and easy to follow:
 
 Example:
 > (heading) What you need to do
+> 
 > You will need to either:
 > * slow the rate of sending messages to less than ((current rate limit)) per second
 > * try sending your messages again if you get an error
