@@ -36,8 +36,10 @@ Example:
 Email body: 
 
 > Hi ((name))
+> 
 > (heading))Rate limit change
 > GOV.UK Notify is adding more control over how many emails, text messages and letters your service can send per minute.
+>  
 > We've identified your service ((service name)) sends up to ((rate limit per second)) messages per second.
 
 
@@ -82,6 +84,7 @@ Example:
 > Kind regards
 > 
 > GOV.​UK Notify
+> 
 > https://www.gov.uk/notify
 
 ## Email footer
@@ -90,8 +93,10 @@ Change the footer for emails as recipients cannot unsubscribe from these.
 
 Example footer:
 > We sent you this email because you have a GOV.​UK Notify account.
+> 
 > You cannot unsubscribe from emails like this one.
-> Contact us if you need to delete your account.
+> 
+> If you need to delete your account, [contact us](https://www.notifications.service.gov.uk/support).
 
 ### Emails from the ‘[GOV.UK](http://gov.uk/) Notify - new features and improvements email’ service
 Give recipients the option to unsubscribe from these emails.
@@ -103,20 +108,5 @@ You will still need to add content about deleting an account.
 Example:
 
 > If you need to delete your GOV.​UK Notify account, [contact us](https://www.notifications.service.gov.uk/support).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
