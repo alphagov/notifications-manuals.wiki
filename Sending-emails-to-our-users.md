@@ -31,13 +31,17 @@ The subject and opening of the email should lead with the key message.
 Say what has changed or is happening, what the user needs to do or if there is no action.
 
 Example:
-> Subject: You need to update your account
+> Subject: Change your rate of sending emails, text messages and letters
 
-> Email body: 
-Hi ((name))
+Email body: 
 
-> (heading) You need to update your Notify account
-You currently sign in to Notify with your Cabinet Office email address: ((email address))
+> Hi ((name))
+> (heading))Rate limit change
+
+> GOV.UK Notify is adding more control over how many emails, text messages and letters your service can send per minute.
+
+> We've identified your service ((service name)) sends up to ((rate limit per second)) messages per second.
+
 
 ## Email body
 Explain the impact clearly:
@@ -45,8 +49,11 @@ Explain the impact clearly:
 * be specific about who is affected
 * avoid vague statements 
 
-> We recently moved ‘((service name))’ service to the Department of Science Innovation and Technology (DSIT). 
-> To avoid any problems managing your service, you must start using your DSIT email address to sign in.
+Example:
+> Large spikes like these can have a negative impact on other teams using Notify.
+
+> From Wednesday 15 October, you will get a ‘RateLimitError (HTTP status 429)’ if you send a large spike of messages.
+
 
 Include details of what a user needs to do and how to do it. 
 
@@ -57,9 +64,12 @@ Make the action clear and easy to follow:
 * signpost users to any relevant guidance
 
 Example:
-> ## How to update your account
-> 1. Go to ‘Your account’.
-> 2. Select ‘Change’ on the ‘Email address’ row.
+> (heading) What you need to do
+> You will need to either:
+> * slow the rate of sending messages to less than ((current rate limit)) per second
+> * try sending your messages again if you get an error
+> Find more information on [rate limits in our API documentation](https://www.notifications.service.gov.uk/using-notify/api-documentation).
+
 
 ## Closing the email
 Decide if you want the user to respond to the email. 
@@ -75,6 +85,7 @@ Example:
 > Kind regards
 
 > GOV.​UK Notify
+
 > https://www.gov.uk/notify
 
 ## Email footer
