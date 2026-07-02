@@ -315,6 +315,12 @@ We need to work out why the letters are in `technical-failure` so we know how to
 
 ### Letters which are in technical-failure due to being rejected by DVLA
 
+If DVLA reject a letter, causing it to have `technical-failure` status, we need to check with them why the letter was rejected and if it can be resent or not.
+
+If the letter it can't be printed, we need to update its status to `permanent-failure` and let the service know.
+
+A couple of examples of past reasons for letters being rejected are below.
+
 #### PDF size above 2mb
 Letters can be set with the status of `technical-failure` if the DVLA API rejects letters because the PDF size is significantly above 2mb.  This happens when a service submits a precompiled PDF or letter attachment that inflates in size when Notify use GhostScript to change the file to CYMK colour format.
 
@@ -368,9 +374,9 @@ gs -o <inputfile>.new.pdf -dCompatibilityLevel=1.7 -sDEVICE=pdfwrite -sPAPERSIZE
 
 
 #### Validation failure
-Letters can be rejected by DVLA if they fail validation e.g. they don't have the `NOTIFY` tag, or because of international characters (Urdu has been problematic previously). This will cause them to be in `technical-failure`.  On occasion this is [due to a bug](https://gds.slack.com/archives/C010BPLQ4CE/p1778532093943929) and we want to re send these letters for printing.
+Letters can be rejected by DVLA if they fail validation e.g. they don't have the `NOTIFY` tag, or because of international characters (Urdu has been problematic previously). This will cause them to be in `technical-failure`.  On occasion this is [due to a bug](https://gds.slack.com/archives/C010BPLQ4CE/p1778532093943929). It _may_ be possible to resend these letters if DVLA have managed to put in a workaround or agreed that the letters can be resent, but this must be agreed with them first.
 
-To fix this:
+To do this:
 
 1. Ensure there are no other letters stuck in created for the affected date. You should get a count of `0` if this is the case.
 
