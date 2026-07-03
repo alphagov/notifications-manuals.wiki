@@ -742,7 +742,11 @@ WHERE bst_date >= '<some date>';
 
 ## Product group metrics
 
-Product group will ask for usage, performance and availability metrics on a monthly basis (5 sets of data).  We need to provide:
+Product group will ask for usage, performance and availability metrics on a monthly basis (5 sets of data).  
+
+**NB - the query below returns sms messages and not sms frags, and the total notifications also counts sms messages vs frags. We need to use frags for the reporting, so the query needs to be amended**
+
+We need to provide:
 
 #### 1. Total number of notifications sent in a month
 
