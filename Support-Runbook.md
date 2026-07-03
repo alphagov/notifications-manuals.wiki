@@ -723,9 +723,11 @@ You'll need to log in to production AWS (read-only access, no security notificat
 
 Head to the saved queries in Athena https://eu-west-1.console.aws.amazon.com/athena/home?region=eu-west-1#/query-editor/saved-queries and on the right, change the `Workgroup` to athena. This will save results to the `arn:aws:s3:::production-athena-results-b6quix0t` automatically. 
 
+Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query.
+
 On the left ensure the `Database` is set to `athena_results_database` and the `cloudfront_api` table exists.
 
-Then click on the `cloudfront_notify_api_availability_stats_for_fy_to_date` query, double check the date in the query matches the start of this financial year, and click run to get the percentage of successful HTTP requests to Notify API.
+Double check the date in the query matches the start of this financial year, and click run to get the percentage of successful HTTP requests to Notify API.
 
 #### Processing Performance
 
