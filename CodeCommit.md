@@ -27,7 +27,7 @@ ssh-keygen -t rsa -b 3072 -C "your_work_email@example.com"
 cat ~/.ssh/id_rsa.pub | pbcopy
 ```
 
-3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID.
+3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. If you commit your public key you must delete that key pair and create a new one.
    
 4. Add your new ssh key to your ssh config file.
 ```bash
