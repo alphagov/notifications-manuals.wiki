@@ -19,7 +19,7 @@ Concourse has a job which runs daily which syncs Github's `main` branch of each 
 
 1. Create a new key with no passkey 
 ```bash
-ssh-keygen -t rsa -b 2048 -C "your_work_email@example.com"
+ssh-keygen -t rsa -b 3072 -C "your_work_email@example.com"
 ```
 
 2. Copy the public key. This assumes default location and name.
@@ -110,3 +110,7 @@ If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.ama
 1. Q: Which repos are kept in-sync?
    A: [Defined here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf)
 2. 
+
+## Troubleshooting
+### UnrecognizedPublicKeyEncoding: Invalid public key uploaded.
+SSH keys must be in RSA format. See ['Setting up your RSA key'](https://github.com/alphagov/notifications-manuals/wiki/CodeCommit#setting-up-your-ssh-key)
