@@ -94,6 +94,18 @@ CC does not allow demo images to be built, meaning that any merges will be teste
 1. Manually create a PR from any CC repos which have had new commits to `main` in the time when GH was down and merge.
 2. Unpause the Github sync repos job.
 
+
+## Gotchas
+### Pushing large amounts of tags
+This will often return you the error `send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly`. 
+To overcome this use `git tag | head -500 | xargs git push <codecommit remote name>`. 
+
+Start with `head -500` then increase this by 500 and re run the command. Eventually you will have pushed all tags. At the time of writing there are over 5000 tags.
+
+### Pushing locally to CodeCommit
+If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-git-remote-codecommit.html) as this works better then just HTTPS.
+
+
 ### FAQs
 1. Q: Which repos are kept in-sync?
    A: [Defined here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf)
