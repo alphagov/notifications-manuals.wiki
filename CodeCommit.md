@@ -31,7 +31,7 @@ cat ~/.ssh/id_rsa.pub | pbcopy
    
 4. Add your new ssh key to your ssh config file.
 ```bash
-vi ~/.ssh.config
+vi ~/.ssh/config
 
 # You should currently have this
 Host github.com
@@ -46,7 +46,12 @@ Host git-codecommit.*.amazonaws.com
 
 5. Check you can interact with CC
 ```bash
-ADD CODE HERE - Currently untested.
+git clone ssh://git-codecommit.eu-west-2.amazonaws.com/v1/repos/notifications-antivirus
+
+cd notifications-antivirus
+git checkout -b <your-name> && touch file
+git commit -am "chore: this is a test commit" && git push
+git push origin --delete <your-name>
 ```
 
 
@@ -98,6 +103,7 @@ CC does not allow demo images to be built, meaning that any merges will be teste
 ## Gotchas
 ### Pushing large amounts of tags
 This will often return you the error `send-pack: unexpected disconnect while reading sideband packet fatal: the remote end hung up unexpectedly`. 
+
 To overcome this use `git tag | head -500 | xargs git push <codecommit remote name>`. 
 
 Start with `head -500` then increase this by 500 and re run the command. Eventually you will have pushed all tags. At the time of writing there are over 5000 tags.
@@ -113,4 +119,4 @@ If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.ama
 
 ## Troubleshooting
 ### UnrecognizedPublicKeyEncoding: Invalid public key uploaded.
-SSH keys must be in RSA format. See ['Setting up your RSA key'](https://github.com/alphagov/notifications-manuals/wiki/CodeCommit#setting-up-your-ssh-key)
+SSH keys must be in RSA format. See ['Setting up your RSA key'.](https://github.com/alphagov/notifications-manuals/wiki/CodeCommit#setting-up-your-ssh-key)
