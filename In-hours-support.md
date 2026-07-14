@@ -32,10 +32,10 @@ Our working days are Monday to Friday, 9:30am to 5:30pm, excluding bank holidays
   - Messages from Logit with `template-preview post-sanitise filesize too big` in the message and `levelname=error`
 
 - Monitor Grafana for unusual patterns
-  - [Notify service health](https://grafana.notifications.service.gov.uk/d/8b963b65-2c41-4f9e-b8a1-115bd40e1639/notify-service-health)
-  - [SMS providers](https://grafana.notifications.service.gov.uk/d/67759c68-0615-49d4-b3df-1266bc0f2c9c/sms-providers)
-  - [Email](https://grafana.notifications.service.gov.uk/d/c4dafcce-ffbb-415b-aefe-5e92f2b77c89/email)
-  - [SLO and error budgets](https://grafana.notifications.service.gov.uk/d/6bfacea3-1e08-4de7-888c-371dc3e4e875/slos-and-error-budgets)
+  - [Notify service health](https://grafana.notifications.service.gov.uk/d/service-health)
+  - [SMS providers](https://grafana.notifications.service.gov.uk/d/sms-providers)
+  - [Email](https://grafana.notifications.service.gov.uk/d/email)
+  - [SLO and error budgets](https://grafana.notifications.service.gov.uk/d/slos)
 
 - Help out with any incidents that occur.
   - Senior devs currently get all PagerDuty alerts, but may ask you to step in.
