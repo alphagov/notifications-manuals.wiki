@@ -61,6 +61,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 ## Other developer resources
 * [API client libraries](API-client-libraries)
 * [AWS - new infrastructure runbook](Runbook-for-new-AWS-infrastructure)
+* [Bitwarden EU for team shared logins] (Bitwarden-EU-for-team-shared-logins)
 * [Concourse](Concourse)
 * [DVLA & Letters](DVLA-&-Letters)
 * [Dependencies](Dependencies)
