@@ -50,7 +50,7 @@ git clone ssh://git-codecommit.eu-west-2.amazonaws.com/v1/repos/notifications-an
 
 cd notifications-antivirus
 git checkout -b <your-name> && touch file
-git commit -am "chore: this is a test commit" && git push
+git add file && git commit -am "chore: this is a test commit" && git push
 git push origin --delete <your-name>
 ```
 
