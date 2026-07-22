@@ -29,7 +29,7 @@ cat ~/.ssh/id_rsa.pub | pbcopy
 
 3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. If you commit your public key you must delete that key pair and create a new one.
    
-4. Add your new ssh key to your ssh config file.
+4. Add your new ssh key to your ssh config file. You may not currently have a ssh config file, but following the below instructions will create one for you. It assumes your github SSH key uses the default name `id_ed25519`. 
 ```bash
 vi ~/.ssh/config
 
