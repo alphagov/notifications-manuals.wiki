@@ -2,7 +2,7 @@
 
 ## Browsers
 
-We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022). Tom uses [https://www.browserstack.com](https://www.browserstack.com) for this so talk to him if you need to use it.
+We test the admin app and document download pages in [the browsers specified on the service manual](https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices#browsers-to-test-in-from-june-2022). Tom and Jani use [https://www.browserstack.com](https://www.browserstack.com) for this so talk to him if you need to use it.
 
 ### Rules of the game
 
@@ -18,7 +18,7 @@ We don't gather any data on the email clients our users use to view emails from 
 
 In the meantime, we check in all the email clients on emailonacid.com (our testing solution) and prioritise by data from the various reports. For example: [https://www.litmus.com/email-client-market-share/](https://www.litmus.com/email-client-market-share/).
 
-We have a copy of Outlook on the assistivelabs VM we use for testing with assistive technologies so we can test directly with it. Tom has access if you need to use it. We should all now also have access to the following versions of Outlook on the DSIT Windows system:
+We have a copy of Outlook on the assistivelabs VM we use for testing with assistive technologies so we can test directly with it. Tom and Jani have access if you need to use it. We should all now also have access to the following versions of Outlook on the DSIT Windows system:
 - outlook.com
 - the (new) Outlook desktop app
 - the Outlook classic desktop app

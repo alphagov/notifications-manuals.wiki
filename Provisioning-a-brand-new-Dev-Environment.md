@@ -58,7 +58,6 @@ Checkout the latest copy of [notifications-credentials](https://github.com/alpha
 You will need to go through an edit parameters to be specific to your new dev environment. Specifically use the commands:
 
 ```
-pass edit credentials/dev-name/concourse-ssm/dns_name
 pass edit credentials/dev-name/sqlalchemy_database_uri
 ```
 These will open a vim editor which you can use to amend the credentials to reflect the name of your new dev environment.
