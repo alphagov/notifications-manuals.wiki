@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Getting Started
+## Getting Started
 
 ### Requesting Access
 To get an invite to the Notify Bitwarden organisation, contact one of the team leads:
@@ -19,7 +19,7 @@ Make sure you are logging into the **EU instance** of Bitwarden:
 
 ---
 
-## 2. Vault Architecture & Collections
+## Vault Architecture & Collections
 
 ### Individual vs. Organisation Vaults
 * **Personal Vault:** For individual work-related accounts that only you need access to.
@@ -35,7 +35,7 @@ Our shared organisation is split into two main collections:
 
 ---
 
-## 3. Team Roles & Groups
+## Team Roles & Groups
 
 Access permissions in Bitwarden are managed automatically via groups:
 
@@ -44,7 +44,7 @@ Access permissions in Bitwarden are managed automatically via groups:
 
 ---
 
-## 4. Helpful Resources & Links
+## Helpful Resources & Links
 
 * [Official Bitwarden Introductory Guide](https://bitwarden.com/en-gb/blog/an-introductory-guide-on-how-to-use-bitwarden-password-manager/#how-to-use-bitwarden-password-manager)
 * *Tip:* Install the Bitwarden browser extension for one-click login auto-fill (`Cmd + Shift + L` on Mac, `Ctrl + Shift + L` on Windows).
