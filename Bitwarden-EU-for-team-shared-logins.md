@@ -1,5 +1,3 @@
-# Bitwarden EU: Guide for Notify
-
 **Bitwarden EU** is our password manager used to store shared credentials for external services accessed by members of the Notify team.
 
 > ⚠️ **Important:** Bitwarden is **not** used for app secrets or credentials consumed programmatically by the Notify application. If you need to make a secret available to the codebase/application, use [notifications-credentials](https://github.com/alphagov/notifications-credentials).
