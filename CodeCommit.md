@@ -15,7 +15,7 @@ Concourse has a job which runs daily which syncs Github's `main` branch of each 
 ## How do I use CodeCommit instead of Github?
 
 ### Setting up your SSH key
-> **_NOTE:_** You can re use your existing SSH key with CC, *if* it is RSA. If not then you must create a new one.
+> **_NOTE:_** You can re use your existing SSH key with CC, *if* it is RSA and at least 3072 bits. If not then you must create a new one.
 
 1. Create a new key with no passkey 
 ```bash
@@ -27,7 +27,7 @@ ssh-keygen -t rsa -b 3072 -C "your_dsit_work_email@example.com"
 cat ~/.ssh/id_rsa.pub | pbcopy
 ```
 
-3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. If you commit your public key you must delete that key pair and create a new one.
+3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. If you commit your private key you must delete that key pair and create a new one.
    
 4. Add your new ssh key to your ssh config file. You may not currently have a ssh config file, but following the below instructions will create one for you. It assumes your github SSH key uses the default name `id_ed25519`. 
 ```bash
