@@ -22,4 +22,4 @@ Apps will change their code sometimes, in which case you might see errors from m
 
 ## Missing `./docker/Arial.ttf` file
 
-This file is now stored in [the notifications-private-assets repository](https://github.com/alphagov/notifications-private-assets). You need to check that repository out locally and copy the file across manually.
+This file is now stored in [the notifications-private-assets repository](https://github.com/alphagov/notifications-private-assets). You need to check that repository out locally and copy the file across manually. See [the pull request that removed `./docker/Arial.ttf`](https://github.com/alphagov/notifications-template-preview/pull/1005) for details.
