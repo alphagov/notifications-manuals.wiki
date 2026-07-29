@@ -14,7 +14,7 @@ You should follow the normal process below but you also need to follow the [GDS 
 
 1. If the incident is related to cyber security then you should [report this to the Cyber Security team](https://beisgov.sharepoint.com/sites/GDS/SitePages/Report-a-security-incident-in-GDS.aspx?web=1) as soon as possible.
 
-2. If the incident involves a data breach it should be reported to the GDS Privacy team at gds-privacy-office@digital.cabinet-office.gov.uk. 
+2. If the incident involves a data breach it should be reported to the GDS Privacy team at gds.data.protection@dsit.gov.uk. 
 
 3. If the incident involves a data breach it should be reported to the Cabinet Office Data Protection Officer at dpo@cabinetoffice.gov.uk. This doesn't need to be done until we've reached a conclusion of what data has been lost. Check with the GDS Privacy team as they might do this on our behalf.
 
