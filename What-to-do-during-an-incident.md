@@ -18,7 +18,7 @@ You should follow the normal process below but you also need to follow the [GDS 
 
 3. If the incident involves a data breach it should be reported to the Cabinet Office Data Protection Officer at dpo@cabinetoffice.gov.uk. This doesn't need to be done until we've reached a conclusion of what data has been lost. Check with the GDS Privacy team as they might do this on our behalf.
 
-4. If the incident involves spamming or phishing from our platform inform NCSC at [report@phishing.gov.uk](mailto:report@phishing.gov.uk) after you have gathered information on who and what was sent.  
+4. If the incident involves spamming or phishing from our platform inform NCSC at [report@phishing.gov.uk](mailto:report@phishing.gov.uk) after you have gathered information on who and what was sent.
 
 You may need to do just one of these or you may need to do all of them depending on the incident.
 
@@ -50,7 +50,12 @@ It's better to assume something is an incident and start documenting it early.
 
    - [Guidance for how to use StatusPage](How-to-use-statuspage) 
 
-5. Once the incident investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident. You should assume the readers have minimal knowledge of Notify so make sure in your email you are clear about what the user impact is in plain english. Comms to our users should take priority over comms to GDS stakeholders.
+5. Once the investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident, if it is:
+    - a P1
+    - a security breach
+    - a data breach
+
+    Assume the readers have minimal knowledge of Notify so make sure in your email you are clear about what the user impact is in plain english. Comms to our users should take priority over comms to GDS stakeholders.
 
    - Send details of the incident to the dsp-incidents@digital.cabinet-office.gov.uk and the gds-technical-incidents@digital.cabinet-office.gov.uk groups, and CC notify-support@ email address for reference.
    - Optional: post in #incident if it would help other parts of GDS to know about it.
