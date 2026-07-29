@@ -106,7 +106,7 @@ Consider if there are any dependencies whose constraints can be loosened (for ex
 
 ### If updating a dependency breaks something
 
-Have a strong bias towards fixing the broken thing, rather than constraining the dependency.
+Prefer fixing the underlying issue rather than constraining the dependency.
 
 If you need to constrain a dependency to anything other than the latest major version, you must:
 - add a comment explaining what is blocking it from being updated
