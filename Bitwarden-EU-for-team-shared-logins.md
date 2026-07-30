@@ -39,7 +39,7 @@ Our shared organisation is split into two main collections:
 
 Access permissions in Bitwarden are managed automatically via groups:
 
-* **`Notify Leads`**: *Ishwar, Ian, James, Mervi* — Organisation administration, user management, and access control.
+* **`Notify Leads`**: *Ishwar, Ian, Mervi/Richard, Saurabh, James* — Organisation administration, user management, and access control.
 * **`Notify Engineers`**: All engineering team members — Access to standard shared collections (`Notify - Sensitive`).
 
 ---
