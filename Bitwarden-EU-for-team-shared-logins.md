@@ -10,11 +10,7 @@
 To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the team leads:
 * **Leads:** Ishwar, Ian, Mervi/Richard, Saurabh, James
 
-If you are a lead, you can invite the user in the portal under members, using their email address. Then add the user to the correct group (details of groups below):
-
-<img width="1037" height="279" alt="Screenshot 2026-07-30 at 14 38 33" src="https://github.com/user-attachments/assets/d16f0306-72a0-42a9-995b-206de781041a" />
-
-<img width="1706" height="572" alt="Screenshot 2026-07-30 at 14 41 02" src="https://github.com/user-attachments/assets/90f1c34e-ef9f-44cc-ba33-bcd74a0d96c4" />
+If you are a lead, you can invite the user in the portal under Members > Invite member, using their email address. Then add the user to the correct Group (details of groups below).
 
 
 ### Accessing the Vault
