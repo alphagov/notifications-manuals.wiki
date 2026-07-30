@@ -8,7 +8,7 @@
 
 ### Requesting Access
 To get an invite to the Notify Bitwarden organisation, contact one of the team leads:
-* **Leads:** Ishwar, Ian, Mervi, or James
+* **Leads:** Ishwar, Ian, Mervi/Richard, Saurabh, James
 
 If you are a lead, you can invite the user in the portal.
 
