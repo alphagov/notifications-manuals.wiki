@@ -1,10 +1,12 @@
 **Bitwarden EU** is our password manager used to store shared credentials for external services accessed by members of the Notify team.
 
-### Be aware the Bitwarden Web UI and Browser Extensions have a poor user experience for the "EU" version 
+### Be aware the Bitwarden Web UI and Browser Extensions have a poor user experience for the "EU" version:
 If you encounter a "Password incorrect" or "account not found" error at any point, check to make sure you are logging into the .eu variant not the .com variant (often a drop down box that is not easy to find):
 
 <img width="631" height="627" alt="Screenshot 2026-07-31 at 10 50 16" src="https://github.com/user-attachments/assets/c3f41649-ab61-4043-9e2b-f6b90c6e1911" />
 
+<br>
+---
 
 > ⚠️ **Important:** Bitwarden is **not** used for app secrets or credentials consumed programmatically by the Notify application. If you need to make a secret available to the codebase/application, use [notifications-credentials](https://github.com/alphagov/notifications-credentials).
 
