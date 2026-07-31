@@ -18,7 +18,10 @@ If you encounter a "Password incorrect" or "account not found" error at any poin
 To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the team leads:
 * **Leads:** Ishwar, Ian, Mervi/Richard, Saurabh, James
 
-If you are a lead, you can invite the user in the portal under Members > Invite member, using their email address. Then add the user to the correct Group (details of groups below).
+If you are a lead:
+1. invite the user in the portal under Members > Invite member, using their email address. Do not give the individual user custom access to collections at this step.
+2. Add the user to the correct Group (details of groups below). Group membership will automatically give the user access to the collections they need.
+3. Once the user has signed up you will need to confirm them before they can see the team vault (see below).
 
 
 ### Accessing the Vault
