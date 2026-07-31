@@ -26,6 +26,10 @@ Make sure you are logging into the **EU instance** of Bitwarden:
 * **Web Vault:** [vault.bitwarden.eu](https://vault.bitwarden.eu)
 * **Browser Extension / Mobile Apps:** Ensure the server setting is switched from *Standard (bitwarden.com)* to **EU (bitwarden.eu)** on the login screen.
 
+When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user: go to your profile (top right corner) and find your "fingerprint phrase", supply this phrase to an Admin and ask them to confirm your user in the Admin Console section of the portal.
+
+Once confirmed, you will be able to see the vault GOV.UK Notify. 
+
 ---
 
 ## Vault Architecture & Collections
