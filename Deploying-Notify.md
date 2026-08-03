@@ -145,6 +145,21 @@ The advantage of this approach is that it only takes as long as one deployment r
 Once a stage has had its deployment bag pinned using this method, it is often a good idea to propagate the same pinning/unticking back through previous stages of the meta-pipeline so that subsequent deployments to those stages more closely simulate what will happen when that deployment reaches the problematic stage.
 
 
+
+### Deploying multiple PRs at once
+Sometimes it deployments require merges from more than one repo to be deployed together. 
+
+To do this:
+1. Alert people in #govuk-notify-tech that other should not merge into the pipeline while you're deploying. 
+2. Pause the `start-deploy` job on the staging pipeline.
+3. Merge all of your changes across the relevant repos. 
+4. Watch the `pack-bag` job and wait for all your changes to be inputs to the pack-bag. 
+5. Unpause the `start-deploy` job and let that packbag deploy. 
+6. Once your change has made it to prod you can unpause the pipeline and update #govuk-notify-tech that the pipeline is now unblocked.
+
+
+
+
 ## Unpausing / pausing pipeline jobs
 Some jobs are paused (shown in blue) and require unpausing before they can be run. If you trigger a new build of a paused job it will hang indefintely, or until it is unpaused.
 
