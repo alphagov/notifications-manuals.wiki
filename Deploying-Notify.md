@@ -94,6 +94,8 @@ In some cases - those where you know for some reason the current deployment will
 > [!NOTE]
 > Pipelines can also be configured to protect the `functional-tests` job with an externally-visible lock. This is used by the `preview` stage to allow the pull-request CI for the `notifications-functional-tests` repo to run against the preview environment without potentially interfering with a deployment that may also be taking place. This lock should rarely get stuck in a locked state as all uses of the lock try to automatically release the lock on failure, but as a last resort, the `force-unlock-functional-tests-lock` job can be run from the `operator` tab to unlock it. Though do check first that it's not just locked because `notifications-functional-tests` CI is running.
 
+You may need to [unpause a job.](###Unpausing / pausing pipeline jobs)
+
 # Runbook/common tasks
 
 ## Reverting/rolling back a problematic app version from production
@@ -133,7 +135,7 @@ You can also freeze any environment at a specific version of the deployment bag 
 
 <img width="767" alt="Screenshot 2025-01-30 at 13 22 06" src="https://github.com/user-attachments/assets/7f2cfa06-bfbf-45e0-934e-ba2b93d1a6cd" />
 
-> [!TIP]
+
 > If a deployment is already in progress on a particular pipeline it's a good idea to let it finish before pinning the deployment-bag, as pinning will prevent any other deployment-bag version progressing to its next job and ultimately releasing the pipeline lock to allow the now-pinned one to start.
 
 This approach has the disadvantage that it blocks the **whole pipeline** for all apps & components for as long as the pinning is in place. It should be used as **temporary** measure to speed up a roll-back while one of the above, less-severe reversion/roll-back methods is being prepared or making it through the pipeline. Resist the temptation to attempt "failing forward" and preparing a fix while this pinning is in place - rushed fixes have a poor success record and unhurried fixes can stop the whole team from working while they're being prepared.
@@ -142,6 +144,18 @@ The advantage of this approach is that it only takes as long as one deployment r
 
 Once a stage has had its deployment bag pinned using this method, it is often a good idea to propagate the same pinning/unticking back through previous stages of the meta-pipeline so that subsequent deployments to those stages more closely simulate what will happen when that deployment reaches the problematic stage.
 
+
+### Unpausing / pausing pipeline jobs
+Some jobs are paused (shown in blue) and require unpausing before they can be run. If you trigger a new build of a paused job it will hang indefintely, or until it is unpaused.
+
+To unpause a job:
+
+<img src="images/deploying-notify-how-to-unpause.png" width="300"/>
+
+<br>
+To pause a job:
+
+<img src="images/deploying-notify-how-to-pause.png" width="300"/>
 
 
 ## How to delete 'protected' infrastructure

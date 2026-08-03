@@ -109,7 +109,7 @@ To overcome this use `git tag | head -500 | xargs git push <codecommit remote na
 Start with `head -500` then increase this by 500 and re run the command. Eventually you will have pushed all tags. At the time of writing there are over 5000 tags.
 
 ### Pushing locally to CodeCommit
-If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-git-remote-codecommit.html) as this works better then just HTTPS.
+If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-git-remote-codecommit.html) as this works better than just HTTPS.
 
 
 ### FAQs
