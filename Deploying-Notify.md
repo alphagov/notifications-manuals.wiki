@@ -94,7 +94,7 @@ In some cases - those where you know for some reason the current deployment will
 > [!NOTE]
 > Pipelines can also be configured to protect the `functional-tests` job with an externally-visible lock. This is used by the `preview` stage to allow the pull-request CI for the `notifications-functional-tests` repo to run against the preview environment without potentially interfering with a deployment that may also be taking place. This lock should rarely get stuck in a locked state as all uses of the lock try to automatically release the lock on failure, but as a last resort, the `force-unlock-functional-tests-lock` job can be run from the `operator` tab to unlock it. Though do check first that it's not just locked because `notifications-functional-tests` CI is running.
 
-You may need to [unpause a job.](###Unpausing / pausing pipeline jobs)
+You may need to [unpause a job.](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#unpausing--pausing-pipeline-jobs)
 
 # Runbook/common tasks
 
@@ -152,8 +152,8 @@ To unpause a job:
 
 <img src="images/deploying-notify-how-to-unpause.png" width="300"/>
 
-<br>
-To pause a job:
+<br><br><br>
+To pause a job:<br>
 
 <img src="images/deploying-notify-how-to-pause.png" width="300"/>
 
