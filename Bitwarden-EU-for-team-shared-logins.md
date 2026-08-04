@@ -20,11 +20,10 @@ Using this URL will take you directly to the EU login: [https://vault.bitwarden.
 To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the team leads:
 * **Leads:** Ishwar, Ian, Mervi/Richard, Saurabh, James
 
-If you are a lead:
-1. invite the user in the portal under Members > Invite member, using their email address. Do not give the individual user custom access to collections at this step.
-2. Add the user to the correct Group (details of groups below). Group membership will automatically give the user access to the collections they need.
-3. Once the user has signed up you will need to confirm them before they can see the team vault (see below).
-
+> **If you are a lead:**
+> 1. Invite the user in the portal under **Members > Invite member**, using their email address. Do not give the individual user custom access to collections at this step.
+> 2. Add the user to the correct **Group** (details of groups below). Group membership will automatically give the user access to the collections they need.
+> 3. Once the user has signed up, you will need to **confirm** them before they can see the team vault (see below).
 
 ### 2) Accessing the Vault
 Make sure you are logging into the **EU instance** of Bitwarden:
@@ -42,7 +41,7 @@ Once confirmed, you will be able to see the vault GOV.UK Notify.
 Go to your profile icon in the top right corner > Settings > In the left hand menu select Settings > Security
 
 <img width="937" height="421" alt="Screenshot 2026-08-04 at 09 31 53" src="https://github.com/user-attachments/assets/f0af60d3-990f-4e46-85fd-127ebc410336" />
-
+<br>
 Set the session timeout to 15 minutes.
 
 Under the Two-step login section set up the following MFA methods:
