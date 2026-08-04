@@ -5,6 +5,8 @@ If you encounter a "Password incorrect" or "account not found" error at any poin
 
 <img width="631" height="627" alt="Screenshot 2026-07-31 at 10 50 16" src="https://github.com/user-attachments/assets/c3f41649-ab61-4043-9e2b-f6b90c6e1911" />
 
+Using this URL will take you directly to the EU login: [https://vault.bitwarden.eu/#/login](https://vault.bitwarden.eu/#/login) 
+
 <br>
 <br>
 
@@ -14,7 +16,7 @@ If you encounter a "Password incorrect" or "account not found" error at any poin
 
 ## Getting Started
 
-### Requesting Access
+### 1) Requesting Access
 To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the team leads:
 * **Leads:** Ishwar, Ian, Mervi/Richard, Saurabh, James
 
@@ -24,7 +26,7 @@ If you are a lead:
 3. Once the user has signed up you will need to confirm them before they can see the team vault (see below).
 
 
-### Accessing the Vault
+### 2) Accessing the Vault
 Make sure you are logging into the **EU instance** of Bitwarden:
 * **Web Vault:** [vault.bitwarden.eu](https://vault.bitwarden.eu)
 * **Browser Extension / Mobile Apps:** Ensure the server setting is switched from *Standard (bitwarden.com)* to **EU (bitwarden.eu)** on the login screen.
@@ -32,6 +34,34 @@ Make sure you are logging into the **EU instance** of Bitwarden:
 When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user: go to your profile (top right corner) and find your "fingerprint phrase", supply this phrase to an Admin and ask them to confirm your user in the Admin Console section of the portal.
 
 Once confirmed, you will be able to see the vault GOV.UK Notify. 
+
+### 3) Enable multiple MFA methods and generate store your two step recovery code
+
+> ⚠️ **Important:** We are using the "Teams" tier for Bitwarden, which does not give us the ability to recover an account if a user gets logged out. If you lose your Master password or MFA method and you do not have a recovery key saved, then you will permanently lose access to your account and we will need to delete it. You will lose any items saved to your personal vault.
+
+Go to your profile icon in the top right corner > Settings > In the left hand menu select Settings > Security
+
+<img width="937" height="421" alt="Screenshot 2026-08-04 at 09 31 53" src="https://github.com/user-attachments/assets/f0af60d3-990f-4e46-85fd-127ebc410336" />
+
+Set the session timeout to 15 minutes.
+
+Under the Two-step login section set up the following MFA methods:
+* Email
+* Authenticator App
+* FIDO2 WebAuthn
+* Yubico OTP Security Key
+
+After you have enabled an MFA method you will be able to View your recovery code:
+* Store the recovery code in a safe place
+
+Under the Master password section you may select `Log in with passkey` to make unlocking your vault convenient.
+
+### 4) Install the Bitwarden browser extension
+
+You will find with the browser extension you encounter the same unhelpful default to bitwarden.COM, you need to manually switch this to .EU .
+
+
+
 
 ---
 
