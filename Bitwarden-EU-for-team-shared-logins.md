@@ -30,7 +30,7 @@ Make sure you are logging into the **EU instance** of Bitwarden:
 * **Web Vault:** [vault.bitwarden.eu](https://vault.bitwarden.eu) <-- Bookmark this address.
 * **Browser Extension / Mobile Apps:** [Download the official version from here.](https://bitwarden.com/en-gb/download/) Ensure the server setting is switched from *Standard (bitwarden.com)* to **EU (bitwarden.eu)** on the login screen.
 
-When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user (([See Team Roles Section](#team-roles--groups))): go to your profile (top right corner) > Account Settings > find your "fingerprint phrase". Message a lead who has admin or owner permissions and tell them the fingerprint phrase; ask them to click `confirm` next to your user in the Admin Console section of the portal (they will be asked to confirm your fingerprint phrase at this point).
+When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user ([See Team Roles Section](#team-roles--groups)): go to your profile (top right corner) > Account Settings > find your "fingerprint phrase". Message a lead who has admin or owner permissions and tell them the fingerprint phrase; ask them to click `confirm` next to your user in the Admin Console section of the portal (they will be asked to confirm your fingerprint phrase at this point).
 
 Once confirmed, you will be able to see the vault GOV.UK Notify. 
 
