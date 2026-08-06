@@ -90,5 +90,6 @@ Access permissions in Bitwarden are managed automatically via groups:
 
 ## Helpful Resources & Links
 
+* Internal [team FAQs for Bitwarden usage](https://docs.google.com/document/d/1dzLevYe7RbKLfRKIl0knDEJUNWsOYPz2ROhPbWoM5bs/edit?tab=t.0).
 * [Official Bitwarden Introductory Guide](https://bitwarden.com/en-gb/blog/an-introductory-guide-on-how-to-use-bitwarden-password-manager/#how-to-use-bitwarden-password-manager)
 * *Tip:* Install the Bitwarden browser extension for one-click login auto-fill (`Cmd + Shift + L` on Mac, `Ctrl + Shift + L` on Windows).
