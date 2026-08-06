@@ -22,7 +22,7 @@ To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the
 
 > **If you are a lead:**
 > 1. Invite the user in the portal under **Members > Invite member**, using their email address. Do not give the individual user custom access to collections at this step.
-> 2. Add the user to the correct **Group** ([Jump to Team Roles](#team-roles--groups)). Group membership will automatically give the user access to the collections they need.
+> 2. Add the user to the correct **Group** ([See Team Roles Section](#team-roles--groups)). Group membership will automatically give the user access to the collections they need.
 > 3. Once the user has signed up, you will need to **confirm** them before they can see the team vault (see below).
 
 ### 2) Accessing the Vault
@@ -30,7 +30,7 @@ Make sure you are logging into the **EU instance** of Bitwarden:
 * **Web Vault:** [vault.bitwarden.eu](https://vault.bitwarden.eu) <-- Bookmark this address.
 * **Browser Extension / Mobile Apps:** [Download the official version from here.](https://bitwarden.com/en-gb/download/) Ensure the server setting is switched from *Standard (bitwarden.com)* to **EU (bitwarden.eu)** on the login screen.
 
-When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user ([the list of admins here](url)): go to your profile (top right corner) > Account Settings > find your "fingerprint phrase". Message a lead who has admin or owner permissions and tell them the fingerprint phrase; ask them to click `confirm` next to your user in the Admin Console section of the portal.
+When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user (([See Team Roles Section](#team-roles--groups))): go to your profile (top right corner) > Account Settings > find your "fingerprint phrase". Message a lead who has admin or owner permissions and tell them the fingerprint phrase; ask them to click `confirm` next to your user in the Admin Console section of the portal (they will be asked to confirm your fingerprint phrase at this point).
 
 Once confirmed, you will be able to see the vault GOV.UK Notify. 
 
