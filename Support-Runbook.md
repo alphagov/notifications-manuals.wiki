@@ -750,29 +750,21 @@ Product group will ask for usage, performance and availability metrics on a mont
 
 We need to provide:
 
-#### 1. Total number of notifications sent in a month
+#### 1. No longer needed - Total number of notifications sent in a month
 
-Change the dates in the following query for the month being requested and query using the read-replica. 
+This is now collected from a platform admin report
 
-```sql
-SELECT 
-sum(notification_count) 
-FROM ft_notification_status 
-WHERE bst_date >= '2025-12-01' and bst_date <= '2025-12-31';
-```
+#### 2. No longer needed - Total number of notifications sent in a month broken down by notification type
 
-#### 2. Total number of notifications sent in a month broken down by notification type
-
-Change the dates in the following query for the month being requested and query using the read-replica.  
-
-```sql
-SELECT notification_type, sum(notification_count) 
-FROM ft_notification_status 
-WHERE bst_date >= '2025-12-01' and bst_date <= '2025-12-31' 
-GROUP BY notification_type;
-```
+This is now collected from a platform admin report
 
 #### 3. Pingdom availability
+
+[!IMPORTANT]
+In July 2026 it was found that the pingdom subscription has expired.  P&S business ops are investigating.  In the mean time go to the [Grafana slos-and-error-budgets](https://grafana.notifications.service.gov.uk/d/slos/slos-and-error-budgets) dashboard, set the correct interval, and supply the admin availability SLI, and api-web availability SLI.  These do not measure quite the same thing, but can be used while pingdom is unavailable.
+
+[!NOTE]
+Old pingdom instructions to be used when pingdom is fixed.
 
 Login to [pingdom](https://www.pingdom.com) using the credentials in the credentials store:
 
@@ -788,25 +780,11 @@ Click `uptime` to open the uptime page.  From the filters at the top of the page
 
 #### 4. API requests processed successfully
 
-Follow the instructions in the [Platform Availability](#platform-availability) section of this guide to query athena for successful HTTP requests to the Notify API.
-
-Set the dates for the month you are querying data for, i.e.
-
-```
-AND date > date('2026-03-30')
-AND date < date('2026-05-01')
-```
+Go to the [Grafana slos-and-error-budgets](https://grafana.notifications.service.gov.uk/d/slos/slos-and-error-budgets) dashboard, set the correct interval, and supply the api-web availability SLI.
 
 #### 5. Processing performance
 
-Follow the instructions in the [Processing Performance](#processing-performance) section of this guide to query the ft_processing_time table  to check the percentage of messages sent within 10 seconds.
-
-Set the dates for the month you are query data for, i.e.
-
-```
-WHERE bst_date >= '2026-04-01'
-AND bst_date <= '2026-04-30';
-```
+Go to the [Grafana slos-and-error-budgets](https://grafana.notifications.service.gov.uk/d/slos/slos-and-error-budgets) dashboard, set the correct interval, and supply the notification-sending Handoff Latency < 10s less than 10s value.
 
 ## DWP Monthly Reports
 
