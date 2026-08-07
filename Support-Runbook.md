@@ -760,11 +760,11 @@ This is now collected from a platform admin report
 
 #### 3. Pingdom availability
 
-[!IMPORTANT]
-In July 2026 it was found that the pingdom subscription has expired.  P&S business ops are investigating.  In the mean time go to the [Grafana slos-and-error-budgets](https://grafana.notifications.service.gov.uk/d/slos/slos-and-error-budgets) dashboard, set the correct interval, and supply the admin availability SLI, and api-web availability SLI.  These do not measure quite the same thing, but can be used while pingdom is unavailable.
+> [!IMPORTANT]
+> In July 2026 it was found that the pingdom subscription has expired.  P&S business ops are investigating.  In the mean time go to the [Grafana slos-and-error-budgets](https://grafana.notifications.service.gov.uk/d/slos/slos-and-error-budgets) dashboard, set the correct interval, and supply the admin availability SLI, and api-web availability SLI.  These do not measure quite the same thing, but can be used while pingdom is unavailable.
 
-[!NOTE]
-Old pingdom instructions to be used when pingdom is fixed.
+> [!NOTE]
+> Old pingdom instructions to be used when pingdom is fixed.
 
 Login to [pingdom](https://www.pingdom.com) using the credentials in the credentials store:
 
