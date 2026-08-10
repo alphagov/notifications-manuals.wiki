@@ -24,10 +24,10 @@ ssh-keygen -t rsa -b 3072 -C "your_dsit_work_email@example.com"
 
 <br>
 2. Copy the public key. This assumes default location and name.
+
 ```bash
 cat ~/.ssh/id_rsa.pub | pbcopy
 ```
-
 <br>
 
 3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. Ensure you maintain the alphabetical order.
