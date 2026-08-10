@@ -22,12 +22,19 @@ Concourse has a job which runs daily which syncs Github's `main` branch of each 
 ssh-keygen -t rsa -b 3072 -C "your_dsit_work_email@example.com"
 ```
 
+<br>
 2. Copy the public key. This assumes default location and name.
 ```bash
 cat ~/.ssh/id_rsa.pub | pbcopy
 ```
 
-3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. If you commit your private key you must delete that key pair and create a new one.
+<br>
+
+3.  Add your Github username and public key [here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf), merge the change and note down your SSH key ID. Ensure you maintain the alphabetical order.
+
+You can see the SSH key ID in the Terraform job e.g. [like this.](https://concourse.notify.tools/teams/main/pipelines/deploy/jobs/deploy/builds/265#L6a75a7f4:2470) 
+
+If you commit your private key you **must** delete that key pair and create a new one.
    
 4. Add your new ssh key to your ssh config file. You may not currently have a ssh config file, but following the below instructions will create one for you. It assumes your github SSH key uses the default name `id_ed25519`. 
 ```bash
@@ -113,10 +120,12 @@ If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.ama
 
 
 ### FAQs
-1. Q: Which repos are kept in-sync?
-   A: [Defined here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf)
-2. 
+1. Q: Which repos are kept in-sync? <br>
+   A: [Defined here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf)<br><br>
+2. Q: What is my SSH key ID? <br>
+   A: See the Terraform job output e.g. [like this.](https://concourse.notify.tools/teams/main/pipelines/deploy/jobs/deploy/builds/265#L6a75a7f4:2470) 
 
 ## Troubleshooting
 ### UnrecognizedPublicKeyEncoding: Invalid public key uploaded.
 SSH keys must be in RSA format. See ['Setting up your RSA key'.](https://github.com/alphagov/notifications-manuals/wiki/CodeCommit#setting-up-your-ssh-key)
+
