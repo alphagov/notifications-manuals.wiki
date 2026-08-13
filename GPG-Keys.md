@@ -188,14 +188,18 @@ This will only generate a master key (`SC`) and an encryption subkey (`E`). If y
 
 ## Use your Yubikey on a new Mac
 
-This may not work straight away:
+### Get the public key part from a keyserver
 
+The private part of your GPG key will be on your yubikey. You need to get the public part to use it.
+
+You can check if your public key is on a keyserver by searching for it on the keyserver's website. If you followed the instructions to [upload public key](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys#upload-public-key) on this page, your keyserver will be [keyserver.ubuntu.com](https://keyserver.ubuntu.com/).
+
+The 'Overview of gpg -K' section in those instructions explain how to find your key ID.
+
+Get the public key from the keyserver:
 ```
-error: gpg failed to sign the data
-fatal: failed to write commit object
-
-# returns nothing (no keys in your keychain)
-gpg -K
+# keyserver domain is probably keyserver.ubuntu.com
+gpg --keyserver [keyserver domain] --recv-keys [public key ID]
 ```
 
 Make GPG aware of the key pair:
