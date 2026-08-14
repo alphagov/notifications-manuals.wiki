@@ -31,7 +31,7 @@ keyserver hkps://keys.openpgp.org
 standard-resolver
 ```
 
-Edit ~/.gnupg/gpg-agent.conf` like this:
+Edit `~/.gnupg/gpg-agent.conf` like this:
 
 ```
 # not needed if using a yubikey
