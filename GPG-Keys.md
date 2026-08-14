@@ -199,7 +199,7 @@ The 'Overview of gpg -K' section in those instructions explain how to find your 
 Get the public key from the keyserver:
 ```
 # keyserver domain is probably keyserver.ubuntu.com
-gpg --keyserver [keyserver domain] --recv-keys [public key ID]
+gpg --keyserver keyserver.ubuntu.com --recv-keys [public key ID]
 ```
 
 Make GPG aware of the key pair:
