@@ -32,7 +32,7 @@ For email branding there probably 2 to update:
 - Department name
 - [GOV.UK](http://gov.uk/) and department name
 
-For both, you can leave the radio buttons set as they are
+For both, you can leave the radio buttons set as they are. If there is a colour change, update the HEX value as well.
 
 ### Government identity creator
 In admin we have a [tool for creating a government identify](https://www.notifications.service.gov.uk/email-branding/create-government-identity/logo). It uses colours from [app/models/branding.py](https://github.com/alphagov/notifications-admin/blob/main/app/models/branding.py#L254) and assets from [assets/images/branding/insignia](https://github.com/alphagov/notifications-admin/tree/main/app/assets/images/branding/insignia)
