@@ -34,5 +34,8 @@ For email branding there probably 2 to update:
 
 For both, you can leave the radio buttons set as they are
 
+### Government identity creator
+In admin we have a [tool for creating a government identify](https://www.notifications.service.gov.uk/email-branding/create-government-identity/logo). It uses colours from [app/models/branding.py](https://github.com/alphagov/notifications-admin/blob/main/app/models/branding.py#L254) and assets from [assets/images/branding/insignia](https://github.com/alphagov/notifications-admin/tree/main/app/assets/images/branding/insignia)
 
-Additionally, we have a small set of crests that our admin tools uses to generate some email branding. Those should be updated in our [admin repo](https://github.com/alphagov/notifications-admin/tree/main/app/assets/images/branding/insignia)
+
+If any of these change (like in a MOG), they need to be update as well.
