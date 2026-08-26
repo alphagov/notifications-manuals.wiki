@@ -11,6 +11,20 @@ As of today parts are complete, and parts are still being wired to final state.
 
 This page does not explain how Gatling works and assumes you understand how to deploy a dev env.
 
+## How to run a load test
+
+1. Wake up [dev load test](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify) environment - this may take a few hours
+2. Run the functional tests and ensure they pass
+3. You can perform the following tests:
+* [performance-tests-send-sms-and-email-1-rps-60s](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-1-rps-60s)
+* [performance-tests-send-sms-and-email-50-rps-5m-ramp-2m-2-steps](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-50-rps-5m-ramp-2m-2-steps)
+* [performance-tests-send-sms-and-email-200-rps-30m-ramp-10m-10-steps](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-200-rps-30m-ramp-10m-10-steps)
+* [performance-tests-send-sms-and-email-1000-rps-60m-ramp-20m-20-steps](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-1000-rps-60m-ramp-20m-20-steps)
+* [performance-tests-send-letters-sms-and-email-1-rps-60s](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-1-rps-60s)
+* [performance-tests-send-letters-sms-and-email-50-rps-5m-ramp-2m-2-steps](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-50-rps-5m-ramp-2m-2-steps)
+* [performance-tests-send-letters-sms-and-email-200-rps-30m-ramp-10m-10-steps](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-200-rps-30m-ramp-10m-10-steps)
+* [performance-tests-send-letters-sms-and-email-1000-rps-60m-ramp-20m-20-steps](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-1000-rps-60m-ramp-20m-20-steps)
+
 
 
 ## Current State vs Target State
