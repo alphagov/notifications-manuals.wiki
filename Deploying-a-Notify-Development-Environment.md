@@ -13,8 +13,8 @@ An understand of AWS' Parameter Store and how to log into AWS via the GDS CLI.
     * [GDS-CLI](https://github.com/alphagov/gds-cli)
     * [Terraform using tfenv](https://formulae.brew.sh/formula/tfenv) (v1.7.5 and above), [instructions for macOS](https://joachim8675309.medium.com/install-terraform-with-tfenv-893433f348dd).
 
-* Find a development environment that is not in use by checking the **#govuk-notify-infrastructure-team** slack channel topic
-* Update the **#govuk-notify-infrastructure-team** Slack channel topic to claim the development environment you are going to use. 
+* Find a development environment that is not in use by checking the **#govuk-notify-squab** slack channel topic
+* Update the **#govuk-notify-squab** Slack channel topic to claim the development environment you are going to use. 
 * Make sure you are on the VPN (you will need this for concourse and set-pipeline-vars)
 
 * Check you have the `$PASSWORD_STORE_DIR` environment variable set by running `echo $PASSWORD_STORE_DIR`, pointing to the local directory containing notifications-credentials. If you do not have this set, add this line to your `~/.zshrc` file. It needs to be a full path to your credentials repo, it can't start with tilda. Then load a new terminal window.
@@ -72,7 +72,7 @@ In concourse each development environment has a concourse team and within that t
 
 To deploy an environment you initially run the `pack-bag` job.  Select the `deploy` job, then `trigger new build`. Once complete, this triggers the `start-deploy` job in the `deploy` tab of the `deploy-notify` pipeline.
 
-To destroy an environment you can run the `destroy` job.  When you do, don't forget to update the #govuk-notify-infrastructure-team slack channel topic to show the dev environment is free for the next person.
+To destroy an environment you can run the `destroy` job.  When you do, don't forget to update the #govuk-notify-squab slack channel topic to show the dev environment is free for the next person.
 
 To perform pipeline control tasks you can use jobs in the `operator` tab, for example if you need to forcibly release the pipeline lock if it has not been relinquished by a failed job (care must be taken to ensure no jobs are running that have legitimately taken the lock).
 
@@ -383,7 +383,7 @@ Viewing in concourse you will now see the continuity test job appears as part of
 
 After the destroy is complete go back to the pack bag and unpin the components (so the environment is ready for the next person to configure).  
 
-Don't forget to edit the slack channel topic on #govuk-notify-infrastructure-team to show that the dev environment that has been destroyed is now available for reuse.
+Don't forget to edit the slack channel topic on #govuk-notify-squab to show that the dev environment that has been destroyed is now available for reuse.
 
 ## Dev environments' overnight behaviour
 
