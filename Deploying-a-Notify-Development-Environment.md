@@ -431,7 +431,9 @@ The packbag inputs, for e.g. `notifications-api`, may be incorrect, either, or b
 Follow the instructions [here](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#setting-your-development-branchesimages) to set the correct inputs. 
 
 ### Error: creating CloudWatch Logs Log Group ... The specified log group already exists
-Go into the AWS console > Cloudwatch > Logs > Logs management and then delete the log group named in the error. Then re run the apply job.
+Log into the AWS console for your developer environment.
+
+Go to Cloudwatch > Logs > Logs management and then delete the log group named in the error. Then re run the apply job.
 
 ### waiting for ECS Service ... create: timeout while waiting for state to become 'tfSTABLE' (last state: 'tfPENDING', timeout: 20m0s)
 You're likely trying to deploy an invalid packbag input. Re pack the bag and try to redeploy.
