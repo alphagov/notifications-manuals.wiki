@@ -317,25 +317,11 @@ If a job fails for transient reasons you can rerun it by clicking into the job a
 
 ![Screenshot 2025-02-04 at 09 22 08](https://github.com/user-attachments/assets/38fd0641-f542-4bfe-97ec-e3a9de700057)
 
-## Unpinning
 
-Resources should be unpinned in your env when you have finished. 
 
-To quickly unpin all resources in an environment:
-```bash
-fly --target notify-<env> login --team-name <env> --concourse-url https://concourse.notify.tools/ -b
-```
-```bash
-fly -t notify-<env> login -b  
-```
+Resources should be [unpinned](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#unpinning) in your env when you have finished. 
 
-```bash
-cd path/to/notifications-aws/concourse/deploy-notify
-```
-```bash
-make <env> unpin-bag-resources
-```
-<br>
+
 
 
 
