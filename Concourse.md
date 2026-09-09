@@ -70,22 +70,22 @@ There are a few user classes (strictly ordered, so for example members can also 
 Run the below to set up all the fly targets you will need. Note, the `main` team by default sets the `pipeline operator` user class.
 
 ```bash
-fly --target concourse-staging-main login --concourse-url https://concourse-staging.notify.tools --team-name main -b
-fly --target concourse-main login --concourse-url https://concourse.notify.tools --team-name main -b
-fly --target notify-aws-pr login --concourse-url https://concourse.notify.tools --team-name aws-pr -b
-fly --target notify-dev-a login --concourse-url https://concourse.notify.tools --team-name dev-a -b
-fly --target notify-dev-b login --concourse-url https://concourse.notify.tools --team-name dev-b -b
-fly --target notify-dev-c login --concourse-url https://concourse.notify.tools --team-name dev-c -b
-fly --target notify-dev-d login --concourse-url https://concourse.notify.tools --team-name dev-d -b
-fly --target notify-dev-e login --concourse-url https://concourse.notify.tools --team-name dev-e -b
-fly --target notify-dev-f login --concourse-url https://concourse.notify.tools --team-name dev-f -b
-fly --target notify-dev-livemail login --concourse-url https://concourse.notify.tools --team-name dev-livemail -b
-fly --target notify-dev-loadtest login --concourse-url https://concourse.notify.tools --team-name dev-loadtest -b
-fly --target notify-final-image-builds login --concourse-url https://concourse.notify.tools --team-name final-image-builds -b
-fly --target notify-production login --concourse-url https://concourse.notify.tools --team-name production -b
-fly --target notify-pull-requests login --concourse-url https://concourse.notify.tools --team-name pull-requests -b
-fly --target notify-staging login --concourse-url https://concourse.notify.tools --team-name staging -b
-fly --target notify login --concourse-url https://concourse.notify.tools --team-name notify -b
+fly --target concourse-staging-main     login --concourse-url https://concourse-staging.notify.tools --team-name main -b
+fly --target concourse-main             login --concourse-url https://concourse.notify.tools         --team-name main -b
+fly --target notify-aws-pr              login --concourse-url https://concourse.notify.tools         --team-name aws-pr -b
+fly --target notify-dev-a               login --concourse-url https://concourse.notify.tools         --team-name dev-a -b
+fly --target notify-dev-b               login --concourse-url https://concourse.notify.tools         --team-name dev-b -b
+fly --target notify-dev-c               login --concourse-url https://concourse.notify.tools         --team-name dev-c -b
+fly --target notify-dev-d               login --concourse-url https://concourse.notify.tools         --team-name dev-d -b
+fly --target notify-dev-e               login --concourse-url https://concourse.notify.tools         --team-name dev-e -b
+fly --target notify-dev-f               login --concourse-url https://concourse.notify.tools         --team-name dev-f -b
+fly --target notify-dev-livemail        login --concourse-url https://concourse.notify.tools         --team-name dev-livemail -b
+fly --target notify-dev-loadtest        login --concourse-url https://concourse.notify.tools         --team-name dev-loadtest -b
+fly --target notify-final-image-builds  login --concourse-url https://concourse.notify.tools         --team-name final-image-builds -b
+fly --target notify-production          login --concourse-url https://concourse.notify.tools         --team-name production -b
+fly --target notify-pull-requests       login --concourse-url https://concourse.notify.tools         --team-name pull-requests -b
+fly --target notify-staging             login --concourse-url https://concourse.notify.tools         --team-name staging -b
+fly --target notify                     login --concourse-url https://concourse.notify.tools         --team-name notify -b
 ```
 
 ### Using fly
