@@ -21,6 +21,8 @@ An understand of AWS' Parameter Store and how to log into AWS via the GDS CLI.
 
 * All actions on this page are run against the `notify-deploy` AWS account.
 
+* Ensure your [fly targets are set up.](https://github.com/alphagov/notifications-manuals/wiki/Concourse#setting-up-fly-targets)
+
 ```
 # ~/.zshrc
 export PASSWORD_STORE_DIR=/full/path/to/notifications-credentials
@@ -85,6 +87,24 @@ To perform pipeline control tasks you can use jobs in the `operator` tab, for ex
 The `deploy-notify` pipeline is a single pipeline for the whole of Notify. The versions of the different apps which make up a deployment are dictated by the resources that are input to the [`pack-bag` job](https://github.com/alphagov/notifications-manuals/wiki/Deploying-Notify#deployment-bags). 
 
 
+### Unpinning
+Resources are often pinned from the last person who owned the env.
+
+To quickly unpin all resources in an environment:
+```bash
+fly --target notify-<env> login --team-name <env> --concourse-url https://concourse.notify.tools/ -b
+```
+```bash
+fly -t notify-<env> login -b  
+```
+
+```bash
+cd path/to/notifications-aws/concourse/deploy-notify
+```
+```bash
+make <env> unpin-bag-resources
+```
+<br>
 
 
 ### Pinning 
