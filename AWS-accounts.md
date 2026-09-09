@@ -28,6 +28,7 @@ Once it's set up locally, you can use it to open a new tab logged in to your cho
 
 - `gds aws notify-tools-admin -l` will log in to the tools account
 - `gds aws notify-prod -l` will log in to production (read only)
+- `gds aws notify-dev-b-admin -l` will log in to the 'dev-b' developer environment as admin
 
 <details>
 <summary>Manually switch rules in AWS Web Console</summary>
