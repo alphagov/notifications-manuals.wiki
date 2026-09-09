@@ -10,9 +10,10 @@ CodeCommit (CC) is intended as a break-glass replacement for Github and not for 
 ## Keeping CodeCommit in-sync with Github
 Concourse has a job which runs daily which syncs Github's `main` branch of each in-use Notify repo to the `main` branch of this repo within CodeCommit (CC).
 
+### Guidelines for pushing to CodeCommit
+CC will only be used for pushing to in the event that GH is down and we need to make an emergency deploy. 
 
-
-## How do I use CodeCommit instead of Github?
+## Setting up CodeCommit
 
 ### Setting up your SSH key
 > **_NOTE:_** You can re use your existing SSH key with CC, *if* it is RSA and at least 3072 bits. If not then you must create a new one.
@@ -24,7 +25,7 @@ ssh-keygen -t rsa -b 3072 -C "your_dsit_work_email@example.com"
 
 <br>
 
-2.  Copy the public key. This assumes default location and name.
+2. Copy the public key. This assumes default location and name.
 
 ```bash
 cat ~/.ssh/id_rsa.pub | pbcopy
@@ -80,21 +81,41 @@ git push codecommit
 ```
 
 
-#### Logging into Concourse
+
+
+
+
+
+
+
+## Using CodeCommit
+This section assumes you have your remotes for CC set up. If not, go to the setting up your remotes section.
+The intended workflow is that we do not do PRs on CC as this risks breaking the Github repo being the source of truth for the equivalent CC repo.
+
+Section assumes your branch is up-to-date with the default branch
+
+### Logging into Concourse
 Engineers currently sign into Concourse using Github SSO. We must instead sign in using...
 TBC
 
+### Committing to CodeCommit
+You should follow the normal workflow of creating a new branch and pushing changes to that branch. 
+
+You must not merge your branch into the default branch and must instead deploy your changes from this branch
+
+WIP
 
 
-### Guidelines for pushing to CodeCommit
-CC will only be used for pushing to in the event that GH is down and we need to make an emergency deploy. 
+### Deploying from CodeCommit
+Change packbag branch to point at your branch, not main
+TBC
 
 
 
 ### CodeCommit Limitations
 CC use is intended to be used for deploying only emergency fixes in the case that Github is down. 
 
-CC does not allow demo images to be built, meaning that any merges will be tested for the first time in when they hit the staging pipeline. There are no plans for CC to be a wholesale replacement for GH. 
+CC does not allow demo images to be built, meaning that any merges will be tested for the first time in when they hit the staging pipeline. There are no plans for CC to be a wholesale replacement for GH. TBC
 
 
 
@@ -125,6 +146,8 @@ If you are pushing with HTTPS then use [git-remote-connect](https://docs.aws.ama
    A: [Defined here](https://github.com/alphagov/notifications-concourse-deployment/blob/main/terraform/deployments/concourse/codecommit.tf)<br><br>
 2. Q: What is my SSH key ID? <br>
    A: See the Terraform job output e.g. [like this.](https://concourse.notify.tools/teams/main/pipelines/deploy/jobs/deploy/builds/265#L6a75a7f4:2470) 
+3. Q: Why can't I merge into `main` when using CodeCommit?
+   A: This would require us to re sync CC's `main` branch back up to Github's `main` branch. This also undermines using the Github repo as the source of truth for CC's copy to be based on. This could break the nightly sync job.
 
 ## Troubleshooting
 ### UnrecognizedPublicKeyEncoding: Invalid public key uploaded.
