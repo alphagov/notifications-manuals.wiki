@@ -53,6 +53,7 @@
 * [Rotating local/tools DVLA API credentials](#rotating-localtools-dvla-api-credentials)
 * [Handle any security vulnerabilities and dependency updates](#handle-any-security-vulnerabilities-and-dependency-updates)
 * [Look at senderID history](#look-at-senderid-history)
+* [How to delete files sent to users]()
 
 ----
 
@@ -1284,3 +1285,81 @@ Attach to the database in question and run the following query
 ```
 select * from service_sms_senders where service_id='$SERVICE_ID';
 ```
+
+## How to delete files sent to users
+
+1. Get explicit permissions from the service that they are happy with the file being deleted. Inform them that Notify host the file and them deleting or updating their affected template will not prevent the file being accessed.
+
+2. Query to see how many files were sent. Each notification produces a separate document download link.
+Depending on how long ago the notifications were sent you may have to query `notificatons_history` or `notifications`
+
+```sql
+SELECT count(*) FROM notification_history
+WHERE service_id = 'ae8c0a51-7c61-40f5-b748-3ae6427a9901'
+   AND template_id = 'b7173dc2-cfac-4cd9-883d-7692fb80743b'
+   AND template_version = 5
+LIMIT 10000; # Safeguard
+```
+
+3. [WIP]
+
+
+
+## How to GET email addresses of end users who clicked on the secure link
+
+Note: This will not work if we are outside the services data retention period and is much more fiddly if we are outside logit’s retention period.
+
+1. Get the personalisation field for all notifications for all jobs that sent the file
+```sql
+\copy (SELECT _personalisation FROM notifications WHERE job_id IN (<TUPLE OF JOB IDs>)) TO '~/Downloads/personalisation.csv';
+```
+
+2. 64-encode the service_id and query logit for `GET` requests to the `download_document` endpoint in `document_download_frontend` for the path.
+
+B64 encoding the service id:
+```python
+from notifications_utils.base64_uuid import uuid_to_base64
+print(uuid_to_base64(<service id>))
+<base 64 encoded service id>
+```
+
+3. Querying logit for the path:
+
+<img src="images/support-runbook-logit-query-path.png" width="400"/>
+
+Use the base64 encoded service id as a query string (using opensearch dashboards query language) and filter by `method:GET, status:200, endpoint: main.docwnload_document`. Then just select the path field.
+
+Save this query and then download as a csv using the reporting tab (you can’t download until you save the query). Save it as something helpful like “list of paths”.
+
+Check the downloaded csv just contains lines of the form `/d/<b64 encoded service id>/<b64 encoded file id>/download`.
+
+
+4. Navigate to the version of the template with the file and get the filename (this corresponds to the placeholder name and we will need this later)
+
+<img src="images/support-runbook-get-filename.png" width="400"/>
+
+In this case the placeholder key name will be “added.jpg”.
+
+5. Run this python script:
+
+```python
+from itsdangerous import URLSafeSerializer
+accessed_files_file_ids = []
+with open("<path to file we downloaded from logit containing paths>", "r") as f:
+	accessed_files = f.readlines()
+for file in accessed_files:
+	try:
+		accessed_files_file_ids += [file.split("/")[3]]
+	except:
+		print(f"index error on line {file}")
+list_of_email_addressed = []
+with open("<path to file containing personalisation we got from postgres>, "r") as f:
+	serializer = URLSafeSerializer("secret key", "auth")
+for line in f:
+		_, personalisation = serializer.loads_unsafe(line)
+		for id in accessed_files_file_id:
+			if id in personalisation['<file name>']:
+				list_of_email_addresses += [personalisation['emailaddress']]
+```
+
+The var list_of_email_addresses is as implied, a list of email addresses. You can either print it out or save it to a file
