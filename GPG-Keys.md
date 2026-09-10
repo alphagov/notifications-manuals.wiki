@@ -194,7 +194,7 @@ The private part of your GPG key will be on your yubikey. You need to get the pu
 
 You can check if your public key is on a keyserver by searching for it on the keyserver's website. If you followed the instructions to [upload public key](https://github.com/alphagov/notifications-manuals/wiki/GPG-Keys#upload-public-key) on this page, your keyserver will be [keyserver.ubuntu.com](https://keyserver.ubuntu.com/).
 
-The 'Overview of gpg -K' section in those instructions explain how to find your key ID.
+To find your key ID, list they keys on your old laptop, like: `gpg --list-keys`, find your key from the list, and then find it in [Notify's credentials repo](https://github.com/alphagov/notifications-credentials/blob/main/.gpg-id) to make sure you have the right key.
 
 Get the public key from the keyserver:
 ```
