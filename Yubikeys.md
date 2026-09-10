@@ -89,7 +89,15 @@ If you use the GDS CLI:
 gds config yubikey true
 ```
 
-Then test it by running
+### MFA device names with a suffix
+
+If your MFA device name has a suffix after your email address, it needs to be added to your config file.
+
+For example, if your MFA device name is 'sue.smith@digital.cabinet-office.gov.uk-yubikey', you need to add `mfaSuffix: "-yubikey"` to `~/.gds/config.yml`.
+
+### Test your MFA
+
+You can test your MFA by running
 ```
 gds aws notify-tools -l
 ```
