@@ -1301,8 +1301,19 @@ WHERE service_id = 'ae8c0a51-7c61-40f5-b748-3ae6427a9901'
 LIMIT 10000; # Safeguard
 ```
 
-3. [WIP]
 
+Depending on whether this service has **only** sent these files via its service accidentally you do one of the below. Both are 2 eyes processes.
+
+3a. Delete all items in that service's directory.
+
+- Assume the admin role for the prod account
+- Go to S3 > `document-download-ie` bucket
+- search in that bucket for the service ID 
+- Check the number of files in the bucket matches the count from the above query
+- If it does, then you can delete the whole bucket.
+
+3b. Delete only the affected files.,
+Work is currently in-progress to make this easier, so this space is intentionally left blank for now.
 
 
 ## How to GET email addresses of end users who clicked on the secure link
