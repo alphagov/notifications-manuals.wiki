@@ -53,7 +53,8 @@
 * [Rotating local/tools DVLA API credentials](#rotating-localtools-dvla-api-credentials)
 * [Handle any security vulnerabilities and dependency updates](#handle-any-security-vulnerabilities-and-dependency-updates)
 * [Look at senderID history](#look-at-senderid-history)
-* [How to delete files sent to users]()
+* [How to delete files sent to users](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#how-to-delete-files-sent-to-users)
+* [How to GET email addresses of end users who clicked on the secure link](https://github.com/alphagov/notifications-manuals/wiki/Support-Runbook#how-to-delete-files-sent-to-users)
 
 ----
 
