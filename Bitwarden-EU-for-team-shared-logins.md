@@ -76,8 +76,8 @@ Our shared organisation is split into two main collections:
 
 | Collection | Description | Access & Usage |
 | :--- | :--- | :--- |
-| **`Notify - Sensitive`** | Primary team collection | Accessible by all team members. Stores standard logins, shared accounts, and external service credentials. |
-| **`Notify - Break Glass`** | Emergency recovery codes | Restricted access. Stores bypass credentials and recovery codes. **For emergency use only.** |
+| **`Notify - Sensitive`** | Primary team collection | Accessible by all team members. Stores standard logins, shared accounts, and external service credentials. Most things should be stored here |
+| **`Notify - Break Glass`** | Emergency recovery codes | Restricted access. Stores bypass credentials and recovery codes for external servicies e.g. statuspage. These are codes that allow bypass of MFA. **For emergency use only.** |
 
 ---
 
