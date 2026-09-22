@@ -34,13 +34,10 @@ This page does not explain how Gatling works and assumes you understand how to d
 - Sanitise workflow is implemented and currently being tested [in staging](https://concourse.notify.tools/teams/staging/pipelines/deploy-notify/jobs/notifydb-sanitise/builds/4) and prod.
 - `dev-loadtest` exists and has load-test-like settings (for example stubs enabled, Sentry disabled, production-like tuning in tfvars).
 - Performance test jobs exist in deploy pipeline templates and should be enabled [for dev-loadtest](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify?group=performance-testing-send-sms-and-email).
-- A separate personalisation nullification job must be run against the sanitised DB. See Gotchas.
+- A separate personalisation nullification job must be run against the sanitised DB. See Troubleshooting.
 
 
 ### Target state
-
-- Sanitise workflow runs against production `notifydb` and snapshot is available.
-- Sanitised snapshot is shared and restored into `dev-loadtest` by default.
 - Sanitised DB has the personalisation nullified for the service used in FTs. 
 
 
@@ -50,14 +47,6 @@ This page does not explain how Gatling works and assumes you understand how to d
 We would need to investigate which component is running out of memory, but we would not expect this to happen as the autoscaling would increase the amount of available memory.
 
 [Example](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-letters-sms-and-email-200-rps-30m-ramp-10m-10-steps/builds/4#L69e3caeb:16606)
-
-### We cannot debug the load tests which run in Concourse
-They produce such large outputs that they cause your browser to crash, meaning it is impossible to debug. Users would need at least a machine with 16GB memory (it could be higher than this.)
-
-[Example](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/performance-tests-send-sms-and-email-1000-rps-60m-ramp-20m-20-steps/builds/2)
-
-
-
 
 
 ## Load Testing Caveats
@@ -268,7 +257,7 @@ The EC2-based manual Gatling process is deprecated.
 - `cleanup-notifydb-sanitise`: stops active sanitise task and cleans transient resources
 - `performance-tests-*`: runs Gatling simulation profiles and uploads results
 
-## Gotchas
+## Troubleshooting
 ### Functional test errors
 If you're using the `notifydb-sanitise-staging` created on April 13th 2026 then you will see functional test failures if you deploy the `dev-loadtest` env using this snapshot. This is because the personalisation used in the service called by the functional tests was not nullified, [causing errors.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/functional-tests/builds/29) This should **only** happen with this snapshot, as the [PR to fix](https://github.com/alphagov/notifications-aws/pull/2914/changes) this has been merged. 
 
@@ -301,3 +290,12 @@ update notifications set _personalisation=NULL where service_id='d6aa2c68-a2d9-4
 
 ### Clicking on a performance test causes my browser to crash / system to slow up
 This is because the performance test is long-running, so produces a huge Concourse job output, causing the issue. Instead, you should download your test report from the `concourse-dev-loadtest-public-vvuvok` in the `notify-deploy` account.
+
+### Error 
+When trying to look at test results in Concourse for the larger load tests they demand too much memory and cause the browser tab to crash. This is true on machines with 48GB memory. 
+
+In Chrome this page looks like:
+<br>
+<img src="images/load-test-environment-test-crashes.png" width="200"/>
+
+Instead download the test report from the `performance-test-results` Concourse resource in the same pipeline.
