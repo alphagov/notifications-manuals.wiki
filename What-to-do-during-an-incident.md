@@ -12,7 +12,7 @@
 
 You should follow the normal process below but you also need to follow the [GDS guidance](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-gds/security/cabinet-office-security-breach-policy) and specifically:
 
-1. If the incident is related to cyber security then you should [report this to the Cyber Security team](https://beisgov.sharepoint.com/sites/GDS/SitePages/Report-a-security-incident-in-GDS.aspx?web=1) as soon as possible.
+1. If the incident is related to cyber security then you should [report this to the Cyber Security team](https://beisgov.sharepoint.com/sites/GDS/SitePages/Report-a-security-incident-in-GDS.aspx?web=1) as soon as possible.  Please also copy in Tee.Patel@dsit.gov.uk.
 
 2. If the incident involves a data breach it should be reported to the GDS Privacy team at gds.data.protection@dsit.gov.uk. 
 
@@ -22,7 +22,7 @@ You should follow the normal process below but you also need to follow the [GDS 
 
 You may need to do just one of these or you may need to do all of them depending on the incident.
 
-We also suggest you include the GDS Information Assurance team (gds-information-security@digital.cabinet-office.gov.uk) in either situation.
+We also suggest you include the GDS Information Assurance team (gds-information-security@digital.cabinet-office.gov.uk and Tee.Patel@dsit.gov.uk) in either situation.
 
 ## Normal incidents
 
