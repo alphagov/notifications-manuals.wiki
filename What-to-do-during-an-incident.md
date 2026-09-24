@@ -41,7 +41,7 @@ It's better to assume something is an incident and start documenting it early.
    - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
    - [Severity of incidents guidance](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
 
-3. Join the [standing incident Meet](https://meet.google.com/aiz-ocom-reo) and remind people you're in there:
+3. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you're in there:
 
    - Only the comms lead and the incident lead _need_ to be in the Meet.
    - Other people can listen in for info or if one of the incident people asks for help. Having a standing Meet allows people to join easily and find where the discussion is happening
