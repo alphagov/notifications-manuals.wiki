@@ -16,9 +16,7 @@ You should follow the normal process below but you also need to follow the [GDS 
 
 2. If the incident involves a data breach it should be reported to the GDS Privacy team at gds.data.protection@dsit.gov.uk. 
 
-3. If the incident involves a data breach it should be reported to the Cabinet Office Data Protection Officer at dpo@cabinetoffice.gov.uk. This doesn't need to be done until we've reached a conclusion of what data has been lost. Check with the GDS Privacy team as they might do this on our behalf.
-
-4. If the incident involves spamming or phishing from our platform inform NCSC at [report@phishing.gov.uk](mailto:report@phishing.gov.uk) after you have gathered information on who and what was sent.
+3. If the incident involves spamming or phishing from our platform inform NCSC at [report@phishing.gov.uk](mailto:report@phishing.gov.uk) after you have gathered information on who and what was sent.
 
 You may need to do just one of these or you may need to do all of them depending on the incident.
 
