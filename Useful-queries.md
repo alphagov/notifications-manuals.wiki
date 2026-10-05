@@ -70,7 +70,7 @@ order by
 ```sql
 delete from user_to_organisation uts using users u
  where uts.user_id = u.id
-     and uts.organisation_id = 'ee0e5030-3a7b-4da8-8685-b6efb770231f'
+     and uts.organisation_id = '098e70bf-09ff-4eab-a9bb-44cbe6e9fcaf'
      and u.email_address ~* 'notify-tests-preview\+staging\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@digital.cabinet-office.gov.uk'
      and u.created_at < (now() - interval '1 days');
 ```
