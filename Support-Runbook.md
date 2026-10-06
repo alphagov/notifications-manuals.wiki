@@ -144,7 +144,10 @@ Possible reasons for the failures include:
 
 - The service has out-of-date phone records for their users. In this case we should check they're aware of the failures, and use another contact method to update their records.
 
-You should do a little investigation to see if there's a pattern in the failures. In all cases, you should email the service from your normal work email to explain the problem and suggest a next step. Send the email to at least two of the admins for the service in question.
+**The following service IDs are for services which have a known high failure rate. We do not need to contact these**
+- 5929cb38-f3fb-4058-8f5f-8a4af7f96357
+
+You should do a little investigation to see if there's a pattern in the failures. If the service is not included in the list of known services above, you should email the service from your normal work email to explain the problem and suggest a next step. Send the email to at least two of the admins for the service in question.
 
 
 ## Deal with letter manually printed by postal provider
