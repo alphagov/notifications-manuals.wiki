@@ -21,7 +21,7 @@ To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the
 * **Leads:** Ishwar, Ian, Mervi/Richard, Saurabh, James
 
 > **If you are a lead:**
-> 1. Invite the user in the portal under **Members > Invite member**, using their email address. Do not give the individual user custom access to collections at this step.
+> 1. Invite the user in the portal under **Members > Invite member**, using their email address. Do not give the individual user custom access to collections at this step. The user must have SC.
 > 2. Add the user to the correct **Group** ([See Team Roles Section](#team-roles--groups)). Group membership will automatically give the user access to the collections they need.
 > 3. Once the user has signed up, you will need to **confirm** them before they can see the team vault (see below).
 
@@ -32,7 +32,10 @@ Make sure you are logging into the **EU instance** of Bitwarden:
 
 When you log in for the first time you will not see the GOV.UK Notify vault at first. You must ask an admin to "confirm" your user ([See Team Roles Section](#team-roles--groups)): go to your profile (top right corner) > Account Settings > find your "fingerprint phrase". Message a lead who has admin or owner permissions and tell them the fingerprint phrase; ask them to click `confirm` next to your user in the Admin Console section of the portal (they will be asked to confirm your fingerprint phrase at this point).
 
-Once confirmed, you will be able to see the vault GOV.UK Notify. 
+Once confirmed, you will be able to see the vault GOV.UK Notify.
+
+> **Future authentication**
+> Authentication will be moved to EntraID in future to ensure that access from unmanaged devices is prohibited. Until this point it is your responsibility to ensure that Bitwarden is only accessed from GDS/DSIT devices.
 
 ### 3) Enable multiple MFA methods and generate store your two step recovery code
 
@@ -42,7 +45,7 @@ Go to your profile icon in the top right corner > Settings > In the left hand me
 
 <img width="937" height="421" alt="Screenshot 2026-08-04 at 09 31 53" src="https://github.com/user-attachments/assets/f0af60d3-990f-4e46-85fd-127ebc410336" />
 <br>
-Set the session timeout to 15 minutes.
+You must set the session timeout to 15 minutes.
 
 Under the Two-step login section set up the following MFA methods:
 * Email
@@ -50,7 +53,7 @@ Under the Two-step login section set up the following MFA methods:
 * Yubico OTP Security Key
 
 After you have enabled an MFA method you will be able to View your recovery code:
-* Store the recovery code in a safe place
+* Store the recovery code in a safe place, if you lose access to your account it will be deleted.
 
 Under the Master password section you may select `Log in with passkey` to make unlocking your vault convenient.
 
@@ -72,7 +75,7 @@ You will find with the browser extension you encounter the same unhelpful defaul
 * **Organisation Vault:** For all team-wide credentials. **All shared Notify credentials must live here.**
 
 ### Collections (Shared Folders)
-Our shared organisation is split into two main collections:
+Our shared organisation is split into two main collections so as to facilitate the Principle of Least Privilege:
 
 | Collection | Description | Access & Usage |
 | :--- | :--- | :--- |
@@ -83,11 +86,12 @@ Our shared organisation is split into two main collections:
 
 ## Team Roles & Groups
 
-Access permissions in Bitwarden are managed automatically via groups:
+Access permissions in Bitwarden are managed automatically via groups which reflect a user's role:
 
 * **`Notify Leads`**: *Ishwar, Ian, Mervi/Richard, Saurabh, James* — Organisation administration, user management, and access control.
 * **`Notify Engineers`**: All engineering team members — Access to standard shared collections (`Notify - Sensitive`).
 
+These role-based groups ensure we use the Principle of Least Privilege. If we choose to onboard non-tech users in future, they will have a separate group.
 ---
 
 ## Helpful Resources & Links
