@@ -45,7 +45,10 @@ Go to your profile icon in the top right corner > Settings > In the left hand me
 
 <img width="937" height="421" alt="Screenshot 2026-08-04 at 09 31 53" src="https://github.com/user-attachments/assets/f0af60d3-990f-4e46-85fd-127ebc410336" />
 <br>
-You must set the session timeout to 15 minutes.
+You must set the session timeout to 15 minutes and tick the option to "Require master password on browser reset".
+
+<img width="485" height="498" alt="image" src="https://github.com/user-attachments/assets/35bb102c-1df2-4700-a650-df53e7537f4d" />
+
 
 Under the Two-step login section set up the following MFA methods:
 * Email
