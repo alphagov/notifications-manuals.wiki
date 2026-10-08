@@ -27,7 +27,7 @@ Our working days are Monday to Friday, 9:30am to 5:30pm, excluding bank holidays
   - Messages from cronitor.io
 
 - Monitor errors and exceptions we get, either through email notifications or on Kibana. 
-  - Messages with errors and exceptions: `status: [500 TO 599] OR levelname: ERROR`
+  - Messages with errors and exceptions: `(status >= 500 and status <= 599) or levelname: "ERROR"`
   - Messages from Logit with `*-critical` in the subject.
   - Messages from Logit with `template-preview post-sanitise filesize too big` in the message and `levelname=error`
 
