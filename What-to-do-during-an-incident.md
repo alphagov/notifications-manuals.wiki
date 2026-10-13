@@ -1,45 +1,31 @@
 # Table of contents
 
-* [Security incidents and data breaches](#security-incidents-and-data-breaches)
-* [Normal incidents](#normal-incidents)
+* [What to do](#what-to-do)
+* [Extra things to do in security incidents and data breaches](#extra-things-to-do-in-security-incidents-and-data-breaches)
 * [After the incident](#after-the-incident)
 * [Escalate to someone senior for help](#escalate-to-someone-senior-for-help)
 * [Severity of incidents](#severity-of-incidents)
 * [Common incidents and how to tackle them](#common-incidents-and-how-to-tackle-them)
 * [Guidance and links](#guidance-and-links)
 
-## Security incidents and data breaches
+## What to do
 
-You should follow the normal process below but you also need to follow the [GDS guidance](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-gds/security/cabinet-office-security-breach-policy) and specifically:
+It’s better to assume something is an incident and start documenting it early.
 
-1. If the incident is related to cyber security then you should [report this to the Cyber Security team](https://beisgov.sharepoint.com/sites/GDS/SitePages/Report-a-security-incident-in-GDS.aspx?web=1) as soon as possible.  Please also copy in Tee.Patel@dsit.gov.uk.
-
-2. If the incident involves a data breach it should be reported to the GDS Privacy team at gds.data.protection@dsit.gov.uk. 
-
-3. If the incident involves spamming or phishing from our platform inform NCSC at [report@phishing.gov.uk](mailto:report@phishing.gov.uk) after you have gathered information on who and what was sent.
-
-You may need to do just one of these or you may need to do all of them depending on the incident.
-
-We also suggest you include the GDS Information Assurance team (gds-information-security@digital.cabinet-office.gov.uk and Tee.Patel@dsit.gov.uk) in either situation.
-
-## Normal incidents
-
-It's better to assume something is an incident and start documenting it early.
-
-1. Nominate an incident lead and comms lead and write their names in slack:
+1. Nominate an incident lead and comms lead and write their names in Slack:
    - The incident lead should prioritise technical investigation and fixes.
    - The comms lead should be responsible for communicating the incident to both our users and internal stakeholders.
    - The comms lead should ensure events are well documented in an incident report.
    - The comms lead may decide to delegate note taking in the incident report to another team member if they have too much to do.
-   - If an incident is severe or high profile, ask a product manager or designer to help with public comms.
+   - If an incident is severe or high profile, ask a product manager or designer to help with comms.
 
-2. Comms lead to begin note taking in a Google Doc and share in #govuk-notify-incident:
+2. Comms lead to begin note taking in a Google Doc and share in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE):
 
    - [Incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy)
    - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
    - [Severity of incidents guidance](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
 
-3. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you're in there:
+3. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you’re in there:
 
    - Only the comms lead and the incident lead _need_ to be in the Meet.
    - Other people can listen in for info or if one of the incident people asks for help. Having a standing Meet allows people to join easily and find where the discussion is happening
@@ -57,6 +43,20 @@ It's better to assume something is an incident and start documenting it early.
 
    - Send details of the incident to the dsp-incidents@digital.cabinet-office.gov.uk and the gds-technical-incidents@digital.cabinet-office.gov.uk groups, and CC notify-support@ email address for reference.
    - Optional: post in #incident if it would help other parts of GDS to know about it.
+
+## Extra things to do in security incidents and data breaches
+
+You should follow the normal process below but you also need to follow the [GDS guidance](https://sites.google.com/a/digital.cabinet-office.gov.uk/gds/working-at-gds/security/cabinet-office-security-breach-policy) and specifically:
+
+1. If the incident is related to cyber security then you should [report this to the Cyber Security team](https://beisgov.sharepoint.com/sites/GDS/SitePages/Report-a-security-incident-in-GDS.aspx?web=1) as soon as possible.  Please also copy in Tee.Patel@dsit.gov.uk.
+
+2. If the incident involves a data breach it should be reported to the GDS Privacy team at gds.data.protection@dsit.gov.uk. 
+
+3. If the incident involves spamming or phishing from our platform inform NCSC at [report@phishing.gov.uk](mailto:report@phishing.gov.uk) after you have gathered information on who and what was sent.
+
+You may need to do just one of these or you may need to do all of them depending on the incident.
+
+We also suggest you include the GDS Information Assurance team (gds-information-security@digital.cabinet-office.gov.uk and Tee.Patel@dsit.gov.uk) in either situation.
 
 ## After the incident
 After the incident, the incident lead should:
