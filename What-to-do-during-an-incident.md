@@ -12,18 +12,19 @@
 
 It’s better to assume something is an incident and start documenting it early.
 
-1. Nominate an incident lead and comms lead and write their names in Slack:
+1. Start a thread in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE) if one doesn’t exist already
+
+2. Nominate an incident lead and comms lead:
    - The incident lead should prioritise technical investigation and fixes.
    - The comms lead should be responsible for communicating the incident to both our users and internal stakeholders.
    - The comms lead should ensure events are well documented in an incident report.
    - The comms lead may decide to delegate note taking in the incident report to another team member if they have too much to do.
    - If an incident is severe or high profile, ask a product manager or designer to help with comms.
 
-2. Comms lead to begin note taking in a Google Doc and share in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE):
+2. Comms lead to begin note taking in a document:
 
-   - [Incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy)
-   - [Previous incidents](https://drive.google.com/drive/folders/1Fb_ElpinEomHevmCqeXL0f5ZGzbx5IrE)
-   - [Severity of incidents guidance](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
+   - Make a copy of the [Incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy)
+   - Share a link in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE)
 
 3. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you’re in there:
 
