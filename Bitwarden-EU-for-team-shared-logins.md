@@ -64,7 +64,12 @@ Under the Master password section you may select `Log in with passkey` to make u
 
 You will find with the browser extension you encounter the same unhelpful default to bitwarden.COM, you need to manually switch this to .EU .
 
-> ⚠️ **Important:** You must change the default timeout of the browser extension to be 15 minutes. You can enable the biometric login for convenience.
+> ⚠️ **Important:** You must change the default timeout of the browser extension to be 15 minutes inside the browser plugin. You can enable the biometric login for convenience.
+
+To enable biometric login:
+
+1. Install the bitwarden desktop app via cirrus and enable "unlock with Touch ID" (Bitwarden > Preferences > Security)
+2. Set "Unlock with biometrics" in the browser app (Settings > Account Security) and allow the browser app to communicate with the native app (chrome: "Allow access to file URLs")
 
 
 
