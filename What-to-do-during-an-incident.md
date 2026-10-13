@@ -20,9 +20,8 @@ It’s better to assume something is an incident and start documenting it early.
 
 3. Comms lead should [make a copy of the incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy) and start taking notes
    
-   Share a link to the document in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE)
-
-   The comms lead can delegate note taking to another team member if they have too much to do.
+   - Share a link to the document in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE)
+   - The comms lead can delegate note taking to another team member if they have too much to do
 
 4. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you’re in there:
 
