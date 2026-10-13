@@ -15,27 +15,26 @@ It’s better to assume something is an incident and start documenting it early.
 1. Start a thread in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE) if one doesn’t exist already
 
 2. Nominate an incident lead and comms lead:
-   - The incident lead should prioritise technical investigation and fixes.
-   - The comms lead should be responsible for communicating the incident to both our users and internal stakeholders.
-   - The comms lead should ensure events are well documented in an incident report.
-   - The comms lead may decide to delegate note taking in the incident report to another team member if they have too much to do.
-   - If an incident is severe or high profile, ask a product manager or designer to help with comms.
+   - The incident lead prioritises technical investigation and fixes
+   - The comms lead communicates the incident to both our users and internal stakeholders
 
-2. Comms lead to begin note taking in a document:
+3. Comms lead should [make a copy of the incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy) and start taking notes
+   
+   Share a link to the document in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE)
 
-   - Make a copy of the [Incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy)
-   - Share a link in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE)
+   The comms lead can delegate note taking to another team member if they have too much to do.
 
-3. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you’re in there:
+4. Join the [standing incident Meet](https://teams.microsoft.com/meet/34670376951208?p=b0BA1tUAJHnslwom4f) and remind people you’re in there:
 
    - Only the comms lead and the incident lead _need_ to be in the Meet.
    - Other people can listen in for info or if one of the incident people asks for help. Having a standing Meet allows people to join easily and find where the discussion is happening
 
-4. Comms lead to update Statuspage if necessary.
+5. Comms lead to update Statuspage if necessary
 
    - [Guidance for how to use StatusPage](How-to-use-statuspage) 
+   - If an incident is severe or high profile, ask a product manager or designer to help with comms.
 
-5. Once the investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident, if it is:
+6. Once the investigation is in a good state and we understand the impact the comms lead should notify GDS stakeholders about the incident, if it is:
     - a P1
     - a security breach
     - a data breach
