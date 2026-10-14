@@ -3,7 +3,7 @@
 **You should only merge a PR if you're going to deploy it straight away**. Whatever is on `main` should also be in production, unless there's a problem with the deployment. A typical sequence looks like the following:
 
 1. Check if there are any outstanding deployments for the app.
-2. Post about it in [#govuk-notify-tech](https://gds.slack.com/archives/C03S5QFTWSD) e.g. ":mouse: [link to pull request]".
+2. Post about it in [#govuk-notify-release](https://gds.slack.com/archives/CPBPZQE5A) e.g. "🐭 [link to pull request]".
 3. Merge the branch and monitor the [apps pipeline](https://concourse.notify.tools/teams/notify/pipelines/apps) in Concourse (VPN required).
 
 Apps are continuously deployed. This means it will be automatically deployed to staging and then production, as long as the functional tests pass.
