@@ -18,8 +18,9 @@ It’s better to assume something is an incident and start documenting it early.
    - The incident lead prioritises technical investigation and fixes
    - The comms lead communicates the incident to both our users and internal stakeholders
 
-3. Comms lead should [make a copy of the incident template](https://docs.google.com/document/d/14mvdztzHKuh3LpPwmtgHq1f30WgLAr37to2_Z6p1yGc/copy) and start taking notes
+3. Comms lead should [make a copy of the incident template](https://beisgov.sharepoint.com/sites/Govuknotify/_layouts/15/DocIdRedir.aspx?ID=5EKEDJ2VJKU3-14481426-5716) and start taking notes
    
+   - Put the copy of the document in the [Incident reports folder](https://beisgov.sharepoint.com/:f:/r/sites/Govuknotify/Shared%20Documents/General/Incidents/Incident%20reports?d=w3e3034bd72e6475996a061718786c32f&csf=1&web=1&e=MJ9mOa) and name it appropriately
    - Share a link to the document in [#govuk-notify-incident](https://gds.slack.com/archives/C010BPLQ4CE)
    - The comms lead can delegate note taking to another team member if they have too much to do
 
