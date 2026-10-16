@@ -31,7 +31,7 @@ Our working days are Monday to Friday, 9:30am to 5:30pm, excluding bank holidays
     - Messages with errors and exceptions: `status: [500 TO 599] OR levelname: ERROR`
     - Messages from Logit with `*-critical` in the subject.
     - Messages from Logit with template-preview post-sanitise filesize too big: `message: "template-preview post-sanitise filesize too big" and levelname: "error"`
-  --DQL format
+  - DQL format
     - Messages with errors and exceptions: `(status >= 500 and status <= 599) or levelname: "ERROR"`
     - Messages from Logit with `*-critical` in the subject: `subject: *-critical*`
     - Messages from Logit with template-preview post-sanitise filesize too big: `message: "template-preview post-sanitise filesize too big" and levelname: "error"`
