@@ -450,3 +450,15 @@ This usually in a `deployment-bag-*` job. You likely just need to re pack the pa
 ### GHCR auth error
 You can check whether this param has a value in the param store on `deploy-notify`. 
 You may need to run make set-pipeline-vars in concourse/deploy-notify
+
+### DENIED: requested access to the resource is denied (client images)
+```bash
+selected worker: ip-10-1-10-33
+ERRO[0000] checking origin ghcr.io/alphagov/notify/php-client-tests failed: initialize transport: GET https://ghcr.io/token?scope=repository%3Aalphagov%2Fnotify%2Fphp-client-tests%3Apull&service=ghcr.io: DENIED: requested access to the resource is denied
+```
+
+Your `credentials/<env>/concourse-ssm/govuk_notify_ci_ghcr_read_token` ssm parameter is likely empty. 
+You can re populate it by [resetting a dev env's parameter store values](https://github.com/alphagov/notifications-manuals/wiki/Deploying-a-Notify-Development-Environment#resetting-a-dev-envs-parameter-store-values). 
+
+
+You will be prompted to unlock your Yubikey while the script runs. If you miss this prompt this parameter will be set to a blank value and give you the above issue. 
