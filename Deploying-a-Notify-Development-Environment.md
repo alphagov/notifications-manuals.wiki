@@ -127,9 +127,6 @@ The `deploy-notify` pipeline is a single pipeline for the whole of Notify. The v
 
 ## Setting your development branches/images
 
-### There is now a [script](https://github.com/alphagov/notifications-aws/blob/main/scripts/env-switch/env-switch.py) to help you set up a development environment with custom branches/docker images, see the [README](https://github.com/alphagov/notifications-aws/tree/main/scripts/env-switch) for full details.
-
-
 There are 2 resource types you can use as pack bag inputs:
 1. Docker resources - the apps, stubs and images that make up Notify. <img width="50" src="https://github.com/user-attachments/assets/b39b6366-bffc-40e8-aae1-0ea476745ea9"/>
 
