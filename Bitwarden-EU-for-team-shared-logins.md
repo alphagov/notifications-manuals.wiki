@@ -24,6 +24,7 @@ To get an invite to the GOV.UK Notify Bitwarden organisation, contact one of the
 > 1. Invite the user in the portal under **Members > Invite member**, using their email address. Do not give the individual user custom access to collections at this step. The user must have SC.
 > 2. Add the user to the correct **Group** ([See Team Roles Section](#team-roles--groups)). Group membership will automatically give the user access to the collections they need.
 > 3. Once the user has signed up, you will need to **confirm** them before they can see the team vault (see below).
+> 4. There **must** be a minimum of 3 Owners and an additional 3 admins on the team at all time. This is to ensure resilience of access.
 
 ### 2) Accessing the Vault
 Make sure you are logging into the **EU instance** of Bitwarden:
@@ -100,6 +101,9 @@ Access permissions in Bitwarden are managed automatically via groups which refle
 * **`Notify Engineers`**: All engineering team members — Access to standard shared collections (`Notify - Sensitive`).
 
 These role-based groups ensure we use the Principle of Least Privilege. If we choose to onboard non-tech users in future, they will have a separate group.
+
+> ⚠️ **Important:** There must be a minimum of 3 Owner role holders and 3 Admin role holders at all times to ensure team resilience.
+
 ---
 
 ## Helpful Resources & Links
