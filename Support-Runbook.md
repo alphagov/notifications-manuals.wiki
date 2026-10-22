@@ -17,6 +17,7 @@
 * [Updating letters or other notifications to technical-failure or permanent-failure](#updating-letters-or-other-notifications-to-either-technical-failure-or-permanent-failure)
 * [Fixing letters in technical-failure](#fixing-letters-in-technical-failure)
 * [Cancelling letters for a service](#cancelling-letters-for-a-service)
+* [Template preview letters incident recovery process](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Notify%20-%20Operations%20Manual/Template%20preview%20incident%20recovery%20processes.docx?d=w42997ebaf4fa4967bc2692360cfe4ab1&csf=1&web=1&e=0OGxjs)
 
 #### Requests for stats
 * [Provider 5xx vs 2xx stats](#provider-5xx-vs-2xx-stats)
