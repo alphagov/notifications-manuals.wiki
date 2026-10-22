@@ -2,6 +2,7 @@ General resources:
 
 - [Google Drive folder for DVLA](https://drive.google.com/drive/folders/0B4LzWFFIubCTQWcyQ0s0ZHhra1k?resourcekey=0-yupGwLeqGXEpCj4AF-RsTA)
 - [Template Preview docs](https://github.com/alphagov/notifications-template-preview/tree/main/docs)
+- [Template Preview letter incident recovery doc](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Notify%20-%20Operations%20Manual/Template%20preview%20incident%20recovery%20processes.docx?d=w42997ebaf4fa4967bc2692360cfe4ab1&csf=1&web=1&e=7zeXcC)
 
 # Overview
 
