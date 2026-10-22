@@ -10,6 +10,7 @@
 * [Restoring (or "unarchiving") a service](#unarchiving-a-service)
 
 #### Letters
+* [Letters team manual - how letters work](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Letters/Team%20Manual/Letter%20Team%20Manual.docx?d=wee4e80f6e59b4cdabff9c413bc0300cf&csf=1&web=1&e=ELEYjo)
 * [Upload returned letters](#upload-returned-letters)
 * [Deal with letter manually printed by postal provider](#deal-with-letter-manually-printed-by-postal-provider) 
 * [Deal with letters still in sending](#deal-with-letters-still-in-sending)
