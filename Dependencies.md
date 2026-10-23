@@ -93,7 +93,7 @@ By default `make refreeze-requirements` will not fetch dependencies less than 7 
 
 ### Upgrading a dependency’s constraints
 
-1. Run `make show-outdated-dependencies`
+1. Run `make show-outdated-requirements`
 2. If a dependency is flagged with ‘upgrade needed’ then edit `requirements.in` 
 3. Run `make refreeze-requirements`
 4. Raise a pull request
