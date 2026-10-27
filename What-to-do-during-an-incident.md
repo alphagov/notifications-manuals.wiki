@@ -59,10 +59,13 @@ You may need to do just one of these or you may need to do all of them depending
 We also suggest you include the GDS Information Assurance team (gds-information-security@digital.cabinet-office.gov.uk and Tee.Patel@dsit.gov.uk) in either situation.
 
 ## After the incident
-After the incident, the incident lead should:
+Incident leads: [Read the guidance here](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Incidents/Running%20an%20incident%20review%20.docx?d=w41a48774f77847aeac78bc480ba9f4af&csf=1&web=1&e=v3Lgeh) on how to run an incident review first. Key points:
 
-- Have a meeting to review the report (within 1 week).  
-- Ask a tech lead to update the [DSP Monthly Incident Review](https://docs.google.com/document/d/1lF0fjWjXLBKmtdeeoZZKbXov7Z05QMeLUIdGMQCEQEA) document.  Update the incidents to review table for the next meeting with the team name, date of incident, incident priority, link to any incident actions and one line description of the incident (with a link to the incident report).
+1. Book the review in – ensure timely, relevant folk can attend and is in the Notify team calendar 
+2. Prep for the session – complete log and timelines and RCA as much as possible, note discussion points for the review, and remind people to also prep in advance 
+3. During the review – actively facilitate the session 
+4. Post-review – complete actions in the [guidance](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Incidents/Running%20an%20incident%20review%20.docx?d=w41a48774f77847aeac78bc480ba9f4af&csf=1&web=1&e=v3Lgeh)  
+5. Ask a tech lead to update the [DSP Monthly Incident Review](https://docs.google.com/document/d/1lF0fjWjXLBKmtdeeoZZKbXov7Z05QMeLUIdGMQCEQEA) document.  Update the incidents to review table for the next meeting with the team name, date of incident, incident priority, link to any incident actions and one line description of the incident (with a link to the incident report).
 
 ## Escalate to someone senior for help
 
