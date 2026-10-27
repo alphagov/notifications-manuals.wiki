@@ -30,19 +30,26 @@ module_repo_branch: <new branch name here>
 ```
 
 4. Deploy the changes using [these instructions](https://github.com/alphagov/notifications-concourse-deployment#deploying-the-pipeline). 
+<br>
 
 5. Check the new version has been deployed for both concourse-web and concourse-worker (the `version` label in the bottom right of Concourse is not enough!)
-Log into the notify-deploy-staging
+
+Log into the `notify-deploy-staging`
 ```bash
 gds aws notify-deploy-staging-admin -l 
 ```
+
+
 EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them > Check the concourse version being run:
 ```bash 
-/usr/local/concourse/bin/concourse <web | worker>  --version
+/usr/local/concourse/bin/concourse <web | worker>  -v
 8.0.1 
 ```
 
 You must do this for all web and worker instances. 
+
+> **_Warning:_** When you upgrade on concourse prod you must check the worker node's Concourse version for a team other than `main`.
+
 
 If the version is incorrect try the following: 
 - Ensure the `deploy` pipeline has completed
@@ -71,6 +78,12 @@ In-use dev envs may require a rebase against `notifications-aws` if the pipeline
 
 
 ## Testing the deployment bag
+In the `main.deploy.test` [job](https://concourse.notify.tools/teams/main/pipelines/deploy/jobs/test/builds/211) we test that we can write and read to the deployment bag and pull the ECR image stored in the packbag file. 
+
+
+## How to manually test
+While the below should not be needed, they are kept because you may want to amend how we test the deployment bag in the future.
+
 Our `main` pipeline does not  use the `concourse-bag-resource`, but it must be tested for compatibility before we roll out any upgrades. This is a custom resource written by Rob. 
 
 These PRs:
@@ -197,3 +210,15 @@ journalctl -u <unit name>
 ### Error on web page after upgrade
 Try this same page in a private tab to see if this is the issue - it has been before!
 
+
+## Troubleshooting 
+### no workers satisfying: resource type 'registry-image', version: '3.0'
+Check whether the web and worker nodes are running the same version of Concourse
+
+EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them > Check the concourse version being run:
+```bash 
+/usr/local/concourse/bin/concourse <web | worker>  -v
+8.0.1 
+```
+
+If there is a mismatch kill off that worker and wait for it to come back up with the new version.
