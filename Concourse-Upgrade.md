@@ -48,7 +48,7 @@ EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concour
 
 You must do this for all web and worker instances. 
 
-> **_Warning:_** When you upgrade on concourse prod you must check the worker node's Concourse version for a team other than `main`.
+> **_Warning:_** When you upgrade on concourse prod you must check the worker node's Concourse version for a team other than `main`. <br> <br>You must take an RDS snapshot before upgrading on concourse prod.
 
 
 If the version is incorrect try the following: 
@@ -180,7 +180,7 @@ gds aws notify-deploy-staging-admin -- docker push 390844751771.dkr.ecr.eu-west-
 ```
 
 
-##  Databse rollbacks
+##  Database rollbacks
 The Concourse DB can be rolled out via the same Terraform mechanism we have in `notifications-aws`. Instructions for how to do that can be found [here](https://github.com/alphagov/notifications-manuals/wiki/Databases-(PostgreSQL)#restoring-a-database). 
 
 If you decide to create this database and switch over to it locally you **must** commit this change and update the concourse-staging branches for `notifications-concourse` and `notifications-concourse-deployment` or when you next run the pipeline you will destroy the database. If you're paranoid you can pause the `deploy` job.
