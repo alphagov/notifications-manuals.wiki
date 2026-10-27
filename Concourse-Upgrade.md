@@ -30,19 +30,26 @@ module_repo_branch: <new branch name here>
 ```
 
 4. Deploy the changes using [these instructions](https://github.com/alphagov/notifications-concourse-deployment#deploying-the-pipeline). 
+<br>
 
 5. Check the new version has been deployed for both concourse-web and concourse-worker (the `version` label in the bottom right of Concourse is not enough!)
-Log into the notify-deploy-staging
+
+Log into the `notify-deploy-staging`
 ```bash
 gds aws notify-deploy-staging-admin -l 
 ```
+
+
 EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them > Check the concourse version being run:
 ```bash 
-/usr/local/concourse/bin/concourse <web | worker>  --version
+/usr/local/concourse/bin/concourse <web | worker>  -v
 8.0.1 
 ```
 
 You must do this for all web and worker instances. 
+
+> **_Warning:_** When you upgrade on concourse prod you must check the worker node's Concourse version for a team other than `main`. <br> <br>You must take an RDS snapshot before upgrading on concourse prod.
+
 
 If the version is incorrect try the following: 
 - Ensure the `deploy` pipeline has completed
@@ -71,7 +78,107 @@ In-use dev envs may require a rebase against `notifications-aws` if the pipeline
 
 
 ## Testing the deployment bag
-In the `test` [job](https://concourse.notify.tools/teams/main/pipelines/deploy/jobs/test/builds/205) we have jobs which test the concourse bag resource's ability to pull an image from ECR, write a manifest to a repo. 
+In the `main.deploy.test` [job](https://concourse.notify.tools/teams/main/pipelines/deploy/jobs/test/builds/211) we test that we can write and read to the deployment bag and pull the ECR image stored in the packbag file. 
+
+
+## How to manually test
+While the below should not be needed, they are kept because you may want to amend how we test the deployment bag in the future.
+
+Our `main` pipeline does not  use the `concourse-bag-resource`, but it must be tested for compatibility before we roll out any upgrades. This is a custom resource written by Rob. 
+
+These PRs:
+1. https://github.com/alphagov/notifications-concourse-deployment/pull/117/changes
+2. https://github.com/alphagov/notifications-concourse/pull/45/changes
+3.https://github.com/alphagov/notifications-concourse/pull/44/changes
+
+contains the config required to test the deployment bag in `concourse-staging`. There are also some manual changes which need to happen. This setup will test the `get` actions of this resource, but not the `put` ones. Historically, if the `get` actions pass it has been proof enough that the deployment bag resource is compatible. Getting the `put` actions working is not covered here, but would be a more involved process, giving the Concourse team the relevant key. 
+
+
+### Pull deployment bag image
+1. in `notify-deploy-staging` manually create ECR repo, `concourse-bag-resource`.
+   
+2. Log into ECR in `notify-deploy`
+```bash
+gds aws notify-deploy -- aws ecr get-login-password --region eu-west-1 \
+| docker login \
+--username AWS \
+--password-stdin 975210404583.dkr.ecr.eu-west-1.amazonaws.com
+```
+
+3. Pull the image down 
+   `docker pull .dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest`.dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest`
+   
+5. Log into `notify-deploy-staging`'s ECR
+```bash
+gds aws notify-deploy-staging-admin -- aws ecr get-login-password --region eu-west-1 \
+| docker login \
+--username AWS \
+--password-stdin 390844751771.dkr.ecr.eu-west-1.amazonaws.com
+```
+
+5. Retag the old image in the format
+`docker tag <aws account id you pulled from >.dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest <aws account if you want to push to>.dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest` e.g.
+
+```bash
+docker tag 975210404583.dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest 390844751771.dkr.ecr.eu-west-1.amazonaws.com/concourse-bag-resource:latest
+```
+
+6. Push the image to the `notify-deploy-staging` account 
+```bash
+gds aws notify-deploy-staging-admin -- docker push 390844751771.dkr.ecr.eu-west-1.amazonaws.com/notifications-api:2026-03-05-11.29.40-c405671ce8d3ccfbcb59647810cb5f07215a3088
+```
+
+7. Check your `concourse-deployment-bag` image exists in the `eu-west-1` region.
+<br>
+
+
+### Correct permissions
+1. The `main` team is accessed with an AWS user `concourse-<staging>-main-concourse-worker-static` user. This user must have access to the `concourse-bag-resource` a policy like this will do
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "ecr:GetAuthorizationToken",
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": ""
+        }
+    ]
+}
+```
+
+
+2. Check the permissions on the `concourse-bag-repo` allow the `concourse-<staging>-main-concourse-worker-static` principal to access the required resources e.g.
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Access_deployment_bag",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::390844751771:user/concourse-staging-main-concourse-worker-static"
+      },
+      "Action": [
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:GetLifecyclePolicy",
+        "ecr:GetLifecyclePolicyPreview",
+        "ecr:GetRepositoryPolicy",
+        "ecr:DescribeImageScanFindings",
+        "ecr:DescribeImages",
+        "ecr:DescribeRepositories",
+        "ecr:ListImages",
+        "ecr:ListTagsForResource",
+        "ecr:BatchGetImage",
+        "ecr:BatchCheckLayerAvailability"
+      ]
+    }
+  ]
+}
+```
+
 
 ##  Database rollbacks
 The Concourse DB can be rolled out via the same Terraform mechanism we have in `notifications-aws`. Instructions for how to do that can be found [here](https://github.com/alphagov/notifications-manuals/wiki/Databases-(PostgreSQL)#restoring-a-database). 
@@ -103,3 +210,15 @@ journalctl -u <unit name>
 ### Error on web page after upgrade
 Try this same page in a private tab to see if this is the issue - it has been before!
 
+
+## Troubleshooting 
+### no workers satisfying: resource type 'registry-image', version: '3.0'
+Check whether the web and worker nodes are running the same version of Concourse
+
+EC2 > Instances > For both `concourse-concourse-web` and `concourse-main-concourse-worker` SSM onto them > Check the concourse version being run:
+```bash 
+/usr/local/concourse/bin/concourse <web | worker>  -v
+8.0.1 
+```
+
+If there is a mismatch kill off that worker and wait for it to come back up with the new version.
