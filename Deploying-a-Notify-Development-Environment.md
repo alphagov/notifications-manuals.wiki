@@ -49,6 +49,10 @@ You must unlock your Yubikey. Each successfully uploaded credential will output 
 #### Unpinning
 Resources are often pinned from the last person who owned the env.
 
+You may want to get the latest versions of everything before you deploy to avoid stale versions of various resources.
+
+To make sure your environment is fresh as you set it up, unpin the resources, and then run the pack bag while resources are unpinned. You can pin them afterwards.
+
 To quickly unpin all resources in an environment:
 ```bash
 fly --target notify-<env> login --team-name <env> --concourse-url https://concourse.notify.tools/ -b
