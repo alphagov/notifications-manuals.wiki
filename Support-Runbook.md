@@ -307,7 +307,7 @@ UPDATE notifications
 
 3. **Rebuild `ft_billing` data for that service and day**
 
-Run `flask command rebuild-ft-billing-for-day --service-id <SERVICE_ID> --day YYYY-MM-DD`. This will delete that service's ft_billing data for that day and recalculate it in full.
+Run `flask command rebuild-ft-billing-for-day --service_id <SERVICE_ID> --day YYYY-MM-DD`. This will delete that service's ft_billing data for that day and recalculate it in full.
 
 ## Fixing letters in technical-failure
 
