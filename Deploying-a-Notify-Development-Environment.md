@@ -437,3 +437,13 @@ You will be prompted to unlock your Yubikey while the script runs. If you miss t
 
 ### Repo names in SSM parameter store aren't the same
 SSM stores parameters containing a dash e.g. `notifications-api` with an underscore instead e.g. `notifications_api`.
+
+### Error: creating RDS DB Instance InvalidDBInstanceState: DB instance is not in the available state
+
+```bash
+Error: creating RDS DB Instance (read replica) (notifydb-replica-0): operation error RDS: CreateDBInstanceReadReplica, https response error StatusCode: 400, RequestID: 0971d8b6-bf2c-44d7-9a8d-4c9f88f871e4, InvalidDBInstanceState: DB instance is not in the available state
+```
+
+[Example job that fails.](https://concourse.notify.tools/teams/dev-loadtest/pipelines/deploy-notify/jobs/deploy/builds/102) 
+
+Just re running the deploy job should fix this error. 
