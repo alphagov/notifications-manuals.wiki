@@ -1,5 +1,5 @@
 
-This page specifies the prep work required to get pentesters access to the areas they require for the ITHC. It is part of this ITHC template ticket. 
+This page specifies the prep work required to get pentesters access to the areas they require for the ITHC. It is part of this [ITHC template ticket.](https://trello.com/c/zoZbcHMG/123-ithc-template) 
 
 
 > **_NOTE:_** This page was written before we re worked out Terraform projects, so the *where* for some actions happen may have changed. Please correct this page if that is the case. 
@@ -40,14 +40,13 @@ Once their user has been created for them, when require take the password from s
 ```bash
 terraform output -raw foo
 ```
-<br>
+
 
 ### notifications-aws
 Follow the example [here](https://github.com/alphagov/notifications-aws/pull/3117/changes#diff-ba8d6a92cec2bc53a262a850d43d39d7fd8647fbeee1734a4207cdf30c13924e).
 
 In the relevant `.tfvars` [file.](https://github.com/alphagov/notifications-aws/tree/main/terraform/notify-infra/tfvars) add
 - IP(s) to the `extra_allowlisted_cidrs` list.
-<br>
 
 
 ### notifications-concourse 
