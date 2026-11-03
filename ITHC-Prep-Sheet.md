@@ -117,8 +117,6 @@ Often you have to default to just email.
 ### Bastion
 [] Can you session manager onto the bastion?
 
-[] Can you connect to the DB from the bastion?
-	Go to RDS > select the DB > Connectivity & security tab > Connect using heading > Code snippets > Programming languages PSQL (Linux) > follow the Connection steps
 
 ### Github
 [] Can they see a private repo e.g. [notifications-aws](https://github.com/alphagov/notifications-aws)
@@ -143,3 +141,6 @@ This means their IPs are not listed in the ip_set resources in notifications_aws
 
 ### No permission to access their role
 If no MFA enabled and we enforce it and they try to assume the role, then the error will state that they don't have permission to assume that role.
+
+### Running queries against the DB
+The bastion doesn't have egress to the internet and doesn't have `psql` installed. 
