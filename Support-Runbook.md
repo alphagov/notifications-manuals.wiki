@@ -146,10 +146,10 @@ Possible reasons for the failures include:
 
 - The service has out-of-date phone records for their users. In this case we should check they're aware of the failures, and use another contact method to update their records.
 
-> We do not need to contact these services which are known to have a high failure rate:**
-> - [NHS Patient gone away](https://www.notifications.service.gov.uk/services/5929cb38-f3fb-4058-8f5f-8a4af7f96357) (`5929cb38-f3fb-4058-8f5f-> 8a4af7f96357`)
+We do not need to contact these services which are known to have a high failure rate:
+- [NHS Patient gone away](https://www.notifications.service.gov.uk/services/5929cb38-f3fb-4058-8f5f-8a4af7f96357) (`5929cb38-f3fb-4058-8f5f-> 8a4af7f96357`)
 
-You should do a little investigation to see if there’s a pattern in the failures. Then email the team members from one of these templates:
+Do a little investigation to see if there’s a pattern in the failures. Then email the team members from one of these templates:
 - [High rate of messages to TV numbers](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/49b315a3-1771-4281-be99-4dfb8b5fcbc1)
 - High rate of failures (to be created)
 
