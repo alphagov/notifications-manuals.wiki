@@ -132,11 +132,11 @@ from app.celery.letters_pdf_tasks import collate_letter_pdfs_to_be_sent
 collate_letter_pdfs_to_be_sent.apply_async(queue='periodic-tasks')
 ```
 
-## Deal with services with high failure rates or sending sms to tv numbers
+## Deal with services with high failure rates or sending text messages to TV numbers
 
 Relates to [an automated ticket in Zendesk](https://github.com/alphagov/notifications-api/pull/2667).
 
-This means the service is wasting a lot of money sending SMS notifications that aren't being received. Even though the notifications aren't delivered (`permanent-failure`), we still get billed for them.
+This means the service is wasting a lot of money sending text messages that are not being received. Even though the notifications aren't delivered (`permanent-failure`), we still get billed for them.
 
 Possible reasons for the failures include:
 
@@ -151,9 +151,9 @@ We do not need to contact these services which are known to have a high failure 
 
 Do a little investigation to see if there’s a pattern in the failures. Then email the team members from one of these templates:
 - [High rate of messages to TV numbers](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/49b315a3-1771-4281-be99-4dfb8b5fcbc1)
-- High rate of failures (to be created)
+- [High rate of failed text messages](https://www.notifications.service.gov.uk/services/d6aa2c68-a2d9-4437-ab19-3ae8eb202553/templates/c19116de-60d1-413a-b477-983c47ed7966)
 
-Send the email to at least two team members with the ‘Manage settings’ permission.
+Send the email to all team members with the ‘Manage settings’ permission.
 
 
 ## Deal with letter manually printed by postal provider
