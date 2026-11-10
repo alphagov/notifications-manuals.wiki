@@ -292,15 +292,18 @@ https://github.com/alphagov/aws-billing-account/blob/master/account_terraform/se
 
 If you need to delete an RDS instance, you will need to either have this service control policy removed to delete the RDS instance.
 
+## Maintenance
+RDS frequently requires rebooting to apply updates to the underlying instance. This *can* cause some brief downtime and false alarms, due to an elevated failure rate. 
+
+The reboot takes:
+- ~5m for the replica
+- ~ 18m for the primary
+
+
 ## Upgrading our Postgres minor version
 
 AWS will force us to upgrade our Postgres minor version occasionally. We've done this once before so you can use the following as a guide (but is OK to deviate as you see fit).
 
-### Test the upgrade against preview
-
-1. Change the value of `auto_minor_version_upgrade` value from `false` to `true`. Make sure this is just for the preview database.
-2. Wait for the maintenance window to happen, confirm that the upgrade was successful and preview is still working.
-3. Change the value of `auto_minor_version_upgrade` back to `false` for preview. Also change the RDS engine version to the new minor version for preview (otherwise Terraform will error).
 
 ### Test the upgrade against staging
 
