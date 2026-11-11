@@ -65,7 +65,7 @@ Incident leads: [Read the guidance here](https://beisgov.sharepoint.com/:w:/r/si
 2. Prep for the session – complete log and timelines and RCA as much as possible, note discussion points for the review, and remind people to also prep in advance 
 3. During the review – actively facilitate the session 
 4. Post-review – complete actions in the [guidance](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Incidents/Running%20an%20incident%20review%20.docx?d=w41a48774f77847aeac78bc480ba9f4af&csf=1&web=1&e=v3Lgeh)  
-5. Ask a tech lead to update the [DSP Monthly Incident Review](https://docs.google.com/document/d/1lF0fjWjXLBKmtdeeoZZKbXov7Z05QMeLUIdGMQCEQEA) document.  Update the incidents to review table for the next meeting with the team name, date of incident, incident priority, link to any incident actions and one line description of the incident (with a link to the incident report).
+5. Ask a tech lead to update the [DSP Monthly Incident Review](https://beisgov.sharepoint.com/:w:/r/sites/SMT-DSP/Shared%20Documents/General/Incident%20Review/SENSITIVE%20-%20DSP%20Monthly%20Incident%20Review.docx?d=wce613d36353c4a3188e4d4bb11b89587&csf=1&web=1&e=fn8pvC) document.  Update the incidents to review table for the next meeting with the team name, date of incident, incident priority, link to any incident actions and one line description of the incident (with a link to the incident report).
 
 ## Escalate to someone senior for help
 
