@@ -3,7 +3,8 @@ We want to review dependabot vulnerability alert severity on a weekly basis. We 
 
 From Q1 a software engineer from both Dove and Pigeon will spend one day a fortnight working on the following dependency tasks:
 
-* Ask Ian to run the Dependabot to Trello tool to manage cards on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta).
+* Run the [Dependabot to Trello](https://github.com/alphagov/notifications-tools/blob/main/dependabot-to-trello/README.md) tool to manage cards on the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta). 
+    * The date the tool was last run is in the card [here](https://trello.com/c/DqMSRk8P).  Please do not forget to update the card with the date/time you ran the tool.
 * Review the [next repo to update dependencies](https://trello.com/c/9oGnpS57) card to identify which repo is next on the list to be updated.  Don’t forget to keep this updated, so the next person knows where to start.
 
 Spend around 60% of the day doing the following for each repo in turn.  Do as many repos as time allows, keeping notes in the [next repo to update dependencies](https://trello.com/c/9oGnpS57) card.  While working on dependency updates for the repo:
@@ -22,7 +23,7 @@ Spend around 60% of the day doing the following for each repo in turn.  Do as ma
 
 Then for the remaining 40% of the day
 * Check the `Investigate` and `Non urgent fix` columns in the [vulnerability tracking board](https://trello.com/b/X673m8uq/notify-vulnerability-tracking-board-beta) for the repos you have just processed.  Prioritise which cards to work on, and then try to resolve these issues by upgrading the pinned dependencies.  Keep notes on the card (for the next person).
-* Ask Ian to run the dependabot to trello tool again, to automatically archive all of the card for which fixes have been applied.
+* Run the [dependabot to trello](https://github.com/alphagov/notifications-tools/blob/main/dependabot-to-trello/README.md) tool again using the `--auto-mark-as-done` option, to automatically archive all of the card for which fixes have been applied.
 * Run the make show-outdated-requirements tool on the repo, and update any pinned dependencies where it is sensible to do so.
 
 Q2  onwards: Ishwar and Ian review any long open vulnerabilities once a month and decide if those can be closed or require any fix.
