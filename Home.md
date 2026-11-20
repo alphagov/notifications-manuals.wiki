@@ -10,6 +10,7 @@ Search this wiki using [Github wiki search](https://github.com/search?type=wikis
 * [Support rota](https://docs.google.com/spreadsheets/d/1tHF2OV_2IDFoPRsNDboGp0-RjYClS1LrBxbcdmn_nbw/edit#gid=1955753263)
 * [Support runbook with common support tasks for developers](Support-Runbook)
 * [Useful database queries](Useful-queries)
+* [Standardising how we contact service teams and users](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Correspondence/Standardising%20how%20we%20contact%20service%20teams%20and%20users.docx?d=wdc3d878890fe46ada8ae6eb100911d97&csf=1&web=1&e=qakzLU)
 
 
 ## Incident response and debugging
