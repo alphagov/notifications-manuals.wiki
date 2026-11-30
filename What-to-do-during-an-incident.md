@@ -84,6 +84,12 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 
 ## Common incidents and how to tackle them
 
+### Outage to a message channel
+
+In the event that a message channel (SMS or Email) is severely degraded, consider sending comms to service users via an alternative message channel to point them at statuspage and any advice we have.
+
+For example, during the global Microsoft outage in November 2026 Notify used text messages to inform service teams that used the `email` sign in method was degraded and to check the statuspage and x-gov slack for advice.
+
 ### Code deploy that broke an environment
 
 When a code deploy has led to a bug, or broke an environment:
