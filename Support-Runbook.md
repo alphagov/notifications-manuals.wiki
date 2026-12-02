@@ -777,12 +777,7 @@ This is now collected from a platform admin report
 > [!NOTE]
 > Old pingdom instructions to be used when pingdom is fixed.
 
-Login to [pingdom](https://www.pingdom.com) using the credentials in the credentials store:
-
-``` 
-notify-pass credentials/pingdom/username
-notify-pass credentials/pingdom/password 
-```
+Login to [pingdom](https://www.pingdom.com) using the credentials in BitWarden:
 
 Click `uptime` to open the uptime page.  From the filters at the top of the page, choose a custom date range.  Choose the month that we need data for in the date picker.  Scroll to the bottom of the list of uptime checks (you will need to click the `display more` button.  Record the uptime percentages for:
 
