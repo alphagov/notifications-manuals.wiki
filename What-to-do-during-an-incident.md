@@ -79,7 +79,7 @@ If you need a Senior Civil Servant (someone in Digital Service Platforms senior 
 - Fill in other fields as needed, and select "Create Incident"
 
 ## Severity of incidents
-- [Severity of incidents guidance](https://docs.google.com/document/d/1tVYVCoNZeKHOubOJnABwj4_a64uleXIwjoqQadkVmxc)
+- [Severity of incidents guidance](https://beisgov.sharepoint.com/:w:/r/sites/Govuknotify/Shared%20Documents/General/Incidents/Priority%20of%20incidents%20%E2%80%93%20GOV.UK%20Notify.docx?d=w551ead3fe6c949baa9990cb74333391e&csf=1&web=1&e=853B6l)
 - It is OK to change the severity of an incident as we find out more during our investigation.  If the severity changes, make a notes of the decision in the incident timeline log to show what the severity has been changed to and why.  When changing the severity, you may also wish to add a note to the thread in the incidents channel, so that those watching the incident are aware in the change in severity rating.
 
 ## Common incidents and how to tackle them
