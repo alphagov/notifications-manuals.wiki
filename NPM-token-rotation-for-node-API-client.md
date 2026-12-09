@@ -1,5 +1,8 @@
 ## notifications-node-client NPM token rotation
 
+
+UPDATE: As of January 2027 the below may not work because NPM are restricting auth tokens that bypass MFA.
+
 As of October 2025 npm now uses granular access tokens which expire every 90 days. As such we have decided it only makes sense to renew the token when required.
 
 The token is stored in [notifications-credentials](https://github.com/alphagov/notifications-credentials) at
@@ -8,35 +11,25 @@ The token is stored in [notifications-credentials](https://github.com/alphagov/n
 notify-pass credentials/npm/auth-token
 ```
 
-To log into the [npm portal](https://www.npmjs.com/login) use the username in this entry (not the email address):
+To log into the [npm portal](https://www.npmjs.com/login) use the username in bitwarden 
+"NPM (Node Package Manager)" (not the email address):
 
-```
-notify-pass credentials/npm/user
-```
+https://www.npmjs.com/login
 
-Authenticate using the password at:
+Follow the instructions at the link below to renew the token and generate a new secret token which you will store in notifications-credentials:
 
-```
-notify-pass credentials/npm/password
-```
+https://docs.npmjs.com/creating-and-viewing-access-tokens
 
-Use the MFA code like this:
-
-```
-notify-pass show credentials/npm/2fa-key | python -c "import sys, pyotp; print(pyotp.TOTP(sys.stdin.read().strip()).now())" | pbcopy
-```
-
-Follow the instructions at the link below to renew the token and generate a new secret token which you will store in notifications-credentials. Use these options when asked:
+Use these options when asked:
 
 Token name: notifycicd\<month>\<year> <br>
 Description: cicd token <br>
 Choose to Bypass two-factor authentication <br>
-Allowed IP range: Add all the IP ranges specified in [this file](https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/valid-ips/main.tf#L1) <br>
+Allowed IP range: Add the IP ranges specified in the "output" and "ci_egress_ip" blocks of [this file](https://github.com/alphagov/notifications-aws/blob/main/terraform/modules/valid-ips/main.tf#L1) <br>
 Packages and scopes: All packages <br>
 Organizations: No access <br>
 Choose the maximum expiry time frame (90 days) <br>
 
-https://docs.npmjs.com/creating-and-viewing-access-tokens
 
 
 Once you have the new secret token, create a new branch on notifications-credentials, update the token like this:
