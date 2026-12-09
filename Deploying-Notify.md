@@ -98,6 +98,32 @@ You may need to [unpause a job.](https://github.com/alphagov/notifications-manua
 
 # Runbook/common tasks
 
+## How to deploy a change
+Often developers are unsure of any 'rules' surrounding the *how* and *when* they can or should deploy their changes.
+There aren't any hard rules about this, but there are a few guidelines you can use depending on a few scenarios. 
+
+In most cases you are fine to just merge your change and let it be deployed, regardless of what other deploys are happening and most likely your merge will deploy without issue. Once your deploy has passed through the `staging` pipeline, most of the time, it will pass through the `production` pipeline too.
+
+### Before merging 
+Check the status of the `staging` pipeline and see if there is a problematic deploy in-progress. If there is a deploy which is taking a while (e.g. DB migration), or needs to be reverted you may find it easier to hold off merging until this deploy has made through the `staging` pipeline.
+
+
+### Merging when a database schema change is being deployed
+Some caution should be taken when a deploy is in-progress that changes the DB schema. These changes are more involved to revert, if necessary, so keeping the pipeline as clear as possible is preferable. 
+
+### A risky deploy is in progress
+Risky deploys (e.g. changes to template preview) are often announced in the [govuk-notify-release](https://gds.slack.com/archives/CPBPZQE5A) and where possible you should wait until that deploy is complete before you merge. 
+
+### Lots of queued deploys
+It is courteous to wait until there are fewer changes waiting to be deployed as it is harder to unpick pipeline errors when lots of changes are being deployed at once. 
+
+
+### Do I need to babysit my deploys?
+No. If you're deploying a DB schema change or something risky then you should keep an eye on it. 
+
+For all deploys you should keep an eye on the govuk-notify-release in case *your* change has failed.
+
+
 ## Reverting/rolling back a problematic app version from production
 
 There are several approaches that can be taken if a problematic app release has made it to production, and each one is a trade-off between expediency and the level of disruption it causes to the release process for the rest of the team.
