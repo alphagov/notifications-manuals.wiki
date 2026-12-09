@@ -1,7 +1,7 @@
 ## notifications-node-client NPM token rotation
 
 
-UPDATE: As of January 2027 the below may not work because NPM are restricting auth tokens that bypass MFA.
+UPDATE: As of January 2027 the below may not work because NPM are restricting auth tokens that bypass MFA. There is a ticket to address this: https://trello.com/c/1vLvZGUl/658-update-node-client-publishing-pipeline-to-deal-with-staged-publishing
 
 As of October 2025 npm now uses granular access tokens which expire every 90 days. As such we have decided it only makes sense to renew the token when required.
 
