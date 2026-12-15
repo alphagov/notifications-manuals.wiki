@@ -41,3 +41,20 @@ Athena is a query interface on top of structured log files stored in S3 buckets.
 - `*-paas-cloudfront-proxy-logs` - request logs for the Admin, API or Document Download apps
 - `<env>-document-download-logs` - S3 logs for Document Download (no table in Athena)
 - `<env>-notify-alb-access-logs` - S3 logs for the Notify ALBs (admin, api, document-download-api, document-download-frontend, tech-docs)
+
+### Logit Administration and Permissions
+The Logit account is managed by the Platform Engineering time and within Logit there are 3 Teams which Notify use. 
+
+Details of the roles used in each team are [here](https://logit.io/docs/account-administration/account-access-users-teams/roles-access/opensearch-roles/).
+
+Those in the admin group are both a [member and a team leader](https://logit.io/docs/account-administration/account-access-users-teams/roles-access/viewing-managing-teams-user-permissions/#let-someone-else-manage-who-is-on-a-team) of the `GOV.UK Notify` and `GOV.UK Notify (non production)` teams. All other Notify engineers are a member of the `GOV.UK Notify` team only.
+
+
+
+| Logit Team                     | Who                        | Role(s)                                                            | Notes                                                  |
+|--------------------------------|----------------------------|--------------------------------------------------------------------|--------------------------------------------------------|
+| Gov UK Notify Admins           | Ian, Ishwar, James, Wesley | Logs Administrator (stack_admin) Grafana User (for Log Management) |                                                        |
+| GOV.UK Notify                  | All Notify members         | OpenSearch Dashboards/Kibana User  ( stack_user )                  |                                                        |
+| GOV.UK Notify (non production) | Ian, Ishwar, James, Wesley      | No role assigned                                                   | This team is unused and will be deleted in the future. |
+
+
