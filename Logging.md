@@ -42,7 +42,7 @@ Athena is a query interface on top of structured log files stored in S3 buckets.
 - `<env>-document-download-logs` - S3 logs for Document Download (no table in Athena)
 - `<env>-notify-alb-access-logs` - S3 logs for the Notify ALBs (admin, api, document-download-api, document-download-frontend, tech-docs)
 
-### Logit Administration and Permissions
+## Logit Administration and Permissions
 The Logit account is managed by the Platform Engineering time and within Logit there are 3 Teams which Notify use. 
 
 Details of the roles used in each team are [here](https://logit.io/docs/account-administration/account-access-users-teams/roles-access/opensearch-roles/).
