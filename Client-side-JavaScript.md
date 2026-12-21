@@ -1,7 +1,7 @@
 
 We write our application Javascript in ES6 using [ECMA Script (Javascript native) modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
 
-To initialise components continue to use data attributes, but implicitly import and initialise each one.
+To initialise components we continue to use data attributes, but implicitly import and initialise each one.
 
 ## Snytax
 We use [Class syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#modules_and_classes) with named `export`.
